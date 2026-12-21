@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ConferenceCard from "../components/ConferenceCard.astro";
-import SpeakerPills from "../components/SpeakerPills.astro";
 import PartnerCard from "../components/PartnerCard.astro";
 import Newsletter from "../components/Newsletter.astro";
 import FaqList from "../components/FaqList.astro";
@@ -24,7 +23,6 @@ const conferences = listedConferences().sort((a, b) => {
   return sortKey(a).localeCompare(sortKey(b));
 });
 const upcoming = conferences.filter((conf) => isUpcoming(conf));
-const featured = conferences.find((conf) => conf.pinned) || upcoming[0];
 const countries = new Set(conferences.map((conf) => conf.country).filter(Boolean));
 const speakerCount = new Set(conferences.flatMap((conf) => listedSpeakers(conf.speakers))).size;
 const searchIndex = {
@@ -77,32 +75,15 @@ const faqs = [
   </Fragment>
 
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">The Bitcoin conference directory</p>
-        <h1>Find the room.<br />Keep the sats.</h1>
-        <p class="lede">Search, filter, and compare Bitcoin conferences worldwide. Ticket links, one-tap promo codes, and a month calendar that shows date clashes before you book.</p>
-        <div class="stats">
-          <div class="stat"><b>{upcoming.length}</b><span>Upcoming events</span></div>
-          <div class="stat"><b>{countries.size}</b><span>Countries</span></div>
-          <div class="stat"><b>{speakerCount}</b><span>Speakers tracked</span></div>
-        </div>
+    <div class="wrap">
+      <p class="kicker">The Bitcoin conference directory</p>
+      <h1>Find the room.<br />Keep the sats.</h1>
+      <p class="lede">Search, filter, and compare Bitcoin conferences worldwide. Ticket links, one-tap promo codes, and a month calendar that shows date clashes before you book.</p>
+      <div class="stats">
+        <div class="stat"><b>{upcoming.length}</b><span>Upcoming events</span></div>
+        <div class="stat"><b>{countries.size}</b><span>Countries</span></div>
+        <div class="stat"><b>{speakerCount}</b><span>Speakers tracked</span></div>
       </div>
-      {featured && (
-        <article class="featured">
-          <a class="featured-media" href={featured.path}>
-            {featured.image && <img src={featured.image} alt={featured.name} width="900" height="500" />}
-          </a>
-          <div class="featured-body">
-            <a class="featured-copy" href={featured.path}>
-              <span class="pill">Pinned partner · {featured.dateLabel}</span>
-              <h2>{featured.name}</h2>
-              <p>{featured.city}{featured.state ? `, ${featured.state}` : ""} · {featured.venue}</p>
-            </a>
-            <SpeakerPills speakers={listedSpeakers(featured.speakers)} preview={4} />
-          </div>
-        </article>
-      )}
     </div>
   </section>
 
