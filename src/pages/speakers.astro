@@ -1,7 +1,109 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { speakers, featuredSpeakers, conferenceBySlug } from "../lib/conferences";
+import {
+  speakers,
+  featuredSpeakers,
+  conferenceBySlug,
+  isUpcoming,
+  regionOf,
+  type Conference,
+} from "../lib/conferences";
+import headshots from "../data/speaker-headshots.json";
 import { breadcrumbJsonLd, graph, itemListJsonLd } from "../lib/seo";
+
+type Headshot = {
+  name: string;
+  image: string;
+  source: string;
+  conference: string;
+  conferenceDate: string;
+};
+
+const photos = headshots as Record<string, Headshot>;
+
+function speakerSlug(name: string) {
+  const value = name
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/['’‘`´]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return value || "speaker";
+}
+
+function speakerInitials(name: string) {
+  const parts = name
+    .replace(/['’‘`´]/g, "")
+    .split(/\s+/)
+    .map((part) => part.replace(/[^A-Za-z0-9]/g, ""))
+    .filter(Boolean);
+  if (!parts.length) return "?";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function sortKey(name: string) {
+  return name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/['’‘`´]/g, "")
+    .toLowerCase();
+}
+
+const REGION_LABELS: Record<string, string> = {
+  usa: "United States",
+  "north-america": "North America",
+  europe: "Europe",
+  latam: "Latin America",
+  asia: "Asia",
+  oceania: "Oceania",
+  africa: "Africa",
+  "middle-east": "Middle East",
+  other: "Other",
+};
+const REGION_ORDER = Object.keys(REGION_LABELS);
+
+const rows = speakers
+  .map((speaker) => {
+    const confs = speaker.conferences
+      .map((slug) => conferenceBySlug(slug))
+      .filter((conf): conf is Conference => Boolean(conf));
+    const upcoming = confs.filter((conf) => isUpcoming(conf));
+    const nextDated = upcoming
+      .map((conf) => conf.startDate)
+      .filter((date): date is string => Boolean(date))
+      .sort()[0] || "";
+    const ordered = [...confs].sort((a, b) => {
+      const aUpcoming = isUpcoming(a) ? 0 : 1;
+      const bUpcoming = isUpcoming(b) ? 0 : 1;
+      if (aUpcoming !== bUpcoming) return aUpcoming - bUpcoming;
+      const aDate = a.startDate || "9999-99-99";
+      const bDate = b.startDate || "9999-99-99";
+      return aUpcoming === 0 ? aDate.localeCompare(bDate) : bDate.localeCompare(aDate);
+    });
+    return {
+      name: speaker.name,
+      count: speaker.count,
+      confs: ordered,
+      upcomingCount: upcoming.length,
+      next: nextDated || (upcoming.length ? "9998-01-01" : ""),
+      regions: [...new Set(confs.map((conf) => regionOf(conf)))],
+      photo: photos[speakerSlug(speaker.name)]?.image || "",
+      initials: speakerInitials(speaker.name),
+      sort: sortKey(speaker.name),
+    };
+  })
+  .sort((a, b) => a.sort.localeCompare(b.sort) || a.name.localeCompare(b.name));
+
+const regionOptions = REGION_ORDER.filter((region) => rows.some((row) => row.regions.includes(region)));
+const conferenceOptions = [...new Map(rows.flatMap((row) => row.confs.map((conf) => [conf.slug, conf]))).values()]
+  .sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }) || (a.startDate || "").localeCompare(b.startDate || ""));
+const conferenceNameCounts = new Map<string, number>();
+for (const conf of conferenceOptions) {
+  conferenceNameCounts.set(conf.name, (conferenceNameCounts.get(conf.name) || 0) + 1);
+}
 ---
 <BaseLayout
   title="Bitcoin Conference Speakers | Proof of Conference"
@@ -11,41 +113,173 @@ import { breadcrumbJsonLd, graph, itemListJsonLd } from "../lib/seo";
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(graph([
       breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Speakers", path: "/speakers" }]),
-      itemListJsonLd("Bitcoin conference speakers", speakers.slice(0, 100).map((speaker) => ({ name: speaker.name, path: `/speakers?q=${encodeURIComponent(speaker.name)}` }))),
+      itemListJsonLd("Bitcoin conference speakers", rows.slice(0, 100).map((speaker) => ({ name: speaker.name, path: `/speakers?q=${encodeURIComponent(speaker.name)}` }))),
     ]))} />
   </Fragment>
-  <section class="wrap" style="padding:28px 0">
+  <section class="wrap speaker-page">
     <p class="kicker">Speaker index</p>
     <h1>Find a speaker, then the room</h1>
     <p class="lede">Names are normalized across capitalization and apostrophes so the same person is not listed twice.</p>
-    <input class="field" id="speaker-q" type="search" placeholder="Search speakers" style="max-width:420px;margin:16px 0" />
-    <div class="blog-grid" id="speaker-grid">
-      {speakers.slice(0, 400).map((speaker) => (
-        <article class="blog-card" data-speaker={speaker.name.toLowerCase()}>
-          <div>
-            <h2 style="font-size:1.1rem">{speaker.name}</h2>
-            <p class="meta">{speaker.count} conference{speaker.count === 1 ? "" : "s"}</p>
-            {speaker.conferences.slice(0, 4).map((slug) => {
-              const conf = conferenceBySlug(slug);
-              return conf ? <p><a href={conf.path}>{conf.name}</a></p> : null;
-            })}
+    <div class="speaker-toolbar">
+      <label class="speaker-control speaker-search">
+        <span>Search</span>
+        <input class="field" id="speaker-q" type="search" placeholder="Search speakers" autocomplete="off" enterkeyhint="search" />
+      </label>
+      <label class="speaker-control">
+        <span>Sort by</span>
+        <select class="field" id="speaker-sort">
+          <option value="az" selected>A to Z</option>
+          <option value="upcoming">Most upcoming conferences</option>
+          <option value="soonest">Next appearing soonest</option>
+          <option value="total">Most total conferences</option>
+        </select>
+      </label>
+      <label class="speaker-control">
+        <span>Region</span>
+        <select class="field" id="speaker-region">
+          <option value="">All regions</option>
+          {regionOptions.map((region) => <option value={region}>{REGION_LABELS[region]}</option>)}
+        </select>
+      </label>
+      <label class="speaker-control">
+        <span>Conference</span>
+        <select class="field" id="speaker-conference">
+          <option value="">All conferences</option>
+          {conferenceOptions.map((conf) => (
+            <option value={conf.slug}>
+              {(conferenceNameCounts.get(conf.name) || 0) > 1 && conf.dateLabel ? `${conf.name} (${conf.dateLabel})` : conf.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div class="speaker-control speaker-control-toggle">
+        <span class="speaker-control-spacer" aria-hidden="true">Show</span>
+        <button class="speaker-upcoming" id="speaker-upcoming" type="button" aria-pressed="false">Upcoming only</button>
+      </div>
+    </div>
+    <p class="speaker-count" id="speaker-count" aria-live="polite">Showing {rows.length.toLocaleString("en-US")} speakers</p>
+    <p class="speaker-empty meta" id="speaker-empty" hidden>No speakers match these filters.</p>
+    <div class="speaker-grid" id="speaker-grid">
+      {rows.map((speaker) => (
+        <article
+          class="speaker-card"
+          data-speaker-card
+          data-speaker={speaker.sort}
+          data-sort={speaker.sort}
+          data-upcoming={speaker.upcomingCount}
+          data-total={speaker.count}
+          data-next={speaker.next}
+          data-regions={speaker.regions.join("|")}
+          data-confs={speaker.confs.map((conf) => conf.slug).join("|")}
+        >
+          <div class="speaker-card-main">
+            <div class="speaker-avatar" aria-hidden="true">
+              {speaker.photo ? (
+                <img src={speaker.photo} alt="" width="72" height="72" loading="lazy" decoding="async" />
+              ) : (
+                <span class="speaker-mono">{speaker.initials}</span>
+              )}
+            </div>
+            <div class="speaker-card-copy">
+              <h2>{speaker.name}</h2>
+              <p class="meta">
+                {speaker.count} conference{speaker.count === 1 ? "" : "s"}
+                {speaker.upcomingCount > 0 ? ` · ${speaker.upcomingCount} upcoming` : ""}
+              </p>
+              {speaker.confs.length > 0 && (
+                <div class="speaker-badges">
+                  {speaker.confs.slice(0, 4).map((conf) => (
+                    <a href={conf.path}>{conf.name}</a>
+                  ))}
+                  {speaker.confs.length > 4 && <span>+{speaker.confs.length - 4} more</span>}
+                </div>
+              )}
+            </div>
           </div>
         </article>
       ))}
     </div>
-    <p class="meta" style="margin-top:18px">Featured circuit voices: {featuredSpeakers.filter((s) => s.featured).map((s) => s.name).join(", ")}</p>
+    <p class="meta speaker-featured">Featured circuit voices: {featuredSpeakers.filter((s) => s.featured).map((s) => s.name).join(", ")}</p>
   </section>
   <script>
     const input = document.getElementById("speaker-q");
+    const sortEl = document.getElementById("speaker-sort");
+    const regionEl = document.getElementById("speaker-region");
+    const conferenceEl = document.getElementById("speaker-conference");
+    const upcomingEl = document.getElementById("speaker-upcoming");
+    const countEl = document.getElementById("speaker-count");
+    const emptyEl = document.getElementById("speaker-empty");
+    const grid = document.getElementById("speaker-grid");
+    const cards = [...document.querySelectorAll("[data-speaker-card]")];
     const params = new URLSearchParams(location.search);
     if (params.get("q") && input) input.value = params.get("q");
-    function filter() {
-      const q = (input?.value || "").trim().toLowerCase();
-      document.querySelectorAll("[data-speaker]").forEach((el) => {
-        el.hidden = q && !el.dataset.speaker.includes(q);
-      });
+
+    function fold(value) {
+      return (value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/['’‘`´]/g, "")
+        .toLowerCase()
+        .trim();
     }
-    input?.addEventListener("input", filter);
-    filter();
+
+    function compare(a, b) {
+      const sort = sortEl?.value || "az";
+      if (sort === "upcoming") {
+        const upcoming = Number(b.dataset.upcoming) - Number(a.dataset.upcoming);
+        if (upcoming) return upcoming;
+        const total = Number(b.dataset.total) - Number(a.dataset.total);
+        if (total) return total;
+      } else if (sort === "soonest") {
+        const aDate = a.dataset.next || "9999-99-99";
+        const bDate = b.dataset.next || "9999-99-99";
+        if (aDate !== bDate) return aDate < bDate ? -1 : 1;
+      } else if (sort === "total") {
+        const total = Number(b.dataset.total) - Number(a.dataset.total);
+        if (total) return total;
+      }
+      const aName = a.dataset.sort || "";
+      const bName = b.dataset.sort || "";
+      if (aName < bName) return -1;
+      if (aName > bName) return 1;
+      return 0;
+    }
+
+    function apply() {
+      const query = fold(input?.value || "");
+      const region = regionEl?.value || "";
+      const conference = conferenceEl?.value || "";
+      const upcomingOnly = upcomingEl?.getAttribute("aria-pressed") === "true";
+      let shown = 0;
+      for (const card of cards) {
+        const regions = (card.dataset.regions || "").split("|").filter(Boolean);
+        const confs = (card.dataset.confs || "").split("|").filter(Boolean);
+        const hide = (query && !(card.dataset.speaker || "").includes(query))
+          || (upcomingOnly && Number(card.dataset.upcoming) < 1)
+          || (region && !regions.includes(region))
+          || (conference && !confs.includes(conference));
+        card.hidden = hide;
+        if (!hide) shown += 1;
+      }
+      if (countEl) {
+        countEl.textContent = `Showing ${shown.toLocaleString("en-US")} speaker${shown === 1 ? "" : "s"}`;
+      }
+      if (emptyEl) emptyEl.hidden = shown !== 0;
+      if (!grid) return;
+      const fragment = document.createDocumentFragment();
+      for (const card of cards.slice().sort(compare)) fragment.appendChild(card);
+      grid.appendChild(fragment);
+    }
+
+    input?.addEventListener("input", apply);
+    sortEl?.addEventListener("change", apply);
+    regionEl?.addEventListener("change", apply);
+    conferenceEl?.addEventListener("change", apply);
+    upcomingEl?.addEventListener("click", () => {
+      const pressed = upcomingEl.getAttribute("aria-pressed") === "true";
+      upcomingEl.setAttribute("aria-pressed", pressed ? "false" : "true");
+      apply();
+    });
+    apply();
   </script>
 </BaseLayout>

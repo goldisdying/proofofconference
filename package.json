@@ -8,7 +8,8 @@
     "validate": "node scripts/validate-data.mjs",
     "build": "node scripts/validate-data.mjs && astro build && node scripts/emit-html-aliases.mjs",
     "preview": "astro preview",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "fetch:headshots": "node scripts/fetch-speaker-headshots.mjs"
   },
   "dependencies": {
     "astro": "^5.16.6"

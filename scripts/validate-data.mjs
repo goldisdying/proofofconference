@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = resolve(new URL("..", import.meta.url).pathname);
@@ -182,6 +182,25 @@ for (let year = 2011; year <= 2024; year += 1) {
 }
 if (historicalSpeakers.size !== 324) {
   fail(`Expected 324 unique historical speakers, found ${historicalSpeakers.size}`);
+}
+
+const headshotFile = resolve(root, "src/data/speaker-headshots.json");
+if (!existsSync(headshotFile)) {
+  fail("Missing src/data/speaker-headshots.json");
+} else {
+  const headshots = load("src/data/speaker-headshots.json");
+  const seenImages = new Set();
+  for (const [slug, entry] of Object.entries(headshots)) {
+    if (!entry || typeof entry.image !== "string" || !entry.image.startsWith("/images/speakers/")) {
+      fail(`Headshot ${slug} is missing a local image path`);
+      continue;
+    }
+    if (seenImages.has(entry.image)) fail(`Duplicate headshot path ${entry.image}`);
+    seenImages.add(entry.image);
+    const file = resolve(root, "public", entry.image.replace(/^\//, ""));
+    if (!existsSync(file)) fail(`Missing headshot file for ${entry.name || slug}: ${entry.image}`);
+    else if (statSync(file).size < 800) fail(`Headshot file too small for ${entry.name || slug}`);
+  }
 }
 
 if (errors.length) {
