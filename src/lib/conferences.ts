@@ -40,6 +40,12 @@ export type Conference = {
   seoTitle?: string;
   description?: string;
   aboutHtml?: string;
+  hideFromDirectory?: boolean;
+  preview?: {
+    heading: string;
+    body: string;
+    links: { href: string; label: string }[];
+  };
 };
 
 export type Ad = {
@@ -71,7 +77,7 @@ export function activeConferences() {
 }
 
 export function listedConferences() {
-  return activeConferences().filter((conf) => conf.slug !== "bitcoin-2028" || true);
+  return activeConferences().filter((conf) => !conf.hideFromDirectory);
 }
 
 export function isUpcoming(conf: Conference, today = TODAY) {

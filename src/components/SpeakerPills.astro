@@ -1,0 +1,61 @@
+---
+const { speakers = [], preview = 4 } = Astro.props as { speakers?: string[]; preview?: number };
+const shown = speakers.slice(0, preview);
+const extra = speakers.length - shown.length;
+---
+{speakers.length > 0 && (
+  <div
+    class="card-speakers"
+    data-speaker-preview
+    data-preview-count={preview}
+    data-speakers={speakers.join("|")}
+  >
+    {shown.map((speaker) => (
+      <a class="speaker-tag" href={`/speakers?q=${encodeURIComponent(speaker)}`} title={speaker}>{speaker}</a>
+    ))}
+    {extra > 0 && (
+      <button class="speaker-more" type="button" data-speakers-toggle aria-expanded="false">
+        +{extra} more
+      </button>
+    )}
+  </div>
+)}
+
+<script>
+  function speakerLink(name: string) {
+    const link = document.createElement("a");
+    link.className = "speaker-tag";
+    link.dataset.speakerExtra = "";
+    link.href = `/speakers?q=${encodeURIComponent(name)}`;
+    link.title = name;
+    link.textContent = name;
+    return link;
+  }
+
+  document.body.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const btn = target.closest("[data-speakers-toggle]");
+    if (!(btn instanceof HTMLButtonElement)) return;
+    const preview = btn.closest("[data-speaker-preview]");
+    if (!(preview instanceof HTMLElement)) return;
+    event.preventDefault();
+    event.stopPropagation();
+
+    const previewCount = Number(preview.dataset.previewCount || "4");
+    const speakers = (preview.dataset.speakers || "").split("|").map((name) => name.trim()).filter(Boolean);
+    const expanded = btn.getAttribute("aria-expanded") === "true";
+    if (expanded) {
+      preview.querySelectorAll("[data-speaker-extra]").forEach((el) => el.remove());
+      btn.textContent = `+${Math.max(speakers.length - previewCount, 0)} more`;
+      btn.setAttribute("aria-expanded", "false");
+      return;
+    }
+
+    speakers.slice(previewCount).forEach((name) => {
+      preview.insertBefore(speakerLink(name), btn);
+    });
+    btn.textContent = "Show less";
+    btn.setAttribute("aria-expanded", "true");
+  });
+</script>

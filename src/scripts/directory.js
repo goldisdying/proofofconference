@@ -51,6 +51,7 @@ function apply() {
     el.hidden = !showAds;
   });
   if (resultCount) resultCount.textContent = `${visible} conference${visible === 1 ? "" : "s"}`;
+  renderDirectoryPages();
   if (state.view === "calendar") renderCalendar();
 }
 
@@ -215,6 +216,31 @@ document.body.addEventListener("click", (event) => {
 
 const searchIndex = JSON.parse(document.getElementById("search-index")?.textContent || '{"speakers":[],"conferences":[],"places":[]}');
 
+function renderDirectoryPages() {
+  const box = document.getElementById("search-pages");
+  if (!box) return;
+  const query = state.query;
+  const pages = (searchIndex.conferences || []).filter((conf) => conf.path && query && conf.name.toLowerCase().includes(query));
+  box.replaceChildren();
+  if (!pages.length) {
+    box.hidden = true;
+    return;
+  }
+  const heading = document.createElement("h2");
+  heading.textContent = "Conference pages";
+  box.append(heading);
+  pages.forEach((conf) => {
+    const paragraph = document.createElement("p");
+    const link = document.createElement("a");
+    link.href = conf.path;
+    link.textContent = conf.name;
+    paragraph.append(link);
+    if (conf.dateLabel) paragraph.append(` · ${conf.dateLabel}`);
+    box.append(paragraph);
+  });
+  box.hidden = false;
+}
+
 function rankMatch(value, query) {
   const text = value.toLowerCase();
   if (text === query) return 0;
@@ -238,7 +264,12 @@ function homepageSuggestions(query) {
     .map((conf) => ({ ...conf, rank: rankMatch(conf.name, query) }))
     .filter((conf) => conf.rank < 99)
     .sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name))
-    .map((conf) => ({ value: conf.name, label: conf.name, meta: "Conference" }));
+    .map((conf) => ({
+      value: conf.name,
+      label: conf.name,
+      meta: conf.path ? "Conference page" : "Conference",
+      path: conf.path || "",
+    }));
   const places = searchIndex.places
     .map((place) => ({ ...place, rank: rankMatch(place.name, query) }))
     .filter((place) => place.rank < 99)
@@ -340,7 +371,7 @@ function attachTypeahead(input, list, getSuggestions, onSelect) {
     if (!item) return;
     input.value = item.value;
     close();
-    onSelect(item.value);
+    onSelect(item);
   }
 
   input.addEventListener("input", render);
@@ -386,8 +417,13 @@ const searchTypeahead = attachTypeahead(
   search,
   document.getElementById("search-suggest"),
   homepageSuggestions,
-  (value) => {
-    state.query = value.trim().toLowerCase();
+  (item) => {
+    if (item.path) {
+      window.location.assign(item.path);
+      return;
+    }
+    state.query = item.value.trim().toLowerCase();
+    if (search) search.value = item.value;
     apply();
   },
 );
@@ -395,8 +431,8 @@ const speakerTypeahead = attachTypeahead(
   document.getElementById("filter-speaker"),
   document.getElementById("speaker-suggest"),
   speakerSuggestions,
-  (value) => {
-    state.speaker = value.trim().toLowerCase();
+  (item) => {
+    state.speaker = item.value.trim().toLowerCase();
     apply();
   },
 );

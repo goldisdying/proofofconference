@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Newsletter from "../../components/Newsletter.astro";
 import FactBlock from "../../components/FactBlock.astro";
+import FaqList from "../../components/FaqList.astro";
 import { conferences, listedSpeakers, locationLabel, regionOf, type Conference } from "../../lib/conferences";
 import { breadcrumbJsonLd, conferenceDescription, conferenceTitle, eventJsonLd, faqJsonLd, graph } from "../../lib/seo";
 import blogIndex from "../../data/blog-index.json";
@@ -81,7 +82,7 @@ export function getStaticPaths() {
 const { conf } = Astro.props as { conf: Conference };
 const loc = locationLabel(conf);
 const speakers = listedSpeakers(conf.speakers);
-const related = conferences.filter((item) => item.active && item.slug !== conf.slug && item.country === conf.country && (item.endDate || "") >= "2026-12-21").slice(0, 4);
+const related = conferences.filter((item) => item.active && !item.hideFromDirectory && item.slug !== conf.slug && item.country === conf.country && (item.endDate || "") >= "2026-12-21").slice(0, 4);
 const guide = (blogIndex as { slug: string; path: string; title: string }[]).find((post) => post.slug === conf.blogSlug);
 const regionPath = regionOf(conf) === "europe" ? "/conferences/europe.html" : regionOf(conf) === "usa" ? "/conferences/united-states.html" : "/";
 const regionName = regionOf(conf) === "europe" ? "Europe" : regionOf(conf) === "usa" ? "United States" : "All conferences";
@@ -161,13 +162,18 @@ const faqs = conf.faqs?.length ? conf.faqs : [
         {guide && (
           <p style="margin-top:18px"><a href={guide.path}>Read the {guide.title} →</a></p>
         )}
-        <h2>FAQ</h2>
-        {faqs.map((faq) => (
-          <div>
-            <h3>{faq.question}</h3>
-            <p>{faq.answer}</p>
-          </div>
-        ))}
+        {conf.preview && (
+          <section class="fact-block">
+            <h2>{conf.preview.heading}</h2>
+            <p>{conf.preview.body}</p>
+            <ul>
+              {conf.preview.links.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <FaqList items={faqs} title="FAQ" />
       </div>
       <aside>
         <Newsletter compact />
