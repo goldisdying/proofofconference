@@ -20,6 +20,7 @@ export async function GET(request: Request) {
     username: session?.username || mismatchUsername || undefined,
     provider: session?.provider || (typeof mismatch?.provider === "string" ? mismatch.provider : undefined),
     slug: session?.slug,
+    verificationStatus: session?.verificationStatus || "",
     oauthConfigured: oauthConfigured(),
   });
 }

@@ -9,6 +9,7 @@ const {
   bio,
   photo = "",
   claimed = false,
+  showBooking = true,
   oauthSignIn = false,
   headline = "",
   conferenceNames = [],
@@ -20,6 +21,7 @@ const {
   bio: string;
   photo?: string;
   claimed?: boolean;
+  showBooking?: boolean;
   oauthSignIn?: boolean;
   headline?: string;
   conferenceNames?: string[];
@@ -52,6 +54,7 @@ const originalSocials = socialLinks.map((link) => ({
 ---
 <section
   class="speaker-booking"
+  hidden={!showBooking}
   aria-labelledby="speaking-booking-heading"
   data-speaker-booking-pilot
   data-speaker-slug={speakerSlug}
@@ -296,6 +299,9 @@ const originalSocials = socialLinks.map((link) => ({
           <p class="speaker-claim-help">We pull your public profile photo from X, LinkedIn, or Instagram—no file uploads needed.</p>
         </fieldset>
       </div>
+      <p class="speaker-booking-banner warn" data-claim-manual-review hidden>
+        This profile doesn't have an X handle on file yet — your submission will be reviewed and verified before going live.
+      </p>
       <p id="speaker-claim-copy" class="speaker-claim-copy">
         Signed in as @{handle}. Update your public profile and booking details. Saving is free. Bio edits preview on this page; missed past conferences are saved for review before going live.
       </p>

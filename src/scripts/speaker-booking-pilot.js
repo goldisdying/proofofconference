@@ -1,6 +1,7 @@
 const STORAGE_KEY = "poc-speaker-booking-pilot:neil-jacobs";
 const OWNER_DEVICE_KEY = "poc-speaker-owner-device:neil-jacobs";
 const CLAIM_LABEL = "Claim this profile";
+const MANUAL_REVIEW_COPY = "This profile doesn't have an X handle on file yet — your submission will be reviewed and verified before going live.";
 const OWNER_EDIT_LABEL = "Sign in to edit your profile";
 const MAGIC_LINK_SENT =
   "If that email matches this profile, we've sent a sign-in link. Check your inbox—it expires in 30 minutes.";
@@ -507,6 +508,7 @@ function setBanner(root, kind, message) {
   banner.hidden = !message;
   banner.classList.toggle("ok", kind === "ok");
   banner.classList.toggle("err", kind === "err");
+  banner.classList.toggle("warn", kind === "warn");
   banner.textContent = message || "";
 }
 
@@ -795,6 +797,7 @@ export function bindSpeakerBookingPilot() {
   let preview = loadPreview(fallbackBio, fallbackSocials);
   let usingPreview = Boolean(localStorage.getItem(STORAGE_KEY));
   let verified = false;
+  let manualReview = false;
   let ownerDevice = hasOwnerDeviceFlag();
   const magicDialog = document.querySelector("[data-magic-dialog]");
   const magicForm = magicDialog?.querySelector("[data-magic-form]");
@@ -981,6 +984,13 @@ export function bindSpeakerBookingPilot() {
     }
 
     verified = Boolean(session.matched) && session.slug === pageSlug;
+    manualReview = verified && session.verificationStatus === "manual_review_required";
+    document.querySelectorAll("[data-claim-manual-review]").forEach((node) => {
+      node.hidden = !manualReview;
+    });
+    if (verified && session.provider === "x" && session.username) {
+      activeHandle = String(session.username).replace(/^@/, "");
+    }
     if (verified) {
       setOwnerDeviceFlag();
       ownerDevice = true;
@@ -1007,10 +1017,12 @@ export function bindSpeakerBookingPilot() {
             : `@${String(session.username || expectedHandle).replace(/^@/, "")}`;
         setBanner(
           claimRoot,
-          "ok",
-          signedIn
-            ? `Signed in as ${signedIn}. You can edit this profile.`
-            : "Signed in. You can edit this profile.",
+          manualReview ? "warn" : "ok",
+          manualReview
+            ? MANUAL_REVIEW_COPY
+            : signedIn
+              ? `Signed in as ${signedIn}. You can edit this profile.`
+              : "Signed in. You can edit this profile.",
         );
         // Open once after a fresh OAuth redirect, then drop the query so Back/revisit cannot reopen it.
         if (claim === "verified" || editRequested) openEditor();
@@ -1024,11 +1036,12 @@ export function bindSpeakerBookingPilot() {
     if (claim === "mismatch") {
       const other = queryUser || sanitizeIdentity(session.username) || "another account";
       const usedProvider = provider || session.provider || "x";
-      const accountLabel = usedProvider === "x" ? `@${other.replace(/^@/, "")}` : other;
       setBanner(
         claimRoot,
         "err",
-        `The ${providerLabel(usedProvider)} account ${accountLabel} doesn't match ${activeSpeakerName} (@${expectedHandle}).`,
+        usedProvider === "linkedin"
+          ? `Signed in as ${other}, which doesn't match the LinkedIn profile listed for ${activeSpeakerName}. Please sign in with the matching LinkedIn account or use X.`
+          : `Signed in as @${String(other).replace(/^@/, "")}, which doesn't match the X profile listed for ${activeSpeakerName}. Please sign in with the matching X account or use LinkedIn.`,
       );
       stripClaimQueryParams();
       return;
@@ -1303,10 +1316,13 @@ export function bindSpeakerBookingPilot() {
     renderCard(root, preview, true, fallbackBio, originalSocialHtml);
     const review = form.querySelector("[data-claim-review]");
     if (review) review.hidden = !data.missedPastConferences;
-    const confirmation = data.missedPastConferences
-      ? "Saved. Bio preview updated. Past conferences we missed: Submitted for review."
-      : "Booking details saved. Your public card is updated.";
-    setStatus(status, "ok", confirmation);
+    const confirmation = manualReview
+      ? MANUAL_REVIEW_COPY
+      : data.missedPastConferences
+        ? "Saved. Bio preview updated. Past conferences we missed: Submitted for review."
+        : "Booking details saved. Your public card is updated.";
+    if (manualReview) setBanner(claimRoot, "warn", MANUAL_REVIEW_COPY);
+    setStatus(status, manualReview ? "warn" : "ok", confirmation);
     if (submit) {
       submit.disabled = false;
       submit.textContent = "Save booking details";

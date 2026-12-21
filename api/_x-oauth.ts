@@ -1,4 +1,5 @@
 import { createHmac, createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { isKnownSpeakerSlug } from "./_speaker-claims.js";
 
 export const PILOT_SLUG = "neil-jacobs";
 export const PILOT_HANDLE = "neiljacobs";
@@ -297,9 +298,10 @@ export function jsonWithCookies(status: number, body: unknown, cookies: string[]
   return new Response(JSON.stringify(body), { status, headers });
 }
 
-export function claimRedirect(claim: string, extra: Record<string, string> = {}) {
+export function claimRedirect(slug: string, claim: string, extra: Record<string, string> = {}) {
+  const path = isKnownSpeakerSlug(slug) ? `/speakers/${slug}` : "/speakers";
   const params = new URLSearchParams({ claim, ...extra });
-  return `${PILOT_PATH}?${params.toString()}`;
+  return `${path}?${params.toString()}`;
 }
 
 export function sanitizeUsername(value: unknown) {
@@ -321,17 +323,25 @@ export function readSession(request: Request) {
   if (!payload) return null;
   const slug = String(payload.slug || "");
   const username = sanitizeIdentity(payload.username) || sanitizeUsername(payload.username);
-  if (!magicEditProfile(slug) || !username) return null;
+  if ((!isKnownSpeakerSlug(slug) && !magicEditProfile(slug)) || !username) return null;
   const provider = String(payload.provider || "x");
-  const matched =
-    payload.matched === true
-    || (provider === "x" && slug === PILOT_SLUG && username.toLowerCase() === PILOT_HANDLE);
+  const storedStatus = String(payload.verificationStatus || "");
+  const legacyNeil = provider === "x" && slug === PILOT_SLUG && username.toLowerCase() === PILOT_HANDLE;
+  let verificationStatus: "verified_handle_match" | "manual_review_required" | "" =
+    storedStatus === "verified_handle_match" || storedStatus === "manual_review_required" ? storedStatus : "";
+  let matched = payload.matched === true || legacyNeil;
+  if (matched && !verificationStatus) {
+    verificationStatus = provider === "email" || legacyNeil ? "verified_handle_match" : "manual_review_required";
+  }
   return {
     slug,
     username,
     userId: String(payload.userId || ""),
     provider,
     matched,
+    verificationStatus,
+    matchedProfileHandle: String(payload.matchedProfileHandle || ""),
+    oauthSlug: String(payload.oauthSlug || ""),
   };
 }
 
@@ -343,7 +353,7 @@ export function readOAuthState(request: Request) {
   const codeVerifier = String(payload.codeVerifier || "");
   const slug = String(payload.slug || "");
   const provider = String(payload.provider || "x");
-  if (!state || slug !== PILOT_SLUG) return null;
+  if (!state || !isKnownSpeakerSlug(slug)) return null;
   if (provider === "x" && !codeVerifier) return null;
   return { state, codeVerifier, slug, provider };
 }

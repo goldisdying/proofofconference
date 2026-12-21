@@ -50,11 +50,10 @@ const description = bio
   || `${speaker.name} has spoken at ${speaker.count} Bitcoin conference${speaker.count === 1 ? "" : "s"}${yearSpan ? ` from ${yearSpan}` : ""}. See upcoming appearances and past conference history.`;
 const sameAs = speakerSameAs(profile);
 const bookingPilot = speakerBookingPilot(speaker.slug);
-const isBookingPilot = Boolean(bookingPilot);
 const isClaimed = Boolean(bookingPilot?.claimed);
 const oauthSignIn = Boolean(bookingPilot?.oauth);
-const claimHandle = (profile?.xHandle || (speaker.slug === "neil-jacobs" ? "NeilJacobs" : "")).replace(/^@/, "");
-const socialLinks = isBookingPilot ? speakerSocialLinks(profile) : [];
+const claimHandle = (profile?.xHandle || "").replace(/^@/, "");
+const socialLinks = speakerSocialLinks(profile);
 const jsonLd = {
   "@type": "Person",
   "@id": `${SITE}${path}#person`,
@@ -129,8 +128,7 @@ const jsonLd = {
           </p>
         )}
         <SpeakerSocialLinks profile={profile} />
-        {isBookingPilot && (
-          <div
+        <div
             class="speaker-profile-claim speaker-booking-claim"
             data-speaker-claim-pilot
             data-speaker-slug={speaker.slug}
@@ -147,7 +145,7 @@ const jsonLd = {
             {!isClaimed && (
               <div class="speaker-booking-verified" data-claim-verified hidden>
                 <button class="speaker-booking-reset" type="button" data-claim-signout>
-                  Sign out of @{claimHandle}
+                  {claimHandle ? `Sign out of @${claimHandle}` : "Sign out"}
                 </button>
               </div>
             )}
@@ -161,7 +159,6 @@ const jsonLd = {
               Reset preview
             </button>
           </div>
-        )}
         {bio && <p class="speaker-profile-bio">{bio}</p>}
       </div>
     </header>
@@ -173,20 +170,19 @@ const jsonLd = {
       {yearSpan && <span class="speaker-stat">{yearSpan}</span>}
     </div>
 
-    {isBookingPilot && (
-      <SpeakerBookingPilot
-        speakerName={speaker.name}
-        speakerSlug={speaker.slug}
-        xHandle={claimHandle}
-        bio={bio}
-        photo={photo}
-        claimed={isClaimed}
-        oauthSignIn={oauthSignIn}
-        headline={speaker.slug === "neil-jacobs" ? "" : role}
-        conferenceNames={confs.map((conf) => conf.name)}
-        socialLinks={socialLinks}
-      />
-    )}
+    <SpeakerBookingPilot
+      speakerName={speaker.name}
+      speakerSlug={speaker.slug}
+      xHandle={claimHandle}
+      bio={bio}
+      photo={photo}
+      claimed={isClaimed}
+      oauthSignIn={oauthSignIn}
+      showBooking={isClaimed}
+      headline={speaker.slug === "neil-jacobs" ? "" : role}
+      conferenceNames={confs.map((conf) => conf.name)}
+      socialLinks={socialLinks}
+    />
 
     {upcoming.length > 0 && (
       <section class="speaker-history" aria-labelledby="upcoming-conferences">

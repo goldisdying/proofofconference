@@ -2,7 +2,6 @@ import { runNodeHandler } from "./_form-utils.js";
 import {
   OAUTH_COOKIE,
   OAUTH_TTL_SEC,
-  PILOT_SLUG,
   claimRedirect,
   cookieHeader,
   oauthConfigured,
@@ -13,16 +12,17 @@ import {
   signPayload,
   xOauthClientId,
 } from "./_x-oauth.js";
+import { isKnownSpeakerSlug } from "./_speaker-claims.js";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const slug = (url.searchParams.get("slug") || "").trim();
-  if (slug !== PILOT_SLUG) {
+  if (!isKnownSpeakerSlug(slug)) {
     return redirectWithCookies("/speakers", []);
   }
 
   if (!oauthConfigured()) {
-    return redirectWithCookies(claimRedirect("setup-needed"), []);
+    return redirectWithCookies(claimRedirect(slug, "setup-needed"), []);
   }
 
   const state = randomToken(24);

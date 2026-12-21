@@ -2377,6 +2377,7 @@ h1, h2, h3 {
 }
 .speaker-booking-banner.ok { background: rgba(61, 220, 151, 0.12); color: var(--green); }
 .speaker-booking-banner.err { background: rgba(255, 107, 107, 0.12); color: var(--danger); }
+.speaker-booking-banner.warn { background: rgba(247, 147, 26, 0.14); color: #f6c48a; }
 .speaker-booking-verified {
   display: grid;
   gap: 8px;

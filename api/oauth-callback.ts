@@ -4,16 +4,15 @@ import {
   fetchProviderProfile,
   isOauthProvider,
   profileLabel,
-  profileMatchesNeil,
   providerConfigured,
 } from "./_oauth-providers.js";
+import { claimTarget, evaluateLinkedInClaim } from "./_speaker-claims.js";
 import {
   MAGIC_EDIT_TTL_MS,
   MAGIC_REQUEST_COOKIE,
   MAGIC_REQUEST_COOLDOWN_SEC,
   MISMATCH_COOKIE,
   OAUTH_COOKIE,
-  PILOT_SLUG,
   SESSION_COOKIE,
   SESSION_TTL_SEC,
   bearerMatchesSecret,
@@ -50,29 +49,31 @@ export async function GET(request: Request) {
   const stored = readOAuthState(request);
   const provider = stored?.provider || "";
 
+  const slug = stored?.slug || "";
   if (error === "access_denied") {
-    return redirectWithCookies(claimRedirect("cancelled", provider ? { provider } : {}), [clearOauth]);
+    return redirectWithCookies(claimRedirect(slug, "cancelled", provider ? { provider } : {}), [clearOauth]);
   }
   if (error) {
-    return redirectWithCookies(claimRedirect("error", provider ? { provider } : {}), [clearOauth]);
+    return redirectWithCookies(claimRedirect(slug, "error", provider ? { provider } : {}), [clearOauth]);
   }
 
   const code = (url.searchParams.get("code") || "").trim();
   const state = (url.searchParams.get("state") || "").trim();
   if (!code || !state || !stored || stored.state !== state || !isOauthProvider(provider) || provider !== "linkedin") {
-    return redirectWithCookies(claimRedirect("error"), [clearOauth]);
+    return redirectWithCookies(claimRedirect(slug, "error"), [clearOauth]);
   }
   if (!providerConfigured(provider)) {
-    return redirectWithCookies(claimRedirect("setup-needed", { provider }), [clearOauth]);
+    return redirectWithCookies(claimRedirect(slug, "setup-needed", { provider }), [clearOauth]);
   }
 
   try {
     const token = await exchangeProviderCode(request, provider, code);
     const profile = await fetchProviderProfile(provider, token);
     const label = sanitizeIdentity(profileLabel(profile)) || "another-account";
+    const decision = evaluateLinkedInClaim(claimTarget(slug), profile);
 
-    if (!profileMatchesNeil(provider, profile)) {
-      return redirectWithCookies(claimRedirect("mismatch", { provider, x_user: label }), [
+    if (decision.outcome === "mismatch") {
+      return redirectWithCookies(claimRedirect(slug, "mismatch", { provider, x_user: label }), [
         clearOauth,
         clearCookieHeader(request, SESSION_COOKIE),
         cookieHeader(
@@ -84,25 +85,28 @@ export async function GET(request: Request) {
       ]);
     }
 
-    return redirectWithCookies(claimRedirect("verified", { provider }), [
+    return redirectWithCookies(claimRedirect(slug, "verified", { provider }), [
       clearOauth,
       clearCookieHeader(request, MISMATCH_COOKIE),
       cookieHeader(
         request,
         SESSION_COOKIE,
         signPayload({
-          slug: PILOT_SLUG,
+          slug,
           provider,
           username: label,
           userId: profile.id,
           matched: true,
+          verificationStatus: decision.verificationStatus,
+          matchedProfileHandle: decision.matchedProfileHandle,
+          oauthSlug: profile.linkedinSlug || "",
           exp: Date.now() + SESSION_TTL_SEC * 1000,
         }),
         SESSION_TTL_SEC,
       ),
     ]);
   } catch {
-    return redirectWithCookies(claimRedirect("error", { provider }), [clearOauth]);
+    return redirectWithCookies(claimRedirect(slug, "error", { provider }), [clearOauth]);
   }
 }
 

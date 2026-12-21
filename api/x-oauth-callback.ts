@@ -2,8 +2,6 @@ import { runNodeHandler } from "./_form-utils.js";
 import {
   MISMATCH_COOKIE,
   OAUTH_COOKIE,
-  PILOT_HANDLE,
-  PILOT_SLUG,
   SESSION_COOKIE,
   SESSION_TTL_SEC,
   claimRedirect,
@@ -18,28 +16,31 @@ import {
   xOauthClientId,
   xOauthClientSecret,
 } from "./_x-oauth.js";
+import { claimTarget, evaluateXClaim } from "./_speaker-claims.js";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const error = (url.searchParams.get("error") || "").trim();
   const clearOauth = clearCookieHeader(request, OAUTH_COOKIE);
 
+  const stored = readOAuthState(request);
+  const slug = stored?.slug || "";
+
   if (error === "access_denied") {
-    return redirectWithCookies(claimRedirect("cancelled"), [clearOauth]);
+    return redirectWithCookies(claimRedirect(slug, "cancelled"), [clearOauth]);
   }
   if (error) {
-    return redirectWithCookies(claimRedirect("error"), [clearOauth]);
+    return redirectWithCookies(claimRedirect(slug, "error"), [clearOauth]);
   }
 
   const code = (url.searchParams.get("code") || "").trim();
   const state = (url.searchParams.get("state") || "").trim();
-  const stored = readOAuthState(request);
   if (!code || !state || !stored || stored.state !== state) {
-    return redirectWithCookies(claimRedirect("error"), [clearOauth]);
+    return redirectWithCookies(claimRedirect(slug, "error"), [clearOauth]);
   }
 
   if (!oauthConfigured()) {
-    return redirectWithCookies(claimRedirect("setup-needed"), [clearOauth]);
+    return redirectWithCookies(claimRedirect(slug, "setup-needed"), [clearOauth]);
   }
 
   try {
@@ -47,11 +48,12 @@ export async function GET(request: Request) {
     const user = await fetchCurrentUser(token);
     const username = sanitizeUsername(user.username);
     if (!username) {
-      return redirectWithCookies(claimRedirect("error"), [clearOauth]);
+      return redirectWithCookies(claimRedirect(slug, "error"), [clearOauth]);
     }
 
-    if (username.toLowerCase() !== PILOT_HANDLE) {
-      return redirectWithCookies(claimRedirect("mismatch", { x_user: username }), [
+    const decision = evaluateXClaim(claimTarget(slug), username);
+    if (decision.outcome === "mismatch") {
+      return redirectWithCookies(claimRedirect(slug, "mismatch", { x_user: username }), [
         clearOauth,
         clearCookieHeader(request, SESSION_COOKIE),
         cookieHeader(
@@ -63,18 +65,20 @@ export async function GET(request: Request) {
       ]);
     }
 
-    return redirectWithCookies(claimRedirect("verified"), [
+    return redirectWithCookies(claimRedirect(slug, "verified"), [
       clearOauth,
       clearCookieHeader(request, MISMATCH_COOKIE),
       cookieHeader(
         request,
         SESSION_COOKIE,
         signPayload({
-          slug: PILOT_SLUG,
+          slug,
           provider: "x",
           username,
           userId: String(user.id || ""),
           matched: true,
+          verificationStatus: decision.verificationStatus,
+          matchedProfileHandle: decision.matchedProfileHandle,
           exp: Date.now() + SESSION_TTL_SEC * 1000,
         }),
         SESSION_TTL_SEC,
@@ -83,7 +87,7 @@ export async function GET(request: Request) {
   } catch (error) {
     const message = error instanceof Error ? error.message : "oauth_failed";
     console.error("[x-oauth-callback]", message);
-    return redirectWithCookies(claimRedirect("error"), [clearOauth]);
+    return redirectWithCookies(claimRedirect(slug, "error"), [clearOauth]);
   }
 }
 

@@ -1,3 +1,4 @@
+import { linkedinSlugFromUserinfo } from "../src/lib/speaker-claim-match.js";
 import {
   DEFAULT_REDIRECT_URI,
   PILOT_HANDLE,
@@ -17,6 +18,7 @@ type ProviderProfile = {
   username: string;
   name: string;
   email: string;
+  linkedinSlug: string;
 };
 
 export function isOauthProvider(value: string): value is OauthProvider {
@@ -161,6 +163,7 @@ export async function fetchProviderProfile(provider: OauthProvider, accessToken:
       username: String(user.login || ""),
       name: String(user.name || user.login || ""),
       email,
+      linkedinSlug: "",
     };
   }
 
@@ -178,6 +181,7 @@ export async function fetchProviderProfile(provider: OauthProvider, accessToken:
     username: String(user.preferred_username || user.email || user.name || ""),
     name: String(user.name || ""),
     email: String(user.email || ""),
+    linkedinSlug: provider === "linkedin" ? linkedinSlugFromUserinfo(user) : "",
   };
 }
 

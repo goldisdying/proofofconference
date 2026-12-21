@@ -7,27 +7,27 @@ import {
 import {
   OAUTH_COOKIE,
   OAUTH_TTL_SEC,
-  PILOT_SLUG,
   claimRedirect,
   cookieHeader,
   randomToken,
   redirectWithCookies,
   signPayload,
 } from "./_x-oauth.js";
+import { isKnownSpeakerSlug } from "./_speaker-claims.js";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const slug = (url.searchParams.get("slug") || "").trim();
   const provider = (url.searchParams.get("provider") || "").trim().toLowerCase();
 
-  if (slug !== PILOT_SLUG) {
+  if (!isKnownSpeakerSlug(slug)) {
     return redirectWithCookies("/speakers", []);
   }
   if (!isOauthProvider(provider) || provider !== "linkedin") {
-    return redirectWithCookies(claimRedirect("error"), []);
+    return redirectWithCookies(claimRedirect(slug, "error"), []);
   }
   if (!providerConfigured(provider)) {
-    return redirectWithCookies(claimRedirect("setup-needed", { provider }), []);
+    return redirectWithCookies(claimRedirect(slug, "setup-needed", { provider }), []);
   }
 
   const state = randomToken(24);

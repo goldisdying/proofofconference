@@ -321,8 +321,7 @@ const signInRoles = [
       }
 
       function currentOauthPage() {
-        const match = window.location.pathname.match(/^\/speakers\/([^/]+)\/?$/);
-        return Boolean(match && oauthSlugs.has(match[1]));
+        return Boolean(document.querySelector("[data-claim-chooser]"));
       }
 
       function showAccountTab(name) {
