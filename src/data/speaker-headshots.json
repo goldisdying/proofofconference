@@ -9172,7 +9172,7 @@
   "stacy-herbert": {
     "name": "Stacy Herbert",
     "image": "/images/speakers/stacy-herbert.webp",
-    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Max_Keiser_by_Gage_Skidmore.jpg/500px-Max_Keiser_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "https://pbs.twimg.com/profile_images/1809356482682769408/XdbZ-EIC_400x400.jpg",
     "conference": "BTC in D.C.",
     "conferenceDate": "2025-09-30"
   },
@@ -9854,6 +9854,11 @@
     "source": "https://btcprague.com/wp-content/uploads/2026/11/viliam-klamarcik-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "vince-hodlflorida": {
+    "name": "Vince (HODLFlorida)",
+    "image": "/images/speakers/vince-hodlflorida.webp",
+    "source": "https://pbs.twimg.com/profile_images/2130480014520922112/HnKiwj4M_400x400.jpg"
   },
   "vit-obrusnik": {
     "name": "Vít Obrusník",

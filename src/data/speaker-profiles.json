@@ -13732,5 +13732,25 @@
     "xHandle": "Sharon21M",
     "xUrl": "https://x.com/Sharon21M",
     "company": "Akkume"
+  },
+  "vince-hodlflorida": {
+    "slug": "vince-hodlflorida",
+    "name": "Vince (HODLFlorida)",
+    "role": "Host of The Bitcoin Broadcast Podcast",
+    "location": "United States",
+    "bio": "Vince (HODLFlorida) is the host of The Bitcoin Broadcast Podcast (@thebtcbroadcast).",
+    "sourceUrl": "https://x.com/HodlFlorida",
+    "xHandle": "HodlFlorida",
+    "xUrl": "https://x.com/HodlFlorida"
+  },
+  "Vince (HODLFlorida)": {
+    "slug": "vince-hodlflorida",
+    "name": "Vince (HODLFlorida)",
+    "role": "Host of The Bitcoin Broadcast Podcast",
+    "location": "United States",
+    "bio": "Vince (HODLFlorida) is the host of The Bitcoin Broadcast Podcast (@thebtcbroadcast).",
+    "sourceUrl": "https://x.com/HodlFlorida",
+    "xHandle": "HodlFlorida",
+    "xUrl": "https://x.com/HodlFlorida"
   }
 }
