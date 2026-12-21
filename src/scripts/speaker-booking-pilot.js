@@ -244,6 +244,23 @@ function setVerifiedUi(root, verified) {
   if (verifiedBox) verifiedBox.hidden = !verified;
 }
 
+function stripClaimQueryParams() {
+  const url = new URL(window.location.href);
+  const hadClaimParams =
+    url.searchParams.has("claim") || url.searchParams.has("x_user") || url.searchParams.has("provider");
+  if (!hadClaimParams) return;
+  url.searchParams.delete("claim");
+  url.searchParams.delete("x_user");
+  url.searchParams.delete("provider");
+  window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+}
+
+function closeDialogElement(dialog) {
+  if (!dialog) return;
+  if (typeof dialog.close === "function" && dialog.open) dialog.close();
+  else dialog.removeAttribute("open");
+}
+
 export function bindSpeakerBookingPilot() {
   const root = document.querySelector("[data-speaker-booking-pilot]");
   const dialog = document.querySelector("[data-claim-dialog]");
@@ -281,8 +298,7 @@ export function bindSpeakerBookingPilot() {
   }
 
   function closeDialog() {
-    if (typeof dialog.close === "function") dialog.close();
-    else dialog.removeAttribute("open");
+    closeDialogElement(dialog);
     (verified ? editBtn : openBtn)?.focus();
   }
 
@@ -297,9 +313,13 @@ export function bindSpeakerBookingPilot() {
   }
 
   function closeChooser() {
-    if (typeof chooser.close === "function") chooser.close();
-    else chooser.removeAttribute("open");
+    closeDialogElement(chooser);
     openBtn?.focus();
+  }
+
+  function closePilotDialogs() {
+    closeDialogElement(dialog);
+    closeDialogElement(chooser);
   }
 
   async function loadSession() {
@@ -328,10 +348,12 @@ export function bindSpeakerBookingPilot() {
           ? session.username
           : `@${session.username || expectedHandle}`;
         setBanner(root, "ok", `Signed in as ${signedIn}. You can edit this profile.`);
-        openEditor();
+        // Open once after a fresh OAuth redirect, then drop the query so Back/revisit cannot reopen it.
+        if (claim === "verified") openEditor();
       } else {
         setBanner(root, "err", "Sign-in finished, but this browser is not verified as Neil Jacobs yet.");
       }
+      stripClaimQueryParams();
       return;
     }
 
@@ -344,6 +366,7 @@ export function bindSpeakerBookingPilot() {
         "err",
         `The ${providerLabel(usedProvider)} account ${accountLabel} doesn't match Neil Jacobs (@NeilJacobs).`,
       );
+      stripClaimQueryParams();
       return;
     }
 
@@ -366,16 +389,19 @@ export function bindSpeakerBookingPilot() {
         "err",
         `${providerLabel(usedProvider)} OAuth sign-in is wired up and waiting for the OAuth app credentials (${envName}) in Vercel. Callback URL: ${callback}`,
       );
+      stripClaimQueryParams();
       return;
     }
 
     if (claim === "cancelled") {
       setBanner(root, "err", "Sign-in was cancelled. Claim this profile again when you are ready.");
+      stripClaimQueryParams();
       return;
     }
 
     if (claim === "error") {
       setBanner(root, "err", "Sign-in could not be completed. Please try again.");
+      stripClaimQueryParams();
     }
   }
 
@@ -518,6 +544,13 @@ export function bindSpeakerBookingPilot() {
     if (form) fillForm(form, preview);
   });
 
+  window.addEventListener("pageshow", (event) => {
+    // bfcache restores the previous DOM, including an open <dialog>. Keep it closed
+    // unless the user clicks Edit your profile again.
+    if (event.persisted) closePilotDialogs();
+  });
+
+  closePilotDialogs();
   loadSession();
 }
 
