@@ -2,7 +2,7 @@
   {
     "id": "bitcoin-conference-and-world-expo-2011",
     "slug": "bitcoin-conference-and-world-expo-2011",
-    "path": "/conferences/bitcoin-conference-and-world-expo-2011.html",
+    "path": "/conferences/bitcoin-conference-and-world-expo-2011",
     "name": "Bitcoin Conference & World Expo 2011",
     "dateLabel": "August 19-21, 2011",
     "startDate": "2011-08-19",
@@ -57,7 +57,7 @@
   {
     "id": "european-bitcoin-conference-2011",
     "slug": "european-bitcoin-conference-2011",
-    "path": "/conferences/european-bitcoin-conference-2011.html",
+    "path": "/conferences/european-bitcoin-conference-2011",
     "name": "European Bitcoin Conference 2011",
     "dateLabel": "November 25-27, 2011",
     "startDate": "2011-11-25",
@@ -115,7 +115,7 @@
   {
     "id": "bitcoin-2012-london",
     "slug": "bitcoin-2012-london",
-    "path": "/conferences/bitcoin-2012-london.html",
+    "path": "/conferences/bitcoin-2012-london",
     "name": "Bitcoin 2012 London",
     "dateLabel": "September 15-16, 2012",
     "startDate": "2012-09-15",
@@ -174,7 +174,7 @@
   {
     "id": "bitcoin-2013-san-jose",
     "slug": "bitcoin-2013-san-jose",
-    "path": "/conferences/bitcoin-2013-san-jose.html",
+    "path": "/conferences/bitcoin-2013-san-jose",
     "name": "Bitcoin 2013: The Future of Payments",
     "dateLabel": "May 17-19, 2013",
     "startDate": "2013-05-17",
@@ -231,7 +231,7 @@
   {
     "id": "european-bitcoin-conference-2013-amsterdam",
     "slug": "european-bitcoin-conference-2013-amsterdam",
-    "path": "/conferences/european-bitcoin-conference-2013-amsterdam.html",
+    "path": "/conferences/european-bitcoin-conference-2013-amsterdam",
     "name": "European Bitcoin Conference 2013",
     "dateLabel": "September 26-28, 2013",
     "startDate": "2013-09-26",
@@ -281,7 +281,7 @@
   {
     "id": "labitconf-2013",
     "slug": "labitconf-2013",
-    "path": "/conferences/labitconf-2013.html",
+    "path": "/conferences/labitconf-2013",
     "name": "LABITCONF 2013",
     "dateLabel": "December 7-8, 2013",
     "startDate": "2013-12-07",
@@ -331,7 +331,7 @@
   {
     "id": "north-american-bitcoin-conference-2014",
     "slug": "north-american-bitcoin-conference-2014",
-    "path": "/conferences/north-american-bitcoin-conference-2014.html",
+    "path": "/conferences/north-american-bitcoin-conference-2014",
     "name": "The North American Bitcoin Conference 2014",
     "dateLabel": "January 24-26, 2014",
     "startDate": "2014-01-24",
@@ -391,7 +391,7 @@
   {
     "id": "texas-bitcoin-conference-2014",
     "slug": "texas-bitcoin-conference-2014",
-    "path": "/conferences/texas-bitcoin-conference-2014.html",
+    "path": "/conferences/texas-bitcoin-conference-2014",
     "name": "Texas Bitcoin Conference 2014",
     "dateLabel": "March 5-6, 2014",
     "startDate": "2014-03-05",
@@ -451,7 +451,7 @@
   {
     "id": "mit-bitcoin-expo-2014",
     "slug": "mit-bitcoin-expo-2014",
-    "path": "/conferences/mit-bitcoin-expo-2014.html",
+    "path": "/conferences/mit-bitcoin-expo-2014",
     "name": "MIT Bitcoin Expo 2014",
     "dateLabel": "May 3, 2014",
     "startDate": "2014-05-03",
@@ -505,7 +505,7 @@
   {
     "id": "bitcoin-2014-amsterdam",
     "slug": "bitcoin-2014-amsterdam",
-    "path": "/conferences/bitcoin-2014-amsterdam.html",
+    "path": "/conferences/bitcoin-2014-amsterdam",
     "name": "Bitcoin 2014 Amsterdam",
     "dateLabel": "May 15-17, 2014",
     "startDate": "2014-05-15",
@@ -557,7 +557,7 @@
   {
     "id": "mit-bitcoin-expo-2015",
     "slug": "mit-bitcoin-expo-2015",
-    "path": "/conferences/mit-bitcoin-expo-2015.html",
+    "path": "/conferences/mit-bitcoin-expo-2015",
     "name": "MIT Bitcoin Expo 2015",
     "dateLabel": "March 7-8, 2015",
     "startDate": "2015-03-07",
@@ -632,7 +632,7 @@
   {
     "id": "scaling-bitcoin-montreal-2015",
     "slug": "scaling-bitcoin-montreal-2015",
-    "path": "/conferences/scaling-bitcoin-montreal-2015.html",
+    "path": "/conferences/scaling-bitcoin-montreal-2015",
     "name": "Scaling Bitcoin Montreal 2015",
     "dateLabel": "September 12-13, 2015",
     "startDate": "2015-09-12",
@@ -710,7 +710,7 @@
   {
     "id": "scaling-bitcoin-hong-kong-2015",
     "slug": "scaling-bitcoin-hong-kong-2015",
-    "path": "/conferences/scaling-bitcoin-hong-kong-2015.html",
+    "path": "/conferences/scaling-bitcoin-hong-kong-2015",
     "name": "Scaling Bitcoin Hong Kong 2015",
     "dateLabel": "December 5-6, 2015",
     "startDate": "2015-12-05",
@@ -779,7 +779,7 @@
   {
     "id": "mit-bitcoin-expo-2016",
     "slug": "mit-bitcoin-expo-2016",
-    "path": "/conferences/mit-bitcoin-expo-2016.html",
+    "path": "/conferences/mit-bitcoin-expo-2016",
     "name": "MIT Bitcoin Expo 2016",
     "dateLabel": "March 5-6, 2016",
     "startDate": "2016-03-05",
@@ -842,7 +842,7 @@
   {
     "id": "scaling-bitcoin-milan-2016",
     "slug": "scaling-bitcoin-milan-2016",
-    "path": "/conferences/scaling-bitcoin-milan-2016.html",
+    "path": "/conferences/scaling-bitcoin-milan-2016",
     "name": "Scaling Bitcoin Milan 2016",
     "dateLabel": "October 8-9, 2016",
     "startDate": "2016-10-08",
@@ -916,7 +916,7 @@
   {
     "id": "breaking-bitcoin-2017",
     "slug": "breaking-bitcoin-2017",
-    "path": "/conferences/breaking-bitcoin-2017.html",
+    "path": "/conferences/breaking-bitcoin-2017",
     "name": "Breaking Bitcoin 2017",
     "dateLabel": "September 9-10, 2017",
     "startDate": "2017-09-09",
@@ -981,7 +981,7 @@
   {
     "id": "scaling-bitcoin-stanford-2017",
     "slug": "scaling-bitcoin-stanford-2017",
-    "path": "/conferences/scaling-bitcoin-stanford-2017.html",
+    "path": "/conferences/scaling-bitcoin-stanford-2017",
     "name": "Scaling Bitcoin Stanford 2017",
     "dateLabel": "November 4-5, 2017",
     "startDate": "2017-11-04",
@@ -1055,7 +1055,7 @@
   {
     "id": "baltic-honeybadger-2017",
     "slug": "baltic-honeybadger-2017",
-    "path": "/conferences/baltic-honeybadger-2017.html",
+    "path": "/conferences/baltic-honeybadger-2017",
     "name": "Baltic Honeybadger 2017",
     "dateLabel": "November 25-26, 2017",
     "startDate": "2017-11-25",
@@ -1111,7 +1111,7 @@
   {
     "id": "tabconf-2018",
     "slug": "tabconf-2018",
-    "path": "/conferences/tabconf-2018.html",
+    "path": "/conferences/tabconf-2018",
     "name": "TABConf 2018",
     "dateLabel": "January 27, 2018",
     "startDate": "2018-01-27",
@@ -1161,7 +1161,7 @@
   {
     "id": "building-on-bitcoin-2018",
     "slug": "building-on-bitcoin-2018",
-    "path": "/conferences/building-on-bitcoin-2018.html",
+    "path": "/conferences/building-on-bitcoin-2018",
     "name": "Building on Bitcoin 2018",
     "dateLabel": "July 3-4, 2018",
     "startDate": "2018-07-03",
@@ -1227,7 +1227,7 @@
   {
     "id": "bitblockboom-2018",
     "slug": "bitblockboom-2018",
-    "path": "/conferences/bitblockboom-2018.html",
+    "path": "/conferences/bitblockboom-2018",
     "name": "BitBlockBoom 2018",
     "dateLabel": "August 2018",
     "startDate": "2018-08-01",
@@ -1279,7 +1279,7 @@
   {
     "id": "baltic-honeybadger-2018",
     "slug": "baltic-honeybadger-2018",
-    "path": "/conferences/baltic-honeybadger-2018.html",
+    "path": "/conferences/baltic-honeybadger-2018",
     "name": "Baltic Honeybadger 2018",
     "dateLabel": "September 22-23, 2018",
     "startDate": "2018-09-22",
@@ -1359,7 +1359,7 @@
   {
     "id": "scaling-bitcoin-tokyo-2018",
     "slug": "scaling-bitcoin-tokyo-2018",
-    "path": "/conferences/scaling-bitcoin-tokyo-2018.html",
+    "path": "/conferences/scaling-bitcoin-tokyo-2018",
     "name": "Scaling Bitcoin Tokyo 2018",
     "dateLabel": "October 6-7, 2018",
     "startDate": "2018-10-06",
@@ -1431,7 +1431,7 @@
   {
     "id": "unconfiscatable-2019",
     "slug": "unconfiscatable-2019",
-    "path": "/conferences/unconfiscatable-2019.html",
+    "path": "/conferences/unconfiscatable-2019",
     "name": "Unconfiscatable 2019",
     "dateLabel": "January 24-26, 2019",
     "startDate": "2019-01-24",
@@ -1487,7 +1487,7 @@
   {
     "id": "advancing-bitcoin-2019",
     "slug": "advancing-bitcoin-2019",
-    "path": "/conferences/advancing-bitcoin-2019.html",
+    "path": "/conferences/advancing-bitcoin-2019",
     "name": "Advancing Bitcoin 2019",
     "dateLabel": "February 7-8, 2019",
     "startDate": "2019-02-07",
@@ -1550,7 +1550,7 @@
   {
     "id": "tabconf-2019",
     "slug": "tabconf-2019",
-    "path": "/conferences/tabconf-2019.html",
+    "path": "/conferences/tabconf-2019",
     "name": "TABConf 2019",
     "dateLabel": "February 9, 2019",
     "startDate": "2019-02-09",
@@ -1600,7 +1600,7 @@
   {
     "id": "breaking-bitcoin-2019",
     "slug": "breaking-bitcoin-2019",
-    "path": "/conferences/breaking-bitcoin-2019.html",
+    "path": "/conferences/breaking-bitcoin-2019",
     "name": "Breaking Bitcoin 2019",
     "dateLabel": "June 8-9, 2019",
     "startDate": "2019-06-08",
@@ -1670,7 +1670,7 @@
   {
     "id": "bitcoin-2019-san-francisco",
     "slug": "bitcoin-2019-san-francisco",
-    "path": "/conferences/bitcoin-2019-san-francisco.html",
+    "path": "/conferences/bitcoin-2019-san-francisco",
     "name": "Bitcoin 2019",
     "dateLabel": "June 25-26, 2019",
     "startDate": "2019-06-25",
@@ -1731,7 +1731,7 @@
   {
     "id": "bitblockboom-2019",
     "slug": "bitblockboom-2019",
-    "path": "/conferences/bitblockboom-2019.html",
+    "path": "/conferences/bitblockboom-2019",
     "name": "BitBlockBoom 2019",
     "dateLabel": "August 17-18, 2019",
     "startDate": "2019-08-17",
@@ -1794,7 +1794,7 @@
   {
     "id": "scaling-bitcoin-tel-aviv-2019",
     "slug": "scaling-bitcoin-tel-aviv-2019",
-    "path": "/conferences/scaling-bitcoin-tel-aviv-2019.html",
+    "path": "/conferences/scaling-bitcoin-tel-aviv-2019",
     "name": "Scaling Bitcoin Tel Aviv 2019",
     "dateLabel": "September 11-12, 2019",
     "startDate": "2019-09-11",
@@ -1873,7 +1873,7 @@
   {
     "id": "baltic-honeybadger-2019",
     "slug": "baltic-honeybadger-2019",
-    "path": "/conferences/baltic-honeybadger-2019.html",
+    "path": "/conferences/baltic-honeybadger-2019",
     "name": "Baltic Honeybadger 2019",
     "dateLabel": "September 14-15, 2019",
     "startDate": "2019-09-14",
@@ -1970,7 +1970,7 @@
   {
     "id": "the-lightning-conference-2019",
     "slug": "the-lightning-conference-2019",
-    "path": "/conferences/the-lightning-conference-2019.html",
+    "path": "/conferences/the-lightning-conference-2019",
     "name": "The Lightning Conference 2019",
     "dateLabel": "October 19-20, 2019",
     "startDate": "2019-10-19",
@@ -2098,7 +2098,7 @@
   {
     "id": "advancing-bitcoin-2020",
     "slug": "advancing-bitcoin-2020",
-    "path": "/conferences/advancing-bitcoin-2020.html",
+    "path": "/conferences/advancing-bitcoin-2020",
     "name": "Advancing Bitcoin 2020",
     "dateLabel": "February 6-7, 2020",
     "startDate": "2020-02-06",
@@ -2150,7 +2150,7 @@
   {
     "id": "unconfiscatable-2020",
     "slug": "unconfiscatable-2020",
-    "path": "/conferences/unconfiscatable-2020.html",
+    "path": "/conferences/unconfiscatable-2020",
     "name": "Unconfiscatable 2020",
     "dateLabel": "February 20-23, 2020",
     "startDate": "2020-02-20",
@@ -2208,7 +2208,7 @@
   {
     "id": "mit-bitcoin-expo-2020",
     "slug": "mit-bitcoin-expo-2020",
-    "path": "/conferences/mit-bitcoin-expo-2020.html",
+    "path": "/conferences/mit-bitcoin-expo-2020",
     "name": "MIT Bitcoin Expo 2020",
     "dateLabel": "March 7-8, 2020",
     "startDate": "2020-03-07",
@@ -2257,7 +2257,7 @@
   {
     "id": "bitblockboom-2020",
     "slug": "bitblockboom-2020",
-    "path": "/conferences/bitblockboom-2020.html",
+    "path": "/conferences/bitblockboom-2020",
     "name": "BitBlockBoom 2020",
     "dateLabel": "August 29-30, 2020",
     "startDate": "2020-08-29",
@@ -2331,7 +2331,7 @@
   {
     "id": "mit-bitcoin-expo-2021",
     "slug": "mit-bitcoin-expo-2021",
-    "path": "/conferences/mit-bitcoin-expo-2021.html",
+    "path": "/conferences/mit-bitcoin-expo-2021",
     "name": "MIT Bitcoin Expo 2021",
     "dateLabel": "April 3-4, 2021",
     "startDate": "2021-04-03",
@@ -2379,7 +2379,7 @@
   {
     "id": "bitcoin-2021-miami",
     "slug": "bitcoin-2021-miami",
-    "path": "/conferences/bitcoin-2021-miami.html",
+    "path": "/conferences/bitcoin-2021-miami",
     "name": "Bitcoin 2021",
     "dateLabel": "June 4-5, 2021",
     "startDate": "2021-06-04",
@@ -2626,7 +2626,7 @@
   {
     "id": "surfin-bitcoin-2021",
     "slug": "surfin-bitcoin-2021",
-    "path": "/conferences/surfin-bitcoin-2021.html",
+    "path": "/conferences/surfin-bitcoin-2021",
     "name": "Surfin' Bitcoin 2021",
     "dateLabel": "August 26-27, 2021",
     "startDate": "2021-08-26",
@@ -2683,7 +2683,7 @@
   {
     "id": "bitblockboom-2021",
     "slug": "bitblockboom-2021",
-    "path": "/conferences/bitblockboom-2021.html",
+    "path": "/conferences/bitblockboom-2021",
     "name": "BitBlockBoom 2021",
     "dateLabel": "August 26-29, 2021",
     "startDate": "2021-08-26",
@@ -2762,7 +2762,7 @@
   {
     "id": "bitcoin-day-omaha-2021",
     "slug": "bitcoin-day-omaha-2021",
-    "path": "/conferences/bitcoin-day-omaha-2021.html",
+    "path": "/conferences/bitcoin-day-omaha-2021",
     "name": "Bitcoin Day Omaha 2021",
     "dateLabel": "September 10, 2021",
     "startDate": "2021-09-10",
@@ -2824,7 +2824,7 @@
   {
     "id": "tabconf-2021",
     "slug": "tabconf-2021",
-    "path": "/conferences/tabconf-2021.html",
+    "path": "/conferences/tabconf-2021",
     "name": "TABConf 2021",
     "dateLabel": "November 4-6, 2021",
     "startDate": "2021-11-04",
@@ -2888,7 +2888,7 @@
   {
     "id": "bitcoin-day-kansas-city-2021",
     "slug": "bitcoin-day-kansas-city-2021",
-    "path": "/conferences/bitcoin-day-kansas-city-2021.html",
+    "path": "/conferences/bitcoin-day-kansas-city-2021",
     "name": "Bitcoin Day Kansas City 2021",
     "dateLabel": "November 6, 2021",
     "startDate": "2021-11-06",
@@ -2956,7 +2956,7 @@
   {
     "id": "adopting-bitcoin-2021",
     "slug": "adopting-bitcoin-2021",
-    "path": "/conferences/adopting-bitcoin-2021.html",
+    "path": "/conferences/adopting-bitcoin-2021",
     "name": "Adopting Bitcoin 2021",
     "dateLabel": "November 16-18, 2021",
     "startDate": "2021-11-16",
@@ -3082,7 +3082,7 @@
   {
     "id": "bitcoin-2022-miami",
     "slug": "bitcoin-2022-miami",
-    "path": "/conferences/bitcoin-2022-miami.html",
+    "path": "/conferences/bitcoin-2022-miami",
     "name": "Bitcoin 2022",
     "dateLabel": "April 6-9, 2022",
     "startDate": "2022-04-06",
@@ -3511,7 +3511,7 @@
   {
     "id": "bitcoin-plus-plus-austin-2022",
     "slug": "bitcoin-plus-plus-austin-2022",
-    "path": "/conferences/bitcoin-plus-plus-austin-2022.html",
+    "path": "/conferences/bitcoin-plus-plus-austin-2022",
     "name": "bitcoin++ Austin 2022",
     "dateLabel": "June 2-5, 2022",
     "startDate": "2022-06-02",
@@ -3588,7 +3588,7 @@
   {
     "id": "bitblockboom-2022",
     "slug": "bitblockboom-2022",
-    "path": "/conferences/bitblockboom-2022.html",
+    "path": "/conferences/bitblockboom-2022",
     "name": "BitBlockBoom 2022",
     "dateLabel": "August 25-28, 2022",
     "startDate": "2022-08-25",
@@ -3674,7 +3674,7 @@
   {
     "id": "baltic-honeybadger-2022",
     "slug": "baltic-honeybadger-2022",
-    "path": "/conferences/baltic-honeybadger-2022.html",
+    "path": "/conferences/baltic-honeybadger-2022",
     "name": "Baltic Honeybadger 2022",
     "dateLabel": "September 3-4, 2022",
     "startDate": "2022-09-03",
@@ -3733,7 +3733,7 @@
   {
     "id": "btc22-innsbruck",
     "slug": "btc22-innsbruck",
-    "path": "/conferences/btc22-innsbruck.html",
+    "path": "/conferences/btc22-innsbruck",
     "name": "BTC22 Innsbruck",
     "dateLabel": "September 15-17, 2022",
     "startDate": "2022-09-15",
@@ -3802,7 +3802,7 @@
   {
     "id": "bitcoin-amsterdam-2022",
     "slug": "bitcoin-amsterdam-2022",
-    "path": "/conferences/bitcoin-amsterdam-2022.html",
+    "path": "/conferences/bitcoin-amsterdam-2022",
     "name": "Bitcoin Amsterdam 2022",
     "dateLabel": "October 12-14, 2022",
     "startDate": "2022-10-12",
@@ -3974,7 +3974,7 @@
   {
     "id": "tabconf-2022",
     "slug": "tabconf-2022",
-    "path": "/conferences/tabconf-2022.html",
+    "path": "/conferences/tabconf-2022",
     "name": "TABConf 2022",
     "dateLabel": "October 13-15, 2022",
     "startDate": "2022-10-13",
@@ -4070,7 +4070,7 @@
   {
     "id": "lugano-plan-b-forum-2022",
     "slug": "lugano-plan-b-forum-2022",
-    "path": "/conferences/lugano-plan-b-forum-2022.html",
+    "path": "/conferences/lugano-plan-b-forum-2022",
     "name": "Lugano Plan ₿ Forum 2022",
     "dateLabel": "October 28-29, 2022",
     "startDate": "2022-10-28",
@@ -4134,7 +4134,7 @@
   {
     "id": "pacific-bitcoin-2022",
     "slug": "pacific-bitcoin-2022",
-    "path": "/conferences/pacific-bitcoin-2022.html",
+    "path": "/conferences/pacific-bitcoin-2022",
     "name": "Pacific Bitcoin 2022",
     "dateLabel": "November 10-11, 2022",
     "startDate": "2022-11-10",
@@ -4283,7 +4283,7 @@
   {
     "id": "adopting-bitcoin-2022",
     "slug": "adopting-bitcoin-2022",
-    "path": "/conferences/adopting-bitcoin-2022.html",
+    "path": "/conferences/adopting-bitcoin-2022",
     "name": "Adopting Bitcoin 2022",
     "dateLabel": "November 15-17, 2022",
     "startDate": "2022-11-15",
@@ -4495,7 +4495,7 @@
   {
     "id": "africa-bitcoin-conference-2022",
     "slug": "africa-bitcoin-conference-2022",
-    "path": "/conferences/africa-bitcoin-conference-2022.html",
+    "path": "/conferences/africa-bitcoin-conference-2022",
     "name": "Africa Bitcoin Conference 2022",
     "dateLabel": "December 5-7, 2022",
     "startDate": "2022-12-05",
@@ -4565,7 +4565,7 @@
   {
     "id": "bitcoin-policy-summit-2023",
     "slug": "bitcoin-policy-summit-2023",
-    "path": "/conferences/bitcoin-policy-summit-2023.html",
+    "path": "/conferences/bitcoin-policy-summit-2023",
     "name": "Bitcoin Policy Summit 2023",
     "dateLabel": "April 26, 2023",
     "startDate": "2023-04-26",
@@ -4629,7 +4629,7 @@
   {
     "id": "bitcoin-plus-plus-austin-2023",
     "slug": "bitcoin-plus-plus-austin-2023",
-    "path": "/conferences/bitcoin-plus-plus-austin-2023.html",
+    "path": "/conferences/bitcoin-plus-plus-austin-2023",
     "name": "bitcoin++ Austin 2023",
     "dateLabel": "April 28-30, 2023",
     "startDate": "2023-04-28",
@@ -4713,7 +4713,7 @@
   {
     "id": "bitcoin-2023-miami",
     "slug": "bitcoin-2023-miami",
-    "path": "/conferences/bitcoin-2023-miami.html",
+    "path": "/conferences/bitcoin-2023-miami",
     "name": "Bitcoin 2023",
     "dateLabel": "May 18-20, 2023",
     "startDate": "2023-05-18",
@@ -4940,7 +4940,7 @@
   {
     "id": "btc-prague-2023",
     "slug": "btc-prague-2023",
-    "path": "/conferences/btc-prague-2023.html",
+    "path": "/conferences/btc-prague-2023",
     "name": "BTC Prague 2023",
     "dateLabel": "June 8-10, 2023",
     "startDate": "2023-06-08",
@@ -5132,7 +5132,7 @@
   {
     "id": "surfin-bitcoin-2023",
     "slug": "surfin-bitcoin-2023",
-    "path": "/conferences/surfin-bitcoin-2023.html",
+    "path": "/conferences/surfin-bitcoin-2023",
     "name": "Surfin' Bitcoin 2023",
     "dateLabel": "August 24-26, 2023",
     "startDate": "2023-08-24",
@@ -5187,7 +5187,7 @@
   {
     "id": "bitblockboom-2023",
     "slug": "bitblockboom-2023",
-    "path": "/conferences/bitblockboom-2023.html",
+    "path": "/conferences/bitblockboom-2023",
     "name": "BitBlockBoom 2023",
     "dateLabel": "August 24-27, 2023",
     "startDate": "2023-08-24",
@@ -5280,7 +5280,7 @@
   {
     "id": "baltic-honeybadger-2023",
     "slug": "baltic-honeybadger-2023",
-    "path": "/conferences/baltic-honeybadger-2023.html",
+    "path": "/conferences/baltic-honeybadger-2023",
     "name": "Baltic Honeybadger 2023",
     "dateLabel": "September 2-3, 2023",
     "startDate": "2023-09-02",
@@ -5338,7 +5338,7 @@
   {
     "id": "tabconf-2023",
     "slug": "tabconf-2023",
-    "path": "/conferences/tabconf-2023.html",
+    "path": "/conferences/tabconf-2023",
     "name": "TABConf 2023",
     "dateLabel": "September 6-9, 2023",
     "startDate": "2023-09-06",
@@ -5396,7 +5396,7 @@
   {
     "id": "pacific-bitcoin-2023",
     "slug": "pacific-bitcoin-2023",
-    "path": "/conferences/pacific-bitcoin-2023.html",
+    "path": "/conferences/pacific-bitcoin-2023",
     "name": "Pacific Bitcoin 2023",
     "dateLabel": "October 5-6, 2023",
     "startDate": "2023-10-05",
@@ -5456,7 +5456,7 @@
   {
     "id": "bitcoin-plus-plus-berlin-2023",
     "slug": "bitcoin-plus-plus-berlin-2023",
-    "path": "/conferences/bitcoin-plus-plus-berlin-2023.html",
+    "path": "/conferences/bitcoin-plus-plus-berlin-2023",
     "name": "bitcoin++ Berlin 2023",
     "dateLabel": "October 6-7, 2023",
     "startDate": "2023-10-06",
@@ -5517,7 +5517,7 @@
   {
     "id": "bitcoin-amsterdam-2023",
     "slug": "bitcoin-amsterdam-2023",
-    "path": "/conferences/bitcoin-amsterdam-2023.html",
+    "path": "/conferences/bitcoin-amsterdam-2023",
     "name": "Bitcoin Amsterdam 2023",
     "dateLabel": "October 12-13, 2023",
     "startDate": "2023-10-12",
@@ -5599,7 +5599,7 @@
   {
     "id": "adopting-bitcoin-2023",
     "slug": "adopting-bitcoin-2023",
-    "path": "/conferences/adopting-bitcoin-2023.html",
+    "path": "/conferences/adopting-bitcoin-2023",
     "name": "Adopting Bitcoin 2023",
     "dateLabel": "November 7-9, 2023",
     "startDate": "2023-11-07",
@@ -5798,7 +5798,7 @@
   {
     "id": "africa-bitcoin-conference-2023",
     "slug": "africa-bitcoin-conference-2023",
-    "path": "/conferences/africa-bitcoin-conference-2023.html",
+    "path": "/conferences/africa-bitcoin-conference-2023",
     "name": "Africa Bitcoin Conference 2023",
     "dateLabel": "December 1-3, 2023",
     "startDate": "2023-12-01",
@@ -5871,7 +5871,7 @@
   {
     "id": "adopting-bitcoin-cape-town-2024",
     "slug": "adopting-bitcoin-cape-town-2024",
-    "path": "/conferences/adopting-bitcoin-cape-town-2024.html",
+    "path": "/conferences/adopting-bitcoin-cape-town-2024",
     "name": "Adopting Bitcoin Cape Town 2024",
     "dateLabel": "January 26-27, 2024",
     "startDate": "2024-01-26",
@@ -5978,7 +5978,7 @@
   {
     "id": "bitcoin-plus-plus-buenos-aires-2024",
     "slug": "bitcoin-plus-plus-buenos-aires-2024",
-    "path": "/conferences/bitcoin-plus-plus-buenos-aires-2024.html",
+    "path": "/conferences/bitcoin-plus-plus-buenos-aires-2024",
     "name": "bitcoin++ Buenos Aires 2024",
     "dateLabel": "February 22-24, 2024",
     "startDate": "2024-02-22",
@@ -6049,7 +6049,7 @@
   {
     "id": "bitcoin-atlantis-2024",
     "slug": "bitcoin-atlantis-2024",
-    "path": "/conferences/bitcoin-atlantis-2024.html",
+    "path": "/conferences/bitcoin-atlantis-2024",
     "name": "Bitcoin Atlantis 2024",
     "dateLabel": "March 1-3, 2024",
     "startDate": "2024-03-01",
@@ -6302,7 +6302,7 @@
   {
     "id": "bitcoin-policy-summit-2024",
     "slug": "bitcoin-policy-summit-2024",
-    "path": "/conferences/bitcoin-policy-summit-2024.html",
+    "path": "/conferences/bitcoin-policy-summit-2024",
     "name": "Bitcoin Policy Summit 2024",
     "dateLabel": "April 9, 2024",
     "startDate": "2024-04-09",
@@ -6370,7 +6370,7 @@
   {
     "id": "bitblockboom-2024",
     "slug": "bitblockboom-2024",
-    "path": "/conferences/bitblockboom-2024.html",
+    "path": "/conferences/bitblockboom-2024",
     "name": "BitBlockBoom 2024 (The Halving Edition)",
     "dateLabel": "April 11-14, 2024",
     "startDate": "2024-04-11",
@@ -6463,7 +6463,7 @@
   {
     "id": "bitcoin-plus-plus-austin-2024",
     "slug": "bitcoin-plus-plus-austin-2024",
-    "path": "/conferences/bitcoin-plus-plus-austin-2024.html",
+    "path": "/conferences/bitcoin-plus-plus-austin-2024",
     "name": "bitcoin++ Austin 2024",
     "dateLabel": "May 1-4, 2024",
     "startDate": "2024-05-01",
@@ -6550,7 +6550,7 @@
   {
     "id": "bitcoin-asia-2024",
     "slug": "bitcoin-asia-2024",
-    "path": "/conferences/bitcoin-asia-2024.html",
+    "path": "/conferences/bitcoin-asia-2024",
     "name": "Bitcoin Asia 2024",
     "dateLabel": "May 9-10, 2024",
     "startDate": "2024-05-09",
@@ -6605,7 +6605,7 @@
   {
     "id": "btc-prague-2024",
     "slug": "btc-prague-2024",
-    "path": "/conferences/btc-prague-2024.html",
+    "path": "/conferences/btc-prague-2024",
     "name": "BTC Prague 2024",
     "dateLabel": "June 13-15, 2024",
     "startDate": "2024-06-13",
@@ -6764,7 +6764,7 @@
   {
     "id": "bitcoin-2024-nashville",
     "slug": "bitcoin-2024-nashville",
-    "path": "/conferences/bitcoin-2024-nashville.html",
+    "path": "/conferences/bitcoin-2024-nashville",
     "name": "Bitcoin 2024",
     "dateLabel": "July 25-27, 2024",
     "startDate": "2024-07-25",
@@ -6851,7 +6851,7 @@
   {
     "id": "baltic-honeybadger-2024",
     "slug": "baltic-honeybadger-2024",
-    "path": "/conferences/baltic-honeybadger-2024.html",
+    "path": "/conferences/baltic-honeybadger-2024",
     "name": "Baltic Honeybadger 2024",
     "dateLabel": "August 24-25, 2024",
     "startDate": "2024-08-24",
@@ -6910,7 +6910,7 @@
   {
     "id": "bitcoin-amsterdam-2024",
     "slug": "bitcoin-amsterdam-2024",
-    "path": "/conferences/bitcoin-amsterdam-2024.html",
+    "path": "/conferences/bitcoin-amsterdam-2024",
     "name": "Bitcoin Amsterdam 2024",
     "dateLabel": "October 9-10, 2024",
     "startDate": "2024-10-09",
@@ -6966,7 +6966,7 @@
   {
     "id": "bitcoin-plus-plus-berlin-2024",
     "slug": "bitcoin-plus-plus-berlin-2024",
-    "path": "/conferences/bitcoin-plus-plus-berlin-2024.html",
+    "path": "/conferences/bitcoin-plus-plus-berlin-2024",
     "name": "bitcoin++ Berlin 2024",
     "dateLabel": "October 11-12, 2024",
     "startDate": "2024-10-11",
@@ -7038,7 +7038,7 @@
   {
     "id": "tabconf-2024",
     "slug": "tabconf-2024",
-    "path": "/conferences/tabconf-2024.html",
+    "path": "/conferences/tabconf-2024",
     "name": "TABConf 2024",
     "dateLabel": "October 23-26, 2024",
     "startDate": "2024-10-23",
@@ -7101,7 +7101,7 @@
   {
     "id": "lugano-plan-b-forum-2024",
     "slug": "lugano-plan-b-forum-2024",
-    "path": "/conferences/lugano-plan-b-forum-2024.html",
+    "path": "/conferences/lugano-plan-b-forum-2024",
     "name": "Lugano Plan ₿ Forum 2024",
     "dateLabel": "October 25-26, 2024",
     "startDate": "2024-10-25",
@@ -7165,7 +7165,7 @@
   {
     "id": "adopting-bitcoin-2024",
     "slug": "adopting-bitcoin-2024",
-    "path": "/conferences/adopting-bitcoin-2024.html",
+    "path": "/conferences/adopting-bitcoin-2024",
     "name": "Adopting Bitcoin 2024",
     "dateLabel": "November 15-16, 2024",
     "startDate": "2024-11-15",
@@ -7396,7 +7396,7 @@
   {
     "id": "bitcoin-mena-2024",
     "slug": "bitcoin-mena-2024",
-    "path": "/conferences/bitcoin-mena-2024.html",
+    "path": "/conferences/bitcoin-mena-2024",
     "name": "Bitcoin MENA 2024",
     "dateLabel": "December 9-10, 2024",
     "startDate": "2024-12-09",
@@ -7451,7 +7451,7 @@
   {
     "id": "africa-bitcoin-conference-2024",
     "slug": "africa-bitcoin-conference-2024",
-    "path": "/conferences/africa-bitcoin-conference-2024.html",
+    "path": "/conferences/africa-bitcoin-conference-2024",
     "name": "Africa Bitcoin Conference 2024",
     "dateLabel": "December 9-11, 2024",
     "startDate": "2024-12-09",
@@ -7513,7 +7513,7 @@
   {
     "id": "bitcoin-day-sacramento-2022",
     "slug": "bitcoin-day-sacramento-2022",
-    "path": "/conferences/bitcoin-day-sacramento-2022.html",
+    "path": "/conferences/bitcoin-day-sacramento-2022",
     "name": "Bitcoin Day Sacramento 2022",
     "dateLabel": "February 19, 2022",
     "startDate": "2022-02-19",
@@ -7578,7 +7578,7 @@
   {
     "id": "bitcoin-lightning-network-hackday-istanbul-2022",
     "slug": "bitcoin-lightning-network-hackday-istanbul-2022",
-    "path": "/conferences/bitcoin-lightning-network-hackday-istanbul-2022.html",
+    "path": "/conferences/bitcoin-lightning-network-hackday-istanbul-2022",
     "name": "Bitcoin Lightning Network Hackday Istanbul",
     "dateLabel": "February 25-27, 2022",
     "startDate": "2022-02-25",
@@ -7633,7 +7633,7 @@
   {
     "id": "advancing-bitcoin-developer-conference-2022",
     "slug": "advancing-bitcoin-developer-conference-2022",
-    "path": "/conferences/advancing-bitcoin-developer-conference-2022.html",
+    "path": "/conferences/advancing-bitcoin-developer-conference-2022",
     "name": "Advancing Bitcoin Developer Conference 2022",
     "dateLabel": "March 3-4, 2022",
     "startDate": "2022-03-03",
@@ -7692,7 +7692,7 @@
   {
     "id": "unconfiscatable-2022",
     "slug": "unconfiscatable-2022",
-    "path": "/conferences/unconfiscatable-2022.html",
+    "path": "/conferences/unconfiscatable-2022",
     "name": "Unconfiscatable 2022",
     "dateLabel": "March 3-6, 2022",
     "startDate": "2022-03-03",
@@ -7739,7 +7739,7 @@
   {
     "id": "bitcoin-day-oklahoma-city-2022",
     "slug": "bitcoin-day-oklahoma-city-2022",
-    "path": "/conferences/bitcoin-day-oklahoma-city-2022.html",
+    "path": "/conferences/bitcoin-day-oklahoma-city-2022",
     "name": "Bitcoin Day Oklahoma City 2022",
     "dateLabel": "March 26, 2022",
     "startDate": "2022-03-26",
@@ -7808,7 +7808,7 @@
   {
     "id": "empower-energizing-bitcoin-2022",
     "slug": "empower-energizing-bitcoin-2022",
-    "path": "/conferences/empower-energizing-bitcoin-2022.html",
+    "path": "/conferences/empower-energizing-bitcoin-2022",
     "name": "Empower: Energizing Bitcoin 2022",
     "dateLabel": "March 30-31, 2022",
     "startDate": "2022-03-30",
@@ -7880,7 +7880,7 @@
   {
     "id": "mit-bitcoin-expo-2022",
     "slug": "mit-bitcoin-expo-2022",
-    "path": "/conferences/mit-bitcoin-expo-2022.html",
+    "path": "/conferences/mit-bitcoin-expo-2022",
     "name": "MIT Bitcoin Expo 2022",
     "dateLabel": "May 7-8, 2022",
     "startDate": "2022-05-07",
@@ -7943,7 +7943,7 @@
   {
     "id": "bitcoin-day-sioux-falls-2022",
     "slug": "bitcoin-day-sioux-falls-2022",
-    "path": "/conferences/bitcoin-day-sioux-falls-2022.html",
+    "path": "/conferences/bitcoin-day-sioux-falls-2022",
     "name": "Bitcoin Day Sioux Falls 2022",
     "dateLabel": "May 21, 2022",
     "startDate": "2022-05-21",
@@ -8012,7 +8012,7 @@
   {
     "id": "bitcoin-pizza-day-prague-2022",
     "slug": "bitcoin-pizza-day-prague-2022",
-    "path": "/conferences/bitcoin-pizza-day-prague-2022.html",
+    "path": "/conferences/bitcoin-pizza-day-prague-2022",
     "name": "Bitcoin Pizza Day Prague 2022",
     "dateLabel": "May 21, 2022",
     "startDate": "2022-05-21",
@@ -8070,7 +8070,7 @@
   {
     "id": "crypto-energy-summit-2022",
     "slug": "crypto-energy-summit-2022",
-    "path": "/conferences/crypto-energy-summit-2022.html",
+    "path": "/conferences/crypto-energy-summit-2022",
     "name": "Crypto-Energy Summit 2022",
     "dateLabel": "May 26, 2022",
     "startDate": "2022-05-26",
@@ -8125,7 +8125,7 @@
   {
     "id": "bitcoin-day-charlotte-2022",
     "slug": "bitcoin-day-charlotte-2022",
-    "path": "/conferences/bitcoin-day-charlotte-2022.html",
+    "path": "/conferences/bitcoin-day-charlotte-2022",
     "name": "Bitcoin Day Charlotte 2022",
     "dateLabel": "June 11, 2022",
     "startDate": "2022-06-11",
@@ -8196,7 +8196,7 @@
   {
     "id": "mallorca-blockchain-days-2022",
     "slug": "mallorca-blockchain-days-2022",
-    "path": "/conferences/mallorca-blockchain-days-2022.html",
+    "path": "/conferences/mallorca-blockchain-days-2022",
     "name": "Mallorca Blockchain Days 2022",
     "dateLabel": "July 14-17, 2022",
     "startDate": "2022-07-14",
@@ -8261,7 +8261,7 @@
   {
     "id": "bitcoin-day-denver-2022",
     "slug": "bitcoin-day-denver-2022",
-    "path": "/conferences/bitcoin-day-denver-2022.html",
+    "path": "/conferences/bitcoin-day-denver-2022",
     "name": "Bitcoin Day Denver 2022",
     "dateLabel": "July 23, 2022",
     "startDate": "2022-07-23",
@@ -8328,7 +8328,7 @@
   {
     "id": "mining-disrupt-conference-and-expo-2022",
     "slug": "mining-disrupt-conference-and-expo-2022",
-    "path": "/conferences/mining-disrupt-conference-and-expo-2022.html",
+    "path": "/conferences/mining-disrupt-conference-and-expo-2022",
     "name": "Mining Disrupt Conference & Expo 2022",
     "dateLabel": "July 26-28, 2022",
     "startDate": "2022-07-26",
@@ -8382,7 +8382,7 @@
   {
     "id": "bitcoin-day-nashville-2022",
     "slug": "bitcoin-day-nashville-2022",
-    "path": "/conferences/bitcoin-day-nashville-2022.html",
+    "path": "/conferences/bitcoin-day-nashville-2022",
     "name": "Bitcoin Day Nashville 2022",
     "dateLabel": "September 10, 2022",
     "startDate": "2022-09-10",
@@ -8448,7 +8448,7 @@
   {
     "id": "south-carolina-bitcoin-and-blockchain-conference-2022",
     "slug": "south-carolina-bitcoin-and-blockchain-conference-2022",
-    "path": "/conferences/south-carolina-bitcoin-and-blockchain-conference-2022.html",
+    "path": "/conferences/south-carolina-bitcoin-and-blockchain-conference-2022",
     "name": "South Carolina Bitcoin & Blockchain Conference 2022",
     "dateLabel": "October 5-7, 2022",
     "startDate": "2022-10-05",
@@ -8509,7 +8509,7 @@
   {
     "id": "the-mining-conference-2022-round-rock",
     "slug": "the-mining-conference-2022-round-rock",
-    "path": "/conferences/the-mining-conference-2022-round-rock.html",
+    "path": "/conferences/the-mining-conference-2022-round-rock",
     "name": "The Mining Conference 2022 Round Rock",
     "dateLabel": "October 5-7, 2022",
     "startDate": "2022-10-05",
@@ -8570,7 +8570,7 @@
   {
     "id": "bitcoin-unleashed-2022-builders-edition",
     "slug": "bitcoin-unleashed-2022-builders-edition",
-    "path": "/conferences/bitcoin-unleashed-2022-builders-edition.html",
+    "path": "/conferences/bitcoin-unleashed-2022-builders-edition",
     "name": "Bitcoin Unleashed 2022 – Builders Edition",
     "dateLabel": "October 7, 2022",
     "startDate": "2022-10-07",
@@ -8635,7 +8635,7 @@
   {
     "id": "hodlween-2022-charlotte",
     "slug": "hodlween-2022-charlotte",
-    "path": "/conferences/hodlween-2022-charlotte.html",
+    "path": "/conferences/hodlween-2022-charlotte",
     "name": "HODLween 2022 Charlotte",
     "dateLabel": "October 21-22, 2022",
     "startDate": "2022-10-21",
@@ -8695,7 +8695,7 @@
   {
     "id": "texas-blockchain-summit-2022-austin",
     "slug": "texas-blockchain-summit-2022-austin",
-    "path": "/conferences/texas-blockchain-summit-2022-austin.html",
+    "path": "/conferences/texas-blockchain-summit-2022-austin",
     "name": "Texas Blockchain Summit 2022 Austin",
     "dateLabel": "November 17-18, 2022",
     "startDate": "2022-11-17",
@@ -8764,7 +8764,7 @@
   {
     "id": "bitcoin-day-naples-2023",
     "slug": "bitcoin-day-naples-2023",
-    "path": "/conferences/bitcoin-day-naples-2023.html",
+    "path": "/conferences/bitcoin-day-naples-2023",
     "name": "Bitcoin Day Naples 2023",
     "dateLabel": "January 21, 2023",
     "startDate": "2023-01-21",
@@ -8830,7 +8830,7 @@
   {
     "id": "advancing-bitcoin-developer-conference-2023",
     "slug": "advancing-bitcoin-developer-conference-2023",
-    "path": "/conferences/advancing-bitcoin-developer-conference-2023.html",
+    "path": "/conferences/advancing-bitcoin-developer-conference-2023",
     "name": "Advancing Bitcoin Developer Conference 2023",
     "dateLabel": "March 2-3, 2023",
     "startDate": "2023-03-02",
@@ -8891,7 +8891,7 @@
   {
     "id": "empower-energizing-bitcoin-2023",
     "slug": "empower-energizing-bitcoin-2023",
-    "path": "/conferences/empower-energizing-bitcoin-2023.html",
+    "path": "/conferences/empower-energizing-bitcoin-2023",
     "name": "Empower: Energizing Bitcoin 2023",
     "dateLabel": "March 7-9, 2023",
     "startDate": "2023-03-07",
@@ -8950,7 +8950,7 @@
   {
     "id": "bitcoin-takeover-2023-austin",
     "slug": "bitcoin-takeover-2023-austin",
-    "path": "/conferences/bitcoin-takeover-2023-austin.html",
+    "path": "/conferences/bitcoin-takeover-2023-austin",
     "name": "Bitcoin Takeover 2023 Austin",
     "dateLabel": "March 17, 2023",
     "startDate": "2023-03-17",
@@ -9011,7 +9011,7 @@
   {
     "id": "northern-lightning-2023",
     "slug": "northern-lightning-2023",
-    "path": "/conferences/northern-lightning-2023.html",
+    "path": "/conferences/northern-lightning-2023",
     "name": "Northern Lightning 2023",
     "dateLabel": "March 17-19, 2023",
     "startDate": "2023-03-17",
@@ -9067,7 +9067,7 @@
   {
     "id": "nigeria-bitcoin-conference-2023",
     "slug": "nigeria-bitcoin-conference-2023",
-    "path": "/conferences/nigeria-bitcoin-conference-2023.html",
+    "path": "/conferences/nigeria-bitcoin-conference-2023",
     "name": "Nigeria Bitcoin Conference 2023",
     "dateLabel": "March 24-25, 2023",
     "startDate": "2023-03-24",
@@ -9123,7 +9123,7 @@
   {
     "id": "bitcoin-alive-2023",
     "slug": "bitcoin-alive-2023",
-    "path": "/conferences/bitcoin-alive-2023.html",
+    "path": "/conferences/bitcoin-alive-2023",
     "name": "Bitcoin Alive 2023",
     "dateLabel": "April 15, 2023",
     "startDate": "2023-04-15",
@@ -9185,7 +9185,7 @@
   {
     "id": "mit-bitcoin-expo-2023",
     "slug": "mit-bitcoin-expo-2023",
-    "path": "/conferences/mit-bitcoin-expo-2023.html",
+    "path": "/conferences/mit-bitcoin-expo-2023",
     "name": "MIT Bitcoin Expo 2023",
     "dateLabel": "April 22-23, 2023",
     "startDate": "2023-04-22",
@@ -9253,7 +9253,7 @@
   {
     "id": "swiss-bitcoin-conference-2023",
     "slug": "swiss-bitcoin-conference-2023",
-    "path": "/conferences/swiss-bitcoin-conference-2023.html",
+    "path": "/conferences/swiss-bitcoin-conference-2023",
     "name": "Swiss Bitcoin Conference 2023",
     "dateLabel": "April 27-30, 2023",
     "startDate": "2023-04-27",
@@ -9312,7 +9312,7 @@
   {
     "id": "bitcoin-and-lightning-for-corporations-2023",
     "slug": "bitcoin-and-lightning-for-corporations-2023",
-    "path": "/conferences/bitcoin-and-lightning-for-corporations-2023.html",
+    "path": "/conferences/bitcoin-and-lightning-for-corporations-2023",
     "name": "Bitcoin & Lightning for Corporations 2023",
     "dateLabel": "May 3-4, 2023",
     "startDate": "2023-05-03",
@@ -9377,7 +9377,7 @@
   {
     "id": "mempool-summit-2023",
     "slug": "mempool-summit-2023",
-    "path": "/conferences/mempool-summit-2023.html",
+    "path": "/conferences/mempool-summit-2023",
     "name": "Mempool Summit 2023",
     "dateLabel": "May 10, 2023",
     "startDate": "2023-05-10",
@@ -9431,7 +9431,7 @@
   {
     "id": "crypto-energy-summit-2023",
     "slug": "crypto-energy-summit-2023",
-    "path": "/conferences/crypto-energy-summit-2023.html",
+    "path": "/conferences/crypto-energy-summit-2023",
     "name": "Crypto-Energy Summit 2023",
     "dateLabel": "May 11, 2023",
     "startDate": "2023-05-11",
@@ -9497,7 +9497,7 @@
   {
     "id": "thank-god-for-bitcoin-conference-2023",
     "slug": "thank-god-for-bitcoin-conference-2023",
-    "path": "/conferences/thank-god-for-bitcoin-conference-2023.html",
+    "path": "/conferences/thank-god-for-bitcoin-conference-2023",
     "name": "Thank God For Bitcoin Conference 2023",
     "dateLabel": "May 16-17, 2023",
     "startDate": "2023-05-16",
@@ -9559,7 +9559,7 @@
   {
     "id": "bitcoin-builders-conference-2023-miami",
     "slug": "bitcoin-builders-conference-2023-miami",
-    "path": "/conferences/bitcoin-builders-conference-2023-miami.html",
+    "path": "/conferences/bitcoin-builders-conference-2023-miami",
     "name": "Bitcoin Builders Conference 2023 Miami",
     "dateLabel": "May 17, 2023",
     "startDate": "2023-05-17",
@@ -9606,7 +9606,7 @@
   {
     "id": "ordinals-2023",
     "slug": "ordinals-2023",
-    "path": "/conferences/ordinals-2023.html",
+    "path": "/conferences/ordinals-2023",
     "name": "Ordinals 2023",
     "dateLabel": "May 18, 2023",
     "startDate": "2023-05-18",
@@ -9665,7 +9665,7 @@
   {
     "id": "bitcoin-ireland-conference-2023",
     "slug": "bitcoin-ireland-conference-2023",
-    "path": "/conferences/bitcoin-ireland-conference-2023.html",
+    "path": "/conferences/bitcoin-ireland-conference-2023",
     "name": "Bitcoin Ireland Conference 2023",
     "dateLabel": "May 20, 2023",
     "startDate": "2023-05-20",
@@ -9719,7 +9719,7 @@
   {
     "id": "bitcoin-pizza-day-prague-2023",
     "slug": "bitcoin-pizza-day-prague-2023",
-    "path": "/conferences/bitcoin-pizza-day-prague-2023.html",
+    "path": "/conferences/bitcoin-pizza-day-prague-2023",
     "name": "Bitcoin Pizza Day Prague 2023",
     "dateLabel": "May 20-21, 2023",
     "startDate": "2023-05-20",
@@ -9779,7 +9779,7 @@
   {
     "id": "canadian-bitcoin-conference-2023",
     "slug": "canadian-bitcoin-conference-2023",
-    "path": "/conferences/canadian-bitcoin-conference-2023.html",
+    "path": "/conferences/canadian-bitcoin-conference-2023",
     "name": "Canadian Bitcoin Conference 2023",
     "dateLabel": "June 17-18, 2023",
     "startDate": "2023-06-17",
@@ -9840,7 +9840,7 @@
   {
     "id": "the-bitcoin-rodeo-2023",
     "slug": "the-bitcoin-rodeo-2023",
-    "path": "/conferences/the-bitcoin-rodeo-2023.html",
+    "path": "/conferences/the-bitcoin-rodeo-2023",
     "name": "The Bitcoin Rodeo 2023",
     "dateLabel": "July 4-5, 2023",
     "startDate": "2023-07-04",
@@ -9896,7 +9896,7 @@
   {
     "id": "mallorca-blockchain-days-2023",
     "slug": "mallorca-blockchain-days-2023",
-    "path": "/conferences/mallorca-blockchain-days-2023.html",
+    "path": "/conferences/mallorca-blockchain-days-2023",
     "name": "Mallorca Blockchain Days 2023",
     "dateLabel": "July 13-16, 2023",
     "startDate": "2023-07-13",
@@ -9954,7 +9954,7 @@
   {
     "id": "the-power-of-lightning-summit-2023",
     "slug": "the-power-of-lightning-summit-2023",
-    "path": "/conferences/the-power-of-lightning-summit-2023.html",
+    "path": "/conferences/the-power-of-lightning-summit-2023",
     "name": "The Power of Lightning Summit 2023",
     "dateLabel": "July 13-14, 2023",
     "startDate": "2023-07-13",
@@ -10012,7 +10012,7 @@
   {
     "id": "mining-disrupt-conference-and-expo-2023",
     "slug": "mining-disrupt-conference-and-expo-2023",
-    "path": "/conferences/mining-disrupt-conference-and-expo-2023.html",
+    "path": "/conferences/mining-disrupt-conference-and-expo-2023",
     "name": "Mining Disrupt Conference & Expo 2023",
     "dateLabel": "July 25-27, 2023",
     "startDate": "2023-07-25",
@@ -10075,7 +10075,7 @@
   {
     "id": "lake-satoshi-bitcoin-retreat-2023",
     "slug": "lake-satoshi-bitcoin-retreat-2023",
-    "path": "/conferences/lake-satoshi-bitcoin-retreat-2023.html",
+    "path": "/conferences/lake-satoshi-bitcoin-retreat-2023",
     "name": "Lake Satoshi Bitcoin Retreat 2023",
     "dateLabel": "August 11-13, 2023",
     "startDate": "2023-08-11",
@@ -10122,7 +10122,7 @@
   {
     "id": "ordinals-summit-2023-singapore",
     "slug": "ordinals-summit-2023-singapore",
-    "path": "/conferences/ordinals-summit-2023-singapore.html",
+    "path": "/conferences/ordinals-summit-2023-singapore",
     "name": "Ordinals Summit 2023 Singapore",
     "dateLabel": "September 12, 2023",
     "startDate": "2023-09-12",
@@ -10180,7 +10180,7 @@
   {
     "id": "bitcoin-unleashed-2023-london",
     "slug": "bitcoin-unleashed-2023-london",
-    "path": "/conferences/bitcoin-unleashed-2023-london.html",
+    "path": "/conferences/bitcoin-unleashed-2023-london",
     "name": "Bitcoin Unleashed 2023 London",
     "dateLabel": "October 19-20, 2023",
     "startDate": "2023-10-19",
@@ -10240,7 +10240,7 @@
   {
     "id": "lugano-plan-b-forum-2023",
     "slug": "lugano-plan-b-forum-2023",
-    "path": "/conferences/lugano-plan-b-forum-2023.html",
+    "path": "/conferences/lugano-plan-b-forum-2023",
     "name": "Lugano Plan ₿ Forum 2023",
     "dateLabel": "October 20-21, 2023",
     "startDate": "2023-10-20",
@@ -10332,7 +10332,7 @@
   {
     "id": "hodlween-2023-charlotte",
     "slug": "hodlween-2023-charlotte",
-    "path": "/conferences/hodlween-2023-charlotte.html",
+    "path": "/conferences/hodlween-2023-charlotte",
     "name": "HODLween 2023 Charlotte",
     "dateLabel": "October 21-22, 2023",
     "startDate": "2023-10-21",
@@ -10379,7 +10379,7 @@
   {
     "id": "bitcoin-baden-konferenz-2023",
     "slug": "bitcoin-baden-konferenz-2023",
-    "path": "/conferences/bitcoin-baden-konferenz-2023.html",
+    "path": "/conferences/bitcoin-baden-konferenz-2023",
     "name": "Bitcoin Baden Konferenz 2023",
     "dateLabel": "December 2, 2023",
     "startDate": "2023-12-02",
@@ -10426,7 +10426,7 @@
   {
     "id": "unconfiscatable-2023",
     "slug": "unconfiscatable-2023",
-    "path": "/conferences/unconfiscatable-2023.html",
+    "path": "/conferences/unconfiscatable-2023",
     "name": "Unconfiscatable 2023",
     "dateLabel": "December 7-8, 2023",
     "startDate": "2023-12-07",
@@ -10483,7 +10483,7 @@
   {
     "id": "bitcoin-freedom-festival-2024",
     "slug": "bitcoin-freedom-festival-2024",
-    "path": "/conferences/bitcoin-freedom-festival-2024.html",
+    "path": "/conferences/bitcoin-freedom-festival-2024",
     "name": "Bitcoin Freedom Festival 2024",
     "dateLabel": "January 18-20, 2024",
     "startDate": "2024-01-18",
@@ -10554,7 +10554,7 @@
   {
     "id": "bitcoin-day-naples-2024",
     "slug": "bitcoin-day-naples-2024",
-    "path": "/conferences/bitcoin-day-naples-2024.html",
+    "path": "/conferences/bitcoin-day-naples-2024",
     "name": "Bitcoin Day Naples 2024",
     "dateLabel": "January 20, 2024",
     "startDate": "2024-01-20",
@@ -10631,7 +10631,7 @@
   {
     "id": "bitcoin-oasis-dubai-2024",
     "slug": "bitcoin-oasis-dubai-2024",
-    "path": "/conferences/bitcoin-oasis-dubai-2024.html",
+    "path": "/conferences/bitcoin-oasis-dubai-2024",
     "name": "Bitcoin Oasis Dubai 2024",
     "dateLabel": "February 7-9, 2024",
     "startDate": "2024-02-07",
@@ -10693,7 +10693,7 @@
   {
     "id": "bitcoin-singapore-2024",
     "slug": "bitcoin-singapore-2024",
-    "path": "/conferences/bitcoin-singapore-2024.html",
+    "path": "/conferences/bitcoin-singapore-2024",
     "name": "Bitcoin Singapore 2024",
     "dateLabel": "March 9, 2024",
     "startDate": "2024-03-09",
@@ -10740,7 +10740,7 @@
   {
     "id": "advancing-bitcoin-developer-conference-2024",
     "slug": "advancing-bitcoin-developer-conference-2024",
-    "path": "/conferences/advancing-bitcoin-developer-conference-2024.html",
+    "path": "/conferences/advancing-bitcoin-developer-conference-2024",
     "name": "Advancing Bitcoin Developer Conference 2024",
     "dateLabel": "March 14-15, 2024",
     "startDate": "2024-03-14",
@@ -10797,7 +10797,7 @@
   {
     "id": "pleblab-startup-day-2024",
     "slug": "pleblab-startup-day-2024",
-    "path": "/conferences/pleblab-startup-day-2024.html",
+    "path": "/conferences/pleblab-startup-day-2024",
     "name": "PlebLab Startup Day 2024",
     "dateLabel": "March 14, 2024",
     "startDate": "2024-03-14",
@@ -10872,7 +10872,7 @@
   {
     "id": "bitcoin-takeover-2024-austin",
     "slug": "bitcoin-takeover-2024-austin",
-    "path": "/conferences/bitcoin-takeover-2024-austin.html",
+    "path": "/conferences/bitcoin-takeover-2024-austin",
     "name": "Bitcoin Takeover 2024 Austin",
     "dateLabel": "March 15, 2024",
     "startDate": "2024-03-15",
@@ -10931,7 +10931,7 @@
   {
     "id": "bitcoin-investor-day-2024",
     "slug": "bitcoin-investor-day-2024",
-    "path": "/conferences/bitcoin-investor-day-2024.html",
+    "path": "/conferences/bitcoin-investor-day-2024",
     "name": "Bitcoin Investor Day 2024",
     "dateLabel": "March 22, 2024",
     "startDate": "2024-03-22",
@@ -10990,7 +10990,7 @@
   {
     "id": "bitcoin-alive-2024",
     "slug": "bitcoin-alive-2024",
-    "path": "/conferences/bitcoin-alive-2024.html",
+    "path": "/conferences/bitcoin-alive-2024",
     "name": "Bitcoin Alive 2024",
     "dateLabel": "March 23, 2024",
     "startDate": "2024-03-23",
@@ -11050,7 +11050,7 @@
   {
     "id": "empower-energizing-bitcoin-2024",
     "slug": "empower-energizing-bitcoin-2024",
-    "path": "/conferences/empower-energizing-bitcoin-2024.html",
+    "path": "/conferences/empower-energizing-bitcoin-2024",
     "name": "Empower: Energizing Bitcoin 2024",
     "dateLabel": "March 26-27, 2024",
     "startDate": "2024-03-26",
@@ -11117,7 +11117,7 @@
   {
     "id": "cheatcode-2024-bedford",
     "slug": "cheatcode-2024-bedford",
-    "path": "/conferences/cheatcode-2024-bedford.html",
+    "path": "/conferences/cheatcode-2024-bedford",
     "name": "CheatCode 2024 Bedford",
     "dateLabel": "April 12-13, 2024",
     "startDate": "2024-04-12",
@@ -11178,7 +11178,7 @@
   {
     "id": "bitcoin-film-festival-and-european-halving-party-2024",
     "slug": "bitcoin-film-festival-and-european-halving-party-2024",
-    "path": "/conferences/bitcoin-film-festival-and-european-halving-party-2024.html",
+    "path": "/conferences/bitcoin-film-festival-and-european-halving-party-2024",
     "name": "Bitcoin Film Festival & European Halving Party 2024",
     "dateLabel": "April 19-21, 2024",
     "startDate": "2024-04-19",
@@ -11225,7 +11225,7 @@
   {
     "id": "mit-bitcoin-expo-2024",
     "slug": "mit-bitcoin-expo-2024",
-    "path": "/conferences/mit-bitcoin-expo-2024.html",
+    "path": "/conferences/mit-bitcoin-expo-2024",
     "name": "MIT Bitcoin Expo 2024",
     "dateLabel": "April 20-21, 2024",
     "startDate": "2024-04-20",
@@ -11291,7 +11291,7 @@
   {
     "id": "bitcoin-energy-summit-2024",
     "slug": "bitcoin-energy-summit-2024",
-    "path": "/conferences/bitcoin-energy-summit-2024.html",
+    "path": "/conferences/bitcoin-energy-summit-2024",
     "name": "Bitcoin Energy Summit 2024",
     "dateLabel": "April 22-23, 2024",
     "startDate": "2024-04-22",
@@ -11350,7 +11350,7 @@
   {
     "id": "swiss-bitcoin-conference-2024",
     "slug": "swiss-bitcoin-conference-2024",
-    "path": "/conferences/swiss-bitcoin-conference-2024.html",
+    "path": "/conferences/swiss-bitcoin-conference-2024",
     "name": "Swiss Bitcoin Conference 2024",
     "dateLabel": "April 25-28, 2024",
     "startDate": "2024-04-25",
@@ -11407,7 +11407,7 @@
   {
     "id": "bitcoin-for-corporations-world-2024",
     "slug": "bitcoin-for-corporations-world-2024",
-    "path": "/conferences/bitcoin-for-corporations-world-2024.html",
+    "path": "/conferences/bitcoin-for-corporations-world-2024",
     "name": "Bitcoin for Corporations World 2024",
     "dateLabel": "May 1-2, 2024",
     "startDate": "2024-05-01",
@@ -11464,7 +11464,7 @@
   {
     "id": "massadoption-freedom-festival-2024",
     "slug": "massadoption-freedom-festival-2024",
-    "path": "/conferences/massadoption-freedom-festival-2024.html",
+    "path": "/conferences/massadoption-freedom-festival-2024",
     "name": "MassAdoption Freedom Festival 2024",
     "dateLabel": "May 4, 2024",
     "startDate": "2024-05-04",
@@ -11511,7 +11511,7 @@
   {
     "id": "bitcoin-devcon-2024",
     "slug": "bitcoin-devcon-2024",
-    "path": "/conferences/bitcoin-devcon-2024.html",
+    "path": "/conferences/bitcoin-devcon-2024",
     "name": "Bitcoin DevCon 2024",
     "dateLabel": "May 7-8, 2024",
     "startDate": "2024-05-07",
@@ -11558,7 +11558,7 @@
   {
     "id": "bitcoin-day-miami-2024",
     "slug": "bitcoin-day-miami-2024",
-    "path": "/conferences/bitcoin-day-miami-2024.html",
+    "path": "/conferences/bitcoin-day-miami-2024",
     "name": "Bitcoin Day Miami 2024",
     "dateLabel": "May 11, 2024",
     "startDate": "2024-05-11",
@@ -11634,7 +11634,7 @@
   {
     "id": "canadian-bitcoin-conference-2024",
     "slug": "canadian-bitcoin-conference-2024",
-    "path": "/conferences/canadian-bitcoin-conference-2024.html",
+    "path": "/conferences/canadian-bitcoin-conference-2024",
     "name": "Canadian Bitcoin Conference 2024",
     "dateLabel": "May 16-18, 2024",
     "startDate": "2024-05-16",
@@ -11703,7 +11703,7 @@
   {
     "id": "bitcoin-pizza-day-prague-2024",
     "slug": "bitcoin-pizza-day-prague-2024",
-    "path": "/conferences/bitcoin-pizza-day-prague-2024.html",
+    "path": "/conferences/bitcoin-pizza-day-prague-2024",
     "name": "Bitcoin Pizza Day Prague 2024",
     "dateLabel": "May 18-19, 2024",
     "startDate": "2024-05-18",
@@ -11763,7 +11763,7 @@
   {
     "id": "bitcoin-is-for-everyone-2024",
     "slug": "bitcoin-is-for-everyone-2024",
-    "path": "/conferences/bitcoin-is-for-everyone-2024.html",
+    "path": "/conferences/bitcoin-is-for-everyone-2024",
     "name": "Bitcoin is for Everyone 2024",
     "dateLabel": "May 22, 2024",
     "startDate": "2024-05-22",
@@ -11825,7 +11825,7 @@
   {
     "id": "adopting-bitcoin-arnhem-2024",
     "slug": "adopting-bitcoin-arnhem-2024",
-    "path": "/conferences/adopting-bitcoin-arnhem-2024.html",
+    "path": "/conferences/adopting-bitcoin-arnhem-2024",
     "name": "Adopting Bitcoin Arnhem 2024",
     "dateLabel": "May 25, 2024",
     "startDate": "2024-05-25",
@@ -11886,7 +11886,7 @@
   {
     "id": "bitcoin-ireland-conference-2024",
     "slug": "bitcoin-ireland-conference-2024",
-    "path": "/conferences/bitcoin-ireland-conference-2024.html",
+    "path": "/conferences/bitcoin-ireland-conference-2024",
     "name": "Bitcoin Ireland Conference 2024",
     "dateLabel": "May 25, 2024",
     "startDate": "2024-05-25",
@@ -11948,7 +11948,7 @@
   {
     "id": "bitcoin-seoul-2024",
     "slug": "bitcoin-seoul-2024",
-    "path": "/conferences/bitcoin-seoul-2024.html",
+    "path": "/conferences/bitcoin-seoul-2024",
     "name": "Bitcoin Seoul 2024",
     "dateLabel": "May 29-31, 2024",
     "startDate": "2024-05-29",
@@ -12019,7 +12019,7 @@
   {
     "id": "mining-disrupt-conference-and-expo-2024",
     "slug": "mining-disrupt-conference-and-expo-2024",
-    "path": "/conferences/mining-disrupt-conference-and-expo-2024.html",
+    "path": "/conferences/mining-disrupt-conference-and-expo-2024",
     "name": "Mining Disrupt Conference & Expo 2024",
     "dateLabel": "June 24-26, 2024",
     "startDate": "2024-06-24",
@@ -12092,7 +12092,7 @@
   {
     "id": "the-bitcoin-rodeo-2024",
     "slug": "the-bitcoin-rodeo-2024",
-    "path": "/conferences/the-bitcoin-rodeo-2024.html",
+    "path": "/conferences/the-bitcoin-rodeo-2024",
     "name": "The Bitcoin Rodeo 2024",
     "dateLabel": "July 2-3, 2024",
     "startDate": "2024-07-02",
@@ -12160,7 +12160,7 @@
   {
     "id": "mallorca-blockchain-days-2024",
     "slug": "mallorca-blockchain-days-2024",
-    "path": "/conferences/mallorca-blockchain-days-2024.html",
+    "path": "/conferences/mallorca-blockchain-days-2024",
     "name": "Mallorca Blockchain Days 2024",
     "dateLabel": "July 11-14, 2024",
     "startDate": "2024-07-11",
@@ -12228,7 +12228,7 @@
   {
     "id": "thank-god-for-bitcoin-conference-2024",
     "slug": "thank-god-for-bitcoin-conference-2024",
-    "path": "/conferences/thank-god-for-bitcoin-conference-2024.html",
+    "path": "/conferences/thank-god-for-bitcoin-conference-2024",
     "name": "Thank God For Bitcoin Conference 2024",
     "dateLabel": "July 24, 2024",
     "startDate": "2024-07-24",
@@ -12293,7 +12293,7 @@
   {
     "id": "bitcoin-builders-conference-2024-nashville",
     "slug": "bitcoin-builders-conference-2024-nashville",
-    "path": "/conferences/bitcoin-builders-conference-2024-nashville.html",
+    "path": "/conferences/bitcoin-builders-conference-2024-nashville",
     "name": "Bitcoin Builders Conference 2024 Nashville",
     "dateLabel": "July 25-26, 2024",
     "startDate": "2024-07-25",
@@ -12360,7 +12360,7 @@
   {
     "id": "bitcoin-tokyo-2024",
     "slug": "bitcoin-tokyo-2024",
-    "path": "/conferences/bitcoin-tokyo-2024.html",
+    "path": "/conferences/bitcoin-tokyo-2024",
     "name": "Bitcoin Tokyo 2024",
     "dateLabel": "August 21-22, 2024",
     "startDate": "2024-08-21",
@@ -12433,7 +12433,7 @@
   {
     "id": "surfin-bitcoin-2024",
     "slug": "surfin-bitcoin-2024",
-    "path": "/conferences/surfin-bitcoin-2024.html",
+    "path": "/conferences/surfin-bitcoin-2024",
     "name": "Surfin’ Bitcoin 2024",
     "dateLabel": "August 28-30, 2024",
     "startDate": "2024-08-28",
@@ -12493,7 +12493,7 @@
   {
     "id": "unconfiscatable-2024",
     "slug": "unconfiscatable-2024",
-    "path": "/conferences/unconfiscatable-2024.html",
+    "path": "/conferences/unconfiscatable-2024",
     "name": "Unconfiscatable 2024",
     "dateLabel": "September 16-19, 2024",
     "startDate": "2024-09-16",
@@ -12540,7 +12540,7 @@
   {
     "id": "ordinals-summit-2024",
     "slug": "ordinals-summit-2024",
-    "path": "/conferences/ordinals-summit-2024.html",
+    "path": "/conferences/ordinals-summit-2024",
     "name": "Ordinals Summit 2024",
     "dateLabel": "September 17, 2024",
     "startDate": "2024-09-17",
@@ -12599,7 +12599,7 @@
   {
     "id": "lightning2049-token2049-singapore-2024",
     "slug": "lightning2049-token2049-singapore-2024",
-    "path": "/conferences/lightning2049-token2049-singapore-2024.html",
+    "path": "/conferences/lightning2049-token2049-singapore-2024",
     "name": "Lightning2049 @ Token2049 Singapore 2024",
     "dateLabel": "September 20, 2024",
     "startDate": "2024-09-20",
@@ -12665,7 +12665,7 @@
   {
     "id": "pleblab-startup-day-mexico-city-2024",
     "slug": "pleblab-startup-day-mexico-city-2024",
-    "path": "/conferences/pleblab-startup-day-mexico-city-2024.html",
+    "path": "/conferences/pleblab-startup-day-mexico-city-2024",
     "name": "PlebLab Startup Day Mexico City 2024",
     "dateLabel": "September 20, 2024",
     "startDate": "2024-09-20",
@@ -12712,7 +12712,7 @@
   {
     "id": "proof-of-work-summit-2024",
     "slug": "proof-of-work-summit-2024",
-    "path": "/conferences/proof-of-work-summit-2024.html",
+    "path": "/conferences/proof-of-work-summit-2024",
     "name": "Proof-of-Work Summit 2024",
     "dateLabel": "September 27-29, 2024",
     "startDate": "2024-09-27",
@@ -12776,7 +12776,7 @@
   {
     "id": "the-mining-conference-2024",
     "slug": "the-mining-conference-2024",
-    "path": "/conferences/the-mining-conference-2024.html",
+    "path": "/conferences/the-mining-conference-2024",
     "name": "The Mining Conference 2024",
     "dateLabel": "September 27-29, 2024",
     "startDate": "2024-09-27",
@@ -12836,7 +12836,7 @@
   {
     "id": "learning-bitcoin-2024",
     "slug": "learning-bitcoin-2024",
-    "path": "/conferences/learning-bitcoin-2024.html",
+    "path": "/conferences/learning-bitcoin-2024",
     "name": "Learning Bitcoin 2024",
     "dateLabel": "September 28, 2024",
     "startDate": "2024-09-28",
@@ -12902,7 +12902,7 @@
   {
     "id": "amplify-2024-bitcoin-and-digital-infrastructure-summit",
     "slug": "amplify-2024-bitcoin-and-digital-infrastructure-summit",
-    "path": "/conferences/amplify-2024-bitcoin-and-digital-infrastructure-summit.html",
+    "path": "/conferences/amplify-2024-bitcoin-and-digital-infrastructure-summit",
     "name": "Amplify 2024 – Bitcoin & Digital Infrastructure Summit",
     "dateLabel": "October 3, 2024",
     "startDate": "2024-10-03",
@@ -12960,7 +12960,7 @@
   {
     "id": "future-of-bitcoin-conference-2024",
     "slug": "future-of-bitcoin-conference-2024",
-    "path": "/conferences/future-of-bitcoin-conference-2024.html",
+    "path": "/conferences/future-of-bitcoin-conference-2024",
     "name": "Future of Bitcoin Conference 2024",
     "dateLabel": "October 5, 2024",
     "startDate": "2024-10-05",
@@ -13020,7 +13020,7 @@
   {
     "id": "nostrdam-2024-amsterdam",
     "slug": "nostrdam-2024-amsterdam",
-    "path": "/conferences/nostrdam-2024-amsterdam.html",
+    "path": "/conferences/nostrdam-2024-amsterdam",
     "name": "Nostrdam 2024 Amsterdam",
     "dateLabel": "October 8, 2024",
     "startDate": "2024-10-08",
@@ -13067,7 +13067,7 @@
   {
     "id": "bridging-bitcoin-2024-belgrade",
     "slug": "bridging-bitcoin-2024-belgrade",
-    "path": "/conferences/bridging-bitcoin-2024-belgrade.html",
+    "path": "/conferences/bridging-bitcoin-2024-belgrade",
     "name": "Bridging Bitcoin 2024 Belgrade",
     "dateLabel": "October 16, 2024",
     "startDate": "2024-10-16",
@@ -13125,7 +13125,7 @@
   {
     "id": "bitcoin-peer-to-pier-santa-monica-2024",
     "slug": "bitcoin-peer-to-pier-santa-monica-2024",
-    "path": "/conferences/bitcoin-peer-to-pier-santa-monica-2024.html",
+    "path": "/conferences/bitcoin-peer-to-pier-santa-monica-2024",
     "name": "Bitcoin Peer to Pier Santa Monica 2024",
     "dateLabel": "October 18, 2024",
     "startDate": "2024-10-18",
@@ -13172,7 +13172,7 @@
   {
     "id": "cheatcode-2024-sydney",
     "slug": "cheatcode-2024-sydney",
-    "path": "/conferences/cheatcode-2024-sydney.html",
+    "path": "/conferences/cheatcode-2024-sydney",
     "name": "CheatCode 2024 Sydney",
     "dateLabel": "October 25-26, 2024",
     "startDate": "2024-10-25",
@@ -13239,7 +13239,7 @@
   {
     "id": "bitkiwi-xi-wellington-2024",
     "slug": "bitkiwi-xi-wellington-2024",
-    "path": "/conferences/bitkiwi-xi-wellington-2024.html",
+    "path": "/conferences/bitkiwi-xi-wellington-2024",
     "name": "Bitkiwi XI Wellington",
     "dateLabel": "October 26, 2024",
     "startDate": "2024-10-26",
@@ -13286,7 +13286,7 @@
   {
     "id": "hodlween-2024-atlanta",
     "slug": "hodlween-2024-atlanta",
-    "path": "/conferences/hodlween-2024-atlanta.html",
+    "path": "/conferences/hodlween-2024-atlanta",
     "name": "HODLween 2024 Atlanta",
     "dateLabel": "October 26, 2024",
     "startDate": "2024-10-26",
@@ -13333,7 +13333,7 @@
   {
     "id": "bitcoin-culture-festival-2024-london",
     "slug": "bitcoin-culture-festival-2024-london",
-    "path": "/conferences/bitcoin-culture-festival-2024-london.html",
+    "path": "/conferences/bitcoin-culture-festival-2024-london",
     "name": "Bitcoin Culture Festival 2024 London",
     "dateLabel": "October 29 - November 2, 2024",
     "startDate": "2024-10-29",
@@ -13380,7 +13380,7 @@
   {
     "id": "bitcoin-alps-conferenz-2024",
     "slug": "bitcoin-alps-conferenz-2024",
-    "path": "/conferences/bitcoin-alps-conferenz-2024.html",
+    "path": "/conferences/bitcoin-alps-conferenz-2024",
     "name": "Bitcoin Alps Conferenz 2024",
     "dateLabel": "November 2, 2024",
     "startDate": "2024-11-02",
@@ -13435,7 +13435,7 @@
   {
     "id": "suriname-decentralized-conference-2024",
     "slug": "suriname-decentralized-conference-2024",
-    "path": "/conferences/suriname-decentralized-conference-2024.html",
+    "path": "/conferences/suriname-decentralized-conference-2024",
     "name": "Suriname Decentralized Conference 2024",
     "dateLabel": "November 7-9, 2024",
     "startDate": "2024-11-07",
@@ -13492,7 +13492,7 @@
   {
     "id": "nicehashx-bitcoin-conference-2024",
     "slug": "nicehashx-bitcoin-conference-2024",
-    "path": "/conferences/nicehashx-bitcoin-conference-2024.html",
+    "path": "/conferences/nicehashx-bitcoin-conference-2024",
     "name": "NiceHashX Bitcoin Conference 2024",
     "dateLabel": "November 8-9, 2024",
     "startDate": "2024-11-08",
@@ -13556,7 +13556,7 @@
   {
     "id": "satsconf-2024-sao-paulo",
     "slug": "satsconf-2024-sao-paulo",
-    "path": "/conferences/satsconf-2024-sao-paulo.html",
+    "path": "/conferences/satsconf-2024-sao-paulo",
     "name": "Satsconf 2024 São Paulo",
     "dateLabel": "November 8-9, 2024",
     "startDate": "2024-11-08",
@@ -13632,7 +13632,7 @@
   {
     "id": "b-only-2024",
     "slug": "b-only-2024",
-    "path": "/conferences/b-only-2024.html",
+    "path": "/conferences/b-only-2024",
     "name": "B-Only 2024",
     "dateLabel": "November 9-11, 2024",
     "startDate": "2024-11-09",
@@ -13688,7 +13688,7 @@
   {
     "id": "bitcoin-west-2024",
     "slug": "bitcoin-west-2024",
-    "path": "/conferences/bitcoin-west-2024.html",
+    "path": "/conferences/bitcoin-west-2024",
     "name": "Bitcoin WEST 2024",
     "dateLabel": "November 16, 2024",
     "startDate": "2024-11-16",
@@ -13735,7 +13735,7 @@
   {
     "id": "bitcoin-bush-bash-parkes-2024",
     "slug": "bitcoin-bush-bash-parkes-2024",
-    "path": "/conferences/bitcoin-bush-bash-parkes-2024.html",
+    "path": "/conferences/bitcoin-bush-bash-parkes-2024",
     "name": "Bitcoin Bush Bash Parkes 2024",
     "dateLabel": "November 29 - December 1, 2024",
     "startDate": "2024-11-29",
@@ -13782,7 +13782,7 @@
   {
     "id": "bitcoin-baden-konferenz-2024",
     "slug": "bitcoin-baden-konferenz-2024",
-    "path": "/conferences/bitcoin-baden-konferenz-2024.html",
+    "path": "/conferences/bitcoin-baden-konferenz-2024",
     "name": "Bitcoin Baden Konferenz 2024",
     "dateLabel": "December 7, 2024",
     "startDate": "2024-12-07",
@@ -13829,7 +13829,7 @@
   {
     "id": "btrust-developer-day-2024",
     "slug": "btrust-developer-day-2024",
-    "path": "/conferences/btrust-developer-day-2024.html",
+    "path": "/conferences/btrust-developer-day-2024",
     "name": "Btrust Developer Day 2024",
     "dateLabel": "December 8, 2024",
     "startDate": "2024-12-08",

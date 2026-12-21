@@ -10,10 +10,11 @@
     { "source": "/contact/", "destination": "/contact", "permanent": true },
     { "source": "/subscribe", "destination": "/#subscribe", "permanent": true },
     { "source": "/subscribe/", "destination": "/#subscribe", "permanent": true },
-    { "source": "/about.html", "destination": "/about", "permanent": true },
-    { "source": "/contact.html", "destination": "/contact", "permanent": true },
-    { "source": "/speakers.html", "destination": "/speakers", "permanent": true },
-    { "source": "/privacy.html", "destination": "/privacy", "permanent": true }
+    { "source": "/index.html", "destination": "/", "statusCode": 301 },
+    { "source": "/:page(about|contact|speakers|privacy|terms).html", "destination": "/:page", "statusCode": 301 },
+    { "source": "/conferences/:slug.html", "destination": "/conferences/:slug", "statusCode": 301 },
+    { "source": "/blog/:slug.html", "destination": "/blog/:slug", "statusCode": 301 },
+    { "source": "/speakers/:slug.html", "destination": "/speakers/:slug", "statusCode": 301 }
   ],
   "headers": [
     {

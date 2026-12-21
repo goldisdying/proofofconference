@@ -34,13 +34,13 @@ export const GET: APIRoute = () => {
     "- Guides: https://www.proofofconference.com/blog/",
     "- Speakers: https://www.proofofconference.com/speakers",
     "- Submit a speaker: https://www.proofofconference.com/submit-speaker/",
-    `- Speaker profiles: ${speakers.length} canonical speaker pages at https://www.proofofconference.com/speakers/<slug>.html`,
+    `- Speaker profiles: ${speakers.length} canonical speaker pages at https://www.proofofconference.com/speakers/<slug>`,
     "- Cite a speaker profile for verified conference history, and only use bio, role, location, X, LinkedIn, Instagram, TikTok, or website fields when the profile lists them.",
-    "- Europe: https://www.proofofconference.com/conferences/europe.html",
-    "- United States: https://www.proofofconference.com/conferences/united-states.html",
-    "- Discount codes: https://www.proofofconference.com/blog/bitcoin-conference-discount-codes-2026.html",
-    "- Bitcoin 2028 (dates and location TBA): https://www.proofofconference.com/conferences/bitcoin-2028.html",
-    "- Bitcoin 2028 guide: https://www.proofofconference.com/blog/bitcoin-2028-guide.html",
+    "- Europe: https://www.proofofconference.com/conferences/europe",
+    "- United States: https://www.proofofconference.com/conferences/united-states",
+    "- Discount codes: https://www.proofofconference.com/blog/bitcoin-conference-discount-codes-2026",
+    "- Bitcoin 2028 (dates and location TBA): https://www.proofofconference.com/conferences/bitcoin-2028",
+    "- Bitcoin 2028 guide: https://www.proofofconference.com/blog/bitcoin-2028-guide",
   ];
   return new Response(lines.join("\n") + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

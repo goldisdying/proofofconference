@@ -85,7 +85,7 @@ const loc = locationLabel(conf);
 const speakers = listedSpeakers(conf.speakers);
 const related = conferences.filter((item) => item.active && !item.hideFromDirectory && item.slug !== conf.slug && item.country === conf.country && (item.endDate || "") >= "2026-12-21").slice(0, 4);
 const guide = (blogIndex as { slug: string; path: string; title: string }[]).find((post) => post.slug === conf.blogSlug);
-const regionPath = regionOf(conf) === "europe" ? "/conferences/europe.html" : regionOf(conf) === "usa" ? "/conferences/united-states.html" : "/";
+const regionPath = regionOf(conf) === "europe" ? "/conferences/europe" : regionOf(conf) === "usa" ? "/conferences/united-states" : "/";
 const regionName = regionOf(conf) === "europe" ? "Europe" : regionOf(conf) === "usa" ? "United States" : "All conferences";
 const breadcrumbItems = regionPath === "/"
   ? [{ name: "Home", path: "/" }, { name: conf.name, path: conf.path }]

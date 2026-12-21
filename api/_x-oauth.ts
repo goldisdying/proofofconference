@@ -2,7 +2,7 @@ import { createHmac, createHash, randomBytes, timingSafeEqual } from "node:crypt
 
 export const PILOT_SLUG = "neil-jacobs";
 export const PILOT_HANDLE = "neiljacobs";
-export const PILOT_PATH = "/speakers/neil-jacobs.html";
+export const PILOT_PATH = "/speakers/neil-jacobs";
 export const OAUTH_COOKIE = "poc_x_oauth";
 export const SESSION_COOKIE = "poc_x_session";
 export const MISMATCH_COOKIE = "poc_x_mismatch";

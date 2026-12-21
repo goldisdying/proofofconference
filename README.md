@@ -8,7 +8,7 @@ Bitcoin conference directory. This rebuild is a static Astro site that deploys o
 2. Run `npm run validate`.
 3. Commit. The next build regenerates the homepage card, detail page, speaker index, sitemap entry, and Event JSON-LD.
 
-Required fields: `id`, `slug`, `path` (`/conferences/{slug}.html`), `name`, `dateLabel`, `startDate`, `endDate`, `active`.
+Required fields: `id`, `slug`, `path` (`/conferences/{slug}`), `name`, `dateLabel`, `startDate`, `endDate`, `active`.
 
 ## Local development
 

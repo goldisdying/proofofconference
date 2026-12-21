@@ -34,8 +34,8 @@ for (const conf of conferences) {
   slugs.add(conf.slug);
   if (paths.has(conf.path)) fail(`Duplicate path: ${conf.path}`);
   paths.add(conf.path);
-  if (conf.path !== `/conferences/${conf.slug}.html`) {
-    fail(`${conf.slug} path must stay /conferences/${conf.slug}.html`);
+  if (conf.path !== `/conferences/${conf.slug}`) {
+    fail(`${conf.slug} path must stay /conferences/${conf.slug}`);
   }
   if (conf.startDate && !/^\d{4}-\d{2}-\d{2}$/.test(conf.startDate)) {
     fail(`${conf.slug} has invalid startDate ${conf.startDate}`);
@@ -113,10 +113,10 @@ else {
   if (bitcoin2028.blogSlug !== "bitcoin-2028-guide") fail("bitcoin-2028 should keep its guide link");
 }
 const bitcoin2027 = conferences.find((item) => item.slug === "bitcoin-2027");
-if (!bitcoin2027?.preview?.links?.some((link) => link.href === "/conferences/bitcoin-2028.html")) {
+if (!bitcoin2027?.preview?.links?.some((link) => link.href === "/conferences/bitcoin-2028")) {
   fail("Bitcoin 2027 should link to the Bitcoin 2028 conference page");
 }
-if (!bitcoin2027?.preview?.links?.some((link) => link.href === "/blog/bitcoin-2028-guide.html")) {
+if (!bitcoin2027?.preview?.links?.some((link) => link.href === "/blog/bitcoin-2028-guide")) {
   fail("Bitcoin 2027 should link to the Bitcoin 2028 guide");
 }
 
@@ -146,7 +146,7 @@ if (posts.length < 64) fail(`Expected 64 blog posts, found ${posts.length}`);
 for (const post of posts) {
   const file = resolve(root, "src/data/posts", `${post.slug}.json`);
   if (!existsSync(file)) fail(`Missing blog content for ${post.slug}`);
-  if (post.path !== `/blog/${post.slug}.html`) fail(`Blog path changed for ${post.slug}`);
+  if (post.path !== `/blog/${post.slug}`) fail(`Blog path changed for ${post.slug}`);
 }
 
 const blogFiles = readdirSync(resolve(root, "src/data/posts")).filter((name) => name.endsWith(".json"));
@@ -172,8 +172,8 @@ for (const conf of Array.isArray(historical) ? historical : []) {
   slugs.add(conf.slug);
   if (paths.has(conf.path)) fail(`Historical path collides with the live directory: ${conf.path}`);
   paths.add(conf.path);
-  if (conf.path !== `/conferences/${conf.slug}.html`) {
-    fail(`${conf.slug} path must stay /conferences/${conf.slug}.html`);
+  if (conf.path !== `/conferences/${conf.slug}`) {
+    fail(`${conf.slug} path must stay /conferences/${conf.slug}`);
   }
   if (conf.startDate && !/^\d{4}-\d{2}-\d{2}$/.test(conf.startDate)) {
     fail(`${conf.slug} has invalid startDate ${conf.startDate}`);

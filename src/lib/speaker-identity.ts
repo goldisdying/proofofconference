@@ -56,7 +56,7 @@ export function speakerSlug(name: string) {
 }
 
 export function speakerPath(name: string) {
-  return `/speakers/${speakerSlug(name)}.html`;
+  return `/speakers/${speakerSlug(name)}`;
 }
 
 export function speakerSortKey(name: string) {

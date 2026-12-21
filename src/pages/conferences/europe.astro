@@ -10,12 +10,12 @@ const conferences = listedConferences()
 <BaseLayout
   title="Bitcoin Conferences in Europe | Proof of Conference"
   description="Upcoming Bitcoin conferences in Europe, with dates, cities, venues, speakers, and discount codes."
-  canonical="https://www.proofofconference.com/conferences/europe.html"
+  canonical="https://www.proofofconference.com/conferences/europe"
   image="https://www.proofofconference.com/region-images/region-europe.webp"
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(graph([
-      breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Europe", path: "/conferences/europe.html" }]),
+      breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Europe", path: "/conferences/europe" }]),
       itemListJsonLd("Upcoming Bitcoin conferences in Europe", conferences.map((conf) => ({ name: conf.name, path: conf.path }))),
     ]))} />
   </Fragment>

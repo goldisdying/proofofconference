@@ -932,7 +932,7 @@ export function bindSpeakerBookingPilot() {
       // Reload anyway so the public claim CTA returns.
     }
     clearOwnerDeviceFlag();
-    window.location.assign("/speakers/neil-jacobs.html");
+    window.location.assign("/speakers/neil-jacobs");
   });
 
   form?.querySelector("[data-claim-fee-type]")?.addEventListener("change", () => syncFeeFields(form));
