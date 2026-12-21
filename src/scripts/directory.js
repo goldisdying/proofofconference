@@ -90,14 +90,16 @@ function apply() {
 const singleColumnQuery = window.matchMedia("(max-width: 760px)");
 
 function highlightedView(view) {
-  if (view !== "calendar" && singleColumnQuery.matches) return "list";
+  if (view !== "calendar" && singleColumnQuery.matches) return "grid";
   return view;
 }
 
 function syncViewButtons() {
   const activeView = highlightedView(state.view);
   document.querySelectorAll("[data-view]").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.view === activeView);
+    const on = btn.dataset.view === activeView;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
   });
 }
 

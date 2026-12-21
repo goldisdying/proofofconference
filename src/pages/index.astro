@@ -99,14 +99,6 @@ const faqs = [
           <div class="suggest-list" id="search-suggest" role="listbox" hidden></div>
         </div>
         <button class="icon-btn" type="button" id="open-filters">Filters</button>
-        <div class="view-toggle" role="tablist" aria-label="Directory view">
-          <button class="view-btn" type="button" data-view="list">
-            <span class="view-label-wide">List</span>
-            <span class="view-label-narrow">Cards</span>
-          </button>
-          <button class="view-btn active" type="button" data-view="grid">Grid</button>
-          <button class="view-btn" type="button" data-view="calendar">Calendar</button>
-        </div>
       </div>
       <div class="chips" id="quick-chips">
         <button class="chip active" type="button" data-chip="upcoming">Upcoming</button>
@@ -130,7 +122,31 @@ const faqs = [
   <section class="wrap">
     <div class="results-meta">
       <div id="result-count">{upcoming.length} conferences</div>
-      <button class="ghost-btn" type="button" id="reset-filters">Reset</button>
+      <div class="results-meta-actions">
+        <button class="ghost-btn" type="button" id="reset-filters">Reset</button>
+        <div class="view-toggle" role="group" aria-label="Directory view">
+          <button class="view-btn active" type="button" data-view="grid" aria-label="Cards view" title="Cards view" aria-pressed="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="1.75" y="1.75" width="5.1" height="5.1" rx="1.15" stroke="currentColor" stroke-width="1.4"/>
+              <rect x="9.15" y="1.75" width="5.1" height="5.1" rx="1.15" stroke="currentColor" stroke-width="1.4"/>
+              <rect x="1.75" y="9.15" width="5.1" height="5.1" rx="1.15" stroke="currentColor" stroke-width="1.4"/>
+              <rect x="9.15" y="9.15" width="5.1" height="5.1" rx="1.15" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+          </button>
+          <button class="view-btn" type="button" data-view="list" aria-label="List view" title="List view" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 4h10M3 8h10M3 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="view-btn" type="button" data-view="calendar" aria-label="Calendar view" title="Calendar view" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="3.25" width="12" height="10.5" rx="1.6" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M2 6.4h12" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M5.15 2v2.5M10.85 2v2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
     <p id="archive-hint" class="archive-hint" hidden>
       <span id="archive-hint-text"></span>

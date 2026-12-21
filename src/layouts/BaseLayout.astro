@@ -102,7 +102,13 @@ const btcPriceTitle = riverAd
             <span class="btc-price-change" data-btc-change hidden></span>
           </span>
         )}
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" id="menu-btn">Menu</button>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" id="menu-btn">
+          <svg class="menu-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path class="menu-line menu-line-top" d="M3.5 5.5h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path class="menu-line menu-line-mid" d="M3.5 10h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path class="menu-line menu-line-bot" d="M3.5 14.5h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
         <nav class="nav" id="site-nav">
           <a href="/">Discover</a>
           <a href="/blog/">Guides</a>
@@ -152,6 +158,7 @@ const btcPriceTitle = riverAd
       btn?.addEventListener("click", () => {
         const open = nav?.classList.toggle("open");
         btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       });
 
       const btcPill = document.getElementById("btc-price");
