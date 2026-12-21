@@ -261,6 +261,25 @@ function closeDialogElement(dialog) {
   else dialog.removeAttribute("open");
 }
 
+function resetDialogScroll(dialog) {
+  if (!dialog) return;
+  dialog.scrollTop = 0;
+  const scroller = dialog.querySelector("[data-claim-scroll]");
+  if (scroller) scroller.scrollTop = 0;
+}
+
+function openDialogElement(dialog) {
+  if (!dialog) return;
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open", "");
+  resetDialogScroll(dialog);
+  requestAnimationFrame(() => resetDialogScroll(dialog));
+}
+
+function focusWithoutScroll(node) {
+  node?.focus?.({ preventScroll: true });
+}
+
 export function bindSpeakerBookingPilot() {
   const root = document.querySelector("[data-speaker-booking-pilot]");
   const dialog = document.querySelector("[data-claim-dialog]");
@@ -292,9 +311,10 @@ export function bindSpeakerBookingPilot() {
       fillForm(form, preview);
       syncFeeFields(form);
     }
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
-    form?.querySelector("[data-claim-headline]")?.focus();
+    openDialogElement(dialog);
+    resetDialogScroll(dialog);
+    focusWithoutScroll(form?.querySelector("[data-claim-headline]"));
+    requestAnimationFrame(() => resetDialogScroll(dialog));
   }
 
   function closeDialog() {
@@ -307,9 +327,10 @@ export function bindSpeakerBookingPilot() {
       openEditor();
       return;
     }
-    if (typeof chooser.showModal === "function") chooser.showModal();
-    else chooser.setAttribute("open", "");
-    chooser.querySelector(".speaker-claim-oauth-primary")?.focus();
+    openDialogElement(chooser);
+    resetDialogScroll(chooser);
+    focusWithoutScroll(chooser.querySelector(".speaker-claim-oauth-primary"));
+    requestAnimationFrame(() => resetDialogScroll(chooser));
   }
 
   function closeChooser() {

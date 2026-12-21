@@ -114,17 +114,19 @@ const handle = xHandle.replace(/^@/, "");
         Close
       </button>
     </div>
-    <p id="speaker-claim-chooser-copy" class="speaker-claim-copy">
-      Claiming is free. Sign in to verify you are {speakerName}.
-    </p>
-    <a class="primary-btn speaker-claim-oauth-primary" href={`/api/x-oauth-start?slug=${speakerSlug}`}>
-      Continue with 𝕏
-    </a>
-    <p class="speaker-claim-alt-note">Don't have an X account?</p>
-    <div class="speaker-claim-oauth-secondary">
-      <a class="ghost-btn" href={`/api/oauth-start?provider=linkedin&slug=${speakerSlug}`}>LinkedIn</a>
-      <a class="ghost-btn" href={`/api/oauth-start?provider=google&slug=${speakerSlug}`}>Google</a>
-      <a class="ghost-btn" href={`/api/oauth-start?provider=github&slug=${speakerSlug}`}>GitHub</a>
+    <div class="speaker-claim-scroll" data-claim-scroll>
+      <p id="speaker-claim-chooser-copy" class="speaker-claim-copy">
+        Claiming is free. Sign in to verify you are {speakerName}.
+      </p>
+      <a class="primary-btn speaker-claim-oauth-primary" href={`/api/x-oauth-start?slug=${speakerSlug}`}>
+        Continue with 𝕏
+      </a>
+      <p class="speaker-claim-alt-note">Don't have an X account?</p>
+      <div class="speaker-claim-oauth-secondary">
+        <a class="ghost-btn" href={`/api/oauth-start?provider=linkedin&slug=${speakerSlug}`}>LinkedIn</a>
+        <a class="ghost-btn" href={`/api/oauth-start?provider=google&slug=${speakerSlug}`}>Google</a>
+        <a class="ghost-btn" href={`/api/oauth-start?provider=github&slug=${speakerSlug}`}>GitHub</a>
+      </div>
     </div>
   </div>
 </dialog>
@@ -146,7 +148,7 @@ const handle = xHandle.replace(/^@/, "");
       </button>
     </div>
 
-    <div class="speaker-claim-fields" data-claim-step="2">
+    <div class="speaker-claim-fields" data-claim-scroll data-claim-step="2">
       <p id="speaker-claim-copy" class="speaker-claim-copy">
         Signed in as @{handle}. Update your public profile and booking details. Saving is free. Bio edits preview on this page; missed past conferences are saved for review before going live.
       </p>
