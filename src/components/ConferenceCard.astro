@@ -35,6 +35,18 @@ const loc = locationLabel(conf);
     <h3><a href={conf.path} style="color:inherit">{conf.name}</a></h3>
     <div class="meta">{conf.dateLabel}{loc ? ` · ${loc}` : ""}</div>
     {conf.venue && <div class="meta">{conf.venue}</div>}
+    {conf.speakers.length > 0 && (
+      <div class="card-speakers" data-speaker-preview>
+        {conf.speakers.slice(0, 3).map((speaker) => (
+          <a class="speaker-tag" href={`/speakers?q=${encodeURIComponent(speaker)}`} title={speaker}>{speaker}</a>
+        ))}
+        {conf.speakers.length > 3 && (
+          <button class="speaker-more" type="button" data-speakers-toggle aria-expanded="false">
+            +{conf.speakers.length - 3} more
+          </button>
+        )}
+      </div>
+    )}
     <div class="card-actions">
       {conf.discount?.code && (
         <button class="code-pill" type="button" data-copy={conf.discount.code}>Copy {conf.discount.code}</button>
@@ -46,3 +58,46 @@ const loc = locationLabel(conf);
     </div>
   </div>
 </article>
+
+<script>
+  const PREVIEW_COUNT = 3;
+
+  function speakerList(card: HTMLElement | null) {
+    return (card?.dataset.speakers || "").split("|").map((name) => name.trim()).filter(Boolean);
+  }
+
+  function speakerLink(name: string) {
+    const link = document.createElement("a");
+    link.className = "speaker-tag";
+    link.dataset.speakerExtra = "";
+    link.href = `/speakers?q=${encodeURIComponent(name)}`;
+    link.title = name;
+    link.textContent = name;
+    return link;
+  }
+
+  document.body.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const btn = target.closest("[data-speakers-toggle]");
+    if (!(btn instanceof HTMLButtonElement)) return;
+    const preview = btn.closest("[data-speaker-preview]");
+    const card = btn.closest("[data-card]");
+    if (!(preview instanceof HTMLElement) || !(card instanceof HTMLElement)) return;
+
+    const speakers = speakerList(card);
+    const expanded = btn.getAttribute("aria-expanded") === "true";
+    if (expanded) {
+      preview.querySelectorAll("[data-speaker-extra]").forEach((el) => el.remove());
+      btn.textContent = `+${Math.max(speakers.length - PREVIEW_COUNT, 0)} more`;
+      btn.setAttribute("aria-expanded", "false");
+      return;
+    }
+
+    speakers.slice(PREVIEW_COUNT).forEach((name) => {
+      preview.insertBefore(speakerLink(name), btn);
+    });
+    btn.textContent = "Show less";
+    btn.setAttribute("aria-expanded", "true");
+  });
+</script>
