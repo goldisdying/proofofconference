@@ -29,7 +29,7 @@ for (const [from, to] of [
   if (existsSync(source)) cpSync(source, join(dist, to));
 }
 
-for (const name of ["privacy", "terms"]) {
+for (const name of ["privacy", "terms", "speakers"]) {
   const index = join(dist, name, "index.html");
   if (existsSync(index)) cpSync(index, join(dist, `${name}.html`));
 }
@@ -40,4 +40,4 @@ if (existsSync(join(dist, "blog.html")) && !existsSync(join(dist, "blog", "index
   cpSync(join(dist, "blog.html"), join(dist, "blog", "index.html"));
 }
 
-console.log("Wrote legacy .html aliases for conference, blog, privacy, and terms URLs.");
+console.log("Wrote legacy .html aliases for conference, blog, privacy, terms, and speakers URLs.");
