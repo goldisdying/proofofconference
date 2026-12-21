@@ -17,7 +17,7 @@ export const GET: APIRoute = () => {
       lastmod: today,
       priority: "0.6",
     })),
-    { loc: "/privacy.html", lastmod: today, priority: "0.3" },
+    { loc: "/privacy", lastmod: today, priority: "0.3" },
     { loc: "/terms.html", lastmod: today, priority: "0.3" },
     { loc: "/conferences/europe.html", lastmod: today, priority: "0.8" },
     { loc: "/conferences/united-states.html", lastmod: today, priority: "0.8" },

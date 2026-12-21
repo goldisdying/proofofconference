@@ -1,7 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import privacy from "../data/privacy.html?raw";
+import { breadcrumbJsonLd, graph } from "../lib/seo";
 ---
-<BaseLayout title="Privacy Policy | Proof of Conference" canonical="https://www.proofofconference.com/privacy.html">
+<BaseLayout title="Privacy Policy | Proof of Conference" canonical="https://www.proofofconference.com/privacy">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(graph([
+      breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Privacy Policy", path: "/privacy" }]),
+      { "@type": "WebPage", name: "Privacy Policy", url: "https://www.proofofconference.com/privacy" },
+    ]))} />
+  </Fragment>
   <article class="wrap legal prose" style="margin-top:22px" set:html={privacy} />
 </BaseLayout>
