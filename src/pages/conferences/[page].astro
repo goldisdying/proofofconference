@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Newsletter from "../../components/Newsletter.astro";
 import FactBlock from "../../components/FactBlock.astro";
+import FaqList from "../../components/FaqList.astro";
 import { conferences, listedSpeakers, locationLabel, regionOf, type Conference } from "../../lib/conferences";
 import { breadcrumbJsonLd, conferenceDescription, conferenceTitle, eventJsonLd, faqJsonLd, graph } from "../../lib/seo";
 import blogIndex from "../../data/blog-index.json";
@@ -172,13 +173,7 @@ const faqs = conf.faqs?.length ? conf.faqs : [
             </ul>
           </section>
         )}
-        <h2>FAQ</h2>
-        {faqs.map((faq) => (
-          <div>
-            <h3>{faq.question}</h3>
-            <p>{faq.answer}</p>
-          </div>
-        ))}
+        <FaqList items={faqs} title="FAQ" />
       </div>
       <aside>
         <Newsletter compact />
