@@ -1419,12 +1419,10 @@ h1, h2, h3 {
     padding: 4px 0;
   }
   .blog-article { overflow-x: visible; }
-  .hero .lede { display: none; }
-  .hero .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: none;
-    margin-top: 16px;
-  }
+  .hero .lede, .hero .stats { display: none; }
+}
+@media (max-width: 767px) {
+  .hero .stats { display: none; }
 }
 @media (max-width: 429px) {
   .brand-word span { display: none; }
