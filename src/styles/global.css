@@ -188,6 +188,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; }
   grid-template-columns: 1fr auto auto;
   gap: 8px;
 }
+.search-row input::placeholder, .field::placeholder { color: #c8c0b4; }
 .search-row input, .field, select.field {
   width: 100%;
   background: #161616;
@@ -280,6 +281,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; }
   border: 1px solid rgba(253,145,10,0.25);
   background: #111;
 }
+.ad-card { align-self: start; }
 .ad-card img { width: 100%; height: auto; }
 .ad-label {
   display: block;
@@ -305,17 +307,20 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; }
 }
 .cal-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
 }
+.calendar-shell { overflow: hidden; }
 .cal-dow { color: var(--muted); font-size: 0.75rem; text-align: center; padding-bottom: 4px; }
 .cal-day {
+  min-width: 0;
   min-height: 92px;
   background: #121212;
   border: 1px solid #222;
   border-radius: 12px;
   padding: 6px;
   position: relative;
+  overflow: hidden;
 }
 .cal-day.muted { opacity: 0.38; }
 .cal-day .num { font-size: 0.78rem; color: var(--muted); }
@@ -403,7 +408,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; }
   gap: 22px;
   align-items: start;
 }
-.detail-hero img { width: 100%; border-radius: 22px; aspect-ratio: 16/10; object-fit: contain; background: #0b0b0b; }
+.detail-hero img { width: 100%; height: auto; border-radius: 22px; object-fit: contain; background: #0b0b0b; }
 .detail-grid { display: grid; grid-template-columns: 1fr 320px; gap: 18px; margin-top: 22px; }
 .kv { display: grid; grid-template-columns: 140px 1fr; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .speaker-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -465,7 +470,9 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; }
   .search-row { grid-template-columns: 1fr auto; }
   .view-toggle { grid-column: 1 / -1; }
   .card-grid .card, .card-list .card { grid-template-rows: 180px 1fr; grid-template-columns: 1fr; }
-  .cal-day { min-height: 74px; }
+  .cal-day { min-height: 64px; padding: 4px; }
+  .cal-bar { font-size: 0.58rem; padding: 1px 3px; }
+  .calendar-shell { padding: 10px; }
   .featured img { height: 180px; }
   .hero { padding-top: 12px; }
   .hero h1 { font-size: 2.1rem; }
