@@ -234,17 +234,18 @@ h1, h2, h3 {
 }
 .lede { color: var(--muted); font-size: 1.05rem; max-width: 62ch; line-height: 1.65; }
 .stats {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  flex-wrap: wrap;
   margin-top: 22px;
+  max-width: 720px;
 }
 .stat {
   background: rgba(255,255,255,0.03);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 12px 14px;
-  min-width: 110px;
+  min-width: 0;
 }
 .stat b { display: block; font-size: 1.35rem; color: var(--orange); }
 .stat span { color: var(--muted); font-size: 0.78rem; }
@@ -1418,7 +1419,12 @@ h1, h2, h3 {
     padding: 4px 0;
   }
   .blog-article { overflow-x: visible; }
-  .hero .lede, .hero .stats { display: none; }
+  .hero .lede { display: none; }
+  .hero .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+    margin-top: 16px;
+  }
 }
 @media (max-width: 429px) {
   .brand-word span { display: none; }

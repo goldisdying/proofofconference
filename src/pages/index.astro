@@ -33,6 +33,7 @@ const pastYears = [...new Set(
 )].sort((a, b) => b.localeCompare(a));
 const yearCounts = conferenceYearCounts(2011, 2027);
 const speakerCount = new Set(conferences.filter((conf) => !isCanceled(conf)).flatMap((conf) => listedSpeakers(conf.speakers))).size;
+const upcomingSpeakerCount = new Set(upcoming.flatMap((conf) => listedSpeakers(conf.speakers))).size;
 const searchIndex = {
   speakers: speakers
     .filter((speaker) => speaker.name && speaker.name !== "Coming Soon...")
@@ -91,6 +92,7 @@ const faqs = [
         <div class="stat"><b>{upcoming.length}</b><span>Upcoming events</span></div>
         <div class="stat"><b>{countries.size}</b><span>Countries</span></div>
         <div class="stat"><b>{speakerCount}</b><span>Speakers tracked</span></div>
+        <div class="stat"><b>{upcomingSpeakerCount}</b><span>Upcoming speakers</span></div>
       </div>
     </div>
   </section>
