@@ -10,11 +10,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <p class="kicker">Contact</p>
     <h1>Send a note</h1>
     <p class="lede">Questions, partnerships, press, or a broken listing — this form goes straight to the directory team.</p>
-    <form class="stack-form" action="https://formspree.io/f/xykzrjqg" method="POST">
+    <form
+      class="stack-form"
+      action="/api/contact"
+      method="POST"
+      data-api-form
+      data-success-message="Thanks — your message is on its way. We'll get back to you soon."
+      data-loading-label="Sending…"
+    >
+      <p class="form-status" data-form-status hidden role="status" aria-live="polite"></p>
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
       <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" />
-      <input type="hidden" name="_subject" value="Proof of Conference — Contact Form Submission" />
-      <input type="hidden" name="form_started" id="contact-started" />
+      <input class="hp" type="text" name="website_confirm" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="_loadedAt" id="contact-loaded-at" />
       <label>Name <input type="text" name="name" required /></label>
       <label>Email <input type="email" name="email" required /></label>
       <label>Topic
@@ -31,18 +39,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <label>Message
         <textarea name="message" minlength="100" maxlength="400" required placeholder="Please include as much detail as possible (100–400 characters)."></textarea>
       </label>
-      <label><input type="checkbox" name="bitcoin_related" value="yes" required /> This message is about Bitcoin conferences or Proof of Conference.</label>
+      <label class="check-label"><input type="checkbox" name="bitcoin_related" value="yes" required /> This message is about Bitcoin conferences or Proof of Conference.</label>
       <button class="primary-btn" type="submit">Send message</button>
+      <noscript>
+        <p class="lede">JavaScript is optional. Submitting this form still sends your message.</p>
+      </noscript>
     </form>
   </section>
   <script>
-    const started = document.getElementById("contact-started");
-    if (started) started.value = String(Date.now());
-    document.querySelector("form")?.addEventListener("submit", (event) => {
-      const form = event.currentTarget;
-      const honey = form.querySelector("[name=company_website]");
-      const startedAt = Number(form.querySelector("[name=form_started]")?.value || 0);
-      if (honey?.value || Date.now() - startedAt < 2500) event.preventDefault();
-    });
+    import { bindPageForms } from "../scripts/form-submit.js";
+    bindPageForms();
   </script>
 </BaseLayout>

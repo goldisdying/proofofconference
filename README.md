@@ -24,4 +24,13 @@ npm run build
 npm run check:links
 ```
 
-Vercel detects Astro automatically. `vercel.json` keeps the Astro framework preset and preserves legacy URLs.
+Vercel detects Astro automatically. `vercel.json` keeps the Astro framework preset and preserves legacy URLs. The static `dist/` output and the `/api/*` serverless functions are served together: pages stay static, and form posts go to `api/submit-event.js` and `api/contact.js`.
+
+## Form delivery
+
+`/submit-event/` and `/contact` post to `/api/submit-event` and `/api/contact`. Those handlers validate the payload, drop honeypot and timing spam, and then:
+
+1. POST a structured JSON payload to `POC_WEBHOOK_URL` only when both `POC_WEBHOOK_URL` and `POC_WEBHOOK_SECRET` are set. The request uses `Content-Type: application/json` and `Authorization: Bearer …`.
+2. If either environment variable is missing, forward the validated submission to the existing Formspree endpoints so the live forms keep working and never return 401 before the secret is added.
+
+No webhook secrets belong in this repository.

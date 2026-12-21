@@ -1,0 +1,199 @@
+#!/usr/bin/env node
+import { POST as submitEvent } from "../api/submit-event.js";
+import { POST as contact } from "../api/contact.js";
+
+const calls = [];
+const originalFetch = globalThis.fetch;
+globalThis.fetch = async (url, options = {}) => {
+  calls.push({
+    url: String(url),
+    headers: options.headers || {},
+    body: options.body ? JSON.parse(options.body) : null,
+  });
+  return new Response(JSON.stringify({ ok: true }), {
+    status: 200,
+    headers: { "Content-Type": "application/json" },
+  });
+};
+
+function loadedAt(offsetMs = 5000) {
+  return String(Date.now() - offsetMs);
+}
+
+function jsonRequest(path, body) {
+  return new Request(`http://localhost${path}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+}
+
+function formRequest(path, body) {
+  return new Request(`http://localhost${path}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      Accept: "application/json",
+    },
+    body: new URLSearchParams(body).toString(),
+  });
+}
+
+async function read(response) {
+  return { status: response.status, body: await response.json() };
+}
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+const validEvent = {
+  event_name: "Bitcoin Alps Meetup",
+  start_date: "2027-06-12",
+  end_date: "2027-06-13",
+  city: "Innsbruck",
+  country: "Austria",
+  venue: "Congress Hall",
+  expected_attendance: "Under 500",
+  website: "https://example.com/bitcoin-alps",
+  contact_name: "Ada Organizer",
+  email: "ada@example.com",
+  discount_code: "No",
+  bitcoin_only: "yes",
+  agree_terms: "yes",
+  _loadedAt: loadedAt(),
+};
+
+const validContact = {
+  name: "Ada Reader",
+  email: "ada@example.com",
+  topic: "General question",
+  message: "I am planning a trip around several Bitcoin conferences next year and want to confirm a listing date.",
+  bitcoin_related: "yes",
+  _loadedAt: loadedAt(),
+};
+
+const results = [];
+
+async function check(name, fn) {
+  calls.length = 0;
+  await fn();
+  results.push(name);
+}
+
+try {
+  delete process.env.POC_WEBHOOK_URL;
+  delete process.env.POC_WEBHOOK_SECRET;
+
+  await check("valid submit-event JSON", async () => {
+    const { status, body } = await read(await submitEvent(jsonRequest("/api/submit-event", validEvent)));
+    assert(status === 200 && body.ok === true, `expected 200 ok, got ${status} ${JSON.stringify(body)}`);
+    assert(calls.length === 1, "valid submission should be forwarded once");
+    assert(calls[0].url.includes("formspree.io/f/xpqwvrzk"), "should fall back to the submit-event Formspree endpoint");
+    assert(calls[0].body.event_name === validEvent.event_name, "forwarded payload should include the event name");
+  });
+
+  await check("valid contact urlencoded", async () => {
+    const { status, body } = await read(await contact(formRequest("/api/contact", validContact)));
+    assert(status === 200 && body.ok === true, `expected 200 ok, got ${status} ${JSON.stringify(body)}`);
+    assert(calls[0].url.includes("formspree.io/f/xykzrjqg"), "should fall back to the contact Formspree endpoint");
+  });
+
+  await check("honeypot spam is silent", async () => {
+    const { status, body } = await read(
+      await submitEvent(jsonRequest("/api/submit-event", { ...validEvent, _gotcha: "https://spam.test" })),
+    );
+    assert(status === 200 && body.ok === true, "honeypot should return silent 200");
+    assert(calls.length === 0, "honeypot submissions must not be forwarded");
+  });
+
+  await check("website_confirm honeypot is silent", async () => {
+    const { status, body } = await read(
+      await contact(jsonRequest("/api/contact", { ...validContact, website_confirm: "bot" })),
+    );
+    assert(status === 200 && body.ok === true, "website_confirm honeypot should return silent 200");
+    assert(calls.length === 0, "honeypot submissions must not be forwarded");
+  });
+
+  await check("timing spam is dropped", async () => {
+    const { status, body } = await read(
+      await submitEvent(jsonRequest("/api/submit-event", { ...validEvent, _loadedAt: loadedAt(200) })),
+    );
+    assert(status === 200 && body.ok === true, "too-fast submissions should be dropped silently");
+    assert(calls.length === 0, "too-fast submissions must not be forwarded");
+  });
+
+  await check("academic spam is rejected", async () => {
+    const { status, body } = await read(
+      await submitEvent(
+        jsonRequest("/api/submit-event", {
+          ...validEvent,
+          event_name: "IEEE International Conference on Diabetes Nursing — Call for Papers, Scopus journal",
+          website: "https://example.com/ieee-cfp",
+        }),
+      ),
+    );
+    assert(status === 400, `academic spam should return 400, got ${status}`);
+    assert(/Bitcoin-focused conferences only/i.test(body.error || ""), "academic spam should get the Bitcoin-only message");
+    assert(calls.length === 0, "academic spam must not be forwarded");
+  });
+
+  await check("missing submit-event fields", async () => {
+    const { status, body } = await read(
+      await submitEvent(jsonRequest("/api/submit-event", { _loadedAt: loadedAt(), email: "not-an-email" })),
+    );
+    assert(status === 400 && body.ok === false, "missing fields should return 400");
+    assert(body.error, "missing fields should include a helpful error");
+    assert(calls.length === 0, "invalid submissions must not be forwarded");
+  });
+
+  await check("invalid contact email", async () => {
+    const { status, body } = await read(
+      await contact(jsonRequest("/api/contact", { ...validContact, email: "nope" })),
+    );
+    assert(status === 400 && /valid email/i.test(body.error || ""), "invalid email should return a 400");
+  });
+
+  await check("webhook URL without secret falls back to Formspree", async () => {
+    process.env.POC_WEBHOOK_URL = "https://hooks.example.test/poc";
+    delete process.env.POC_WEBHOOK_SECRET;
+    const { status, body } = await read(await submitEvent(jsonRequest("/api/submit-event", validEvent)));
+    assert(status === 200 && body.ok === true, "missing secret should still succeed via Formspree");
+    assert(calls[0].url.includes("formspree.io/f/xpqwvrzk"), "URL without secret must not call the webhook");
+    delete process.env.POC_WEBHOOK_URL;
+  });
+
+  await check("webhook secret without URL falls back to Formspree", async () => {
+    delete process.env.POC_WEBHOOK_URL;
+    process.env.POC_WEBHOOK_SECRET = "test-secret";
+    const { status, body } = await read(await contact(jsonRequest("/api/contact", validContact)));
+    assert(status === 200 && body.ok === true, "missing URL should still succeed via Formspree");
+    assert(calls[0].url.includes("formspree.io/f/xykzrjqg"), "secret without URL must not call the webhook");
+    delete process.env.POC_WEBHOOK_SECRET;
+  });
+
+  await check("webhook delivery when URL and secret are both set", async () => {
+    process.env.POC_WEBHOOK_URL = "https://hooks.example.test/poc";
+    process.env.POC_WEBHOOK_SECRET = "test-secret";
+    const { status, body } = await read(await submitEvent(jsonRequest("/api/submit-event", validEvent)));
+    assert(status === 200 && body.ok === true, "webhook path should succeed");
+    assert(calls[0].url === "https://hooks.example.test/poc", "should POST to POC_WEBHOOK_URL");
+    assert(calls[0].body.type === "submit_event", "webhook payload should include type");
+    assert(calls[0].body.submittedAt, "webhook payload should include submittedAt");
+    assert(calls[0].headers["Content-Type"] === "application/json", "webhook should send JSON");
+    assert(calls[0].headers.Authorization === "Bearer test-secret", "webhook should send bearer secret");
+    delete process.env.POC_WEBHOOK_URL;
+    delete process.env.POC_WEBHOOK_SECRET;
+  });
+
+  console.log(`Smoke tests passed (${results.length}):`);
+  for (const name of results) console.log(`- ${name}`);
+} catch (error) {
+  console.error(error.message || error);
+  process.exitCode = 1;
+} finally {
+  globalThis.fetch = originalFetch;
+}

@@ -11,10 +11,19 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <p class="kicker">Organizers</p>
     <h1>Submit a Bitcoin event</h1>
     <p class="lede">Listings are free. If you have a discount for Proof of Conference readers, include it and we will feature it on the event page.</p>
-    <form class="stack-form" action="https://formspree.io/f/xpqwvrzk" method="POST">
+    <form
+      class="stack-form"
+      action="/api/submit-event"
+      method="POST"
+      data-api-form
+      data-success-message="Thanks — we received your event submission and will review it shortly."
+      data-loading-label="Submitting…"
+    >
+      <p class="form-status" data-form-status hidden role="status" aria-live="polite"></p>
       <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" />
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
-      <input type="hidden" name="form_started" id="submit-started" />
+      <input class="hp" type="text" name="website_confirm" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="_loadedAt" id="submit-loaded-at" />
       <label>Event name * <input type="text" name="event_name" required /></label>
       <label>Start date * <input type="date" name="start_date" required /></label>
       <label>End date * <input type="date" name="end_date" required /></label>
@@ -41,21 +50,16 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         </select>
       </label>
       <label>Discount amount <input type="text" name="discount_value" placeholder="e.g. 10" /></label>
-      <label><input type="checkbox" name="bitcoin_only" value="yes" required /> This is a Bitcoin-focused event, not a general academic or crypto conference.</label>
-      <label><input type="checkbox" name="agree_terms" required /> I agree to the <a href="/terms.html">terms</a>.</label>
+      <label class="check-label"><input type="checkbox" name="bitcoin_only" value="yes" required /> This is a Bitcoin-focused event, not a general academic or crypto conference.</label>
+      <label class="check-label"><input type="checkbox" name="agree_terms" value="yes" required /> I agree to the <a href="/terms.html">terms</a>.</label>
       <button class="primary-btn" type="submit">Submit event</button>
+      <noscript>
+        <p class="lede">JavaScript is optional. Submitting this form still sends your event for review.</p>
+      </noscript>
     </form>
   </section>
   <script>
-    const started = document.getElementById("submit-started");
-    if (started) started.value = String(Date.now());
-    document.querySelector("form")?.addEventListener("submit", (event) => {
-      const form = event.currentTarget;
-      const honey = form.querySelector("[name=company]");
-      const startedAt = Number(form.querySelector("[name=form_started]")?.value || 0);
-      const name = (form.querySelector("[name=event_name]")?.value || "").toLowerCase();
-      const spam = /(journal|scopus|pubmed|doi|manuscript|diabetes|oncology|nursing conference)/.test(name);
-      if (honey?.value || Date.now() - startedAt < 3000 || spam) event.preventDefault();
-    });
+    import { bindPageForms } from "../../scripts/form-submit.js";
+    bindPageForms();
   </script>
 </BaseLayout>
