@@ -116,7 +116,7 @@ const faqs = conf.faqs?.length ? conf.faqs : [
     <p class="crumb"><a href="/">Home</a> · <a href={regionPath}>{regionName}</a> · {conf.name}</p>
     <div class="detail-hero">
       <div>
-        {conf.pinned && <span class="pill">Featured partner</span>}
+        {conf.pinned && <div class="card-pills"><span class="pill">Featured partner</span></div>}
         <h1>{conf.name}</h1>
         <p class="lede">{conf.dateLabel}{loc ? ` · ${loc}` : ""}</p>
         <p>{conf.summary}</p>
