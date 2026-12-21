@@ -117,6 +117,10 @@ export function speakerByName(name: string) {
   return speakersByName.get(canonicalSpeakerName(name).toLowerCase()) || null;
 }
 
+export function speakerHref(name: string) {
+  return speakerByName(name)?.path || "";
+}
+
 export function speakerConferences(speaker: SpeakerRecord) {
   return speaker.conferences
     .map((slug) => conferenceBySlug(slug))

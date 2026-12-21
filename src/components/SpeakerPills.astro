@@ -1,5 +1,5 @@
 ---
-import { speakerPath } from "../lib/speakers";
+import { speakerHref } from "../lib/speakers";
 
 const { speakers = [], preview = 4 } = Astro.props as { speakers?: string[]; preview?: number };
 const shown = speakers.slice(0, preview);
@@ -11,10 +11,12 @@ const extra = speakers.length - shown.length;
     data-speaker-preview
     data-preview-count={preview}
     data-speakers={speakers.join("|")}
-    data-speaker-paths={speakers.map((speaker) => speakerPath(speaker)).join("|")}
+    data-speaker-paths={speakers.map((speaker) => speakerHref(speaker)).join("|")}
   >
     {shown.map((speaker) => (
-      <a class="speaker-tag" href={speakerPath(speaker)} title={speaker}>{speaker}</a>
+      speakerHref(speaker)
+        ? <a class="speaker-tag" href={speakerHref(speaker)} title={speaker}>{speaker}</a>
+        : <span class="speaker-tag" title={speaker}>{speaker}</span>
     ))}
     {extra > 0 && (
       <button class="speaker-more" type="button" data-speakers-toggle aria-expanded="false">
@@ -39,13 +41,13 @@ const extra = speakers.length - shown.length;
   }
 
   function speakerLink(name: string, path?: string) {
-    const link = document.createElement("a");
-    link.className = "speaker-tag";
-    link.dataset.speakerExtra = "";
-    link.href = path || `/speakers/${speakerSlugify(name)}.html`;
-    link.title = name;
-    link.textContent = name;
-    return link;
+    const el = document.createElement(path ? "a" : "span");
+    el.className = "speaker-tag";
+    el.dataset.speakerExtra = "";
+    if (path && el instanceof HTMLAnchorElement) el.href = path;
+    el.title = name;
+    el.textContent = name;
+    return el;
   }
 
   document.body.addEventListener("click", (event) => {
