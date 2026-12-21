@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Submit Event | Proof of Conference"
+  description="Submit a Bitcoin conference or event to Proof of Conference."
+  canonical="https://www.proofofconference.com/submit-event/"
+  image="https://www.proofofconference.com/og-submit-event.jpg"
+>
+  <section class="wrap form-card" style="margin-top:22px">
+    <p class="kicker">Organizers</p>
+    <h1>Submit a Bitcoin event</h1>
+    <p class="lede">Listings are free. If you have a discount for Proof of Conference readers, include it and we will feature it on the event page.</p>
+    <form class="stack-form" action="https://formspree.io/f/xpqwvrzk" method="POST">
+      <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" />
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="form_started" id="submit-started" />
+      <label>Event name * <input type="text" name="event_name" required /></label>
+      <label>Start date * <input type="date" name="start_date" required /></label>
+      <label>End date * <input type="date" name="end_date" required /></label>
+      <label>City * <input type="text" name="city" required /></label>
+      <label>Country * <input type="text" name="country" required /></label>
+      <label>Venue <input type="text" name="venue" /></label>
+      <label>Expected attendance *
+        <select name="expected_attendance" required>
+          <option value="">Select attendance size</option>
+          <option>Under 500</option>
+          <option>500-1,000</option>
+          <option>1,000-5,000</option>
+          <option>5,000-10,000</option>
+          <option>10,000+</option>
+        </select>
+      </label>
+      <label>Event website * <input type="url" name="website" required placeholder="https://" /></label>
+      <label>Contact name * <input type="text" name="contact_name" required /></label>
+      <label>Contact email * <input type="email" name="email" required /></label>
+      <label>Discount for Proof of Conference readers?
+        <select name="discount_code">
+          <option>No</option>
+          <option>Yes</option>
+        </select>
+      </label>
+      <label>Discount amount <input type="text" name="discount_value" placeholder="e.g. 10" /></label>
+      <label><input type="checkbox" name="bitcoin_only" value="yes" required /> This is a Bitcoin-focused event, not a general academic or crypto conference.</label>
+      <label><input type="checkbox" name="agree_terms" required /> I agree to the <a href="/terms.html">terms</a>.</label>
+      <button class="primary-btn" type="submit">Submit event</button>
+    </form>
+  </section>
+  <script>
+    const started = document.getElementById("submit-started");
+    if (started) started.value = String(Date.now());
+    document.querySelector("form")?.addEventListener("submit", (event) => {
+      const form = event.currentTarget;
+      const honey = form.querySelector("[name=company]");
+      const startedAt = Number(form.querySelector("[name=form_started]")?.value || 0);
+      const name = (form.querySelector("[name=event_name]")?.value || "").toLowerCase();
+      const spam = /(journal|scopus|pubmed|doi|manuscript|diabetes|oncology|nursing conference)/.test(name);
+      if (honey?.value || Date.now() - startedAt < 3000 || spam) event.preventDefault();
+    });
+  </script>
+</BaseLayout>

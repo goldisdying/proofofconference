@@ -1,0 +1,133 @@
+import { locationLabel, type Conference } from "./conferences";
+
+export const SITE = "https://www.proofofconference.com";
+export const ORG_NAME = "Proof of Conference";
+
+export function absoluteUrl(pathOrUrl: string | null | undefined) {
+  if (!pathOrUrl) return `${SITE}/og-proof-of-conference.jpg`;
+  if (pathOrUrl.startsWith("http")) return pathOrUrl;
+  return `${SITE}${pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`}`;
+}
+
+export function organizationJsonLd() {
+  return {
+    "@type": "Organization",
+    "@id": `${SITE}/#organization`,
+    name: ORG_NAME,
+    url: SITE,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE}/icons/icon-512.png`,
+    },
+    sameAs: ["https://x.com/ProofOfConf"],
+    founder: {
+      "@type": "Person",
+      name: "Neil Jacobs",
+      url: "https://neiljacobs.info",
+      sameAs: ["https://x.com/NeilJacobs"],
+    },
+    description:
+      "Proof of Conference is the Bitcoin conference directory tracking dates, venues, speakers, ticket links, and verified discount codes worldwide.",
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function eventJsonLd(conf: Conference) {
+  const loc = locationLabel(conf);
+  return {
+    "@type": "Event",
+    "@id": `${SITE}${conf.path}#event`,
+    name: conf.name,
+    description: conf.description || conf.summary,
+    startDate: conf.startDate || undefined,
+    endDate: conf.endDate || undefined,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    image: conf.image ? [absoluteUrl(conf.image)] : undefined,
+    url: `${SITE}${conf.path}`,
+    location: {
+      "@type": "Place",
+      name: conf.venue || loc || "To be announced",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: conf.city || undefined,
+        addressRegion: conf.state || undefined,
+        addressCountry: conf.country || undefined,
+      },
+    },
+    organizer: { "@id": `${SITE}/#organization` },
+    performer: conf.speakers.slice(0, 12).map((name) => ({ "@type": "Person", name })),
+    offers: conf.ticketUrl
+      ? {
+          "@type": "Offer",
+          url: conf.ticketUrl,
+          availability: "https://schema.org/InStock",
+          description: conf.discount?.label || "Tickets available from the official event site",
+        }
+      : undefined,
+  };
+}
+
+export function faqJsonLd(faqs: { question: string; answer: string }[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+}
+
+export function itemListJsonLd(name: string, items: { name: string; path: string }[]) {
+  return {
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function conferenceTitle(conf: Conference) {
+  if (conf.seoTitle && !conf.seoTitle.endsWith("| Proof of Conference")) return conf.seoTitle;
+  const loc = [conf.city, conf.country].filter(Boolean).join(", ");
+  const discount = conf.discount?.code ? ` | ${conf.discount.percent || 10}% Off with Code ${conf.discount.code}` : "";
+  return `${conf.name}${loc ? ` | ${loc}` : ""}${discount} | Proof of Conference`;
+}
+
+export function conferenceDescription(conf: Conference) {
+  if (conf.description && conf.description.length > 70 && !conf.description.startsWith(`${conf.name} takes place`)) {
+    return conf.description;
+  }
+  const loc = locationLabel(conf) || "location TBA";
+  const venue = conf.venue ? ` at ${conf.venue}` : "";
+  const discount = conf.discount?.code
+    ? ` Use code ${conf.discount.code} for ${conf.discount.percent || 10}% off tickets.`
+    : conf.discount?.label
+      ? ` ${conf.discount.label}.`
+      : "";
+  return `${conf.name} is scheduled for ${conf.dateLabel} in ${loc}${venue}.${discount}`.replace(/\s+/g, " ").trim();
+}
+
+export function graph(nodes: Record<string, unknown>[]) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [organizationJsonLd(), ...nodes],
+  };
+}

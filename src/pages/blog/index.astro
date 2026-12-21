@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import blogIndex from "../../data/blog-index.json";
+import { breadcrumbJsonLd, graph, itemListJsonLd } from "../../lib/seo";
+---
+<BaseLayout
+  title="Bitcoin Conference Blog & Guides | Proof of Conference"
+  description="Complete guides to every major Bitcoin conference — dates, tickets, speakers, discount codes, and travel tips."
+  canonical="https://www.proofofconference.com/blog/"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(graph([
+      breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Guides", path: "/blog/" }]),
+      itemListJsonLd("Bitcoin conference guides", blogIndex.map((post) => ({ name: post.title, path: post.path }))),
+    ]))} />
+  </Fragment>
+  <section class="wrap" style="padding:28px 0">
+    <p class="crumb"><a href="/">Home</a> · Guides</p>
+    <p class="kicker">Guides</p>
+    <h1>Conference guides and discount roundups</h1>
+    <p class="lede">{blogIndex.length} articles covering flagship events, regional circuits, and how to save on tickets.</p>
+    <div class="blog-grid" style="margin-top:22px">
+      {blogIndex.map((post) => (
+        <a class="blog-card" href={post.path}>
+          <img src={post.image} alt={post.title} loading="lazy" width="640" height="360" />
+          <div>
+            <div class="meta">{post.datePublished}{post.lang === "es" ? " · Español" : ""}</div>
+            <h2 style="font-size:1.15rem">{post.title}</h2>
+            <p class="meta">{post.excerpt}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

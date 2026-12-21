@@ -1,0 +1,195 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Newsletter from "../../components/Newsletter.astro";
+import FactBlock from "../../components/FactBlock.astro";
+import { conferences, locationLabel, regionOf, type Conference } from "../../lib/conferences";
+import { breadcrumbJsonLd, conferenceDescription, conferenceTitle, eventJsonLd, faqJsonLd, graph } from "../../lib/seo";
+import blogIndex from "../../data/blog-index.json";
+
+export function getStaticPaths() {
+  const historical = new Set([
+    "acelerando-bitcoin-2026",
+    "barcelona-cyphers-conference-2026",
+    "bitblockboom",
+    "bitcare-forum-2026",
+    "bitchill-s03-2026",
+    "bitcoin-2026",
+    "bitcoin-2027",
+    "bitcoin-2028",
+    "bitcoin-amsterdam",
+    "bitcoin-asia",
+    "bitcoin-beyond-66-2026",
+    "bitcoin-burgenland-2026",
+    "bitcoin-bush-bash-busselton-2026",
+    "bitcoin-bush-bash-byron-bay-2026",
+    "bitcoin-bush-bash-palm-cove-2026",
+    "bitcoin-competitive-advantage-2026",
+    "bitcoin-plus-plus-nevada-2026",
+    "bitcoin-corporate-day-2026",
+    "bitcoin-economic-forum-2026",
+    "bitcoin-film-fest-2026",
+    "bitcoin-helsinki-2026",
+    "bitcoin-infinity-day-2026",
+    "bitcoin-ireland",
+    "bitcoin-is-for-everyone-2026",
+    "bitcoin-mena",
+    "bitcoin-paradigm-2026",
+    "bitcoin-plus-plus-austria-2026",
+    "bitcoin-plus-plus-canada-2026",
+    "bitcoin-plus-plus-germany-2026",
+    "bitcoin-plus-plus-kenya-2026",
+    "bitcoin-rodeo-2026",
+    "bitcoin-treasuries-unconference",
+    "bitfest-2026",
+    "bse-2026",
+    "btc-prague",
+    "btc-prague-2027",
+    "camp-nakamoto-2026",
+    "cheatcode-2026",
+    "european-mining-summit-2026",
+    "freedom-tech-summit-2026",
+    "japan-bitcoin-future-forum-2026",
+    "labitconf-mexico-2026",
+    "lake-satoshi-retreat-2026",
+    "lugano-plan-b-forum-2026",
+    "mad-bitcoin-summit-2026",
+    "mallorca-blockchain-days-2026",
+    "midwest-bitcoin-summit-2026",
+    "mining-disrupt-2026",
+    "mit-bitcoin-expo-2026",
+    "muslim-bitcoin-summit-2026",
+    "noderunners-conference-2026",
+    "opnext-2026",
+    "oslo-freedom-forum-2026",
+    "plan-b-forum-el-salvador-2027",
+    "strategy-world-2027",
+    "swiss-bitcoin-conference-2026",
+    "tabconf-2026",
+    "the-sovereign-summit-2027",
+    "tuscany-lightning-summit-2026",
+    "unconfiscatable-2026",
+    "watch-out-bitcoin-2026",
+  ]);
+  return conferences
+    .filter((conf) => conf.active || historical.has(conf.slug))
+    .map((conf) => ({
+      params: { page: conf.slug },
+      props: { conf },
+    }));
+}
+
+const { conf } = Astro.props as { conf: Conference };
+const loc = locationLabel(conf);
+const related = conferences.filter((item) => item.active && item.slug !== conf.slug && item.country === conf.country && (item.endDate || "") >= "2026-12-21").slice(0, 4);
+const guide = (blogIndex as { slug: string; path: string; title: string }[]).find((post) => post.slug === conf.blogSlug);
+const regionPath = regionOf(conf) === "europe" ? "/conferences/europe.html" : regionOf(conf) === "usa" ? "/conferences/united-states.html" : "/";
+const regionName = regionOf(conf) === "europe" ? "Europe" : regionOf(conf) === "usa" ? "United States" : "All conferences";
+const title = conferenceTitle(conf);
+const description = conferenceDescription(conf);
+const faqs = conf.faqs?.length ? conf.faqs : [
+  { question: `When is ${conf.name}?`, answer: `${conf.name} is scheduled for ${conf.dateLabel}.` },
+  { question: `Where is ${conf.name}?`, answer: `${conf.name} is listed in ${loc || "a location to be announced"}${conf.venue ? ` at ${conf.venue}` : ""}.` },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={`https://www.proofofconference.com${conf.path}`}
+  image={conf.image ? `https://www.proofofconference.com${conf.image}` : undefined}
+  type="event"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(graph([
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: regionName, path: regionPath },
+        { name: conf.name, path: conf.path },
+      ]),
+      eventJsonLd(conf),
+      faqJsonLd(faqs),
+    ]))} />
+  </Fragment>
+
+  <article class="wrap detail" style="margin-top:22px">
+    <p class="crumb"><a href="/">Home</a> · <a href={regionPath}>{regionName}</a> · {conf.name}</p>
+    <div class="detail-hero">
+      <div>
+        {conf.pinned && <span class="pill">Featured partner</span>}
+        <h1>{conf.name}</h1>
+        <p class="lede">{conf.dateLabel}{loc ? ` · ${loc}` : ""}</p>
+        <p>{conf.summary}</p>
+        <div class="card-actions">
+          {conf.ticketUrl && <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">Get tickets</a>}
+          {conf.discount?.code && <button class="code-pill" type="button" data-copy={conf.discount.code}>Copy {conf.discount.code}</button>}
+        </div>
+      </div>
+      {conf.image && <img src={conf.image} alt={`${conf.name} conference artwork`} width="960" height="600" />}
+    </div>
+
+    <FactBlock conf={conf} loc={loc} />
+
+    {conf.discount && (
+      <div class="newsletter" style="margin-top:18px">
+        <p class="kicker">Ticket offer</p>
+        <h2>{conf.discount.code ? `Use code ${conf.discount.code}` : "Discount available"}</h2>
+        <p>{conf.discount.label}</p>
+        {conf.discount.code && <button class="primary-btn" type="button" data-copy={conf.discount.code}>Copy promo code</button>}
+      </div>
+    )}
+
+    <div class="detail-grid">
+      <div>
+        <h2>Event details</h2>
+        <div class="kv"><span>Dates</span><b>{conf.dateLabel}</b></div>
+        <div class="kv"><span>Location</span><b>{loc || "TBA"}</b></div>
+        {conf.venue && <div class="kv"><span>Venue</span><b>{conf.venue}</b></div>}
+        {conf.attendanceLabel && <div class="kv"><span>Attendance</span><b>{conf.attendanceLabel}</b></div>}
+        <div class="kv"><span>Format</span><b>{conf.format}</b></div>
+        {conf.aboutHtml && <div class="prose" set:html={conf.aboutHtml} />}
+        {conf.speakers.length > 0 && (
+          <>
+            <h2>Speakers and notable attendees</h2>
+            <div class="speaker-cloud">
+              {conf.speakers.slice(0, 40).map((speaker) => (
+                <a href={`/speakers?q=${encodeURIComponent(speaker)}`}>{speaker}</a>
+              ))}
+            </div>
+          </>
+        )}
+        {guide && (
+          <p style="margin-top:18px"><a href={guide.path}>Read the {guide.title} →</a></p>
+        )}
+        <h2>FAQ</h2>
+        {faqs.map((faq) => (
+          <div>
+            <h3>{faq.question}</h3>
+            <p>{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+      <aside>
+        <Newsletter compact />
+        {related.length > 0 && (
+          <div style="margin-top:16px">
+            <h2>More in {conf.country}</h2>
+            {related.map((item) => (
+              <p><a href={item.path}>{item.name}</a><br /><span class="meta">{item.dateLabel}</span></p>
+            ))}
+          </div>
+        )}
+        <p style="margin-top:16px"><a href="/blog/">More conference guides</a> · <a href="/speakers">Speaker index</a></p>
+      </aside>
+    </div>
+  </article>
+  <script>
+    document.body.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-copy]");
+      if (!btn) return;
+      navigator.clipboard?.writeText(btn.dataset.copy).then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = original; }, 1200);
+      });
+    });
+  </script>
+</BaseLayout>

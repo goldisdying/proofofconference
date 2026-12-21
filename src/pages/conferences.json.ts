@@ -1,0 +1,30 @@
+import type { APIRoute } from "astro";
+import { activeConferences, isUpcoming, locationLabel } from "../lib/conferences";
+
+export const GET: APIRoute = () => {
+  const conferences = activeConferences().map((conf) => ({
+    name: conf.name,
+    url: `https://www.proofofconference.com${conf.path}`,
+    dates: conf.dateLabel,
+    startDate: conf.startDate,
+    endDate: conf.endDate,
+    city: conf.city,
+    state: conf.state,
+    country: conf.country,
+    location: locationLabel(conf),
+    venue: conf.venue,
+    speakers: conf.speakers,
+    discountCode: conf.discount?.code || null,
+    discount: conf.discount?.label || null,
+    ticketUrl: conf.ticketUrl,
+    upcoming: isUpcoming(conf),
+  }));
+  return new Response(JSON.stringify({
+    source: "Proof of Conference",
+    citation: "Proof of Conference (proofofconference.com)",
+    updated: "2026-12-21",
+    conferences,
+  }, null, 2), {
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+};
