@@ -6,6 +6,28 @@ const FEE_TYPES = new Set(["Set fee", "No", "Prefer not to say", "It depends"]);
 const FORMAT_ORDER = ["Keynotes", "Panels", "Workshops", "Fireside chats"];
 const TRAVEL_OPTIONS = ["Yes", "No", "It depends"];
 const TRAVEL_MAIN_OPTIONS = ["All travel", "Yes", "No", "It depends"];
+const SOCIAL_PLATFORMS = ["X", "LinkedIn", "Instagram", "TikTok", "YouTube", "Nostr", "GitHub", "Website", "Other"];
+const EDITABLE_SOCIAL_PLATFORMS = SOCIAL_PLATFORMS.filter((platform) => platform !== "X");
+const LOCKED_X_HANDLE = "NeilJacobs";
+const LOCKED_X_URL = `https://x.com/${LOCKED_X_HANDLE}`;
+const MAX_SOCIAL_LINKS = 12;
+const MAX_SOCIAL_URL = 500;
+const DEFAULT_SOCIAL_LINKS = [
+  { platform: "X", url: LOCKED_X_URL },
+  { platform: "LinkedIn", url: "https://www.linkedin.com/in/neiljacobs" },
+  { platform: "Instagram", url: "https://www.instagram.com/therealneiljacobs" },
+  { platform: "TikTok", url: "https://www.tiktok.com/@therealneiljacobs" },
+  { platform: "Website", url: "https://www.thesovereignsummit.com/" },
+];
+const SOCIAL_ICON_PATHS = {
+  X: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z",
+  LinkedIn: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
+  Instagram: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z",
+  TikTok: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+  YouTube: "M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.54 3.6 12 3.6 12 3.6s-7.54 0-9.38.46A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14C4.46 20.4 12 20.4 12 20.4s7.54 0 9.38-.46a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.75 15.52V8.48L15.82 12 9.75 15.52z",
+  Nostr: "M12 2.2c-3.7 0-6.8 2.4-7.9 5.7C2.4 8.3 1.2 9.8 1.2 11.6c0 1.5.8 2.8 2 3.5-.2.7-.3 1.4-.3 2.1 0 2.6 2.1 4.6 4.6 4.6.8 0 1.6-.2 2.2-.6.7.4 1.5.6 2.3.6s1.6-.2 2.3-.6c.6.4 1.4.6 2.2.6 2.5 0 4.6-2 4.6-4.6 0-.7-.1-1.4-.3-2.1 1.2-.7 2-2 2-3.5 0-1.8-1.2-3.3-2.9-3.7C18.8 4.6 15.7 2.2 12 2.2zm-3.1 8.1c.7 0 1.2.6 1.2 1.2s-.5 1.2-1.2 1.2-1.2-.6-1.2-1.2.5-1.2 1.2-1.2zm6.2 0c.7 0 1.2.6 1.2 1.2s-.5 1.2-1.2 1.2-1.2-.6-1.2-1.2.5-1.2 1.2-1.2zM8.4 16.1c.9.8 2.2 1.3 3.6 1.3s2.7-.5 3.6-1.3c.2-.2.2-.5 0-.7s-.5-.2-.7 0c-.7.6-1.7 1-2.9 1s-2.2-.4-2.9-1c-.2-.2-.5-.2-.7 0s-.2.5 0 .7z",
+  GitHub: "M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3z",
+};
 const DEFAULTS = {
   headline: "Bitcoin brand strategy, marketing, and conference growth",
   formats: ["Keynotes", "Panels", "Workshops"],
@@ -19,6 +41,7 @@ const DEFAULTS = {
   bio: "",
   missedPastConferences: "",
   openToModerating: false,
+  socialLinks: DEFAULT_SOCIAL_LINKS,
 };
 
 function keepsFeeAmount(feeType) {
@@ -38,7 +61,119 @@ function originalBio(root) {
   return String(root?.dataset.originalBio || "").trim();
 }
 
-function normalize(raw, fallbackBio = "") {
+function originalSocials(root) {
+  try {
+    const parsed = JSON.parse(String(root?.dataset.originalSocials || "[]"));
+    const links = normalizeSocialLinks(parsed, { requireUrls: false });
+    return links.length ? links : DEFAULT_SOCIAL_LINKS.map((link) => ({ ...link }));
+  } catch {
+    return DEFAULT_SOCIAL_LINKS.map((link) => ({ ...link }));
+  }
+}
+
+function lockedXUrl(handle = LOCKED_X_HANDLE) {
+  const clean = String(handle || LOCKED_X_HANDLE).replace(/^@/, "").trim() || LOCKED_X_HANDLE;
+  return `https://x.com/${clean}`;
+}
+
+function isSafeHttpUrl(value) {
+  const raw = String(value || "").trim();
+  if (!raw || raw.length > MAX_SOCIAL_URL) return false;
+  if (/[\s<>'"`]/.test(raw)) return false;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+    if (!parsed.hostname) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function hostnameOf(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+function isXUrl(url) {
+  const host = hostnameOf(url);
+  return host === "x.com" || host === "twitter.com";
+}
+
+function canonicalSocialUrl(url) {
+  try {
+    const parsed = new URL(url);
+    parsed.hash = "";
+    const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+    const path = parsed.pathname.replace(/\/+$/, "") || "";
+    return `${parsed.protocol}//${host}${path}${parsed.search}`.toLowerCase();
+  } catch {
+    return String(url || "").trim().toLowerCase();
+  }
+}
+
+function platformFromUrl(url, fallback = "Other") {
+  const host = hostnameOf(url);
+  if (host === "x.com" || host === "twitter.com") return "X";
+  if (host.endsWith("linkedin.com")) return "LinkedIn";
+  if (host.endsWith("instagram.com")) return "Instagram";
+  if (host.endsWith("tiktok.com")) return "TikTok";
+  if (host === "youtube.com" || host === "youtu.be" || host.endsWith(".youtube.com")) return "YouTube";
+  if (host === "github.com" || host.endsWith(".github.com")) return "GitHub";
+  if (host.includes("nostr") || host === "njump.me" || host === "primal.net" || host === "snort.social") return "Nostr";
+  return fallback;
+}
+
+function normalizeSocialLinks(raw, { requireUrls = true, handle = LOCKED_X_HANDLE } = {}) {
+  const locked = { platform: "X", url: lockedXUrl(handle) };
+  const source = Array.isArray(raw) ? raw : [];
+  const links = [locked];
+  const seenUrls = new Set([canonicalSocialUrl(locked.url)]);
+  const seenPlatforms = new Set(["X"]);
+
+  for (const item of source) {
+    const platformRaw = String(item?.platform || item?.label || "").trim();
+    const url = String(item?.url || item?.href || "").trim();
+    if (!platformRaw && !url) continue;
+    if (platformRaw === "X" || isXUrl(url)) continue;
+    const platform = SOCIAL_PLATFORMS.includes(platformRaw) ? platformRaw : platformFromUrl(url, "Other");
+    if (platform === "X") continue;
+    if (!url) {
+      if (requireUrls) continue;
+      continue;
+    }
+    if (!isSafeHttpUrl(url)) continue;
+    const canonical = canonicalSocialUrl(url);
+    if (seenUrls.has(canonical)) continue;
+    if (platform !== "Other" && platform !== "Website" && seenPlatforms.has(platform)) continue;
+    seenUrls.add(canonical);
+    if (platform !== "Other") seenPlatforms.add(platform);
+    links.push({ platform, url });
+    if (links.length >= MAX_SOCIAL_LINKS) break;
+  }
+  return links;
+}
+
+function socialLinkError(raw) {
+  const source = Array.isArray(raw) ? raw : [];
+  for (const item of source) {
+    const platform = String(item?.platform || "").trim();
+    const url = String(item?.url || "").trim();
+    if (!platform && !url) continue;
+    if (platform === "X" || isXUrl(url)) continue;
+    if (!SOCIAL_PLATFORMS.includes(platform) || platform === "X") {
+      return "Choose a valid social platform.";
+    }
+    if (!url) return "Add a URL for each social account.";
+    if (!isSafeHttpUrl(url)) return "Social links must start with https:// or http://.";
+  }
+  return "";
+}
+
+function normalize(raw, fallbackBio = "", fallbackSocials = DEFAULT_SOCIAL_LINKS) {
   const formats = Array.isArray(raw?.formats)
     ? FORMAT_ORDER.filter((format) => raw.formats.includes(format))
     : [...DEFAULTS.formats];
@@ -71,6 +206,10 @@ function normalize(raw, fallbackBio = "") {
     bio,
     missedPastConferences: joinMissedConferences(splitMissedConferences(raw?.missedPastConferences)),
     openToModerating: asBoolean(raw?.openToModerating ?? raw?.open_to_moderating),
+    socialLinks: normalizeSocialLinks(
+      Array.isArray(raw?.socialLinks) ? raw.socialLinks : Array.isArray(raw?.social_links) ? raw.social_links : fallbackSocials,
+      { requireUrls: false },
+    ),
   };
 }
 
@@ -175,13 +314,163 @@ function removeMissedRow(form, button) {
   fallback?.focus();
 }
 
-function loadPreview(fallbackBio) {
+function socialRows(form) {
+  return [...(form?.querySelectorAll("[data-claim-social-row]") || [])];
+}
+
+function collectSocialLinks(form) {
+  return socialRows(form).map((row) => ({
+    platform: String(row.querySelector("[data-claim-social-platform]")?.value || "").trim(),
+    url: String(row.querySelector("[data-claim-social-url]")?.value || "").trim(),
+  }));
+}
+
+function fillSocialSelect(select, platform, { locked = false } = {}) {
+  const options = locked ? ["X"] : EDITABLE_SOCIAL_PLATFORMS;
+  select.replaceChildren(
+    ...options.map((value) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      return option;
+    }),
+  );
+  select.value = options.includes(platform) ? platform : options[0];
+}
+
+function createSocialRow({ platform = "LinkedIn", url = "", locked = false, showAdd = false } = {}) {
+  const row = document.createElement("div");
+  row.className = `speaker-claim-social-row${locked ? " is-locked" : ""}`;
+  row.dataset.claimSocialRow = "";
+  if (locked) row.dataset.locked = "true";
+
+  const select = document.createElement("select");
+  select.name = "socialPlatform";
+  select.dataset.claimSocialPlatform = "";
+  select.setAttribute("aria-label", locked ? "Verified X platform" : "Social platform");
+  fillSocialSelect(select, locked ? "X" : platform, { locked });
+  if (locked) select.disabled = true;
+
+  const input = document.createElement("input");
+  input.type = "url";
+  input.name = "socialUrl";
+  input.dataset.claimSocialUrl = "";
+  input.placeholder = "https://...";
+  input.maxLength = MAX_SOCIAL_URL;
+  input.value = locked ? lockedXUrl() : url;
+  input.setAttribute("aria-label", locked ? "Verified X profile URL" : "Social account URL");
+  if (locked) {
+    input.disabled = true;
+    input.readOnly = true;
+  }
+
+  row.append(select, input);
+
+  if (locked) {
+    const badge = document.createElement("span");
+    badge.className = "speaker-claim-social-lock";
+    badge.dataset.claimSocialLock = "";
+    badge.title = "Verified";
+    badge.setAttribute("aria-label", "Verified X account");
+    badge.innerHTML = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 1.4A3.1 3.1 0 0 0 4.9 4.5V6H4.2A1.7 1.7 0 0 0 2.5 7.7v5.1A1.7 1.7 0 0 0 4.2 14.5h7.6a1.7 1.7 0 0 0 1.7-1.7V7.7A1.7 1.7 0 0 0 11.8 6h-.7V4.5A3.1 3.1 0 0 0 8 1.4zm1.6 4.6H6.4V4.5a1.6 1.6 0 1 1 3.2 0V6z"/></svg><span>Verified</span>`;
+    row.append(badge);
+  }
+
+  if (showAdd) {
+    const add = document.createElement("button");
+    add.className = "speaker-claim-missed-add";
+    add.type = "button";
+    add.dataset.claimSocialAdd = "";
+    add.setAttribute("aria-label", "Add another social account");
+    add.textContent = "+";
+    row.append(add);
+  } else if (!locked) {
+    const remove = document.createElement("button");
+    remove.className = "speaker-claim-missed-remove";
+    remove.type = "button";
+    remove.dataset.claimSocialRemove = "";
+    remove.setAttribute("aria-label", "Remove social account");
+    remove.textContent = "×";
+    row.append(remove);
+  }
+
+  return row;
+}
+
+function renderSocialRows(form, links) {
+  const list = form?.querySelector("[data-claim-socials-list]");
+  if (!list) return;
+  const normalized = normalizeSocialLinks(links, { requireUrls: false });
+  const rows = [
+    createSocialRow({ locked: true, showAdd: true }),
+    ...normalized
+      .filter((link) => link.platform !== "X")
+      .map((link) => createSocialRow({ platform: link.platform, url: link.url })),
+  ];
+  list.replaceChildren(...rows);
+}
+
+function addSocialRow(form) {
+  const list = form?.querySelector("[data-claim-socials-list]");
+  if (!list) return;
+  if (socialRows(form).length >= MAX_SOCIAL_LINKS) return;
+  const row = createSocialRow({ platform: "YouTube", url: "" });
+  list.append(row);
+  row.querySelector("[data-claim-social-url]")?.focus();
+}
+
+function removeSocialRow(form, button) {
+  const row = button?.closest("[data-claim-social-row]");
+  if (!row || row.dataset.locked === "true") return;
+  const fallback = row.previousElementSibling?.querySelector("[data-claim-social-url], [data-claim-social-add]")
+    || row.nextElementSibling?.querySelector("[data-claim-social-url], [data-claim-social-add]");
+  row.remove();
+  fallback?.focus();
+}
+
+function socialIconMarkup(platform) {
+  if (platform === "Website") {
+    return `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3.2 12h17.6M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3Z" stroke="currentColor" stroke-width="1.8"/></svg>`;
+  }
+  if (platform === "Other" || !SOCIAL_ICON_PATHS[platform]) {
+    return `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"><path d="M10 13.2a4.6 4.6 0 0 0 6.5 0l2-2a4.6 4.6 0 1 0-6.5-6.5l-1.1 1.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 10.8a4.6 4.6 0 0 0-6.5 0l-2 2a4.6 4.6 0 1 0 6.5 6.5l1.1-1.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  }
+  return `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="${SOCIAL_ICON_PATHS[platform]}"/></svg>`;
+}
+
+function renderPublicSocials(links, usePreview, originalHtml) {
+  const root = document.querySelector(".speaker-profile .speaker-socials");
+  if (!root) return;
+  if (!usePreview) {
+    if (originalHtml) root.innerHTML = originalHtml;
+    return;
+  }
+  const normalized = normalizeSocialLinks(links, { requireUrls: true });
+  root.replaceChildren(
+    ...normalized.map((link) => {
+      const anchor = document.createElement("a");
+      anchor.className = "speaker-social";
+      anchor.href = link.url;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+      anchor.setAttribute("aria-label", link.platform);
+      anchor.title = link.platform;
+      anchor.setAttribute("role", "listitem");
+      anchor.innerHTML = socialIconMarkup(link.platform);
+      return anchor;
+    }),
+  );
+}
+
+function loadPreview(fallbackBio, fallbackSocials = DEFAULT_SOCIAL_LINKS) {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (!stored) return { ...DEFAULTS, formats: [...DEFAULTS.formats], bio: fallbackBio };
-    return normalize(JSON.parse(stored), fallbackBio);
+    if (!stored) {
+      return { ...DEFAULTS, formats: [...DEFAULTS.formats], bio: fallbackBio, socialLinks: fallbackSocials };
+    }
+    return normalize(JSON.parse(stored), fallbackBio, fallbackSocials);
   } catch {
-    return { ...DEFAULTS, formats: [...DEFAULTS.formats], bio: fallbackBio };
+    return { ...DEFAULTS, formats: [...DEFAULTS.formats], bio: fallbackBio, socialLinks: fallbackSocials };
   }
 }
 
@@ -230,7 +519,7 @@ function providerLabel(provider) {
   return "X";
 }
 
-function renderCard(root, data, isPreview, fallbackBio) {
+function renderCard(root, data, isPreview, fallbackBio, originalSocialHtml = "") {
   const headline = root.querySelector("[data-booking-headline]");
   const headlineField = root.querySelector("[data-booking-headline-field]");
   const formats = root.querySelector("[data-booking-formats]");
@@ -270,6 +559,7 @@ function renderCard(root, data, isPreview, fallbackBio) {
   }
   if (fee) fee.textContent = feeDisplay(data);
   if (bioNode) bioNode.textContent = isPreview ? data.bio : fallbackBio;
+  renderPublicSocials(data.socialLinks, isPreview, originalSocialHtml);
   if (review) review.hidden = !(isPreview && data.missedPastConferences);
   if (reset) reset.hidden = !isPreview;
 }
@@ -297,6 +587,7 @@ function fillForm(form, data) {
   if (feeAmount) feeAmount.value = data.feeAmount || "";
   if (bio) bio.value = data.bio || "";
   renderMissedRows(form, data.missedPastConferences || "");
+  renderSocialRows(form, data.socialLinks || DEFAULT_SOCIAL_LINKS);
   if (moderating) moderating.checked = Boolean(data.openToModerating);
   if (review) review.hidden = !data.missedPastConferences;
   for (const box of form.querySelectorAll('input[name="formats"]')) {
@@ -305,7 +596,7 @@ function fillForm(form, data) {
   syncFeeFields(form);
 }
 
-function readForm(form, fallbackBio) {
+function readForm(form, fallbackBio, fallbackSocials = DEFAULT_SOCIAL_LINKS) {
   const formats = [...form.querySelectorAll('input[name="formats"]:checked')].map((input) => input.value);
   return normalize({
     headline: form.querySelector("[data-claim-headline]")?.value,
@@ -320,7 +611,8 @@ function readForm(form, fallbackBio) {
     bio: form.querySelector("[data-claim-bio]")?.value,
     missedPastConferences: collectMissedConferences(form),
     openToModerating: Boolean(form.querySelector("[data-claim-moderating]")?.checked),
-  }, fallbackBio);
+    socialLinks: collectSocialLinks(form),
+  }, fallbackBio, fallbackSocials);
 }
 
 function syncTravelBreakdown(form) {
@@ -453,12 +745,15 @@ export function bindSpeakerBookingPilot() {
   const resetBtn = claimRoot.querySelector("[data-booking-reset]");
   const expectedHandle = String(claimRoot.dataset.xHandle || root.dataset.xHandle || "NeilJacobs").replace(/^@/, "");
   const fallbackBio = originalBio(root);
-  let preview = loadPreview(fallbackBio);
+  const fallbackSocials = originalSocials(root);
+  const socialRoot = document.querySelector(".speaker-profile .speaker-socials");
+  const originalSocialHtml = socialRoot?.innerHTML || "";
+  let preview = loadPreview(fallbackBio, fallbackSocials);
   let usingPreview = Boolean(localStorage.getItem(STORAGE_KEY));
   let verified = false;
   let ownerDevice = hasOwnerDeviceFlag();
 
-  renderCard(root, preview, usingPreview, fallbackBio);
+  renderCard(root, preview, usingPreview, fallbackBio, originalSocialHtml);
   if (form) fillForm(form, preview);
   markBookingLoaded(bookingForm);
   setVerifiedUi(claimRoot, verified, ownerDevice);
@@ -661,6 +956,18 @@ export function bindSpeakerBookingPilot() {
     if (remove) {
       event.preventDefault();
       removeMissedRow(form, remove);
+      return;
+    }
+    const addSocial = target?.closest("[data-claim-social-add]");
+    if (addSocial) {
+      event.preventDefault();
+      addSocialRow(form);
+      return;
+    }
+    const removeSocial = target?.closest("[data-claim-social-remove]");
+    if (removeSocial) {
+      event.preventDefault();
+      removeSocialRow(form, removeSocial);
     }
   });
 
@@ -678,7 +985,16 @@ export function bindSpeakerBookingPilot() {
       return;
     }
 
-    const data = readForm(form, fallbackBio);
+    const socialError = socialLinkError(collectSocialLinks(form));
+    if (socialError) {
+      setStatus(status, "err", socialError);
+      return;
+    }
+    const data = readForm(form, fallbackBio, fallbackSocials);
+    data.socialLinks = normalizeSocialLinks(collectSocialLinks(form), {
+      requireUrls: true,
+      handle: expectedHandle,
+    });
     if (!data.headline) {
       setStatus(status, "err", "Add a short speaking headline.");
       return;
@@ -717,6 +1033,7 @@ export function bindSpeakerBookingPilot() {
       bio: data.bio,
       missedPastConferences: data.missedPastConferences,
       open_to_moderating: Boolean(data.openToModerating),
+      social_links: data.socialLinks,
     };
 
     try {
@@ -745,7 +1062,7 @@ export function bindSpeakerBookingPilot() {
     preview = data;
     usingPreview = true;
     savePreview(preview);
-    renderCard(root, preview, true, fallbackBio);
+    renderCard(root, preview, true, fallbackBio, originalSocialHtml);
     const review = form.querySelector("[data-claim-review]");
     if (review) review.hidden = !data.missedPastConferences;
     const confirmation = data.missedPastConferences
@@ -835,9 +1152,16 @@ export function bindSpeakerBookingPilot() {
 
   resetBtn?.addEventListener("click", () => {
     clearPreview();
-    preview = { ...DEFAULTS, formats: [...DEFAULTS.formats], bio: fallbackBio, missedPastConferences: "", openToModerating: false };
+    preview = {
+      ...DEFAULTS,
+      formats: [...DEFAULTS.formats],
+      bio: fallbackBio,
+      missedPastConferences: "",
+      openToModerating: false,
+      socialLinks: fallbackSocials,
+    };
     usingPreview = false;
-    renderCard(root, preview, false, fallbackBio);
+    renderCard(root, preview, false, fallbackBio, originalSocialHtml);
     if (form) fillForm(form, preview);
   });
 

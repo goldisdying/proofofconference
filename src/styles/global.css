@@ -2235,6 +2235,7 @@ body:has(.speaker-claim-dialog[open]) {
 }
 .speaker-claim-form input[type="text"],
 .speaker-claim-form input[type="email"],
+.speaker-claim-form input[type="url"],
 .speaker-claim-form input[type="date"],
 .speaker-claim-form select,
 .speaker-claim-form textarea {
@@ -2255,16 +2256,94 @@ body:has(.speaker-claim-dialog[open]) {
   min-height: 96px;
   line-height: 1.5;
 }
+.speaker-claim-socials,
 .speaker-claim-missed {
   display: grid;
   gap: 6px;
   min-width: 0;
 }
+.speaker-claim-socials-heading,
 .speaker-claim-missed-heading {
   margin: 0;
   color: var(--muted);
   font-size: 0.82rem;
   font-weight: 700;
+}
+.speaker-claim-socials-list {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.speaker-claim-social-row {
+  display: grid;
+  grid-template-columns: minmax(108px, 132px) minmax(0, 1fr) 44px;
+  grid-template-areas: "platform url remove";
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+}
+.speaker-claim-social-row.is-locked {
+  grid-template-columns: minmax(108px, 132px) minmax(0, 1fr) auto 44px;
+  grid-template-areas: "platform url lock add";
+}
+.speaker-claim-social-row [data-claim-social-platform] { grid-area: platform; }
+.speaker-claim-social-row [data-claim-social-url] { grid-area: url; }
+.speaker-claim-social-row [data-claim-social-lock] { grid-area: lock; }
+.speaker-claim-social-row [data-claim-social-add] { grid-area: add; }
+.speaker-claim-social-row [data-claim-social-remove] { grid-area: remove; }
+.speaker-claim-form .speaker-claim-social-row select,
+.speaker-claim-form .speaker-claim-social-row input[type="url"] {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.speaker-claim-form .speaker-claim-social-row.is-locked select,
+.speaker-claim-form .speaker-claim-social-row.is-locked input[type="url"] {
+  opacity: 0.82;
+  cursor: not-allowed;
+  color: #efe8de;
+}
+.speaker-claim-social-lock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid rgba(253, 145, 10, 0.35);
+  border-radius: 14px;
+  background: rgba(253, 145, 10, 0.08);
+  color: var(--orange-2);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.speaker-claim-social-verified {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .speaker-claim-social-row {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-areas:
+      "platform platform"
+      "url remove";
+  }
+  .speaker-claim-social-row.is-locked {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-areas:
+      "platform platform"
+      "url add"
+      "lock lock";
+  }
+  .speaker-claim-social-row.is-locked .speaker-claim-social-lock {
+    justify-self: start;
+    min-height: 32px;
+  }
 }
 .speaker-claim-missed-list {
   display: grid;

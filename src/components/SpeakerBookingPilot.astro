@@ -4,11 +4,13 @@ const {
   speakerSlug,
   xHandle,
   bio,
+  socialLinks = [],
 } = Astro.props as {
   speakerName: string;
   speakerSlug: string;
   xHandle: string;
   bio: string;
+  socialLinks?: Array<{ kind: string; href: string; label: string }>;
 };
 
 const defaults = {
@@ -23,6 +25,10 @@ const defaults = {
   contactEmail: "neil@proofofconference.com",
 };
 const handle = xHandle.replace(/^@/, "");
+const originalSocials = socialLinks.map((link) => ({
+  platform: link.label,
+  url: link.href,
+}));
 ---
 <section
   class="speaker-booking"
@@ -31,6 +37,7 @@ const handle = xHandle.replace(/^@/, "");
   data-speaker-slug={speakerSlug}
   data-x-handle={handle}
   data-original-bio={bio}
+  data-original-socials={JSON.stringify(originalSocials)}
 >
   <div class="speaker-booking-head">
     <div>
@@ -283,6 +290,48 @@ const handle = xHandle.replace(/^@/, "");
           <textarea name="bio" maxlength="2000" rows="5" required data-claim-bio>{bio}</textarea>
         </label>
         <p class="speaker-claim-help">Your current public bio stays unchanged until you save a preview.</p>
+      </div>
+      <div class="speaker-claim-group">
+        <div class="speaker-claim-socials" data-claim-socials>
+          <p class="speaker-claim-socials-heading" id="speaker-claim-socials-heading">
+            Social accounts on your profile
+          </p>
+          <div
+            class="speaker-claim-socials-list"
+            data-claim-socials-list
+            role="group"
+            aria-labelledby="speaker-claim-socials-heading"
+          >
+            <div class="speaker-claim-social-row is-locked" data-claim-social-row data-locked="true">
+              <select name="socialPlatform" data-claim-social-platform aria-label="Social platform" disabled>
+                <option value="X" selected>X</option>
+              </select>
+              <input
+                type="url"
+                name="socialUrl"
+                data-claim-social-url
+                value={`https://x.com/${handle}`}
+                aria-label="X profile URL"
+                disabled
+              />
+              <span class="speaker-claim-social-lock" data-claim-social-lock title="Verified" aria-label="Verified X account">
+                Verified
+              </span>
+              <button
+                class="speaker-claim-missed-add"
+                type="button"
+                data-claim-social-add
+                aria-label="Add another social account"
+              >+</button>
+            </div>
+          </div>
+          <p class="speaker-claim-social-verified" data-claim-social-verified>
+            Verified X account — locked to the handle used to sign in.
+          </p>
+        </div>
+        <p class="speaker-claim-help">
+          These accounts appear as logo icons on your public profile. LinkedIn, Instagram, TikTok, and any extra accounts can be edited or removed.
+        </p>
       </div>
       <div class="speaker-claim-group">
         <div class="speaker-claim-missed" data-claim-missed>

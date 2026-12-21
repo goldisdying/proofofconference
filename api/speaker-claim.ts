@@ -15,6 +15,10 @@ const FEE_TYPES = new Set(["Set fee", "No", "Prefer not to say", "It depends"]);
 const FORMATS = new Set(["Keynotes", "Panels", "Workshops", "Fireside chats"]);
 const TRAVEL = new Set(["Yes", "No", "It depends"]);
 const TRAVEL_MAIN = new Set(["All travel", "Yes", "No", "It depends"]);
+const SOCIAL_PLATFORMS = new Set(["X", "LinkedIn", "Instagram", "TikTok", "YouTube", "Nostr", "GitHub", "Website", "Other"]);
+const LOCKED_X_URL = "https://x.com/NeilJacobs";
+const MAX_SOCIAL_LINKS = 12;
+const MAX_SOCIAL_URL = 500;
 
 type ClaimFields = Record<string, unknown>;
 
@@ -68,6 +72,78 @@ function asList(value: unknown) {
     .filter(Boolean);
 }
 
+function isSafeHttpUrl(value: string) {
+  if (!value || value.length > MAX_SOCIAL_URL) return false;
+  if (/[\s<>'"`]/.test(value)) return false;
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+    if (!parsed.hostname) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function hostnameOf(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+function isXUrl(url: string) {
+  const host = hostnameOf(url);
+  return host === "x.com" || host === "twitter.com";
+}
+
+function canonicalSocialUrl(url: string) {
+  try {
+    const parsed = new URL(url);
+    parsed.hash = "";
+    const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+    const path = parsed.pathname.replace(/\/+$/, "") || "";
+    return `${parsed.protocol}//${host}${path}${parsed.search}`.toLowerCase();
+  } catch {
+    return url.trim().toLowerCase();
+  }
+}
+
+function asSocialLinks(value: unknown) {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const record = item as Record<string, unknown>;
+    return [{ platform: asString(record.platform), url: asString(record.url) }];
+  });
+}
+
+function lockedXLink() {
+  return { platform: "X", url: LOCKED_X_URL };
+}
+
+function normalizeSocialLinks(value: unknown) {
+  const links = [lockedXLink()];
+  const seenUrls = new Set([canonicalSocialUrl(LOCKED_X_URL)]);
+  const seenPlatforms = new Set(["X"]);
+  for (const item of asSocialLinks(value)) {
+    const platform = item.platform;
+    const url = item.url.trim();
+    if (!platform && !url) continue;
+    if (platform === "X" || isXUrl(url)) continue;
+    if (!SOCIAL_PLATFORMS.has(platform) || !isSafeHttpUrl(url)) continue;
+    const canonical = canonicalSocialUrl(url);
+    if (seenUrls.has(canonical)) continue;
+    if (platform !== "Other" && platform !== "Website" && seenPlatforms.has(platform)) continue;
+    seenUrls.add(canonical);
+    if (platform !== "Other") seenPlatforms.add(platform);
+    links.push({ platform, url });
+    if (links.length >= MAX_SOCIAL_LINKS) break;
+  }
+  return links;
+}
+
 function validateClaim(fields: ClaimFields) {
   const errors: string[] = [];
   const slug = asString(fields.speakerSlug);
@@ -83,6 +159,7 @@ function validateClaim(fields: ClaimFields) {
   const bio = asString(fields.bio);
   const missedPastConferences = asString(fields.missedPastConferences);
   const openToModerating = fields.open_to_moderating ?? fields.openToModerating;
+  const socialLinks = fields.social_links ?? fields.socialLinks;
 
   if (slug !== PILOT_SLUG) errors.push("This claim pilot is limited to the Neil Jacobs profile.");
   if (!handle) errors.push("X handle is required.");
@@ -112,6 +189,43 @@ function validateClaim(fields: ClaimFields) {
   ) {
     errors.push("Open to moderating must be true or false.");
   }
+  if (socialLinks != null && socialLinks !== "") {
+    if (!Array.isArray(socialLinks)) {
+      errors.push("Social links must be a list of platform and URL pairs.");
+    } else if (socialLinks.length > MAX_SOCIAL_LINKS) {
+      errors.push("Keep social accounts to 12 or fewer.");
+    } else {
+      for (const item of socialLinks) {
+        if (!item || typeof item !== "object") {
+          errors.push("Each social account needs a platform and URL.");
+          break;
+        }
+        const record = item as Record<string, unknown>;
+        const platform = asString(record.platform);
+        const url = asString(record.url);
+        if (!platform && !url) continue;
+        if (platform === "X" || isXUrl(url)) {
+          if (url && canonicalSocialUrl(url) !== canonicalSocialUrl(LOCKED_X_URL) && url.replace(/\/+$/, "") !== LOCKED_X_URL) {
+            errors.push("The verified X account cannot be changed.");
+            break;
+          }
+          continue;
+        }
+        if (!SOCIAL_PLATFORMS.has(platform)) {
+          errors.push("Choose a valid social platform.");
+          break;
+        }
+        if (!url) {
+          errors.push("Add a URL for each social account.");
+          break;
+        }
+        if (!isSafeHttpUrl(url)) {
+          errors.push("Social links must start with https:// or http://.");
+          break;
+        }
+      }
+    }
+  }
   return errors;
 }
 
@@ -140,6 +254,7 @@ function publicClaim(fields: ClaimFields) {
     missedPastConferences: asString(fields.missedPastConferences),
     missedPastConferencesStatus: asString(fields.missedPastConferences) ? "submitted_for_review" : "",
     open_to_moderating: isOpenToModerating(fields),
+    social_links: normalizeSocialLinks(fields.social_links ?? fields.socialLinks),
   };
 }
 

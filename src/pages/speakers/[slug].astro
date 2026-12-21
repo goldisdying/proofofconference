@@ -13,7 +13,7 @@ import {
 } from "../../lib/speakers";
 import { locationLabel } from "../../lib/conferences";
 import { absoluteUrl, breadcrumbJsonLd, graph, SITE } from "../../lib/seo";
-import { speakerSameAs } from "../../lib/speaker-socials";
+import { speakerSameAs, speakerSocialLinks } from "../../lib/speaker-socials";
 import SpeakerSocialLinks from "../../components/SpeakerSocialLinks.astro";
 import SpeakerBookingPilot from "../../components/SpeakerBookingPilot.astro";
 
@@ -47,6 +47,7 @@ const description = bio
   || `${speaker.name} has spoken at ${speaker.count} Bitcoin conference${speaker.count === 1 ? "" : "s"}${yearSpan ? ` from ${yearSpan}` : ""}. See upcoming appearances and past conference history.`;
 const sameAs = speakerSameAs(profile);
 const isBookingPilot = speaker.slug === "neil-jacobs";
+const socialLinks = isBookingPilot ? speakerSocialLinks(profile) : [];
 const jsonLd = {
   "@type": "Person",
   "@id": `${SITE}${path}#person`,
@@ -159,6 +160,7 @@ const jsonLd = {
         speakerSlug={speaker.slug}
         xHandle={profile?.xHandle || "NeilJacobs"}
         bio={bio}
+        socialLinks={socialLinks}
       />
     )}
 
