@@ -11475,9 +11475,9 @@
     "slug": "sound-money-soiree-2027",
     "path": "/conferences/sound-money-soiree-2027.html",
     "name": "Sound Money Soiree 2027",
-    "dateLabel": "February 20, 2027",
-    "startDate": "2027-02-20",
-    "endDate": "2027-02-20",
+    "dateLabel": "April 9–10, 2027",
+    "startDate": "2027-04-09",
+    "endDate": "2027-04-10",
     "datePrecision": "day",
     "city": "Tampa",
     "state": "Florida",
@@ -11485,7 +11485,9 @@
     "venue": "The Vault",
     "discount": null,
     "ticketUrl": "https://www.bitcoinbay.foundation/sound-money-soiree",
-    "speakers": [],
+    "speakers": [
+      "Patrick Newman"
+    ],
     "attendance": 150,
     "attendanceLabel": "150",
     "format": "In-Person",
@@ -11495,18 +11497,26 @@
     "active": true,
     "pinned": false,
     "blogSlug": null,
-    "summary": "Sound Money Soiree 2027 takes place February 20, 2027 in Tampa, Florida, United States.",
+    "summary": "The 4th annual Sound Money Soirée charity gala takes place Saturday, April 10, 2027, from 7:00–11:00 PM, semi-formal, at The Vault in Tampa, as the centerpiece of Sound Money Weekend (April 9–10, 2027). The weekend also includes the St Pete Speaker Series on Friday, April 9, from 9:00 AM–4:00 PM at ARK Innovation Center in St. Petersburg and a Saturday morning health track, presented by Bitcoin Bay Foundation in partnership with Green Candle Media.",
     "faqs": [
       {
         "question": "When is Sound Money Soiree 2027?",
-        "answer": "Sound Money Soiree 2027 is scheduled for February 20, 2027."
+        "answer": "The 4th annual Sound Money Soirée charity gala is Saturday, April 10, 2027, from 7:00–11:00 PM. It is the centerpiece of Sound Money Weekend, April 9–10, 2027."
       },
       {
         "question": "Where is Sound Money Soiree 2027?",
-        "answer": "Sound Money Soiree 2027 is listed in Tampa, Florida, United States at The Vault."
+        "answer": "The gala is at The Vault, 611 N Franklin St, Tampa, FL 33602. The Friday St Pete Speaker Series is at ARK Innovation Center in St. Petersburg."
+      },
+      {
+        "question": "What else is part of Sound Money Weekend 2027?",
+        "answer": "Sound Money Weekend also includes the St Pete Speaker Series on Friday, April 9, from 9:00 AM–4:00 PM at ARK Innovation Center in St. Petersburg, and a Saturday morning health track. The weekend is presented by Bitcoin Bay Foundation in partnership with Green Candle Media."
+      },
+      {
+        "question": "What is the dress code for Sound Money Soiree 2027?",
+        "answer": "The Saturday gala is semi-formal."
       }
     ],
-    "description": "Sound Money Soiree 2027 takes place February 20, 2027 in Tampa, Florida, United States.",
+    "description": "The 4th annual Sound Money Soirée charity gala takes place Saturday, April 10, 2027, from 7:00–11:00 PM, semi-formal, at The Vault, 611 N Franklin St, Tampa, FL 33602. It is the centerpiece of Sound Money Weekend (April 9–10, 2027), which also includes the St Pete Speaker Series on Friday, April 9, from 9:00 AM–4:00 PM at ARK Innovation Center in St. Petersburg and a Saturday morning health track. Presented by Bitcoin Bay Foundation in partnership with Green Candle Media.",
     "seoTitle": "Sound Money Soiree 2027 | Proof of Conference",
     "aboutHtml": ""
   },
