@@ -2513,6 +2513,19 @@ body:has(.speaker-claim-dialog[open]) {
   text-decoration: none;
   color: #160b00;
 }
+.speaker-claim-oauth-x {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.speaker-claim-oauth-privacy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
 .speaker-claim-alt-note {
   margin: 4px 0 0;
   color: var(--muted);

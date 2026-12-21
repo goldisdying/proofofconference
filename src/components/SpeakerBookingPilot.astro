@@ -157,7 +157,7 @@ const originalSocials = socialLinks.map((link) => ({
   class="speaker-claim-dialog"
   data-claim-chooser
   aria-labelledby="speaker-claim-chooser-title"
-  aria-describedby="speaker-claim-chooser-copy"
+  aria-describedby="speaker-claim-chooser-copy speaker-claim-oauth-privacy"
 >
   <div class="speaker-claim-form">
     <div class="speaker-claim-top">
@@ -173,9 +173,14 @@ const originalSocials = socialLinks.map((link) => ({
       <p id="speaker-claim-chooser-copy" class="speaker-claim-copy">
         Claiming is free. Sign in to verify you are {speakerName}.
       </p>
-      <a class="primary-btn speaker-claim-oauth-primary" href={`/api/x-oauth-start?slug=${speakerSlug}`}>
-        Continue with 𝕏
-      </a>
+      <div class="speaker-claim-oauth-x">
+        <a class="primary-btn speaker-claim-oauth-primary" href={`/api/x-oauth-start?slug=${speakerSlug}`}>
+          Continue with 𝕏
+        </a>
+        <p id="speaker-claim-oauth-privacy" class="speaker-claim-oauth-privacy">
+          Read-only check to confirm your handle. X requires broad read-only wording (including protected accounts you already follow), but we only verify your @handle and discard the token immediately — we never read your posts or DMs, post on your behalf, or store your token.
+        </p>
+      </div>
       <p class="speaker-claim-alt-note">Don't have an X account?</p>
       <div class="speaker-claim-oauth-secondary">
         <a class="ghost-btn" href={`/api/oauth-start?provider=linkedin&slug=${speakerSlug}`}>Continue with LinkedIn</a>
