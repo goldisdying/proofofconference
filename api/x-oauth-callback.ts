@@ -15,6 +15,8 @@ import {
   redirectWithCookies,
   sanitizeUsername,
   signPayload,
+  xOauthClientId,
+  xOauthClientSecret,
 } from "./_x-oauth.js";
 
 export async function GET(request: Request) {
@@ -78,7 +80,9 @@ export async function GET(request: Request) {
         SESSION_TTL_SEC,
       ),
     ]);
-  } catch {
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "oauth_failed";
+    console.error("[x-oauth-callback]", message);
     return redirectWithCookies(claimRedirect("error"), [clearOauth]);
   }
 }
@@ -90,9 +94,28 @@ export default async function handler(req: any, res?: any) {
   await runNodeHandler(req, res, GET);
 }
 
+function publicOauthErrorFields(payload: unknown) {
+  const fields: Record<string, string> = {};
+  if (!payload || typeof payload !== "object") return fields;
+  const record = payload as Record<string, unknown>;
+  for (const key of ["error", "error_description", "title", "detail"] as const) {
+    const value = record[key];
+    if (typeof value === "string" && value.trim()) fields[key] = value.trim();
+  }
+  return fields;
+}
+
+function throwOauthFailure(kind: string, status: number, payload: unknown): never {
+  const fields = publicOauthErrorFields(payload);
+  const details = Object.entries(fields)
+    .map(([key, value]) => `${key}=${value}`)
+    .join(" ");
+  throw new Error(details ? `${kind} status=${status} ${details}` : `${kind} status=${status}`);
+}
+
 async function exchangeCode(request: Request, code: string, codeVerifier: string) {
-  const clientId = process.env.X_OAUTH_CLIENT_ID || "";
-  const clientSecret = process.env.X_OAUTH_CLIENT_SECRET || "";
+  const clientId = xOauthClientId();
+  const clientSecret = xOauthClientSecret();
   const body = new URLSearchParams({
     grant_type: "authorization_code",
     code,
@@ -114,7 +137,7 @@ async function exchangeCode(request: Request, code: string, codeVerifier: string
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok || !payload.access_token) {
-    throw new Error("token_exchange_failed");
+    throwOauthFailure("token_exchange_failed", response.status, payload);
   }
   return String(payload.access_token);
 }
@@ -126,7 +149,7 @@ async function fetchCurrentUser(accessToken: string) {
   const payload = await response.json().catch(() => ({}));
   const user = payload?.data;
   if (!response.ok || !user?.username) {
-    throw new Error("users_me_failed");
+    throwOauthFailure("users_me_failed", response.status, payload);
   }
   return {
     id: String(user.id || ""),

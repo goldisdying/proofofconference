@@ -11,6 +11,7 @@ import {
   redirectUriFor,
   redirectWithCookies,
   signPayload,
+  xOauthClientId,
 } from "./_x-oauth.js";
 
 export async function GET(request: Request) {
@@ -43,9 +44,9 @@ export async function GET(request: Request) {
 
   const authorize = new URL("https://x.com/i/oauth2/authorize");
   authorize.searchParams.set("response_type", "code");
-  authorize.searchParams.set("client_id", process.env.X_OAUTH_CLIENT_ID || "");
+  authorize.searchParams.set("client_id", xOauthClientId());
   authorize.searchParams.set("redirect_uri", redirectUri);
-  authorize.searchParams.set("scope", "users.read");
+  authorize.searchParams.set("scope", "tweet.read users.read");
   authorize.searchParams.set("state", state);
   authorize.searchParams.set("code_challenge", codeChallenge);
   authorize.searchParams.set("code_challenge_method", "S256");

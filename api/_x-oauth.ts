@@ -12,16 +12,28 @@ export const DEFAULT_REDIRECT_URI = "https://www.proofofconference.com/api/x-oau
 
 type CookiePayload = Record<string, unknown>;
 
+export function xOauthClientId() {
+  return (process.env.X_OAUTH_CLIENT_ID || "").trim();
+}
+
+export function xOauthClientSecret() {
+  return (process.env.X_OAUTH_CLIENT_SECRET || "").trim();
+}
+
+export function xOauthRedirectUri() {
+  return (process.env.X_OAUTH_REDIRECT_URI || "").trim();
+}
+
 export function sessionSecret() {
   return (
-    process.env.X_OAUTH_SESSION_SECRET
+    (process.env.X_OAUTH_SESSION_SECRET || "").trim()
     || process.env.POC_WEBHOOK_SECRET
     || "poc-x-oauth-dev-fallback"
   );
 }
 
 export function oauthConfigured() {
-  return Boolean(process.env.X_OAUTH_CLIENT_ID);
+  return Boolean(xOauthClientId());
 }
 
 export function requestUrl(request: Request) {
@@ -35,7 +47,8 @@ export function isSecureRequest(request: Request) {
 }
 
 export function redirectUriFor(request: Request) {
-  if (process.env.X_OAUTH_REDIRECT_URI) return process.env.X_OAUTH_REDIRECT_URI;
+  const configured = xOauthRedirectUri();
+  if (configured) return configured;
   const url = requestUrl(request);
   if (url.host) {
     const proto = isSecureRequest(request) ? "https" : url.protocol.replace(":", "") || "https";
