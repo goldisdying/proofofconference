@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ConferenceCard from "../components/ConferenceCard.astro";
+import SpeakerPills from "../components/SpeakerPills.astro";
 import PartnerCard from "../components/PartnerCard.astro";
 import Newsletter from "../components/Newsletter.astro";
 import {
@@ -82,14 +83,19 @@ const faqs = [
         </div>
       </div>
       {featured && (
-        <a class="featured" href={featured.path}>
-          {featured.image && <img src={featured.image} alt={featured.name} width="900" height="500" />}
+        <article class="featured">
+          <a class="featured-media" href={featured.path}>
+            {featured.image && <img src={featured.image} alt={featured.name} width="900" height="500" />}
+          </a>
           <div class="featured-body">
-            <span class="pill">Pinned partner · {featured.dateLabel}</span>
-            <h2>{featured.name}</h2>
-            <p>{featured.city}{featured.state ? `, ${featured.state}` : ""} · {featured.venue}</p>
+            <a class="featured-copy" href={featured.path}>
+              <span class="pill">Pinned partner · {featured.dateLabel}</span>
+              <h2>{featured.name}</h2>
+              <p>{featured.city}{featured.state ? `, ${featured.state}` : ""} · {featured.venue}</p>
+            </a>
+            <SpeakerPills speakers={listedSpeakers(featured.speakers)} preview={4} />
           </div>
-        </a>
+        </article>
       )}
     </div>
   </section>
