@@ -1,5 +1,6 @@
 import {
   asString,
+  isTruthy,
   isValidEmail,
   json,
   methodNotAllowed,
@@ -11,7 +12,7 @@ import { readSession } from "./_x-oauth.js";
 const PILOT_SLUG = "neil-jacobs";
 const PILOT_HANDLE = "neiljacobs";
 const FEE_TYPES = new Set(["Set fee", "No", "Prefer not to say", "It depends"]);
-const FORMATS = new Set(["Keynotes", "Panels", "Workshops"]);
+const FORMATS = new Set(["Keynotes", "Panels", "Workshops", "Fireside chats"]);
 const TRAVEL = new Set(["Yes", "No", "It depends"]);
 const TRAVEL_MAIN = new Set(["All travel", "Yes", "No", "It depends"]);
 
@@ -81,6 +82,7 @@ function validateClaim(fields: ClaimFields) {
   const contactEmail = asString(fields.contactEmail);
   const bio = asString(fields.bio);
   const missedPastConferences = asString(fields.missedPastConferences);
+  const openToModerating = fields.open_to_moderating ?? fields.openToModerating;
 
   if (slug !== PILOT_SLUG) errors.push("This claim pilot is limited to the Neil Jacobs profile.");
   if (!handle) errors.push("X handle is required.");
@@ -102,7 +104,21 @@ function validateClaim(fields: ClaimFields) {
   if (missedPastConferences.length > 2000) {
     errors.push("Keep missed past conferences to 2000 characters or fewer.");
   }
+  if (
+    openToModerating != null
+    && openToModerating !== ""
+    && typeof openToModerating !== "boolean"
+    && !["true", "false", "yes", "no", "on", "off", "1", "0"].includes(asString(openToModerating).toLowerCase())
+  ) {
+    errors.push("Open to moderating must be true or false.");
+  }
   return errors;
+}
+
+function isOpenToModerating(fields: ClaimFields) {
+  const value = fields.open_to_moderating ?? fields.openToModerating;
+  if (typeof value === "boolean") return value;
+  return isTruthy(value);
 }
 
 function publicClaim(fields: ClaimFields) {
@@ -123,6 +139,7 @@ function publicClaim(fields: ClaimFields) {
     bio: asString(fields.bio),
     missedPastConferences: asString(fields.missedPastConferences),
     missedPastConferencesStatus: asString(fields.missedPastConferences) ? "submitted_for_review" : "",
+    open_to_moderating: isOpenToModerating(fields),
   };
 }
 

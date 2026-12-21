@@ -55,6 +55,7 @@ const handle = xHandle.replace(/^@/, "");
             <li class="pill">{format}</li>
           ))}
         </ul>
+        <p class="speaker-booking-moderating" data-booking-moderating hidden>Open to moderating</p>
       </dd>
     </div>
     <div class="speaker-booking-field">
@@ -165,7 +166,12 @@ const handle = xHandle.replace(/^@/, "");
           <label class="check-label"><input type="checkbox" name="formats" value="Keynotes" checked /> Keynotes</label>
           <label class="check-label"><input type="checkbox" name="formats" value="Panels" checked /> Panels</label>
           <label class="check-label"><input type="checkbox" name="formats" value="Workshops" checked /> Workshops</label>
+          <label class="check-label"><input type="checkbox" name="formats" value="Fireside chats" /> Fireside chats</label>
         </fieldset>
+        <label class="check-label speaker-claim-moderating">
+          <input type="checkbox" name="openToModerating" data-claim-moderating />
+          Open to moderating
+        </label>
       </div>
       <div class="speaker-claim-group">
         <label>
@@ -232,16 +238,34 @@ const handle = xHandle.replace(/^@/, "");
         <p class="speaker-claim-help">Your current public bio stays unchanged until you save a preview.</p>
       </div>
       <div class="speaker-claim-group">
-        <label>
-          Spoken at past conferences we missed?
-          <textarea
-            name="missedPastConferences"
-            maxlength="2000"
-            rows="4"
-            placeholder="One conference per line"
-            data-claim-missed
-          ></textarea>
-        </label>
+        <div class="speaker-claim-missed" data-claim-missed>
+          <p class="speaker-claim-missed-heading" id="speaker-claim-missed-heading">
+            Spoken at past conferences we missed?
+          </p>
+          <div
+            class="speaker-claim-missed-list"
+            data-claim-missed-list
+            role="group"
+            aria-labelledby="speaker-claim-missed-heading"
+          >
+            <div class="speaker-claim-missed-row" data-claim-missed-row>
+              <input
+                type="text"
+                name="missedPastConferences"
+                maxlength="200"
+                placeholder="e.g., Bitcoin 2024 Nashville"
+                data-claim-missed-input
+                aria-labelledby="speaker-claim-missed-heading"
+              />
+              <button
+                class="speaker-claim-missed-add"
+                type="button"
+                data-claim-missed-add
+                aria-label="Add another conference"
+              >+</button>
+            </div>
+          </div>
+        </div>
         <p class="speaker-claim-help">
           These entries are saved for review before going live. They will not appear on your public conference list yet.
         </p>

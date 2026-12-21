@@ -2114,6 +2114,72 @@ body:has(.speaker-claim-dialog[open]) {
   min-height: 96px;
   line-height: 1.5;
 }
+.speaker-claim-missed {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.speaker-claim-missed-heading {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.speaker-claim-missed-list {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.speaker-claim-missed-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+.speaker-claim-form .speaker-claim-missed-row input[type="text"] {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.speaker-claim-missed-add,
+.speaker-claim-missed-remove {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #161616;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.speaker-claim-missed-add:hover,
+.speaker-claim-missed-remove:hover {
+  border-color: rgba(253, 145, 10, 0.45);
+  color: var(--orange-2);
+}
+.speaker-claim-moderating {
+  margin-top: 4px;
+}
+.speaker-booking-moderating {
+  display: inline-flex;
+  align-items: center;
+  margin: 8px 0 0;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 145, 10, 0.4);
+  color: var(--orange-2);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
 .speaker-claim-fieldset {
   margin: 0;
   padding: 0;

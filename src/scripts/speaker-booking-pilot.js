@@ -1,6 +1,6 @@
 const STORAGE_KEY = "poc-speaker-booking-pilot:neil-jacobs";
 const FEE_TYPES = new Set(["Set fee", "No", "Prefer not to say", "It depends"]);
-const FORMAT_ORDER = ["Keynotes", "Panels", "Workshops"];
+const FORMAT_ORDER = ["Keynotes", "Panels", "Workshops", "Fireside chats"];
 const TRAVEL_OPTIONS = ["Yes", "No", "It depends"];
 const TRAVEL_MAIN_OPTIONS = ["All travel", "Yes", "No", "It depends"];
 const DEFAULTS = {
@@ -15,6 +15,7 @@ const DEFAULTS = {
   contactEmail: "neil@proofofconference.com",
   bio: "",
   missedPastConferences: "",
+  openToModerating: false,
 };
 
 function keepsFeeAmount(feeType) {
@@ -65,8 +66,110 @@ function normalize(raw, fallbackBio = "") {
     feeAmount: keepsFeeAmount(feeType) ? String(raw?.feeAmount || "").trim() : "",
     contactEmail: String(raw?.contactEmail || DEFAULTS.contactEmail).trim() || DEFAULTS.contactEmail,
     bio,
-    missedPastConferences: String(raw?.missedPastConferences || "").trim(),
+    missedPastConferences: joinMissedConferences(splitMissedConferences(raw?.missedPastConferences)),
+    openToModerating: asBoolean(raw?.openToModerating ?? raw?.open_to_moderating),
   };
+}
+
+function asBoolean(value) {
+  if (typeof value === "boolean") return value;
+  const normalized = String(value ?? "").trim().toLowerCase();
+  return normalized === "true" || normalized === "yes" || normalized === "1" || normalized === "on";
+}
+
+function splitMissedConferences(value) {
+  if (Array.isArray(value)) {
+    return value.map((item) => String(item || "").trim()).filter(Boolean);
+  }
+  return String(value || "")
+    .split(/\r?\n/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function joinMissedConferences(entries) {
+  return splitMissedConferences(entries).join("\n");
+}
+
+function missedInputs(form) {
+  return [...(form?.querySelectorAll("[data-claim-missed-input]") || [])];
+}
+
+function collectMissedConferences(form) {
+  return joinMissedConferences(missedInputs(form).map((input) => input.value));
+}
+
+function createMissedRow({ removable = false } = {}) {
+  const row = document.createElement("div");
+  row.className = "speaker-claim-missed-row";
+  row.dataset.claimMissedRow = "";
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.name = "missedPastConferences";
+  input.maxLength = 200;
+  input.placeholder = "e.g., Bitcoin 2024 Nashville";
+  input.dataset.claimMissedInput = "";
+  input.setAttribute("aria-labelledby", "speaker-claim-missed-heading");
+
+  row.append(input);
+
+  if (removable) {
+    const remove = document.createElement("button");
+    remove.className = "speaker-claim-missed-remove";
+    remove.type = "button";
+    remove.dataset.claimMissedRemove = "";
+    remove.setAttribute("aria-label", "Remove conference");
+    remove.textContent = "×";
+    row.append(remove);
+  } else {
+    const add = document.createElement("button");
+    add.className = "speaker-claim-missed-add";
+    add.type = "button";
+    add.dataset.claimMissedAdd = "";
+    add.setAttribute("aria-label", "Add another conference");
+    add.textContent = "+";
+    row.append(add);
+  }
+
+  return row;
+}
+
+function renderMissedRows(form, value) {
+  const list = form?.querySelector("[data-claim-missed-list]");
+  if (!list) return;
+  const entries = splitMissedConferences(value);
+  const rows = (entries.length ? entries : [""]).map((entry, index) => {
+    const row = createMissedRow({ removable: index > 0 });
+    const input = row.querySelector("[data-claim-missed-input]");
+    if (input) input.value = entry;
+    return row;
+  });
+  list.replaceChildren(...rows);
+}
+
+function addMissedRow(form) {
+  const list = form?.querySelector("[data-claim-missed-list]");
+  if (!list) return;
+  const row = createMissedRow({ removable: true });
+  list.append(row);
+  row.querySelector("[data-claim-missed-input]")?.focus();
+}
+
+function removeMissedRow(form, button) {
+  const row = button?.closest("[data-claim-missed-row]");
+  const list = form?.querySelector("[data-claim-missed-list]");
+  if (!row || !list) return;
+  const rows = [...list.querySelectorAll("[data-claim-missed-row]")];
+  if (rows.length <= 1) {
+    const input = row.querySelector("[data-claim-missed-input]");
+    if (input) input.value = "";
+    return;
+  }
+  const fallback = row.previousElementSibling?.querySelector("[data-claim-missed-input]")
+    || row.nextElementSibling?.querySelector("[data-claim-missed-input]");
+  row.remove();
+  fallback?.focus();
 }
 
 function loadPreview(fallbackBio) {
@@ -128,6 +231,7 @@ function renderCard(root, data, isPreview, fallbackBio) {
   const headline = root.querySelector("[data-booking-headline]");
   const headlineField = root.querySelector("[data-booking-headline-field]");
   const formats = root.querySelector("[data-booking-formats]");
+  const moderating = root.querySelector("[data-booking-moderating]");
   const travel = root.querySelector("[data-booking-travel]");
   const travelDetail = root.querySelector("[data-booking-travel-detail]");
   const fee = root.querySelector("[data-booking-fee]");
@@ -147,6 +251,7 @@ function renderCard(root, data, isPreview, fallbackBio) {
       }),
     );
   }
+  if (moderating) moderating.hidden = !data.openToModerating;
   if (travel) {
     travel.textContent = data.travelCovered;
     travel.dataset.value = data.travelCovered;
@@ -174,7 +279,7 @@ function fillForm(form, data) {
   const breakdown = form.querySelector("[data-claim-travel-breakdown]");
   const feeAmount = form.querySelector("[data-claim-fee-amount]");
   const bio = form.querySelector("[data-claim-bio]");
-  const missed = form.querySelector("[data-claim-missed]");
+  const moderating = form.querySelector("[data-claim-moderating]");
   const review = form.querySelector("[data-claim-review]");
   if (headline) headline.value = data.headline;
   if (email) email.value = data.contactEmail;
@@ -186,7 +291,8 @@ function fillForm(form, data) {
   syncTravelBreakdown(form);
   if (feeAmount) feeAmount.value = data.feeAmount || "";
   if (bio) bio.value = data.bio || "";
-  if (missed) missed.value = data.missedPastConferences || "";
+  renderMissedRows(form, data.missedPastConferences || "");
+  if (moderating) moderating.checked = Boolean(data.openToModerating);
   if (review) review.hidden = !data.missedPastConferences;
   for (const box of form.querySelectorAll('input[name="formats"]')) {
     box.checked = data.formats.includes(box.value);
@@ -207,7 +313,8 @@ function readForm(form, fallbackBio) {
     feeAmount: form.querySelector("[data-claim-fee-amount]")?.value,
     contactEmail: form.querySelector("[data-claim-email]")?.value,
     bio: form.querySelector("[data-claim-bio]")?.value,
-    missedPastConferences: form.querySelector("[data-claim-missed]")?.value,
+    missedPastConferences: collectMissedConferences(form),
+    openToModerating: Boolean(form.querySelector("[data-claim-moderating]")?.checked),
   }, fallbackBio);
 }
 
@@ -462,6 +569,20 @@ export function bindSpeakerBookingPilot() {
   form?.querySelector("[data-claim-fee-type]")?.addEventListener("change", () => syncFeeFields(form));
   form?.querySelector("[data-claim-fee-type]")?.addEventListener("input", () => syncFeeFields(form));
   form?.querySelector("[data-claim-travel]")?.addEventListener("change", () => syncTravelBreakdown(form));
+  form?.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const add = target?.closest("[data-claim-missed-add]");
+    if (add) {
+      event.preventDefault();
+      addMissedRow(form);
+      return;
+    }
+    const remove = target?.closest("[data-claim-missed-remove]");
+    if (remove) {
+      event.preventDefault();
+      removeMissedRow(form, remove);
+    }
+  });
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -515,6 +636,7 @@ export function bindSpeakerBookingPilot() {
       contactEmail: data.contactEmail,
       bio: data.bio,
       missedPastConferences: data.missedPastConferences,
+      open_to_moderating: Boolean(data.openToModerating),
     };
 
     try {
@@ -559,7 +681,7 @@ export function bindSpeakerBookingPilot() {
 
   resetBtn?.addEventListener("click", () => {
     clearPreview();
-    preview = { ...DEFAULTS, formats: [...DEFAULTS.formats], bio: fallbackBio, missedPastConferences: "" };
+    preview = { ...DEFAULTS, formats: [...DEFAULTS.formats], bio: fallbackBio, missedPastConferences: "", openToModerating: false };
     usingPreview = false;
     renderCard(root, preview, false, fallbackBio);
     if (form) fillForm(form, preview);
