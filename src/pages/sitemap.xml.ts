@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { conferences, blogIndex } from "../lib/conferences";
+import { speakers } from "../lib/speakers";
 
 export const GET: APIRoute = () => {
   const today = "2026-12-21";
@@ -11,6 +12,11 @@ export const GET: APIRoute = () => {
     { loc: "/subscribe/", lastmod: today, priority: "0.4" },
     { loc: "/blog/", lastmod: today, priority: "0.9" },
     { loc: "/speakers", lastmod: today, priority: "0.7" },
+    ...speakers.map((speaker) => ({
+      loc: speaker.path,
+      lastmod: today,
+      priority: "0.6",
+    })),
     { loc: "/privacy.html", lastmod: today, priority: "0.3" },
     { loc: "/terms.html", lastmod: today, priority: "0.3" },
     { loc: "/conferences/europe.html", lastmod: today, priority: "0.8" },

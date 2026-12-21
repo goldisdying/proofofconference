@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
-  speakers,
   featuredSpeakers,
   conferenceBySlug,
   isCanceled,
@@ -9,69 +8,8 @@ import {
   regionOf,
   type Conference,
 } from "../lib/conferences";
-import headshots from "../data/speaker-headshots.json";
+import { photoFor, speakers, speakerInitials, speakerSortKey } from "../lib/speakers";
 import { breadcrumbJsonLd, graph, itemListJsonLd } from "../lib/seo";
-
-type Headshot = {
-  name: string;
-  image: string;
-  source: string;
-  conference: string;
-  conferenceDate: string;
-};
-
-const photos = headshots as Record<string, Headshot>;
-
-function speakerSlug(name: string) {
-  const value = name
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/['’‘`´]/g, "")
-    .toLowerCase()
-    .replace(/&/g, " and ")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-  return value || "speaker";
-}
-
-function identitySlug(name: string) {
-  return speakerSlug(
-    name
-      .replace(/["“”][^"“”]+["“”]/g, " ")
-      .replace(/\([^)]*\)/g, " ")
-      .replace(/^(dr|mr|mrs|ms|prof|sen|sir)\.?\s+/i, "")
-      .replace(/,?\s+(ph\.?d\.?|m\.?d\.?|cpa)$/i, ""),
-  );
-}
-
-const photosByIdentity = new Map<string, string>();
-for (const [slug, entry] of Object.entries(photos)) {
-  photosByIdentity.set(slug, entry.image);
-  photosByIdentity.set(identitySlug(entry.name), entry.image);
-}
-
-function photoFor(name: string) {
-  return photos[speakerSlug(name)]?.image || photosByIdentity.get(identitySlug(name)) || "";
-}
-
-function speakerInitials(name: string) {
-  const parts = name
-    .replace(/['’‘`´]/g, "")
-    .split(/\s+/)
-    .map((part) => part.replace(/[^A-Za-z0-9]/g, ""))
-    .filter(Boolean);
-  if (!parts.length) return "?";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
-
-function sortKey(name: string) {
-  return name
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/['’‘`´]/g, "")
-    .toLowerCase();
-}
 
 const REGION_LABELS: Record<string, string> = {
   usa: "United States",
@@ -111,9 +49,11 @@ const rows = speakers
       upcomingCount: upcoming.length,
       next: nextDated || (upcoming.length ? "9998-01-01" : ""),
       regions: [...new Set(confs.map((conf) => regionOf(conf)))],
+      slug: speaker.slug,
+      path: speaker.path,
       photo: photoFor(speaker.name),
       initials: speakerInitials(speaker.name),
-      sort: sortKey(speaker.name),
+      sort: speakerSortKey(speaker.name),
     };
   })
   .filter((speaker) => speaker.confs.length > 0)
@@ -135,7 +75,7 @@ for (const conf of conferenceOptions) {
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(graph([
       breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Speakers", path: "/speakers" }]),
-      itemListJsonLd("Bitcoin conference speakers", rows.slice(0, 100).map((speaker) => ({ name: speaker.name, path: `/speakers?q=${encodeURIComponent(speaker.name)}` }))),
+      itemListJsonLd("Bitcoin conference speakers", rows.slice(0, 100).map((speaker) => ({ name: speaker.name, path: speaker.path }))),
     ]))} />
   </Fragment>
   <section class="wrap speaker-page">
@@ -191,6 +131,7 @@ for (const conf of conferenceOptions) {
           data-speaker-card
           data-speaker={speaker.sort}
           data-name={speaker.name}
+          data-path={speaker.path}
           data-sort={speaker.sort}
           data-upcoming={speaker.upcomingCount}
           data-total={speaker.count}
@@ -200,7 +141,7 @@ for (const conf of conferenceOptions) {
           data-regions={speaker.regions.join("|")}
           data-confs={speaker.confs.map((conf) => conf.slug).join("|")}
         >
-          <div class="speaker-card-main">
+          <a class="speaker-card-main" href={speaker.path}>
             <div class="speaker-avatar" aria-hidden="true">
               {speaker.photo ? (
                 <img src={speaker.photo} alt="" width="72" height="72" loading="lazy" decoding="async" />
@@ -214,16 +155,16 @@ for (const conf of conferenceOptions) {
                 {speaker.count} conference{speaker.count === 1 ? "" : "s"}
                 {speaker.upcomingCount > 0 ? ` · ${speaker.upcomingCount} upcoming` : ""}
               </p>
-              {speaker.confs.length > 0 && (
-                <div class="speaker-badges">
-                  {speaker.confs.slice(0, 4).map((conf) => (
-                    <a href={conf.path}>{conf.name}</a>
-                  ))}
-                  {speaker.confs.length > 4 && <span>+{speaker.confs.length - 4} more</span>}
-                </div>
-              )}
             </div>
-          </div>
+          </a>
+          {speaker.confs.length > 0 && (
+            <div class="speaker-badges">
+              {speaker.confs.slice(0, 4).map((conf) => (
+                <a href={conf.path}>{conf.name}</a>
+              ))}
+              {speaker.confs.length > 4 && <span>+{speaker.confs.length - 4} more</span>}
+            </div>
+          )}
         </article>
       ))}
     </div>
@@ -356,6 +297,7 @@ for (const conf of conferenceOptions) {
       return cards
         .map((card) => ({
           name: card.dataset.name || "",
+          path: card.dataset.path || "",
           photo: card.dataset.photo || "",
           initials: card.dataset.initials || "?",
           count: Number(card.dataset.total || 0),
@@ -406,7 +348,12 @@ for (const conf of conferenceOptions) {
 
     function chooseSuggest(index) {
       const item = suggestItems[index];
-      if (!item || !input) return;
+      if (!item) return;
+      if (item.path) {
+        window.location.assign(item.path);
+        return;
+      }
+      if (!input) return;
       input.value = item.name;
       closeSuggest();
       apply();

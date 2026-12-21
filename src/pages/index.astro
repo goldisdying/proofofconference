@@ -14,8 +14,8 @@ import {
   listedSpeakers,
   regionOf,
   sortKey,
-  speakers,
 } from "../lib/conferences";
+import { speakerPath, speakers } from "../lib/speakers";
 import { faqJsonLd, graph, itemListJsonLd } from "../lib/seo";
 
 const directoryHidden = activeConferences().filter((conf) => conf.hideFromDirectory);
@@ -33,7 +33,7 @@ const speakerCount = new Set(conferences.filter((conf) => !isCanceled(conf)).fla
 const searchIndex = {
   speakers: speakers
     .filter((speaker) => speaker.name && speaker.name !== "Coming Soon...")
-    .map((speaker) => ({ name: speaker.name, count: speaker.count })),
+    .map((speaker) => ({ name: speaker.name, count: speaker.count, path: speaker.path || speakerPath(speaker.name) })),
   conferences: [
     ...conferences.map((conf) => ({ name: conf.name })),
     ...directoryHidden.map((conf) => ({ name: conf.name, path: conf.path, dateLabel: conf.dateLabel })),

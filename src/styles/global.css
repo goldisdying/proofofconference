@@ -813,7 +813,8 @@ h1, h2, h3 {
 }
 .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .blog-card { color: inherit; background: var(--bg-card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
-.blog-card img { width: 100%; height: 160px; object-fit: cover; }
+.blog-card img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; object-position: center; display: block; }
+.blog-article > img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; object-position: center; display: block; border-radius: 18px; }
 .blog-card div { padding: 14px; }
 .blog-card h2 { margin: 8px 0 6px; line-height: 1.3; }
 .blog-card p { margin: 0; line-height: 1.55; }
@@ -1357,8 +1358,12 @@ h1, h2, h3 {
   align-items: flex-start;
   gap: 12px;
   min-width: 0;
-  padding: 14px;
+  padding: 14px 14px 0;
+  color: inherit;
 }
+.speaker-card-main:hover { color: inherit; }
+.speaker-card-main:hover h2 { color: var(--orange-2); }
+.speaker-card .speaker-badges { padding: 0 14px 14px; }
 .speaker-avatar {
   width: 72px;
   height: 72px;
@@ -1449,7 +1454,98 @@ h1, h2, h3 {
   .speaker-search,
   .speaker-control-toggle { grid-column: auto; }
   .speaker-control-spacer { display: none; }
-  .speaker-card-main { padding: 12px; gap: 10px; }
+  .speaker-card-main { padding: 12px 12px 0; gap: 10px; }
+  .speaker-card .speaker-badges { padding: 0 12px 12px; }
   .speaker-avatar { width: 64px; height: 64px; }
   .speaker-mono { font-size: 1.05rem; }
+}
+
+.speaker-profile { padding: 28px 0 12px; }
+.speaker-profile-hero {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin: 8px 0 18px;
+}
+.speaker-profile-avatar {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(253, 145, 10, 0.72);
+  background:
+    radial-gradient(circle at 50% 32%, rgba(253, 145, 10, 0.34), rgba(253, 145, 10, 0.08) 46%, #16120e 74%);
+}
+.speaker-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.speaker-profile-copy { min-width: 0; }
+.speaker-profile-copy h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
+.speaker-profile-role {
+  margin: 0 0 8px;
+  color: var(--orange-2);
+  font-weight: 700;
+}
+.speaker-profile-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+.speaker-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.speaker-profile-bio {
+  margin: 0;
+  max-width: 68ch;
+  color: #efe8de;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.speaker-stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+.speaker-stat {
+  border: 1px solid var(--line);
+  background: #161616;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+.speaker-history { margin: 0 0 28px; }
+.speaker-history h2 { margin: 0 0 12px; }
+.speaker-conf-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.speaker-conf-row {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-card);
+  color: inherit;
+}
+.speaker-conf-row:hover { border-color: rgba(253, 145, 10, 0.45); color: inherit; }
+.speaker-conf-name { font-weight: 800; }
+.speaker-conf-meta { color: var(--muted); font-size: 0.92rem; }
+@media (max-width: 640px) {
+  .speaker-profile-hero { grid-template-columns: 1fr; }
+  .speaker-profile-avatar { width: 120px; height: 120px; }
 }

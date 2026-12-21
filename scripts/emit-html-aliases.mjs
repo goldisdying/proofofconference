@@ -18,6 +18,7 @@ function aliasDir(dir) {
 
 aliasDir(join(dist, "conferences"));
 aliasDir(join(dist, "blog"));
+aliasDir(join(dist, "speakers"));
 // Astro emits endpoint routes as folders; copy the payloads to the public filenames.
 for (const [from, to] of [
   ["llms.txt/index.html", "llms.txt"],
@@ -40,4 +41,4 @@ if (existsSync(join(dist, "blog.html")) && !existsSync(join(dist, "blog", "index
   cpSync(join(dist, "blog.html"), join(dist, "blog", "index.html"));
 }
 
-console.log("Wrote legacy .html aliases for conference, blog, privacy, terms, and speakers URLs.");
+console.log("Wrote legacy .html aliases for conference, blog, speaker, privacy, terms, and speakers URLs.");

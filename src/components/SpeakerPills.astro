@@ -1,4 +1,6 @@
 ---
+import { speakerPath } from "../lib/speakers";
+
 const { speakers = [], preview = 4 } = Astro.props as { speakers?: string[]; preview?: number };
 const shown = speakers.slice(0, preview);
 const extra = speakers.length - shown.length;
@@ -9,9 +11,10 @@ const extra = speakers.length - shown.length;
     data-speaker-preview
     data-preview-count={preview}
     data-speakers={speakers.join("|")}
+    data-speaker-paths={speakers.map((speaker) => speakerPath(speaker)).join("|")}
   >
     {shown.map((speaker) => (
-      <a class="speaker-tag" href={`/speakers?q=${encodeURIComponent(speaker)}`} title={speaker}>{speaker}</a>
+      <a class="speaker-tag" href={speakerPath(speaker)} title={speaker}>{speaker}</a>
     ))}
     {extra > 0 && (
       <button class="speaker-more" type="button" data-speakers-toggle aria-expanded="false">
@@ -22,11 +25,24 @@ const extra = speakers.length - shown.length;
 )}
 
 <script>
-  function speakerLink(name: string) {
+  function speakerSlugify(name: string) {
+    const value = name
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/['’‘`´]/g, "")
+      .toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/\+/g, " plus ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    return value || "speaker";
+  }
+
+  function speakerLink(name: string, path?: string) {
     const link = document.createElement("a");
     link.className = "speaker-tag";
     link.dataset.speakerExtra = "";
-    link.href = `/speakers?q=${encodeURIComponent(name)}`;
+    link.href = path || `/speakers/${speakerSlugify(name)}.html`;
     link.title = name;
     link.textContent = name;
     return link;
@@ -44,6 +60,7 @@ const extra = speakers.length - shown.length;
 
     const previewCount = Number(preview.dataset.previewCount || "4");
     const speakers = (preview.dataset.speakers || "").split("|").map((name) => name.trim()).filter(Boolean);
+    const paths = (preview.dataset.speakerPaths || "").split("|").map((path) => path.trim());
     const expanded = btn.getAttribute("aria-expanded") === "true";
     if (expanded) {
       preview.querySelectorAll("[data-speaker-extra]").forEach((el) => el.remove());
@@ -52,8 +69,8 @@ const extra = speakers.length - shown.length;
       return;
     }
 
-    speakers.slice(previewCount).forEach((name) => {
-      preview.insertBefore(speakerLink(name), btn);
+    speakers.slice(previewCount).forEach((name, index) => {
+      preview.insertBefore(speakerLink(name, paths[previewCount + index]), btn);
     });
     btn.textContent = "Show less";
     btn.setAttribute("aria-expanded", "true");

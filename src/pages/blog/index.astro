@@ -10,13 +10,13 @@ import { breadcrumbJsonLd, graph, itemListJsonLd } from "../../lib/seo";
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(graph([
-      breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Guides", path: "/blog/" }]),
+      breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Blog & Guides", path: "/blog/" }]),
       itemListJsonLd("Bitcoin conference guides", blogIndex.map((post) => ({ name: post.title, path: post.path }))),
     ]))} />
   </Fragment>
   <section class="wrap" style="padding:28px 0">
-    <p class="crumb"><a href="/">Home</a> · Guides</p>
-    <p class="kicker">Guides</p>
+    <p class="crumb"><a href="/">Home</a> · Blog & Guides</p>
+    <p class="kicker">Blog & Guides</p>
     <h1>Conference guides and discount roundups</h1>
     <p class="lede">{blogIndex.length} articles covering flagship events, regional circuits, and how to save on tickets.</p>
     <div class="blog-grid" style="margin-top:22px">

@@ -389,6 +389,7 @@ function homepageSuggestions(query) {
       value: speaker.name,
       label: speaker.name,
       meta: speaker.count === 1 ? "Speaker · 1 event" : `Speaker · ${speaker.count} events`,
+      path: speaker.path || "",
     }));
   const conferences = searchIndex.conferences
     .map((conf) => ({ ...conf, rank: rankMatch(conf.name, query) }))
@@ -432,6 +433,7 @@ function speakerSuggestions(query) {
       value: speaker.name,
       label: speaker.name,
       meta: speaker.count === 1 ? "1 event" : `${speaker.count} events`,
+      path: speaker.path || "",
     }));
 }
 
@@ -562,6 +564,10 @@ const speakerTypeahead = attachTypeahead(
   document.getElementById("speaker-suggest"),
   speakerSuggestions,
   (item) => {
+    if (item.path) {
+      window.location.assign(item.path);
+      return;
+    }
     state.speaker = item.value.trim().toLowerCase();
     apply();
   },
