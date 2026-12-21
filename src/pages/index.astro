@@ -3,12 +3,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ConferenceCard from "../components/ConferenceCard.astro";
 import PartnerCard from "../components/PartnerCard.astro";
 import Newsletter from "../components/Newsletter.astro";
+import FaqList from "../components/FaqList.astro";
 import {
   activeConferences,
   ads,
   attendanceBucket,
   isUpcoming,
-  locationLabel,
   listedSpeakers,
   regionOf,
   speakers,
@@ -41,7 +41,7 @@ const faqs = [
   { question: "What is Proof of Conference?", answer: "Proof of Conference is a free directory of Bitcoin conferences worldwide, with dates, venues, speakers, ticket links, and verified discount codes." },
   { question: "How do I save money on Bitcoin conference tickets?", answer: "Use code FOMO at checkout for 10% off at participating events, including Bitcoin 2027 and BTC Prague. Each conference page shows whether a code applies." },
   { question: "Where is Bitcoin 2027?", answer: "Bitcoin 2027 is confirmed for July 15-17, 2027 at the Music City Center in Nashville, Tennessee." },
-  { question: "What Bitcoin conferences are coming up next?", answer: `Upcoming events include ${upcoming.slice(0, 4).map((conf) => `${conf.name} (${conf.dateLabel}${conf.city ? `, ${conf.city}` : ""})`).join("; ")}.` },
+  { question: "What Bitcoin conferences are coming up next?", answer: upcoming.slice(0, 4).map((conf) => `${conf.name} — ${conf.dateLabel}${conf.city ? `, ${conf.city}` : ""}.`).join("\n") },
   { question: "How do I spot date clashes between Bitcoin conferences?", answer: "Switch to Calendar view. Multi-day conferences render as spanning bars, so overlapping events are visible before you book travel." },
 ];
 ---
@@ -177,31 +177,40 @@ const faqs = [
     </div>
   </section>
 
-  <section class="wrap" style="margin-top:28px">
+  <section class="wrap home-close">
     <Newsletter />
   </section>
 
-  <section class="wrap fact-block" style="margin-top:28px" id="upcoming-facts">
-    <h2>Upcoming Bitcoin conferences</h2>
-    <p>Proof of Conference currently lists <strong>{upcoming.length} upcoming Bitcoin conferences</strong> across <strong>{countries.size} countries</strong>. The next events are:</p>
-    <ul>
+  <section class="wrap upcoming-panel home-close" id="upcoming-facts">
+    <div class="upcoming-copy">
+      <h2>Upcoming Bitcoin conferences</h2>
+      <p>Proof of Conference currently lists <strong>{upcoming.length} upcoming Bitcoin conferences</strong> across <strong>{countries.size} countries</strong>.</p>
+      <p>The next events:</p>
+    </div>
+    <ul class="event-sheet">
       {upcoming.slice(0, 8).map((conf) => (
         <li>
-          <a href={conf.path}>{conf.name}</a>: {conf.dateLabel}{locationLabel(conf) ? `, ${locationLabel(conf)}` : ""}{conf.venue ? `, ${conf.venue}` : ""}{conf.discount?.code ? `. Discount code ${conf.discount.code}` : ""}.
+          <a class="event-row" href={conf.path}>
+            <span class="event-name">{conf.name}</span>
+            <span class="event-date">{conf.dateLabel}</span>
+            {(conf.city || conf.state || conf.country) && <span class="event-meta">{[conf.city, conf.state || conf.country].filter(Boolean).join(", ")}</span>}
+            {conf.venue && <span class="event-meta">{conf.venue}</span>}
+            {conf.discount?.code && <span class="event-code">Discount code {conf.discount.code}</span>}
+          </a>
         </li>
       ))}
     </ul>
-    <p>Browse by region: <a href="/conferences/europe.html">Europe</a> · <a href="/conferences/united-states.html">United States</a> · <a href="/speakers">Speakers</a> · <a href="/blog/bitcoin-conference-discount-codes-2026.html">Discount codes</a>.</p>
+    <p class="upcoming-browse-label">Browse by region</p>
+    <nav class="text-links" aria-label="Browse conferences">
+      <a href="/conferences/europe.html">Europe</a>
+      <a href="/conferences/united-states.html">United States</a>
+      <a href="/speakers">Speakers</a>
+      <a href="/blog/bitcoin-conference-discount-codes-2026.html">Discount codes</a>
+    </nav>
   </section>
 
-  <section class="wrap faq" style="margin-top:22px" id="faq">
-    <h2>Frequently asked questions</h2>
-    {faqs.map((faq) => (
-      <div>
-        <h3>{faq.question}</h3>
-        <p>{faq.answer}</p>
-      </div>
-    ))}
+  <section class="wrap home-close">
+    <FaqList items={faqs} />
   </section>
 
   <div class="sheet-backdrop" id="filter-backdrop"></div>

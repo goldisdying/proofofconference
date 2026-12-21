@@ -1,0 +1,34 @@
+---
+type Faq = { question: string; answer: string };
+
+const {
+  items,
+  title = "Frequently asked questions",
+  id = "faq",
+} = Astro.props as { items: Faq[]; title?: string; id?: string };
+
+function answerParagraphs(answer: string) {
+  const parts = answer.split(/\n+/).map((part) => part.trim()).filter(Boolean);
+  return parts.length ? parts : [answer];
+}
+---
+<div class="faq" id={id}>
+  <h2 id={`${id}-title`}>{title}</h2>
+  <div class="faq-list">
+    {items.map((faq) => (
+      <details class="faq-item">
+        <summary>
+          <span class="faq-question">{faq.question}</span>
+          <span class="faq-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2.5 5.1 7 9.2l4.5-4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </summary>
+        <div class="faq-answer">
+          {answerParagraphs(faq.answer).map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </details>
+    ))}
+  </div>
+</div>

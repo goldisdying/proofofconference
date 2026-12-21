@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import FaqList from "../../components/FaqList.astro";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { conferences } from "../../lib/conferences";
@@ -58,9 +59,11 @@ const image = absoluteUrl(post.image);
     <h1>{post.title}</h1>
     {post.image && <img src={post.image} alt={post.title} width="1200" height="630" />}
     <div set:html={post.bodyHtml} />
-    {relatedConference && (
-      <p><a href={relatedConference.path}>See the {relatedConference.name} conference page →</a></p>
-    )}
-    <p><a href="/">Browse all Bitcoin conferences</a> · <a href="/blog/">More guides</a></p>
+    {relatedConference?.faqs?.length ? <FaqList items={relatedConference.faqs} title="FAQ" /> : null}
+    <nav class="text-links guide-links" aria-label="More from Proof of Conference">
+      {relatedConference && <a href={relatedConference.path}>{relatedConference.name}</a>}
+      <a href="/">All conferences</a>
+      <a href="/blog/">More guides</a>
+    </nav>
   </article>
 </BaseLayout>
