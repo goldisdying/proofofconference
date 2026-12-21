@@ -327,17 +327,20 @@ def main() -> None:
             slug = unique_slug(canonical)
             name_to_slug[canonical] = slug
         record = {"slug": slug, "name": canonical}
-        for field in ("role", "location", "bio", "website"):
+        for field in ("role", "location", "bio", "website", "linkedin", "instagram", "tiktok"):
             value = profile.get(field)
             if isinstance(value, str) and collapse(value):
                 record[field] = collapse(value)
         source_url = profile.get("sourceUrl")
         if isinstance(source_url, str) and collapse(source_url):
             record["sourceUrl"] = collapse(source_url)
-        handle = collapse(str(profile.get("xHandle") or "")).lstrip("@")
+        handle = collapse(str(profile.get("xHandle") or profile.get("x") or profile.get("twitter") or "")).lstrip("@")
+        if handle.startswith("http"):
+            record["xUrl"] = handle
+            handle = handle.rstrip("/").split("/")[-1].lstrip("@")
         if handle:
             record["xHandle"] = handle
-            record["xUrl"] = f"https://x.com/{handle}"
+            record["xUrl"] = record.get("xUrl") or f"https://x.com/{handle}"
         profiles_out[slug] = record
         profiles_out[canonical] = record
 

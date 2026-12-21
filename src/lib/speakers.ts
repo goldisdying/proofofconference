@@ -33,8 +33,13 @@ export type SpeakerProfile = {
   location?: string;
   bio?: string;
   website?: string;
+  x?: string;
+  twitter?: string;
   xHandle?: string;
   xUrl?: string;
+  linkedin?: string;
+  instagram?: string;
+  tiktok?: string;
   sourceUrl?: string;
 };
 

@@ -7,7 +7,9 @@
     "website": "https://linktr.ee/efenigson",
     "sourceUrl": "https://btcprague.com/speakers/efrat-fenigson/",
     "xHandle": "efenigson",
-    "xUrl": "https://x.com/efenigson"
+    "xUrl": "https://x.com/efenigson",
+    "linkedin": "https://www.linkedin.com/in/efrat",
+    "instagram": "https://www.instagram.com/efenigson"
   },
   "Efrat Fenigson": {
     "slug": "efrat-fenigson",
@@ -17,7 +19,9 @@
     "website": "https://linktr.ee/efenigson",
     "sourceUrl": "https://btcprague.com/speakers/efrat-fenigson/",
     "xHandle": "efenigson",
-    "xUrl": "https://x.com/efenigson"
+    "xUrl": "https://x.com/efenigson",
+    "linkedin": "https://www.linkedin.com/in/efrat",
+    "instagram": "https://www.instagram.com/efenigson"
   },
   "knut-svanholm": {
     "slug": "knut-svanholm",
@@ -224,7 +228,9 @@
     "website": "https://michael.com",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "saylor",
-    "xUrl": "https://x.com/saylor"
+    "xUrl": "https://x.com/saylor",
+    "linkedin": "https://www.linkedin.com/in/mjsaylor",
+    "instagram": "https://www.instagram.com/michael_saylor"
   },
   "Michael Saylor": {
     "slug": "michael-saylor",
@@ -235,7 +241,9 @@
     "website": "https://michael.com",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "saylor",
-    "xUrl": "https://x.com/saylor"
+    "xUrl": "https://x.com/saylor",
+    "linkedin": "https://www.linkedin.com/in/mjsaylor",
+    "instagram": "https://www.instagram.com/michael_saylor"
   },
   "cynthia-lummis": {
     "slug": "cynthia-lummis",
@@ -302,7 +310,9 @@
     "website": "http://www.cypherspace.org/adam/",
     "sourceUrl": "https://btcprague.com/speakers/adam-back/",
     "xHandle": "adam3us",
-    "xUrl": "https://x.com/adam3us"
+    "xUrl": "https://x.com/adam3us",
+    "linkedin": "https://www.linkedin.com/in/adam-back-043342",
+    "instagram": "https://www.instagram.com/adam3uss"
   },
   "Adam Back": {
     "slug": "adam-back",
@@ -313,7 +323,9 @@
     "website": "http://www.cypherspace.org/adam/",
     "sourceUrl": "https://btcprague.com/speakers/adam-back/",
     "xHandle": "adam3us",
-    "xUrl": "https://x.com/adam3us"
+    "xUrl": "https://x.com/adam3us",
+    "linkedin": "https://www.linkedin.com/in/adam-back-043342",
+    "instagram": "https://www.instagram.com/adam3uss"
   },
   "jack-mallers": {
     "slug": "jack-mallers",
@@ -324,7 +336,8 @@
     "website": "https://strike.me",
     "sourceUrl": "https://btcprague.com/speakers/jack-mallers/",
     "xHandle": "jackmallers",
-    "xUrl": "https://x.com/jackmallers"
+    "xUrl": "https://x.com/jackmallers",
+    "instagram": "https://www.instagram.com/jackmallers"
   },
   "Jack Mallers": {
     "slug": "jack-mallers",
@@ -335,7 +348,8 @@
     "website": "https://strike.me",
     "sourceUrl": "https://btcprague.com/speakers/jack-mallers/",
     "xHandle": "jackmallers",
-    "xUrl": "https://x.com/jackmallers"
+    "xUrl": "https://x.com/jackmallers",
+    "instagram": "https://www.instagram.com/jackmallers"
   },
   "paolo-ardoino": {
     "slug": "paolo-ardoino",
@@ -434,14 +448,16 @@
     "name": "Lyn Alden",
     "role": "American investment strategist",
     "bio": "Madelyn \"Lyn\" Alden Schwartzer is an American investment strategist and founder of Lyn Alden Investment Strategy. She is known for her macroeconomic analysis of U.S.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Lyn_Alden"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Lyn_Alden",
+    "linkedin": "https://www.linkedin.com/in/lynalden"
   },
   "Lyn Alden": {
     "slug": "lyn-alden",
     "name": "Lyn Alden",
     "role": "American investment strategist",
     "bio": "Madelyn \"Lyn\" Alden Schwartzer is an American investment strategist and founder of Lyn Alden Investment Strategy. She is known for her macroeconomic analysis of U.S.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Lyn_Alden"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Lyn_Alden",
+    "linkedin": "https://www.linkedin.com/in/lynalden"
   },
   "marsha-blackburn": {
     "slug": "marsha-blackburn",
@@ -493,7 +509,10 @@
     "website": "http://saifedean.com",
     "sourceUrl": "https://b.tc/conference/mena/speakers",
     "xHandle": "saifedean",
-    "xUrl": "https://x.com/saifedean"
+    "xUrl": "https://x.com/saifedean",
+    "linkedin": "https://www.linkedin.com/in/saifedean",
+    "instagram": "https://www.instagram.com/saifedean",
+    "tiktok": "https://www.tiktok.com/@saifedean"
   },
   "Saifedean Ammous": {
     "slug": "saifedean-ammous",
@@ -503,7 +522,10 @@
     "website": "http://saifedean.com",
     "sourceUrl": "https://b.tc/conference/mena/speakers",
     "xHandle": "saifedean",
-    "xUrl": "https://x.com/saifedean"
+    "xUrl": "https://x.com/saifedean",
+    "linkedin": "https://www.linkedin.com/in/saifedean",
+    "instagram": "https://www.instagram.com/saifedean",
+    "tiktok": "https://www.tiktok.com/@saifedean"
   },
   "caitlin-long": {
     "slug": "caitlin-long",
@@ -2131,7 +2153,8 @@
     "website": "https://tftc.io",
     "sourceUrl": "https://x.com/MartyBent",
     "xHandle": "MartyBent",
-    "xUrl": "https://x.com/MartyBent"
+    "xUrl": "https://x.com/MartyBent",
+    "linkedin": "https://www.linkedin.com/in/marty-bent-635b2a297"
   },
   "Marty Bent": {
     "slug": "marty-bent",
@@ -2141,7 +2164,8 @@
     "website": "https://tftc.io",
     "sourceUrl": "https://x.com/MartyBent",
     "xHandle": "MartyBent",
-    "xUrl": "https://x.com/MartyBent"
+    "xUrl": "https://x.com/MartyBent",
+    "linkedin": "https://www.linkedin.com/in/marty-bent-635b2a297"
   },
   "matt-prusak": {
     "slug": "matt-prusak",
@@ -2334,7 +2358,10 @@
     "website": "https://linktr.ee/nataliebrunell",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "natbrunell",
-    "xUrl": "https://x.com/natbrunell"
+    "xUrl": "https://x.com/natbrunell",
+    "linkedin": "https://www.linkedin.com/in/nataliebrunell",
+    "instagram": "https://www.instagram.com/nataliebrunell",
+    "tiktok": "https://www.tiktok.com/@natbrunell"
   },
   "Natalie Brunell": {
     "slug": "natalie-brunell",
@@ -2345,7 +2372,10 @@
     "website": "https://linktr.ee/nataliebrunell",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "natbrunell",
-    "xUrl": "https://x.com/natbrunell"
+    "xUrl": "https://x.com/natbrunell",
+    "linkedin": "https://www.linkedin.com/in/nataliebrunell",
+    "instagram": "https://www.instagram.com/nataliebrunell",
+    "tiktok": "https://www.tiktok.com/@natbrunell"
   },
   "neil-jacobs": {
     "slug": "neil-jacobs",
@@ -2355,7 +2385,10 @@
     "website": "https://www.thesovereignsummit.com/",
     "sourceUrl": "https://bitcoinday.io/",
     "xHandle": "NeilJacobs",
-    "xUrl": "https://x.com/NeilJacobs"
+    "xUrl": "https://x.com/NeilJacobs",
+    "linkedin": "https://www.linkedin.com/in/neiljacobs",
+    "instagram": "https://www.instagram.com/therealneiljacobs",
+    "tiktok": "https://www.tiktok.com/@therealneiljacobs"
   },
   "Neil Jacobs": {
     "slug": "neil-jacobs",
@@ -2365,7 +2398,10 @@
     "website": "https://www.thesovereignsummit.com/",
     "sourceUrl": "https://bitcoinday.io/",
     "xHandle": "NeilJacobs",
-    "xUrl": "https://x.com/NeilJacobs"
+    "xUrl": "https://x.com/NeilJacobs",
+    "linkedin": "https://www.linkedin.com/in/neiljacobs",
+    "instagram": "https://www.instagram.com/therealneiljacobs",
+    "tiktok": "https://www.tiktok.com/@therealneiljacobs"
   },
   "nico-moran": {
     "slug": "nico-moran",
@@ -3042,7 +3078,8 @@
     "website": "https://linktr.ee/madexforever",
     "sourceUrl": "https://btcprague.com/speakers/madex/",
     "xHandle": "madexforever",
-    "xUrl": "https://x.com/madexforever"
+    "xUrl": "https://x.com/madexforever",
+    "instagram": "https://www.instagram.com/mvdex"
   },
   "Madex": {
     "slug": "madex",
@@ -3053,7 +3090,8 @@
     "website": "https://linktr.ee/madexforever",
     "sourceUrl": "https://btcprague.com/speakers/madex/",
     "xHandle": "madexforever",
-    "xUrl": "https://x.com/madexforever"
+    "xUrl": "https://x.com/madexforever",
+    "instagram": "https://www.instagram.com/mvdex"
   },
   "julian-figueroa": {
     "slug": "julian-figueroa",
@@ -3131,7 +3169,9 @@
     "website": "https://www.theinvestorspodcast.com/",
     "sourceUrl": "https://x.com/PrestonPysh",
     "xHandle": "PrestonPysh",
-    "xUrl": "https://x.com/PrestonPysh"
+    "xUrl": "https://x.com/PrestonPysh",
+    "linkedin": "https://www.linkedin.com/in/prestonpysh",
+    "tiktok": "https://www.tiktok.com/@prestonpysh"
   },
   "Preston Pysh": {
     "slug": "preston-pysh",
@@ -3139,7 +3179,9 @@
     "website": "https://www.theinvestorspodcast.com/",
     "sourceUrl": "https://x.com/PrestonPysh",
     "xHandle": "PrestonPysh",
-    "xUrl": "https://x.com/PrestonPysh"
+    "xUrl": "https://x.com/PrestonPysh",
+    "linkedin": "https://www.linkedin.com/in/prestonpysh",
+    "tiktok": "https://www.tiktok.com/@prestonpysh"
   },
   "calle": {
     "slug": "calle",
@@ -3708,7 +3750,8 @@
     "website": "http://Jeffreybooth.com",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "JeffBooth",
-    "xUrl": "https://x.com/JeffBooth"
+    "xUrl": "https://x.com/JeffBooth",
+    "linkedin": "https://www.linkedin.com/in/jeffdbooth"
   },
   "Jeff Booth": {
     "slug": "jeff-booth",
@@ -3719,7 +3762,8 @@
     "website": "http://Jeffreybooth.com",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "JeffBooth",
-    "xUrl": "https://x.com/JeffBooth"
+    "xUrl": "https://x.com/JeffBooth",
+    "linkedin": "https://www.linkedin.com/in/jeffdbooth"
   },
   "samson-mow": {
     "slug": "samson-mow",
@@ -3729,7 +3773,8 @@
     "website": "http://jan3.com",
     "sourceUrl": "https://btcprague.com/speakers/samson-mow/",
     "xHandle": "Excellion",
-    "xUrl": "https://x.com/Excellion"
+    "xUrl": "https://x.com/Excellion",
+    "linkedin": "https://www.linkedin.com/in/samson"
   },
   "Samson Mow": {
     "slug": "samson-mow",
@@ -3739,7 +3784,8 @@
     "website": "http://jan3.com",
     "sourceUrl": "https://btcprague.com/speakers/samson-mow/",
     "xHandle": "Excellion",
-    "xUrl": "https://x.com/Excellion"
+    "xUrl": "https://x.com/Excellion",
+    "linkedin": "https://www.linkedin.com/in/samson"
   },
   "warren-davidson": {
     "slug": "warren-davidson",
@@ -3830,7 +3876,8 @@
     "website": "http://maxkeiser.com",
     "sourceUrl": "https://x.com/maxkeiser",
     "xHandle": "maxkeiser",
-    "xUrl": "https://x.com/maxkeiser"
+    "xUrl": "https://x.com/maxkeiser",
+    "tiktok": "https://www.tiktok.com/@maxkeiser"
   },
   "Max Keiser": {
     "slug": "max-keiser",
@@ -3839,7 +3886,8 @@
     "website": "http://maxkeiser.com",
     "sourceUrl": "https://x.com/maxkeiser",
     "xHandle": "maxkeiser",
-    "xUrl": "https://x.com/maxkeiser"
+    "xUrl": "https://x.com/maxkeiser",
+    "tiktok": "https://www.tiktok.com/@maxkeiser"
   },
   "will-cole": {
     "slug": "will-cole",
@@ -5715,7 +5763,8 @@
     "website": "https://linktr.ee/adamnili",
     "sourceUrl": "https://x.com/adam_nili",
     "xHandle": "adam_nili",
-    "xUrl": "https://x.com/adam_nili"
+    "xUrl": "https://x.com/adam_nili",
+    "instagram": "https://www.instagram.com/itsadamnili"
   },
   "Adam Nili": {
     "slug": "adam-nili",
@@ -5725,7 +5774,8 @@
     "website": "https://linktr.ee/adamnili",
     "sourceUrl": "https://x.com/adam_nili",
     "xHandle": "adam_nili",
-    "xUrl": "https://x.com/adam_nili"
+    "xUrl": "https://x.com/adam_nili",
+    "instagram": "https://www.instagram.com/itsadamnili"
   },
   "john-dennehy": {
     "slug": "john-dennehy",
@@ -6070,7 +6120,8 @@
     "website": "https://jimmysong.org",
     "sourceUrl": "https://btcprague.com/speakers/jimmy-song/",
     "xHandle": "jimmysong",
-    "xUrl": "https://x.com/jimmysong"
+    "xUrl": "https://x.com/jimmysong",
+    "linkedin": "https://www.linkedin.com/in/jimmysong"
   },
   "Jimmy Song": {
     "slug": "jimmy-song",
@@ -6081,7 +6132,8 @@
     "website": "https://jimmysong.org",
     "sourceUrl": "https://btcprague.com/speakers/jimmy-song/",
     "xHandle": "jimmysong",
-    "xUrl": "https://x.com/jimmysong"
+    "xUrl": "https://x.com/jimmysong",
+    "linkedin": "https://www.linkedin.com/in/jimmysong"
   },
   "joe-nakamoto": {
     "slug": "joe-nakamoto",
@@ -6682,7 +6734,8 @@
     "website": "http://www.hrf.org",
     "sourceUrl": "https://x.com/gladstein",
     "xHandle": "gladstein",
-    "xUrl": "https://x.com/gladstein"
+    "xUrl": "https://x.com/gladstein",
+    "linkedin": "https://www.linkedin.com/in/alexgladstein"
   },
   "Alex Gladstein": {
     "slug": "alex-gladstein",
@@ -6691,7 +6744,8 @@
     "website": "http://www.hrf.org",
     "sourceUrl": "https://x.com/gladstein",
     "xHandle": "gladstein",
-    "xUrl": "https://x.com/gladstein"
+    "xUrl": "https://x.com/gladstein",
+    "linkedin": "https://www.linkedin.com/in/alexgladstein"
   },
   "lisa-hough": {
     "slug": "lisa-hough",
@@ -6756,7 +6810,9 @@
     "website": "http://www.petermccormack.co.uk",
     "sourceUrl": "https://btcprague.com/speakers/peter-mccormack/",
     "xHandle": "PeterMcCormack",
-    "xUrl": "https://x.com/PeterMcCormack"
+    "xUrl": "https://x.com/PeterMcCormack",
+    "linkedin": "https://www.linkedin.com/in/petermccormack1",
+    "instagram": "https://www.instagram.com/mccormack555"
   },
   "Peter McCormack": {
     "slug": "peter-mccormack",
@@ -6767,7 +6823,9 @@
     "website": "http://www.petermccormack.co.uk",
     "sourceUrl": "https://btcprague.com/speakers/peter-mccormack/",
     "xHandle": "PeterMcCormack",
-    "xUrl": "https://x.com/PeterMcCormack"
+    "xUrl": "https://x.com/PeterMcCormack",
+    "linkedin": "https://www.linkedin.com/in/petermccormack1",
+    "instagram": "https://www.instagram.com/mccormack555"
   },
   "ben-arc": {
     "slug": "ben-arc",
@@ -8199,7 +8257,9 @@
     "website": "https://linktr.ee/nickanthony42",
     "sourceUrl": "https://btcprague.com/speakers/nicholas-anthony/",
     "xHandle": "EconWithNick",
-    "xUrl": "https://x.com/EconWithNick"
+    "xUrl": "https://x.com/EconWithNick",
+    "linkedin": "https://www.linkedin.com/in/nick-anthony-042",
+    "tiktok": "https://www.tiktok.com/@nick.anthony42"
   },
   "Nicholas Anthony": {
     "slug": "nicholas-anthony",
@@ -8209,7 +8269,9 @@
     "website": "https://linktr.ee/nickanthony42",
     "sourceUrl": "https://btcprague.com/speakers/nicholas-anthony/",
     "xHandle": "EconWithNick",
-    "xUrl": "https://x.com/EconWithNick"
+    "xUrl": "https://x.com/EconWithNick",
+    "linkedin": "https://www.linkedin.com/in/nick-anthony-042",
+    "tiktok": "https://www.tiktok.com/@nick.anthony42"
   },
   "imo-babics": {
     "slug": "imo-babics",
@@ -10137,7 +10199,9 @@
     "website": "https://linktr.ee/girlgonecrypto",
     "sourceUrl": "https://btcprague.com/speakers/lea-thompson/",
     "xHandle": "girlgone_crypto",
-    "xUrl": "https://x.com/girlgone_crypto"
+    "xUrl": "https://x.com/girlgone_crypto",
+    "instagram": "https://www.instagram.com/girl_gone_crypto",
+    "tiktok": "https://www.tiktok.com/@girlgone_crypto"
   },
   "Lea Thompson": {
     "slug": "lea-thompson",
@@ -10147,7 +10211,9 @@
     "website": "https://linktr.ee/girlgonecrypto",
     "sourceUrl": "https://btcprague.com/speakers/lea-thompson/",
     "xHandle": "girlgone_crypto",
-    "xUrl": "https://x.com/girlgone_crypto"
+    "xUrl": "https://x.com/girlgone_crypto",
+    "instagram": "https://www.instagram.com/girl_gone_crypto",
+    "tiktok": "https://www.tiktok.com/@girlgone_crypto"
   },
   "nicolai-tjongarero": {
     "slug": "nicolai-tjongarero",
@@ -11501,7 +11567,10 @@
     "website": "https://linktr.ee/AprenderBitcoin",
     "sourceUrl": "https://x.com/peztresojos",
     "xHandle": "peztresojos",
-    "xUrl": "https://x.com/peztresojos"
+    "xUrl": "https://x.com/peztresojos",
+    "linkedin": "https://www.linkedin.com/in/vaccotti",
+    "instagram": "https://www.instagram.com/peztresojos",
+    "tiktok": "https://www.tiktok.com/@peztresojos"
   },
   "Bruno Vaccotti": {
     "slug": "bruno-vaccotti",
@@ -11511,7 +11580,10 @@
     "website": "https://linktr.ee/AprenderBitcoin",
     "sourceUrl": "https://x.com/peztresojos",
     "xHandle": "peztresojos",
-    "xUrl": "https://x.com/peztresojos"
+    "xUrl": "https://x.com/peztresojos",
+    "linkedin": "https://www.linkedin.com/in/vaccotti",
+    "instagram": "https://www.instagram.com/peztresojos",
+    "tiktok": "https://www.tiktok.com/@peztresojos"
   },
   "bilthon": {
     "slug": "bilthon",
@@ -13414,5 +13486,35 @@
     "role": "Senegalese businesswoman",
     "bio": "Magatte Wade (born 1976) is a Senegalese businesswoman. As an entrepreneur she has built brands in consumer goods with West African recipes and advocates for better entrepreneurial conditions in Africa.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Magatte_Wade"
+  },
+  "robert-breedlove": {
+    "slug": "robert-breedlove",
+    "name": "Robert Breedlove",
+    "website": "https://linktr.ee/robertbreedlove",
+    "xHandle": "Breedlove22",
+    "xUrl": "https://x.com/Breedlove22",
+    "linkedin": "https://www.linkedin.com/in/breedlove22",
+    "instagram": "https://www.instagram.com/breedlove_22",
+    "tiktok": "https://www.tiktok.com/@breedlove22"
+  },
+  "Robert Breedlove": {
+    "slug": "robert-breedlove",
+    "name": "Robert Breedlove",
+    "website": "https://linktr.ee/robertbreedlove",
+    "xHandle": "Breedlove22",
+    "xUrl": "https://x.com/Breedlove22",
+    "linkedin": "https://www.linkedin.com/in/breedlove22",
+    "instagram": "https://www.instagram.com/breedlove_22",
+    "tiktok": "https://www.tiktok.com/@breedlove22"
+  },
+  "cory-klippsten": {
+    "slug": "cory-klippsten",
+    "name": "Cory Klippsten",
+    "linkedin": "https://www.linkedin.com/in/coryklippsten"
+  },
+  "Cory Klippsten": {
+    "slug": "cory-klippsten",
+    "name": "Cory Klippsten",
+    "linkedin": "https://www.linkedin.com/in/coryklippsten"
   }
 }

@@ -12,6 +12,8 @@ import {
 } from "../../lib/speakers";
 import { locationLabel } from "../../lib/conferences";
 import { absoluteUrl, breadcrumbJsonLd, graph, SITE } from "../../lib/seo";
+import { speakerSameAs } from "../../lib/speaker-socials";
+import SpeakerSocialLinks from "../../components/SpeakerSocialLinks.astro";
 
 export function getStaticPaths() {
   return speakers.map((speaker) => ({
@@ -35,13 +37,11 @@ const yearSpan = speakerYearSpan(confs);
 const role = profile?.role || "";
 const location = profile?.location || "";
 const bio = profile?.bio || "";
-const xUrl = profile?.xUrl || "";
-const website = profile?.website || "";
 const path = speaker.path;
 const title = `${speaker.name} | Bitcoin Conference Speaker | Proof of Conference`;
 const description = bio
   || `${speaker.name} has spoken at ${speaker.count} Bitcoin conference${speaker.count === 1 ? "" : "s"}${yearSpan ? ` from ${yearSpan}` : ""}. See upcoming appearances and past conference history.`;
-const sameAs = [xUrl, website].filter(Boolean);
+const sameAs = speakerSameAs(profile);
 const jsonLd = {
   "@type": "Person",
   "@id": `${SITE}${path}#person`,
@@ -107,12 +107,7 @@ const jsonLd = {
             <span>From / Based in {location}</span>
           </p>
         )}
-        {(xUrl || website) && (
-          <p class="speaker-profile-links">
-            {xUrl && <a href={xUrl} target="_blank" rel="noopener noreferrer">X profile</a>}
-            {website && <a href={website} target="_blank" rel="noopener noreferrer">Website</a>}
-          </p>
-        )}
+        <SpeakerSocialLinks profile={profile} />
         {bio && <p class="speaker-profile-bio">{bio}</p>}
       </div>
     </header>

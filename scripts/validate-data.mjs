@@ -238,6 +238,17 @@ if (!existsSync(profilesFile)) {
   const profiles = load("src/data/speaker-profiles.json");
   const slugs = Object.values(profiles).filter((entry) => entry && typeof entry === "object" && entry.slug);
   if (slugs.length < 700) fail(`Expected verified speaker profiles, found ${slugs.length}`);
+  const socialFields = ["website", "xUrl", "linkedin", "instagram", "tiktok"];
+  for (const [key, entry] of Object.entries(profiles)) {
+    if (!entry || typeof entry !== "object") continue;
+    for (const field of socialFields) {
+      const value = entry[field];
+      if (value == null || value === "") continue;
+      if (typeof value !== "string" || !/^https?:\/\//i.test(value.trim())) {
+        fail(`Speaker profile ${key} has invalid ${field} URL`);
+      }
+    }
+  }
 }
 
 const canonicalFile = resolve(root, "src/data/speaker-canonical.json");

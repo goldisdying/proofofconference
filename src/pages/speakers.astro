@@ -8,8 +8,9 @@ import {
   regionOf,
   type Conference,
 } from "../lib/conferences";
-import { photoFor, speakers, speakerInitials, speakerSortKey } from "../lib/speakers";
+import { photoFor, profileFor, speakers, speakerInitials, speakerSortKey } from "../lib/speakers";
 import { breadcrumbJsonLd, graph, itemListJsonLd } from "../lib/seo";
+import SpeakerSocialLinks from "../components/SpeakerSocialLinks.astro";
 
 const REGION_LABELS: Record<string, string> = {
   usa: "United States",
@@ -54,6 +55,7 @@ const rows = speakers
       photo: photoFor(speaker.name),
       initials: speakerInitials(speaker.name),
       sort: speakerSortKey(speaker.name),
+      profile: profileFor(speaker.slug) || profileFor(speaker.name),
     };
   })
   .filter((speaker) => speaker.confs.length > 0)
@@ -157,6 +159,7 @@ for (const conf of conferenceOptions) {
               </p>
             </div>
           </a>
+          <SpeakerSocialLinks profile={speaker.profile} compact />
           {speaker.confs.length > 0 && (
             <div class="speaker-badges">
               {speaker.confs.slice(0, 4).map((conf) => (
