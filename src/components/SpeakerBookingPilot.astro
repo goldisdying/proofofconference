@@ -146,90 +146,104 @@ const handle = xHandle.replace(/^@/, "");
       </button>
     </div>
 
-    <div data-claim-step="2">
+    <div class="speaker-claim-fields" data-claim-step="2">
       <p id="speaker-claim-copy" class="speaker-claim-copy">
         Signed in as @{handle}. Update your public profile and booking details. Saving is free. Bio edits preview on this page; missed past conferences are saved for review before going live.
       </p>
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
-      <label>
-        What do you speak on?
-        <input type="text" name="headline" maxlength="140" required value={defaults.headline} data-claim-headline />
-      </label>
-      <fieldset class="speaker-claim-fieldset">
-        <legend>What formats are you available for?</legend>
-        <label class="check-label"><input type="checkbox" name="formats" value="Keynotes" checked /> Keynotes</label>
-        <label class="check-label"><input type="checkbox" name="formats" value="Panels" checked /> Panels</label>
-        <label class="check-label"><input type="checkbox" name="formats" value="Workshops" checked /> Workshops</label>
-      </fieldset>
-      <label>
-        Do you require travel to be covered?
-        <select name="travelCovered" data-claim-travel>
-          <option value="All travel" selected>All travel</option>
-          <option value="Yes">Yes</option>
-          <option value="No">No</option>
-          <option value="It depends">It depends</option>
-        </select>
-      </label>
-      <details class="speaker-claim-travel-breakdown" data-claim-travel-breakdown>
-        <summary>Specify flight &amp; hotel separately</summary>
+      <div class="speaker-claim-group">
         <label>
-          Do you require flight to be covered?
-          <select name="flightCovered" data-claim-flight>
-            <option value="Yes" selected>Yes</option>
+          What do you speak on?
+          <input type="text" name="headline" maxlength="140" required value={defaults.headline} data-claim-headline />
+        </label>
+      </div>
+      <div class="speaker-claim-group">
+        <fieldset class="speaker-claim-fieldset">
+          <legend>What formats are you available for?</legend>
+          <label class="check-label"><input type="checkbox" name="formats" value="Keynotes" checked /> Keynotes</label>
+          <label class="check-label"><input type="checkbox" name="formats" value="Panels" checked /> Panels</label>
+          <label class="check-label"><input type="checkbox" name="formats" value="Workshops" checked /> Workshops</label>
+        </fieldset>
+      </div>
+      <div class="speaker-claim-group">
+        <label>
+          Do you require travel to be covered?
+          <select name="travelCovered" data-claim-travel>
+            <option value="All travel" selected>All travel</option>
+            <option value="Yes">Yes</option>
             <option value="No">No</option>
             <option value="It depends">It depends</option>
           </select>
         </label>
-        <label>
-          Do you require hotel accommodations to be covered?
-          <select name="hotelCovered" data-claim-hotel>
-            <option value="Yes" selected>Yes</option>
+        <details class="speaker-claim-travel-breakdown" data-claim-travel-breakdown>
+          <summary>Specify flight &amp; hotel separately</summary>
+          <label>
+            Do you require flight to be covered?
+            <select name="flightCovered" data-claim-flight>
+              <option value="Yes" selected>Yes</option>
+              <option value="No">No</option>
+              <option value="It depends">It depends</option>
+            </select>
+          </label>
+          <label>
+            Do you require hotel accommodations to be covered?
+            <select name="hotelCovered" data-claim-hotel>
+              <option value="Yes" selected>Yes</option>
+              <option value="No">No</option>
+              <option value="It depends">It depends</option>
+            </select>
+          </label>
+        </details>
+      </div>
+      <div class="speaker-claim-group">
+        <label class="speaker-claim-fee-label">
+          Do you have a speaking fee?
+          <select name="feeType" data-claim-fee-type>
+            <option value="Set fee">Set fee</option>
             <option value="No">No</option>
-            <option value="It depends">It depends</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+            <option value="It depends" selected>It depends</option>
           </select>
+          <span class="speaker-claim-help speaker-claim-fee-note" data-claim-fee-note hidden>
+            Shows “This information is not available” on your public profile
+          </span>
         </label>
-      </details>
-      <label>
-        Do you have a speaking fee?
-        <select name="feeType" data-claim-fee-type>
-          <option value="Set fee">Set fee</option>
-          <option value="No">No</option>
-          <option value="Prefer not to say">Prefer not to say</option>
-          <option value="It depends" selected>It depends</option>
-        </select>
-      </label>
-      <label data-claim-fee-amount-wrap hidden>
-        Optional amount
-        <input type="text" name="feeAmount" maxlength="40" inputmode="decimal" placeholder="e.g. 5000" data-claim-fee-amount disabled />
-      </label>
-      <p class="speaker-claim-help" data-claim-fee-note hidden>
-        Shows “This information is not available” on your public profile
-      </p>
-      <label class="speaker-claim-email-label">
-        <span class="speaker-claim-email-heading">
-          <span>Where should booking requests go?</span>
-          <span class="speaker-claim-email-privacy">Your email will not be shared publicly. It is only used to forward you booking requests.</span>
-        </span>
-        <input type="email" name="contactEmail" required value={defaults.contactEmail} data-claim-email />
-      </label>
-      <label>
-        Want to update your bio?
-        <textarea name="bio" maxlength="2000" rows="5" required data-claim-bio>{bio}</textarea>
-      </label>
-      <p class="speaker-claim-help">Your current public bio stays unchanged until you save a preview.</p>
-      <label>
-        Spoken at past conferences we missed?
-        <textarea
-          name="missedPastConferences"
-          maxlength="2000"
-          rows="4"
-          placeholder="One conference per line"
-          data-claim-missed
-        ></textarea>
-      </label>
-      <p class="speaker-claim-help">
-        These entries are saved for review before going live. They will not appear on your public conference list yet.
-      </p>
+        <label data-claim-fee-amount-wrap hidden>
+          Optional amount
+          <input type="text" name="feeAmount" maxlength="40" inputmode="decimal" placeholder="e.g. 5000" data-claim-fee-amount disabled />
+        </label>
+      </div>
+      <div class="speaker-claim-group">
+        <label class="speaker-claim-email-label">
+          <span class="speaker-claim-email-heading">
+            <span>Where should booking requests go?</span>
+            <span class="speaker-claim-email-privacy">Your email will not be shared publicly. It is only used to forward you booking requests.</span>
+          </span>
+          <input type="email" name="contactEmail" required value={defaults.contactEmail} data-claim-email />
+        </label>
+      </div>
+      <div class="speaker-claim-group">
+        <label>
+          Want to update your bio?
+          <textarea name="bio" maxlength="2000" rows="5" required data-claim-bio>{bio}</textarea>
+        </label>
+        <p class="speaker-claim-help">Your current public bio stays unchanged until you save a preview.</p>
+      </div>
+      <div class="speaker-claim-group">
+        <label>
+          Spoken at past conferences we missed?
+          <textarea
+            name="missedPastConferences"
+            maxlength="2000"
+            rows="4"
+            placeholder="One conference per line"
+            data-claim-missed
+          ></textarea>
+        </label>
+        <p class="speaker-claim-help">
+          These entries are saved for review before going live. They will not appear on your public conference list yet.
+        </p>
+      </div>
       <p class="speaker-booking-review" data-claim-review hidden>
         Past conferences we missed: Submitted for review.
       </p>

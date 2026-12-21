@@ -226,12 +226,13 @@ function syncFeeFields(form) {
   const amount = form.querySelector("[data-claim-fee-amount]");
   const note = form.querySelector("[data-claim-fee-note]");
   const showAmount = keepsFeeAmount(feeType);
+  const showNote = feeType === "Prefer not to say";
   if (wrap) wrap.hidden = !showAmount;
   if (amount) {
     amount.disabled = !showAmount;
     if (!showAmount) amount.value = "";
   }
-  if (note) note.hidden = feeType !== "Prefer not to say";
+  if (note) note.hidden = !showNote;
 }
 
 function setVerifiedUi(root, verified) {
@@ -270,7 +271,10 @@ export function bindSpeakerBookingPilot() {
   function openEditor() {
     if (!verified) return;
     setStatus(dialog.querySelector("[data-claim-status]"), "", "");
-    if (form) fillForm(form, preview);
+    if (form) {
+      fillForm(form, preview);
+      syncFeeFields(form);
+    }
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
     form?.querySelector("[data-claim-headline]")?.focus();
@@ -409,6 +413,7 @@ export function bindSpeakerBookingPilot() {
   });
 
   form?.querySelector("[data-claim-fee-type]")?.addEventListener("change", () => syncFeeFields(form));
+  form?.querySelector("[data-claim-fee-type]")?.addEventListener("input", () => syncFeeFields(form));
   form?.querySelector("[data-claim-travel]")?.addEventListener("change", () => syncTravelBreakdown(form));
 
   form?.addEventListener("submit", async (event) => {

@@ -1906,6 +1906,14 @@ h1, h2, h3 {
   font-weight: 700;
 }
 .speaker-claim-copy { margin: 0; color: #efe8de; }
+.speaker-claim-fields {
+  display: grid;
+  gap: 22px;
+}
+.speaker-claim-group {
+  display: grid;
+  gap: 10px;
+}
 .speaker-claim-form label,
 .speaker-claim-fieldset {
   display: grid;
@@ -1999,10 +2007,19 @@ h1, h2, h3 {
   letter-spacing: 0.08em;
 }
 .speaker-claim-help {
-  margin: 8px 0 0;
+  margin: 0;
   color: var(--muted);
   font-size: 0.86rem;
   font-weight: 600;
+}
+.speaker-claim-fee-note[hidden],
+.speaker-claim-form [data-claim-fee-amount-wrap][hidden],
+.speaker-claim-form [data-claim-fee-note][hidden] {
+  display: none !important;
+  margin: 0;
+  padding: 0;
+  height: 0;
+  overflow: hidden;
 }
 .speaker-claim-email-heading {
   display: flex;
