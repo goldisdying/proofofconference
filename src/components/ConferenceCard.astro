@@ -7,9 +7,10 @@ const speakers = listedSpeakers(conf.speakers);
 const archive = isHistorical(conf);
 const canceled = isCanceled(conf);
 const note = cancellationNote(conf);
+const sovereign = conf.slug === "the-sovereign-summit-2027";
 ---
 <article
-  class:list={["card", canceled && "canceled"]}
+  class:list={["card", canceled && "canceled", sovereign && "sovereign-card"]}
   data-card
   data-name={conf.name}
   data-slug={conf.slug}

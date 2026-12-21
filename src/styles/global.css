@@ -765,6 +765,64 @@ h1, h2, h3 {
 .partner-card { border-color: rgba(253, 145, 10, 0.28); }
 .partner-wrap { min-width: 0; }
 
+.card.sovereign-card {
+  background: #001839;
+  border-color: rgba(244, 236, 224, 0.28);
+  color: #f4ece0;
+}
+.card.sovereign-card:hover {
+  border-color: rgba(244, 236, 224, 0.62);
+  box-shadow: 0 0 0 1px rgba(127, 182, 206, 0.35);
+  color: #f4ece0;
+}
+.card.sovereign-card .card-media,
+.card.sovereign-card img,
+.card.sovereign-card .ph {
+  background: #001227;
+}
+.card.sovereign-card h3,
+.card.sovereign-card h3 a {
+  color: #f4ece0;
+}
+.card.sovereign-card .meta {
+  color: #d5cbbd;
+}
+.card.sovereign-card .pill {
+  background: rgba(255, 179, 71, 0.2);
+  color: #ffb347;
+}
+.card.sovereign-card .speaker-tag {
+  background: rgba(244, 236, 224, 0.1);
+  border-color: rgba(244, 236, 224, 0.3);
+  color: #f4ece0;
+}
+.card.sovereign-card .speaker-tag:hover {
+  color: #ffb347;
+  border-color: rgba(255, 179, 71, 0.55);
+}
+.card.sovereign-card .speaker-more {
+  border-color: rgba(244, 236, 224, 0.42);
+  color: #d5cbbd;
+}
+.card.sovereign-card .speaker-more:hover {
+  color: #f4ece0;
+  border-color: rgba(244, 236, 224, 0.7);
+}
+.card.sovereign-card .code-pill {
+  background: rgba(253, 145, 10, 0.22);
+  color: #ffb347;
+}
+.card.sovereign-card .save-btn {
+  background: #0a2b55;
+  color: #f4ece0;
+  border: 1px solid rgba(244, 236, 224, 0.32);
+}
+.card.sovereign-card .save-btn:hover {
+  background: #123763;
+  color: #ffffff;
+  border-color: rgba(244, 236, 224, 0.55);
+}
+
 .calendar-shell {
   background: var(--bg-elev);
   border: 1px solid var(--line);
