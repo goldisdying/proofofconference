@@ -9,22 +9,13 @@ import {
   type Conference,
 } from "../lib/conferences";
 import { photoFor, profileFor, speakers, speakerInitials, speakerSortKey } from "../lib/speakers";
+import { SPEAKER_REGION_LABELS } from "../lib/speaker-region";
 import { breadcrumbJsonLd, graph, itemListJsonLd } from "../lib/seo";
 import SpeakerSocialLinks from "../components/SpeakerSocialLinks.astro";
 import VerifiedSpeakerMark from "../components/VerifiedSpeakerMark.astro";
 import { speakerBookingPilot } from "../lib/speaker-booking";
 
-const REGION_LABELS: Record<string, string> = {
-  usa: "United States",
-  "north-america": "North America",
-  europe: "Europe",
-  latam: "Latin America",
-  asia: "Asia",
-  oceania: "Oceania",
-  africa: "Africa",
-  "middle-east": "Middle East",
-  other: "Other",
-};
+const REGION_LABELS: Record<string, string> = SPEAKER_REGION_LABELS;
 const REGION_ORDER = Object.keys(REGION_LABELS);
 
 const rows = speakers

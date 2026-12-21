@@ -35,7 +35,7 @@ export const GET: APIRoute = () => {
     "- Speakers: https://www.proofofconference.com/speakers",
     "- Submit a speaker: https://www.proofofconference.com/submit-speaker/",
     `- Speaker profiles: ${speakers.length} canonical speaker pages at https://www.proofofconference.com/speakers/<slug>`,
-    "- Cite a speaker profile for verified conference history, and only use bio, role, location, X, LinkedIn, Instagram, TikTok, or website fields when the profile lists them.",
+    "- Cite a speaker profile for verified conference history, and only use bio, role, region, X, LinkedIn, Instagram, TikTok, or website fields when the profile lists them. A speaker region is a broad conference region (United States, North America, Europe, Latin America, Asia, Oceania, Africa, Middle East, or Other), not a city, state, or country.",
     "- Europe: https://www.proofofconference.com/conferences/europe",
     "- United States: https://www.proofofconference.com/conferences/united-states",
     "- Discount codes: https://www.proofofconference.com/blog/bitcoin-conference-discount-codes-2026",

@@ -12,6 +12,7 @@ import {
   splitSpeakerConferences,
 } from "../../lib/speakers";
 import { locationLabel } from "../../lib/conferences";
+import { speakerRegionLabel } from "../../lib/speaker-region";
 import { absoluteUrl, breadcrumbJsonLd, graph, SITE } from "../../lib/seo";
 import { speakerSameAs, speakerSocialLinks } from "../../lib/speaker-socials";
 import SpeakerSocialLinks from "../../components/SpeakerSocialLinks.astro";
@@ -41,7 +42,7 @@ const yearSpan = speakerYearSpan(confs);
 const role = profile?.role || "";
 const company = profile?.company || "";
 const jobTitle = speakerJobTitle(profile);
-const location = profile?.location || "";
+const region = speakerRegionLabel(profile?.location);
 const bio = profile?.bio || "";
 const path = speaker.path;
 const title = `${speaker.name} | Bitcoin Conference Speaker | Proof of Conference`;
@@ -62,7 +63,7 @@ const jsonLd = {
   ...(jobTitle ? { jobTitle } : {}),
   ...(company ? { worksFor: { "@type": "Organization", name: company } } : {}),
   ...(bio ? { description: bio } : {}),
-  ...(location ? { homeLocation: { "@type": "Place", name: location } } : {}),
+  ...(region ? { homeLocation: { "@type": "Place", name: region } } : {}),
   ...(sameAs.length ? { sameAs } : {}),
   ...(photo ? { image: absoluteUrl(photo) } : {}),
   performerIn: confs.map((conf) => ({
@@ -118,13 +119,13 @@ const jsonLd = {
           ) : speaker.name}
         </h1>
         {role && <p class="speaker-profile-role">{role}</p>}
-        {location && (
+        {region && (
           <p class="speaker-profile-location">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M8 14.2s4.4-3.5 4.4-7A4.4 4.4 0 0 0 3.6 7.2c0 3.5 4.4 7 4.4 7Z" stroke="currentColor" stroke-width="1.4"/>
               <circle cx="8" cy="7.1" r="1.5" stroke="currentColor" stroke-width="1.4"/>
             </svg>
-            <span>From / Based in {location}</span>
+            <span>Based in {region}</span>
           </p>
         )}
         <SpeakerSocialLinks profile={profile} />
