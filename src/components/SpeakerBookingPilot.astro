@@ -1,9 +1,14 @@
 ---
+import VerifiedSpeakerMark from "./VerifiedSpeakerMark.astro";
+
 const {
   speakerName,
   speakerSlug,
   xHandle,
   bio,
+  photo = "",
+  claimed = false,
+  oauthSignIn = false,
   headline = "",
   conferenceNames = [],
   socialLinks = [],
@@ -12,6 +17,9 @@ const {
   speakerSlug: string;
   xHandle: string;
   bio: string;
+  photo?: string;
+  claimed?: boolean;
+  oauthSignIn?: boolean;
   headline?: string;
   conferenceNames?: string[];
   socialLinks?: Array<{ kind: string; href: string; label: string }>;
@@ -30,6 +38,12 @@ const defaults = {
   contactEmail: isNeil ? "neil@proofofconference.com" : "",
 };
 const handle = xHandle.replace(/^@/, "");
+const photoInitials = speakerName
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((part) => part[0]?.toUpperCase() || "")
+  .join("");
 const originalSocials = socialLinks.map((link) => ({
   platform: link.label,
   url: link.href,
@@ -42,6 +56,8 @@ const originalSocials = socialLinks.map((link) => ({
   data-speaker-slug={speakerSlug}
   data-speaker-name={speakerName}
   data-x-handle={handle}
+  data-claimed={claimed ? "true" : "false"}
+  data-oauth-signin={oauthSignIn ? "true" : "false"}
   data-original-bio={bio}
   data-original-headline={defaults.headline}
   data-original-socials={JSON.stringify(originalSocials)}
@@ -50,6 +66,12 @@ const originalSocials = socialLinks.map((link) => ({
     <div>
       <p class="kicker">Pilot listing</p>
       <h2 id="speaking-booking-heading">Do you want to book this speaker?</h2>
+      {claimed && (
+        <p class="speaker-booking-verified-note">
+          <VerifiedSpeakerMark decorative />
+          <span>Verified speaker</span>
+        </p>
+      )}
     </div>
     <p class="speaker-booking-free">Booking and claiming a speaker profile is 100% free.</p>
   </div>
@@ -95,6 +117,13 @@ const originalSocials = socialLinks.map((link) => ({
     </button>
     <p class="speaker-booking-request-note">Send a free booking request. No fees or checkout.</p>
   </div>
+  {claimed && (
+    <p class="speaker-booking-signin" data-booking-signin>
+      <button class="speaker-booking-signin-link" type="button" data-magic-open>
+        Sign in to edit
+      </button>
+    </p>
+  )}
 </section>
 
 <dialog
@@ -214,6 +243,41 @@ const originalSocials = socialLinks.map((link) => ({
     </div>
 
     <div class="speaker-claim-fields" data-claim-scroll data-claim-step="2">
+      <div class="speaker-claim-photo-editor" data-claim-photo>
+        <div class="speaker-claim-photo-frame">
+          <img
+            data-claim-photo-preview
+            src={photo || undefined}
+            alt=""
+            width="96"
+            height="96"
+            hidden={!photo}
+          />
+          <span class="speaker-claim-photo-fallback" data-claim-photo-fallback hidden={Boolean(photo)}>{photoInitials}</span>
+        </div>
+        <fieldset class="speaker-claim-photo-sync">
+          <legend>Sync photo from</legend>
+          <div class="speaker-claim-photo-options" role="radiogroup" aria-label="Sync photo from">
+            <label class="speaker-claim-photo-option is-available is-selected">
+              <input type="radio" name="photoSyncSource" value="none" checked data-claim-photo-source />
+              Keep current photo
+            </label>
+            <label class="speaker-claim-photo-option">
+              <input type="radio" name="photoSyncSource" value="x" data-claim-photo-source />
+              Sync from X
+            </label>
+            <label class="speaker-claim-photo-option">
+              <input type="radio" name="photoSyncSource" value="linkedin" data-claim-photo-source />
+              Sync from LinkedIn
+            </label>
+            <label class="speaker-claim-photo-option">
+              <input type="radio" name="photoSyncSource" value="instagram" data-claim-photo-source />
+              Sync from Instagram
+            </label>
+          </div>
+          <p class="speaker-claim-help">We pull your public profile photo from X, LinkedIn, or Instagram—no file uploads needed.</p>
+        </fieldset>
+      </div>
       <p id="speaker-claim-copy" class="speaker-claim-copy">
         Signed in as @{handle}. Update your public profile and booking details. Saving is free. Bio edits preview on this page; missed past conferences are saved for review before going live.
       </p>
@@ -396,6 +460,58 @@ const originalSocials = socialLinks.map((link) => ({
     </div>
   </form>
 </dialog>
+
+{claimed && (
+  <dialog
+    class="speaker-claim-dialog"
+    data-magic-dialog
+    aria-labelledby="speaker-magic-title"
+    aria-describedby="speaker-magic-copy"
+  >
+    <form class="speaker-claim-form" data-magic-form method="dialog">
+      <div class="speaker-claim-top">
+        <div>
+          <p class="kicker">Email sign-in</p>
+          <h2 id="speaker-magic-title">Sign in to edit your profile</h2>
+        </div>
+        <button class="speaker-claim-close" type="button" data-magic-close aria-label="Close sign-in dialog">
+          Close
+        </button>
+      </div>
+      <div class="speaker-claim-fields" data-claim-scroll>
+        <p id="speaker-magic-copy" class="speaker-claim-copy" data-magic-copy>
+          Enter the email address on file for this profile and we'll send you a sign-in link.
+        </p>
+        <div data-magic-fields>
+          <div class="speaker-claim-group">
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                required
+                maxlength="254"
+                autocomplete="email"
+                data-magic-email
+              />
+            </label>
+          </div>
+        </div>
+        <p class="form-status" data-magic-status hidden role="status" aria-live="polite" tabindex="-1"></p>
+        <div class="speaker-claim-actions" data-magic-actions>
+          <button class="primary-btn" type="submit" data-magic-submit>Send sign-in link</button>
+        </div>
+        {oauthSignIn && (
+          <p class="speaker-magic-alt" data-magic-alt>
+            <button class="speaker-booking-signin-link" type="button" data-magic-oauth>
+              Or sign in with X or LinkedIn
+            </button>
+          </p>
+        )}
+      </div>
+    </form>
+  </dialog>
+)}
 
 <script>
   import { bindSpeakerBookingPilot } from "../scripts/speaker-booking-pilot.js";

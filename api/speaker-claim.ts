@@ -20,6 +20,7 @@ const TRAVEL_MAIN = new Set(["All travel", "Yes", "No", "It depends"]);
 const SOCIAL_PLATFORMS = new Set(["X", "LinkedIn", "Instagram", "TikTok", "YouTube", "Nostr", "GitHub", "Website", "Other"]);
 const MAX_SOCIAL_LINKS = 12;
 const MAX_SOCIAL_URL = 500;
+const PHOTO_SYNC_SOURCES = new Set(["none", "x", "linkedin", "instagram"]);
 
 type ClaimFields = Record<string, unknown>;
 
@@ -192,6 +193,16 @@ function validateClaim(fields: ClaimFields, sessionSlug: string) {
   ) {
     errors.push("Open to moderating must be true or false.");
   }
+  const photoSyncSource = cleanPhotoSyncSource(fields.photoSyncSource);
+  if (photoSyncSource == null) {
+    errors.push("Choose a valid profile photo source.");
+  } else if (
+    photoSyncSource !== "none"
+    && pilot
+    && !claimHasPhotoSource(fields, photoSyncSource, lockedXUrl)
+  ) {
+    errors.push("Add that social profile before syncing a photo from it.");
+  }
   if (socialLinks != null && socialLinks !== "") {
     if (!Array.isArray(socialLinks)) {
       errors.push("Social links must be a list of platform and URL pairs.");
@@ -259,7 +270,36 @@ function publicClaim(fields: ClaimFields, sessionSlug: string) {
     missedPastConferencesStatus: asString(fields.missedPastConferences) ? "submitted_for_review" : "",
     open_to_moderating: isOpenToModerating(fields),
     social_links: normalizeSocialLinks(fields.social_links ?? fields.socialLinks, pilot?.xUrl || ""),
+    photoSyncSource: cleanPhotoSyncSource(fields.photoSyncSource) || "none",
   };
+}
+
+function cleanPhotoSyncSource(value: unknown) {
+  if (value == null || value === "") return "none";
+  const raw = asString(value).toLowerCase();
+  if (!raw) return "none";
+  if (!PHOTO_SYNC_SOURCES.has(raw)) return null;
+  return raw;
+}
+
+function hasProfilePath(url: string) {
+  try {
+    const path = new URL(url).pathname.replace(/\/+$/, "");
+    return Boolean(path && path !== "/");
+  } catch {
+    return false;
+  }
+}
+
+function claimHasPhotoSource(fields: ClaimFields, source: string, xUrl: string) {
+  const links = normalizeSocialLinks(fields.social_links ?? fields.socialLinks, xUrl);
+  return links.some((link) => {
+    if (!hasProfilePath(link.url)) return false;
+    if (source === "x") return link.platform === "X" || isXUrl(link.url);
+    if (source === "linkedin") return link.platform === "LinkedIn" || hostnameOf(link.url).endsWith("linkedin.com");
+    if (source === "instagram") return link.platform === "Instagram" || hostnameOf(link.url).endsWith("instagram.com");
+    return false;
+  });
 }
 
 async function forwardClaim(fields: Record<string, unknown>) {

@@ -2,6 +2,9 @@ const STORAGE_KEY = "poc-speaker-booking-pilot:neil-jacobs";
 const OWNER_DEVICE_KEY = "poc-speaker-owner-device:neil-jacobs";
 const CLAIM_LABEL = "Claim this profile";
 const OWNER_EDIT_LABEL = "Sign in to edit your profile";
+const MAGIC_LINK_SENT =
+  "If that email matches this profile, we've sent a sign-in link. Check your inbox—it expires in 30 minutes.";
+const PHOTO_SYNC_SOURCES = new Set(["none", "x", "linkedin", "instagram"]);
 const FEE_TYPES = new Set(["Set fee", "No", "Prefer not to say", "It depends"]);
 const FORMAT_ORDER = ["Keynotes", "Panels", "Workshops", "Fireside chats"];
 const TRAVEL_OPTIONS = ["Yes", "No", "It depends"];
@@ -669,16 +672,36 @@ function clearOwnerDeviceFlag() {
   }
 }
 
+function hasProfilePath(url) {
+  try {
+    const path = new URL(url).pathname.replace(/\/+$/, "");
+    return Boolean(path && path !== "/");
+  } catch {
+    return false;
+  }
+}
+
 function setVerifiedUi(root, verified, ownerDevice = hasOwnerDeviceFlag()) {
+  const booking = document.querySelector("[data-speaker-booking-pilot]");
+  const claimed = root?.dataset.claimed === "true" || booking?.dataset.claimed === "true";
   const claimBtn = root.querySelector("[data-claim-open]");
   const label = claimBtn?.querySelector(".speaker-claim-beam-label");
   const note = root.querySelector("[data-claim-note]");
   const verifiedBox = root.querySelector("[data-claim-verified]");
+  const signIn = booking?.querySelector("[data-booking-signin]");
+  if (claimed) {
+    if (claimBtn) claimBtn.hidden = true;
+    if (note) note.hidden = true;
+    if (verifiedBox) verifiedBox.hidden = !verified;
+    if (signIn) signIn.hidden = Boolean(verified);
+    return;
+  }
   const ownerShortcut = Boolean(verified || ownerDevice);
   if (claimBtn) claimBtn.hidden = false;
   if (label) label.textContent = ownerShortcut ? OWNER_EDIT_LABEL : CLAIM_LABEL;
   if (note) note.hidden = ownerShortcut;
   if (verifiedBox) verifiedBox.hidden = !verified;
+  if (signIn) signIn.hidden = true;
 }
 
 function bookingPayload(form) {
@@ -771,6 +794,9 @@ export function bindSpeakerBookingPilot() {
   let usingPreview = Boolean(localStorage.getItem(STORAGE_KEY));
   let verified = false;
   let ownerDevice = hasOwnerDeviceFlag();
+  const magicDialog = document.querySelector("[data-magic-dialog]");
+  const magicForm = magicDialog?.querySelector("[data-magic-form]");
+  const magicOpenBtn = root.querySelector("[data-magic-open]");
 
   renderCard(root, preview, usingPreview, fallbackBio, originalSocialHtml);
   if (form) fillForm(form, preview);
@@ -783,6 +809,7 @@ export function bindSpeakerBookingPilot() {
     if (form) {
       fillForm(form, preview);
       syncFeeFields(form);
+      resetPhotoSync();
     }
     openDialogElement(dialog);
     resetDialogScroll(dialog);
@@ -790,9 +817,109 @@ export function bindSpeakerBookingPilot() {
     requestAnimationFrame(() => resetDialogScroll(dialog));
   }
 
+  function photoSourceAvailable(source, links) {
+    if (source === "none") return true;
+    return links.some((link) => {
+      const platform = String(link?.platform || "");
+      const url = String(link?.url || "").trim();
+      if (!isSafeHttpUrl(url) || !hasProfilePath(url)) return false;
+      if (source === "x") return platform === "X" || isXUrl(url);
+      if (source === "linkedin") return platform === "LinkedIn" || hostnameOf(url).endsWith("linkedin.com");
+      if (source === "instagram") return platform === "Instagram" || hostnameOf(url).endsWith("instagram.com");
+      return false;
+    });
+  }
+
+  function syncPhotoSources() {
+    const links = collectSocialLinks(form);
+    const inputs = [...(form?.querySelectorAll("[data-claim-photo-source]") || [])];
+    let selectedBlocked = false;
+    for (const input of inputs) {
+      const available = photoSourceAvailable(input.value, links);
+      input.disabled = !available;
+      const option = input.closest(".speaker-claim-photo-option");
+      option?.classList.toggle("is-available", available);
+      option?.classList.toggle("is-disabled", !available);
+      if (input.checked && !available) selectedBlocked = true;
+    }
+    if (selectedBlocked) {
+      const keep = form?.querySelector('[data-claim-photo-source][value="none"]');
+      if (keep) keep.checked = true;
+    }
+    for (const input of inputs) {
+      input.closest(".speaker-claim-photo-option")?.classList.toggle("is-selected", input.checked && !input.disabled);
+    }
+  }
+
+  function resetPhotoSync() {
+    const keep = form?.querySelector('[data-claim-photo-source][value="none"]');
+    if (keep) keep.checked = true;
+    syncPhotoSources();
+  }
+
+  function selectedPhotoSyncSource() {
+    const selected = form?.querySelector("[data-claim-photo-source]:checked");
+    const value = String(selected?.value || "none");
+    if (!PHOTO_SYNC_SOURCES.has(value)) return "none";
+    if (selected?.disabled || !photoSourceAvailable(value, collectSocialLinks(form))) return "none";
+    return value;
+  }
+
   function closeDialog() {
     closeDialogElement(dialog);
-    openBtn?.focus();
+    const verifiedBox = claimRoot.querySelector("[data-claim-verified]");
+    const focusTarget = verified && verifiedBox && !verifiedBox.hidden
+      ? claimRoot.querySelector("[data-claim-edit]")
+      : magicOpenBtn || openBtn;
+    focusTarget?.focus();
+  }
+
+  function resetMagicDialog() {
+    if (!magicDialog) return;
+    const copy = magicDialog.querySelector("[data-magic-copy]");
+    const fields = magicDialog.querySelector("[data-magic-fields]");
+    const actions = magicDialog.querySelector("[data-magic-actions]");
+    const alt = magicDialog.querySelector("[data-magic-alt]");
+    const submit = magicForm?.querySelector("[data-magic-submit]");
+    if (copy) {
+      copy.hidden = false;
+      copy.textContent = "Enter the email address on file for this profile and we'll send you a sign-in link.";
+    }
+    if (fields) fields.hidden = false;
+    if (actions) actions.hidden = false;
+    if (alt) alt.hidden = false;
+    if (submit) {
+      submit.disabled = false;
+      submit.textContent = "Send sign-in link";
+    }
+    setStatus(magicDialog.querySelector("[data-magic-status]"), "", "");
+  }
+
+  function openMagicDialog() {
+    if (!magicDialog) return;
+    resetMagicDialog();
+    openDialogElement(magicDialog);
+    focusWithoutScroll(magicForm?.querySelector("[data-magic-email]"));
+  }
+
+  function closeMagicDialog() {
+    closeDialogElement(magicDialog);
+    magicOpenBtn?.focus();
+  }
+
+  function showMagicConfirmation(message) {
+    if (!magicDialog) return;
+    const copy = magicDialog.querySelector("[data-magic-copy]");
+    const fields = magicDialog.querySelector("[data-magic-fields]");
+    const actions = magicDialog.querySelector("[data-magic-actions]");
+    const alt = magicDialog.querySelector("[data-magic-alt]");
+    const status = magicDialog.querySelector("[data-magic-status]");
+    if (copy) copy.hidden = true;
+    if (fields) fields.hidden = true;
+    if (actions) actions.hidden = true;
+    if (alt) alt.hidden = true;
+    setStatus(status, "ok", message);
+    status?.focus?.({ preventScroll: true });
   }
 
   function openChooser() {
@@ -829,6 +956,7 @@ export function bindSpeakerBookingPilot() {
     closeDialogElement(dialog);
     closeDialogElement(chooser);
     closeDialogElement(bookingDialog);
+    closeDialogElement(magicDialog);
   }
 
   async function loadSession() {
@@ -861,7 +989,7 @@ export function bindSpeakerBookingPilot() {
       setBanner(
         claimRoot,
         "err",
-        "This edit link is invalid or has expired. Ask Proof of Conference to send a new one.",
+        "This sign-in link is invalid or has expired. Use Sign in to edit to request a new one.",
       );
       stripClaimQueryParams();
       return;
@@ -871,8 +999,16 @@ export function bindSpeakerBookingPilot() {
       if (verified) {
         const signedIn = session.provider === "linkedin"
           ? session.username
-          : `@${String(session.username || expectedHandle).replace(/^@/, "")}`;
-        setBanner(claimRoot, "ok", `Signed in as ${signedIn}. You can edit this profile.`);
+          : session.provider === "email"
+            ? ""
+            : `@${String(session.username || expectedHandle).replace(/^@/, "")}`;
+        setBanner(
+          claimRoot,
+          "ok",
+          signedIn
+            ? `Signed in as ${signedIn}. You can edit this profile.`
+            : "Signed in. You can edit this profile.",
+        );
         // Open once after a fresh OAuth redirect, then drop the query so Back/revisit cannot reopen it.
         if (claim === "verified" || editRequested) openEditor();
       } else {
@@ -927,7 +1063,76 @@ export function bindSpeakerBookingPilot() {
   }
 
   openBtn?.addEventListener("click", openChooser);
+  claimRoot.querySelector("[data-claim-edit]")?.addEventListener("click", openEditor);
   retryBtn?.addEventListener("click", openChooser);
+  magicOpenBtn?.addEventListener("click", openMagicDialog);
+  magicDialog?.querySelector("[data-magic-close]")?.addEventListener("click", closeMagicDialog);
+  magicDialog?.querySelector("[data-magic-oauth]")?.addEventListener("click", () => {
+    closeDialogElement(magicDialog);
+    openChooser();
+  });
+  magicDialog?.addEventListener("click", (event) => {
+    if (event.target === magicDialog) closeMagicDialog();
+  });
+  magicDialog?.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeMagicDialog();
+  });
+  magicForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const status = magicDialog.querySelector("[data-magic-status]");
+    const submit = magicForm.querySelector("[data-magic-submit]");
+    const email = String(magicForm.querySelector("[data-magic-email]")?.value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus(status, "err", "Enter a valid email address.");
+      return;
+    }
+    if (submit) {
+      submit.disabled = true;
+      submit.textContent = "Sending…";
+    }
+    setStatus(status, "", "");
+    try {
+      const response = await fetch("/api/oauth-callback", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          action: "request_magic_link",
+          slug: pageSlug,
+          email,
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.ok) {
+        showMagicConfirmation(result.message || MAGIC_LINK_SENT);
+        return;
+      }
+      const message = response.status === 400 && result.error
+        ? result.error
+        : "We couldn't send a sign-in link right now. Please try again.";
+      setStatus(status, "err", message);
+    } catch {
+      setStatus(status, "err", "We couldn't send a sign-in link right now. Please try again.");
+    }
+    if (submit) {
+      submit.disabled = false;
+      submit.textContent = "Send sign-in link";
+    }
+  });
+  form?.addEventListener("change", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.matches("[data-claim-photo-source], [data-claim-social-url], [data-claim-social-platform]")) {
+      syncPhotoSources();
+    }
+  });
+  form?.addEventListener("input", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.matches("[data-claim-social-url], [data-claim-social-platform]")) syncPhotoSources();
+  });
   bookingOpenBtn?.addEventListener("click", openBookingDialog);
   bookingCloseBtn?.addEventListener("click", closeBookingDialog);
   closeBtn?.addEventListener("click", closeDialog);
@@ -989,12 +1194,15 @@ export function bindSpeakerBookingPilot() {
     if (addSocial) {
       event.preventDefault();
       addSocialRow(form);
+      syncPhotoSources();
       return;
     }
     const removeSocial = target?.closest("[data-claim-social-remove]");
     if (removeSocial) {
       event.preventDefault();
       removeSocialRow(form, removeSocial);
+      syncPhotoSources();
+      return;
     }
   });
 
@@ -1011,7 +1219,6 @@ export function bindSpeakerBookingPilot() {
       setStatus(status, "err", `Sign in as ${activeSpeakerName} before saving.`);
       return;
     }
-
     const socialError = socialLinkError(collectSocialLinks(form));
     if (socialError) {
       setStatus(status, "err", socialError);
@@ -1061,6 +1268,7 @@ export function bindSpeakerBookingPilot() {
       missedPastConferences: data.missedPastConferences,
       open_to_moderating: Boolean(data.openToModerating),
       social_links: data.socialLinks,
+      photoSyncSource: selectedPhotoSyncSource(),
     };
 
     try {
@@ -1100,6 +1308,7 @@ export function bindSpeakerBookingPilot() {
       submit.disabled = false;
       submit.textContent = "Save booking details";
     }
+    resetPhotoSync();
     closeDialog();
   });
 

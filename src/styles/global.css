@@ -1729,6 +1729,35 @@ h1, h2, h3 {
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
+.speaker-card-name,
+.speaker-profile-name {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 0.28em;
+}
+.speaker-verified-mark {
+  display: inline-flex;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  line-height: 0;
+}
+.speaker-verified-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.speaker-profile-name .speaker-verified-mark {
+  width: 20px;
+  height: 20px;
+}
+.suggest-name .speaker-verified-mark {
+  width: 13px;
+  height: 13px;
+  margin-left: 0.28em;
+  vertical-align: -0.12em;
+}
 .speaker-card .meta { margin: 4px 0 0; }
 .speaker-badges {
   display: flex;
@@ -1813,6 +1842,22 @@ h1, h2, h3 {
 }
 .speaker-profile-copy { min-width: 0; }
 .speaker-profile-copy h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
+.speaker-booking-verified-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.speaker-booking-verified-note .speaker-verified-mark {
+  width: 13px;
+  height: 13px;
+}
 .speaker-profile-role {
   margin: 0 0 8px;
   color: var(--orange-2);
@@ -2060,9 +2105,128 @@ h1, h2, h3 {
 .speaker-booking-banner.err { background: rgba(255, 107, 107, 0.12); color: var(--danger); }
 .speaker-booking-verified {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   justify-items: start;
 }
+.speaker-claim-edit {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 14px;
+}
+.speaker-booking-signin {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.speaker-booking-signin-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.speaker-booking-signin-link:hover,
+.speaker-booking-signin-link:focus-visible {
+  color: var(--orange-2);
+}
+.speaker-booking-signin-link:focus-visible {
+  outline: 2px solid var(--orange-2);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.speaker-magic-alt {
+  margin: 2px 0 0;
+  text-align: center;
+}
+.speaker-claim-photo-editor {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+.speaker-claim-photo-frame {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(253, 145, 10, 0.72);
+  background:
+    radial-gradient(circle at 50% 32%, rgba(253, 145, 10, 0.34), rgba(253, 145, 10, 0.08) 46%, #16120e 74%);
+}
+.speaker-claim-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.speaker-claim-photo-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--orange-2);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.speaker-claim-photo-sync {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.speaker-claim-photo-sync legend {
+  padding: 0;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+.speaker-claim-photo-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.speaker-claim-photo-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid #2a2a2a;
+  border-radius: 999px;
+  background: #121212;
+  color: #6f685f;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.speaker-claim-photo-option input {
+  margin: 0;
+  accent-color: var(--orange);
+}
+.speaker-claim-photo-option.is-available {
+  color: var(--text);
+  border-color: rgba(253, 145, 10, 0.45);
+  background: rgba(253, 145, 10, 0.08);
+}
+.speaker-claim-photo-option.is-selected {
+  color: #160b00;
+  background: var(--orange);
+  border-color: transparent;
+}
+.speaker-claim-photo-option.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.speaker-claim-photo-sync .speaker-claim-help { margin: 0; }
 .speaker-booking-claim .primary-btn,
 .speaker-booking-claim .ghost-btn {
   display: inline-flex;
@@ -2589,4 +2753,5 @@ body:has(.speaker-claim-dialog[open]) {
   .speaker-booking-grid { grid-template-columns: 1fr; }
   .speaker-booking-free { max-width: none; }
   .speaker-book-btn { width: 100%; }
+  .speaker-claim-photo-editor { grid-template-columns: 1fr; }
 }

@@ -16,6 +16,8 @@ import { absoluteUrl, breadcrumbJsonLd, graph, SITE } from "../../lib/seo";
 import { speakerSameAs, speakerSocialLinks } from "../../lib/speaker-socials";
 import SpeakerSocialLinks from "../../components/SpeakerSocialLinks.astro";
 import SpeakerBookingPilot from "../../components/SpeakerBookingPilot.astro";
+import VerifiedSpeakerMark from "../../components/VerifiedSpeakerMark.astro";
+import { speakerBookingPilot } from "../../lib/speaker-booking";
 
 export function getStaticPaths() {
   return speakers.map((speaker) => ({
@@ -46,7 +48,10 @@ const title = `${speaker.name} | Bitcoin Conference Speaker | Proof of Conferenc
 const description = bio
   || `${speaker.name} has spoken at ${speaker.count} Bitcoin conference${speaker.count === 1 ? "" : "s"}${yearSpan ? ` from ${yearSpan}` : ""}. See upcoming appearances and past conference history.`;
 const sameAs = speakerSameAs(profile);
-const isBookingPilot = speaker.slug === "neil-jacobs" || speaker.slug === "sharon-dow";
+const bookingPilot = speakerBookingPilot(speaker.slug);
+const isBookingPilot = Boolean(bookingPilot);
+const isClaimed = Boolean(bookingPilot?.claimed);
+const oauthSignIn = Boolean(bookingPilot?.oauth);
 const claimHandle = (profile?.xHandle || (speaker.slug === "neil-jacobs" ? "NeilJacobs" : "")).replace(/^@/, "");
 const socialLinks = isBookingPilot ? speakerSocialLinks(profile) : [];
 const jsonLd = {
@@ -104,7 +109,14 @@ const jsonLd = {
       </div>
       <div class="speaker-profile-copy">
         <p class="kicker">Speaker profile</p>
-        <h1>{speaker.name}</h1>
+        <h1>
+          {isClaimed ? (
+            <span class="speaker-profile-name">
+              {speaker.name}
+              <VerifiedSpeakerMark />
+            </span>
+          ) : speaker.name}
+        </h1>
         {role && <p class="speaker-profile-role">{role}</p>}
         {location && (
           <p class="speaker-profile-location">
@@ -123,15 +135,22 @@ const jsonLd = {
             data-speaker-slug={speaker.slug}
             data-speaker-name={speaker.name}
             data-x-handle={claimHandle}
+            data-claimed={isClaimed ? "true" : "false"}
+            data-oauth-signin={oauthSignIn ? "true" : "false"}
           >
             <p class="speaker-booking-banner" data-claim-banner hidden role="status"></p>
-            <button class="primary-btn speaker-claim-beam" type="button" data-claim-open>
+            <button class="primary-btn speaker-claim-beam" type="button" data-claim-open hidden={isClaimed}>
               <span class="speaker-claim-beam-label">Claim this profile</span>
             </button>
-            <p class="speaker-booking-claim-note" data-claim-note>Are you this speaker?</p>
+            <p class="speaker-booking-claim-note" data-claim-note hidden={isClaimed}>Are you this speaker?</p>
             <div class="speaker-booking-verified" data-claim-verified hidden>
+              {isClaimed && (
+                <button class="primary-btn speaker-claim-edit" type="button" data-claim-edit>
+                  Edit profile
+                </button>
+              )}
               <button class="speaker-booking-reset" type="button" data-claim-signout>
-                Sign out of @{claimHandle}
+                {isClaimed ? "Sign out" : `Sign out of @${claimHandle}`}
               </button>
             </div>
             <button class="ghost-btn" type="button" data-claim-retry hidden>
@@ -162,6 +181,9 @@ const jsonLd = {
         speakerSlug={speaker.slug}
         xHandle={claimHandle}
         bio={bio}
+        photo={photo}
+        claimed={isClaimed}
+        oauthSignIn={oauthSignIn}
         headline={speaker.slug === "neil-jacobs" ? "" : role}
         conferenceNames={confs.map((conf) => conf.name)}
         socialLinks={socialLinks}

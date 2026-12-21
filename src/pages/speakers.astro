@@ -11,6 +11,8 @@ import {
 import { photoFor, profileFor, speakers, speakerInitials, speakerSortKey } from "../lib/speakers";
 import { breadcrumbJsonLd, graph, itemListJsonLd } from "../lib/seo";
 import SpeakerSocialLinks from "../components/SpeakerSocialLinks.astro";
+import VerifiedSpeakerMark from "../components/VerifiedSpeakerMark.astro";
+import { speakerBookingPilot } from "../lib/speaker-booking";
 
 const REGION_LABELS: Record<string, string> = {
   usa: "United States",
@@ -56,6 +58,7 @@ const rows = speakers
       initials: speakerInitials(speaker.name),
       sort: speakerSortKey(speaker.name),
       profile: profileFor(speaker.slug) || profileFor(speaker.name),
+      claimed: Boolean(speakerBookingPilot(speaker.slug)?.claimed),
     };
   })
   .filter((speaker) => speaker.confs.length > 0)
@@ -140,6 +143,7 @@ for (const conf of conferenceOptions) {
           data-total={speaker.count}
           data-photo={speaker.photo}
           data-initials={speaker.initials}
+          data-verified={speaker.claimed ? "true" : undefined}
           data-next={speaker.next}
           data-regions={speaker.regions.join("|")}
           data-confs={speaker.confs.map((conf) => conf.slug).join("|")}
@@ -153,7 +157,14 @@ for (const conf of conferenceOptions) {
               )}
             </div>
             <div class="speaker-card-copy">
-              <h2>{speaker.name}</h2>
+              <h2>
+                {speaker.claimed ? (
+                  <span class="speaker-card-name">
+                    {speaker.name}
+                    <VerifiedSpeakerMark />
+                  </span>
+                ) : speaker.name}
+              </h2>
               <p class="meta">
                 {speaker.count} conference{speaker.count === 1 ? "" : "s"}
                 {speaker.upcomingCount > 0 ? ` · ${speaker.upcomingCount} upcoming` : ""}
@@ -304,6 +315,7 @@ for (const conf of conferenceOptions) {
           path: card.dataset.path || "",
           photo: card.dataset.photo || "",
           initials: card.dataset.initials || "?",
+          verified: card.querySelector(".speaker-verified-mark")?.outerHTML || "",
           count: Number(card.dataset.total || 0),
           rank: rankMatch(card.dataset.name || "", query),
         }))
@@ -330,7 +342,7 @@ for (const conf of conferenceOptions) {
           ? `<img src="${escapeHtml(item.photo)}" alt="" width="32" height="32" />`
           : `<span>${escapeHtml(item.initials)}</span>`;
         const meta = item.count === 1 ? "1 conference" : `${item.count} conferences`;
-        return `<button class="suggest-item suggest-item-speaker${index === 0 ? " active" : ""}" type="button" role="option" id="speaker-q-suggest-opt-${index}" data-index="${index}" aria-selected="${index === 0 ? "true" : "false"}"><span class="suggest-avatar" aria-hidden="true">${avatar}</span><span class="suggest-name">${escapeHtml(item.name)}</span><span class="suggest-meta">${escapeHtml(meta)}</span></button>`;
+        return `<button class="suggest-item suggest-item-speaker${index === 0 ? " active" : ""}" type="button" role="option" id="speaker-q-suggest-opt-${index}" data-index="${index}" aria-selected="${index === 0 ? "true" : "false"}"><span class="suggest-avatar" aria-hidden="true">${avatar}</span><span class="suggest-name">${escapeHtml(item.name)}${item.verified}</span><span class="suggest-meta">${escapeHtml(meta)}</span></button>`;
       }).join("");
       suggestList.hidden = false;
       input.setAttribute("aria-expanded", "true");

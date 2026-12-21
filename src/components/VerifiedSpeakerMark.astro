@@ -1,0 +1,21 @@
+---
+const { decorative = false } = Astro.props as { decorative?: boolean };
+---
+<span
+  class="speaker-verified-mark"
+  title={decorative ? undefined : "Verified speaker"}
+  role={decorative ? undefined : "img"}
+  aria-label={decorative ? undefined : "Verified speaker"}
+  aria-hidden={decorative ? "true" : undefined}
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      fill="#F7931A"
+      d="M22.46 12.02c0-1.46-.81-2.73-2-3.34.14-.4.22-.83.22-1.28 0-2.04-1.58-3.7-3.52-3.7-.44 0-.85.08-1.24.23A4.14 4.14 0 0 0 12 1.62a4.14 4.14 0 0 0-3.92 2.31c-.39-.15-.8-.23-1.24-.23-1.94 0-3.52 1.66-3.52 3.7 0 .45.08.88.22 1.28a3.9 3.9 0 0 0-2 3.34c0 1.46.81 2.73 2 3.34-.14.4-.22.83-.22 1.28 0 2.04 1.58 3.7 3.52 3.7.44 0 .85-.08 1.24-.23A4.14 4.14 0 0 0 12 22.38a4.14 4.14 0 0 0 3.92-2.31c.39.15.8.23 1.24.23 1.94 0 3.52-1.66 3.52-3.7 0-.45-.08-.88-.22-1.28a3.9 3.9 0 0 0 2-3.3Z"
+    />
+    <path
+      fill="#fff"
+      d="M10.55 15.72 7.28 12.4a1.05 1.05 0 0 1 1.5-1.47l1.78 1.81 4.55-4.7a1.05 1.05 0 1 1 1.51 1.46l-5.3 5.48a1.05 1.05 0 0 1-1.5.04Z"
+    />
+  </svg>
+</span>

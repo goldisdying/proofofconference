@@ -1,4 +1,4 @@
-import { json, parseBody, runNodeHandler } from "./_form-utils.js";
+import { deliverSubmission, json, parseBody, runNodeHandler } from "./_form-utils.js";
 import {
   exchangeProviderCode,
   fetchProviderProfile,
@@ -9,6 +9,8 @@ import {
 } from "./_oauth-providers.js";
 import {
   MAGIC_EDIT_TTL_MS,
+  MAGIC_REQUEST_COOKIE,
+  MAGIC_REQUEST_COOLDOWN_SEC,
   MISMATCH_COOKIE,
   OAUTH_COOKIE,
   PILOT_SLUG,
@@ -16,18 +18,26 @@ import {
   SESSION_TTL_SEC,
   bearerMatchesSecret,
   claimRedirect,
+  claimedMagicEditProfile,
   clearCookieHeader,
   cookieHeader,
+  jsonWithCookies,
   magicEditProfile,
+  magicRequestCoolingDown,
+  normalizeEmail,
   readMagicEditToken,
   readOAuthState,
   redirectWithCookies,
   sanitizeIdentity,
   signMagicEditToken,
   signPayload,
+  speakerEmailMatches,
 } from "./_x-oauth.js";
 
 const INVALID_MAGIC_LINK = "/speakers/sharon-dow?claim_error=invalid_link";
+const MAGIC_LINK_SENT_MESSAGE =
+  "If that email matches this profile, we've sent a sign-in link. Check your inbox—it expires in 30 minutes.";
+const MAGIC_LINK_REQUEST_TTL_MS = 30 * 60 * 1000;
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -96,14 +106,20 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (!bearerMatchesSecret(request)) {
-    return json(401, { ok: false, error: "Unauthorized." });
-  }
   let fields: Record<string, unknown> = {};
   try {
     fields = (await parseBody(request)) as Record<string, unknown>;
   } catch {
+    if (!bearerMatchesSecret(request)) {
+      return json(401, { ok: false, error: "Unauthorized." });
+    }
     return json(400, { ok: false, error: "Send a valid JSON object." });
+  }
+  if (fields.action === "request_magic_link") {
+    return requestMagicLink(request, fields);
+  }
+  if (!bearerMatchesSecret(request)) {
+    return json(401, { ok: false, error: "Unauthorized." });
   }
   if (fields.action !== "mint_magic_link") {
     return json(400, { ok: false, error: "Unsupported action." });
@@ -117,6 +133,107 @@ export async function POST(request: Request) {
     return json(500, { ok: false, error: "Edit links are not configured." });
   }
   return json(200, { ok: true, url: minted.url, expiresAt: minted.expiresAt });
+}
+
+async function requestMagicLink(request: Request, fields: Record<string, unknown>) {
+  const email = normalizeEmail(fields.email);
+  if (!email) {
+    return json(400, { ok: false, error: "Enter a valid email address." });
+  }
+
+  const coolingDown = magicRequestCoolingDown(request);
+  const slug = String(fields.slug || "").trim();
+  const neutral = jsonWithCookies(
+    200,
+    { ok: true, message: MAGIC_LINK_SENT_MESSAGE },
+    coolingDown ? [] : [cookieHeader(request, MAGIC_REQUEST_COOKIE, "1", MAGIC_REQUEST_COOLDOWN_SEC)],
+  );
+
+  const profile = claimedMagicEditProfile(slug);
+  const matched = speakerEmailMatches(slug, email);
+  if (coolingDown || !profile || !matched) return neutral;
+
+  const minted = signMagicEditToken(slug, MAGIC_LINK_REQUEST_TTL_MS);
+  if (!minted) {
+    console.error("magic_link_request could not be signed", slug);
+    return neutral;
+  }
+
+  try {
+    const sent = await sendResendMagicLink(email, minted.url);
+    if (!sent) {
+      await deliverSubmission({
+        type: "magic_link_request",
+        fields: {
+          slug,
+          speakerName: profile.name,
+          email,
+          editUrl: minted.url,
+          expiresAt: minted.expiresAt,
+        },
+      });
+    }
+  } catch {
+    console.error("magic_link_request delivery failed", slug);
+  }
+  return neutral;
+}
+
+async function sendResendMagicLink(to: string, editUrl: string) {
+  const apiKey = (process.env.RESEND_API_KEY || "").trim();
+  if (!apiKey) return false;
+  const from = (process.env.RESEND_FROM_EMAIL || "").trim()
+    || "Proof of Conference <noreply@proofofconference.com>";
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from,
+      to: [to],
+      subject: "Your Proof of Conference sign-in link",
+      text: magicLinkText(editUrl),
+      html: magicLinkHtml(editUrl),
+    }),
+  });
+  if (!response.ok) {
+    console.error("resend magic link failed", response.status);
+    return false;
+  }
+  return true;
+}
+
+function magicLinkText(editUrl: string) {
+  return [
+    "Sign in to edit your Proof of Conference speaker profile.",
+    "",
+    editUrl,
+    "",
+    "This link expires in 30 minutes. If you didn't request it, you can ignore this email.",
+  ].join("\n");
+}
+
+function magicLinkHtml(editUrl: string) {
+  const href = escapeHtml(editUrl);
+  return [
+    "<!DOCTYPE html>",
+    "<html><body style=\"margin:0;padding:24px;background:#f6f1e8;color:#160b00;font-family:Georgia,serif;line-height:1.5\">",
+    "<p style=\"margin:0 0 16px\">Sign in to edit your Proof of Conference speaker profile.</p>",
+    `<p style="margin:0 0 16px"><a href="${href}" style="display:inline-block;background:#fd910a;color:#160b00;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:12px">Sign in to edit</a></p>`,
+    `<p style="margin:0 0 16px">Or paste this link into your browser:<br><a href="${href}">${href}</a></p>`,
+    "<p style=\"margin:0;color:#5c5348\">This link expires in 30 minutes. If you didn't request it, you can ignore this email.</p>",
+    "</body></html>",
+  ].join("");
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function redeemMagicLink(request: Request, token: string) {

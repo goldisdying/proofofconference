@@ -11,17 +11,22 @@ export const OAUTH_TTL_SEC = 60 * 10;
 export const MAGIC_EDIT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 export const MAGIC_LINK_ORIGIN = "https://www.proofofconference.com";
 export const DEFAULT_REDIRECT_URI = "https://www.proofofconference.com/api/x-oauth-callback";
+export const MAGIC_REQUEST_COOKIE = "poc_magic_cooldown";
+export const MAGIC_REQUEST_COOLDOWN_SEC = 60;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export const MAGIC_EDIT_PROFILES: Record<string, { username: string; name: string; path: string }> = {
+export const MAGIC_EDIT_PROFILES: Record<string, { username: string; name: string; path: string; claimed?: boolean }> = {
   "sharon-dow": {
     username: "Sharon21M",
     name: "Sharon Dow",
     path: "/speakers/sharon-dow",
+    claimed: true,
   },
   "neil-jacobs": {
     username: "NeilJacobs",
     name: "Neil Jacobs",
     path: "/speakers/neil-jacobs",
+    claimed: true,
   },
 };
 
@@ -53,6 +58,55 @@ export function magicLinkSecret() {
 
 export function magicEditProfile(slug: string) {
   return MAGIC_EDIT_PROFILES[slug] || null;
+}
+
+export function claimedMagicEditProfile(slug: string) {
+  const profile = magicEditProfile(slug);
+  if (!profile?.claimed) return null;
+  return profile;
+}
+
+export function normalizeEmail(value: unknown) {
+  const email = String(value ?? "").trim().toLowerCase();
+  if (!email || email.length > 254 || !EMAIL_RE.test(email)) return "";
+  return email;
+}
+
+/** Private addresses live only in SPEAKER_EMAILS_JSON. Never commit them. */
+export function configuredSpeakerEmails(slug: string) {
+  const raw = (process.env.SPEAKER_EMAILS_JSON || "").trim();
+  if (!raw) return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return [];
+  const value = (parsed as Record<string, unknown>)[slug];
+  const list = Array.isArray(value) ? value : typeof value === "string" ? [value] : [];
+  const emails: string[] = [];
+  for (const item of list) {
+    const email = normalizeEmail(item);
+    if (email) emails.push(email);
+  }
+  return emails;
+}
+
+export function speakerEmailMatches(slug: string, normalizedEmail: string) {
+  const configured = configuredSpeakerEmails(slug);
+  const needle = createHash("sha256").update(normalizedEmail).digest();
+  const candidates = configured.length ? configured : ["\0"];
+  let matched = false;
+  for (const candidate of candidates) {
+    const hash = createHash("sha256").update(candidate).digest();
+    matched = timingSafeEqual(needle, hash) || matched;
+  }
+  return configured.length > 0 && matched;
+}
+
+export function magicRequestCoolingDown(request: Request) {
+  return Boolean(parseCookies(request)[MAGIC_REQUEST_COOKIE]);
 }
 
 export function bearerMatchesSecret(request: Request) {
@@ -126,11 +180,12 @@ export function readSignedPayload(value: string | null | undefined, secret = ses
   }
 }
 
-export function signMagicEditToken(slug: string) {
+export function signMagicEditToken(slug: string, ttlMs: number = MAGIC_EDIT_TTL_MS) {
   const secret = magicLinkSecret();
   const profile = magicEditProfile(slug);
   if (!secret || !profile) return null;
-  const exp = Date.now() + MAGIC_EDIT_TTL_MS;
+  const lifetime = Number.isFinite(ttlMs) && ttlMs > 0 ? Math.floor(ttlMs) : MAGIC_EDIT_TTL_MS;
+  const exp = Date.now() + lifetime;
   const token = signPayload({
     type: "magic_edit",
     slug,
