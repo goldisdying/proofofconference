@@ -18,7 +18,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       data-success-message="Thanks — your message is on its way. We'll get back to you soon."
       data-loading-label="Sending…"
     >
-      <p class="form-status" data-form-status hidden role="status" aria-live="polite"></p>
+      <p class="form-status" data-form-status hidden role="status" aria-live="polite" tabindex="-1"></p>
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
       <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" />
       <input class="hp" type="text" name="website_confirm" tabindex="-1" autocomplete="off" />

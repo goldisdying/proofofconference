@@ -5,6 +5,9 @@ function setStatus(form, kind, message) {
   status.classList.toggle("ok", kind === "ok");
   status.classList.toggle("err", kind === "err");
   status.textContent = message || "";
+  if (message) {
+    status.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 }
 
 function formPayload(form) {
