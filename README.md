@@ -24,11 +24,11 @@ npm run build
 npm run check:links
 ```
 
-Vercel detects Astro automatically. `vercel.json` keeps the Astro framework preset and preserves legacy URLs. The static `dist/` output and the `/api/*` serverless functions are served together: pages stay static, and form posts go to `api/submit-event.js`, `api/submit-speaker.js`, and `api/contact.js`.
+Vercel detects Astro automatically. `vercel.json` keeps the Astro framework preset and preserves legacy URLs. The static `dist/` output and the `/api/*` serverless functions are served together: pages stay static, and form posts go to `api/submit-event.js`, `api/submit-speaker.js`, `api/contact.js`, and `api/booking-request.js`.
 
 ## Form delivery
 
-`/submit-event/`, `/submit-speaker/`, and `/contact` post to `/api/submit-event`, `/api/submit-speaker`, and `/api/contact`. Those handlers validate the payload, drop honeypot and timing spam, and then:
+`/submit-event/`, `/submit-speaker/`, `/contact`, and the Neil Jacobs booking modal post to `/api/submit-event`, `/api/submit-speaker`, `/api/contact`, and `/api/booking-request`. Those handlers validate the payload, drop honeypot and timing spam, and then:
 
 1. POST a structured JSON payload to `POC_WEBHOOK_URL` only when both `POC_WEBHOOK_URL` and `POC_WEBHOOK_SECRET` are set. The request uses `Content-Type: application/json` and `Authorization: Bearer …`.
 2. If either environment variable is missing, forward the validated submission to the existing Formspree endpoints so the live forms keep working and never return 401 before the secret is added.

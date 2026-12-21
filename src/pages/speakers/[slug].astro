@@ -114,6 +114,35 @@ const jsonLd = {
           </p>
         )}
         <SpeakerSocialLinks profile={profile} />
+        {isBookingPilot && (
+          <div
+            class="speaker-profile-claim speaker-booking-claim"
+            data-speaker-claim-pilot
+            data-speaker-slug={speaker.slug}
+            data-x-handle={(profile?.xHandle || "NeilJacobs").replace(/^@/, "")}
+          >
+            <p class="speaker-booking-banner" data-claim-banner hidden role="status"></p>
+            <button class="primary-btn speaker-claim-beam" type="button" data-claim-open>
+              <span class="speaker-claim-beam-label">Claim this profile</span>
+            </button>
+            <p class="speaker-booking-claim-note" data-claim-note>Are you this speaker?</p>
+            <div class="speaker-booking-verified" data-claim-verified hidden>
+              <button class="primary-btn" type="button" data-claim-edit>Edit your profile</button>
+              <button class="speaker-booking-reset" type="button" data-claim-signout>
+                Sign out of @{(profile?.xHandle || "NeilJacobs").replace(/^@/, "")}
+              </button>
+            </div>
+            <button class="ghost-btn" type="button" data-claim-retry hidden>
+              Try another sign-in
+            </button>
+            <p class="speaker-booking-review" data-booking-review hidden>
+              Past conferences we missed: Submitted for review. These stay off the public conference list until approved.
+            </p>
+            <button class="speaker-booking-reset" type="button" data-booking-reset hidden>
+              Reset preview
+            </button>
+          </div>
+        )}
         {bio && <p class="speaker-profile-bio">{bio}</p>}
       </div>
     </header>

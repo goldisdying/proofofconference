@@ -37,7 +37,7 @@ const handle = xHandle.replace(/^@/, "");
       <p class="kicker">Pilot listing</p>
       <h2 id="speaking-booking-heading">Do you want to book this speaker?</h2>
     </div>
-    <p class="speaker-booking-free">Claiming and listing a speaker profile is 100% free.</p>
+    <p class="speaker-booking-free">Booking and claiming a speaker profile is 100% free.</p>
   </div>
 
   <p class="speaker-booking-headline" data-booking-headline>{defaults.headline}</p>
@@ -75,29 +75,76 @@ const handle = xHandle.replace(/^@/, "");
     </div>
   </dl>
 
-  <div class="speaker-booking-claim">
-    <p class="speaker-booking-banner" data-claim-banner hidden role="status"></p>
-    <button class="primary-btn speaker-claim-beam" type="button" data-claim-open>
-      <span class="speaker-claim-beam-label">Claim this profile</span>
+  <div class="speaker-booking-request" data-booking-public>
+    <button class="speaker-book-btn" type="button" data-booking-open>
+      Book this speaker
     </button>
-    <p class="speaker-booking-claim-note" data-claim-note>Are you this speaker?</p>
-    <div class="speaker-booking-verified" data-claim-verified hidden>
-      <button class="primary-btn" type="button" data-claim-edit>Edit your profile</button>
-      <button class="speaker-booking-reset" type="button" data-claim-signout>
-        Sign out of @{handle}
-      </button>
-    </div>
-    <button class="ghost-btn" type="button" data-claim-retry hidden>
-      Try another sign-in
-    </button>
-    <p class="speaker-booking-review" data-booking-review hidden>
-      Past conferences we missed: Submitted for review. These stay off the public conference list until approved.
-    </p>
-    <button class="speaker-booking-reset" type="button" data-booking-reset hidden>
-      Reset preview
-    </button>
+    <p class="speaker-booking-request-note">Send a free booking request. No fees or checkout.</p>
   </div>
 </section>
+
+<dialog
+  class="speaker-claim-dialog"
+  data-booking-dialog
+  aria-labelledby="speaker-booking-title"
+  aria-describedby="speaker-booking-copy"
+>
+  <form class="speaker-claim-form" data-booking-form method="dialog">
+    <div class="speaker-claim-top">
+      <div>
+        <p class="kicker">Free booking request</p>
+        <h2 id="speaker-booking-title">Book this speaker</h2>
+      </div>
+      <button class="speaker-claim-close" type="button" data-booking-close aria-label="Close booking dialog">
+        Close
+      </button>
+    </div>
+    <div class="speaker-claim-fields" data-claim-scroll>
+      <p id="speaker-booking-copy" class="speaker-claim-copy">
+        Request {speakerName} for your event. This is free — no fees, payments, or checkout.
+      </p>
+      <input type="hidden" name="speaker_slug" value={speakerSlug} />
+      <input type="hidden" name="speaker_name" value={speakerName} />
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+      <input class="hp" type="text" name="website_confirm" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="_loadedAt" data-booking-loaded-at />
+      <div class="speaker-claim-group">
+        <label>
+          Organizer's name
+          <input type="text" name="organizer_name" maxlength="120" required autocomplete="name" />
+        </label>
+      </div>
+      <div class="speaker-claim-group">
+        <label>
+          Organizer's email
+          <input type="email" name="organizer_email" maxlength="200" required autocomplete="email" />
+        </label>
+      </div>
+      <div class="speaker-claim-group">
+        <label>
+          Event name
+          <input type="text" name="event_name" maxlength="200" required />
+        </label>
+      </div>
+      <div class="speaker-claim-group">
+        <label>
+          Event date
+          <input type="date" name="event_date" required />
+        </label>
+      </div>
+      <div class="speaker-claim-group">
+        <label>
+          Message
+          <textarea name="message" maxlength="2000" rows="5" required placeholder="Share the event details, format, and anything else Neil should know."></textarea>
+        </label>
+      </div>
+      <p class="form-status" data-booking-status hidden role="status" aria-live="polite"></p>
+      <div class="speaker-claim-actions">
+        <button class="speaker-book-btn" type="submit" data-booking-submit>Send booking request</button>
+      </div>
+    </div>
+  </form>
+</dialog>
 
 <dialog
   class="speaker-claim-dialog"

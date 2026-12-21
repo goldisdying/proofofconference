@@ -2,6 +2,7 @@
 import { POST as submitEvent } from "../api/submit-event.js";
 import { POST as submitSpeaker } from "../api/submit-speaker.js";
 import { POST as contact } from "../api/contact.js";
+import { POST as bookingRequest } from "../api/booking-request.js";
 import { parseXHandle } from "../api/_form-utils.js";
 
 const calls = [];
@@ -84,6 +85,17 @@ const validSpeaker = {
   topics: "Bitcoin self-custody, Lightning payments, and conference keynotes",
   conferences: "Bitcoin 2025, BTC Prague 2024",
   email: "ada@example.com",
+  _loadedAt: loadedAt(),
+};
+
+const validBooking = {
+  speaker_slug: "neil-jacobs",
+  speaker_name: "Neil Jacobs",
+  organizer_name: "Ada Organizer",
+  organizer_email: "ada@example.com",
+  event_name: "Bitcoin Alps Meetup",
+  event_date: "2027-06-12",
+  message: "We would like Neil to keynote our Bitcoin meetup in Innsbruck.",
   _loadedAt: loadedAt(),
 };
 
@@ -316,6 +328,66 @@ try {
     const { status, body } = await read(await submitSpeaker(jsonRequest("/api/submit-speaker", validSpeaker)));
     assert(status === 502 && body.ok === false, "speaker delivery without a secret should fail closed");
     assert(calls.length === 0, "speaker submissions must not fall back to an unrelated Formspree inbox");
+    delete process.env.POC_WEBHOOK_URL;
+  });
+
+  await check("valid booking request uses webhook", async () => {
+    process.env.POC_WEBHOOK_URL = "https://hooks.example.test/poc";
+    process.env.POC_WEBHOOK_SECRET = "test-secret";
+    const { status, body } = await read(await bookingRequest(jsonRequest("/api/booking-request", validBooking)));
+    assert(status === 200 && body.ok === true, `expected 200 ok, got ${status} ${JSON.stringify(body)}`);
+    assert(calls.length === 1, "valid booking request should be forwarded once");
+    assert(calls[0].url === "https://hooks.example.test/poc", "should POST to POC_WEBHOOK_URL");
+    assert(calls[0].body.type === "booking_request", "webhook payload should include type");
+    assert(calls[0].body.form_type === "booking_request", "webhook payload should include form_type");
+    assert(calls[0].body.speaker_slug === "neil-jacobs", "webhook payload should include speaker slug");
+    assert(calls[0].body.organizer_email === validBooking.organizer_email, "webhook payload should include organizer email");
+    assert(calls[0].headers.Authorization === "Bearer test-secret", "webhook should send bearer secret");
+    assert(!JSON.stringify(body).includes("neil@"), "API response must not expose the speaker booking email");
+    assert(!JSON.stringify(calls[0].body).includes("neil@proofofconference.com"), "webhook payload must not include the speaker booking email");
+    delete process.env.POC_WEBHOOK_URL;
+    delete process.env.POC_WEBHOOK_SECRET;
+  });
+
+  await check("booking honeypot spam is silent", async () => {
+    const { status, body } = await read(
+      await bookingRequest(jsonRequest("/api/booking-request", { ...validBooking, _gotcha: "https://spam.test" })),
+    );
+    assert(status === 200 && body.ok === true, "honeypot should return silent 200");
+    assert(calls.length === 0, "honeypot submissions must not be forwarded");
+  });
+
+  await check("booking timing spam is dropped", async () => {
+    const { status, body } = await read(
+      await bookingRequest(jsonRequest("/api/booking-request", { ...validBooking, _loadedAt: loadedAt(200) })),
+    );
+    assert(status === 200 && body.ok === true, "too-fast submissions should be dropped silently");
+    assert(calls.length === 0, "too-fast submissions must not be forwarded");
+  });
+
+  await check("missing booking fields", async () => {
+    const { status, body } = await read(
+      await bookingRequest(jsonRequest("/api/booking-request", { _loadedAt: loadedAt(), organizer_email: "nope" })),
+    );
+    assert(status === 400 && body.ok === false, "missing fields should return 400");
+    assert(body.error, "missing fields should include a helpful error");
+    assert(calls.length === 0, "invalid submissions must not be forwarded");
+  });
+
+  await check("booking request rejects other speakers", async () => {
+    const { status, body } = await read(
+      await bookingRequest(jsonRequest("/api/booking-request", { ...validBooking, speaker_slug: "someone-else" })),
+    );
+    assert(status === 400 && /Neil Jacobs/i.test(body.error || ""), "other speaker slugs should be rejected");
+    assert(calls.length === 0, "out-of-scope booking requests must not be forwarded");
+  });
+
+  await check("booking webhook requires URL and secret", async () => {
+    process.env.POC_WEBHOOK_URL = "https://hooks.example.test/poc";
+    delete process.env.POC_WEBHOOK_SECRET;
+    const { status, body } = await read(await bookingRequest(jsonRequest("/api/booking-request", validBooking)));
+    assert(status === 502 && body.ok === false, "booking delivery without a secret should fail closed");
+    assert(calls.length === 0, "booking requests must not fall back to an unrelated Formspree inbox");
     delete process.env.POC_WEBHOOK_URL;
   });
 

@@ -235,8 +235,10 @@ function renderCard(root, data, isPreview, fallbackBio) {
   const travel = root.querySelector("[data-booking-travel]");
   const travelDetail = root.querySelector("[data-booking-travel-detail]");
   const fee = root.querySelector("[data-booking-fee]");
-  const reset = root.querySelector("[data-booking-reset]");
-  const review = root.querySelector("[data-booking-review]");
+  const reset = document.querySelector("[data-speaker-claim-pilot] [data-booking-reset]")
+    || root.querySelector("[data-booking-reset]");
+  const review = document.querySelector("[data-speaker-claim-pilot] [data-booking-review]")
+    || root.querySelector("[data-booking-review]");
   const bioNode = document.querySelector(".speaker-profile-bio");
 
   if (headline) headline.textContent = data.headline;
@@ -351,6 +353,19 @@ function setVerifiedUi(root, verified) {
   if (verifiedBox) verifiedBox.hidden = !verified;
 }
 
+function bookingPayload(form) {
+  const data = {};
+  for (const [key, value] of new FormData(form).entries()) {
+    data[key] = typeof value === "string" ? value : "";
+  }
+  return data;
+}
+
+function markBookingLoaded(form) {
+  const loadedAt = form?.querySelector("[data-booking-loaded-at], [name=_loadedAt]");
+  if (loadedAt) loadedAt.value = String(Date.now());
+}
+
 function stripClaimQueryParams() {
   const url = new URL(window.location.href);
   const hadClaimParams =
@@ -389,20 +404,25 @@ function focusWithoutScroll(node) {
 
 export function bindSpeakerBookingPilot() {
   const root = document.querySelector("[data-speaker-booking-pilot]");
+  const claimRoot = document.querySelector("[data-speaker-claim-pilot]");
   const dialog = document.querySelector("[data-claim-dialog]");
   const chooser = document.querySelector("[data-claim-chooser]");
-  if (!root || !dialog || !chooser || root.dataset.bound === "true") return;
+  const bookingDialog = document.querySelector("[data-booking-dialog]");
+  if (!root || !claimRoot || !dialog || !chooser || !bookingDialog || root.dataset.bound === "true") return;
   root.dataset.bound = "true";
 
   const form = dialog.querySelector("[data-claim-form]");
-  const openBtn = root.querySelector("[data-claim-open]");
-  const editBtn = root.querySelector("[data-claim-edit]");
+  const bookingForm = bookingDialog.querySelector("[data-booking-form]");
+  const openBtn = claimRoot.querySelector("[data-claim-open]");
+  const editBtn = claimRoot.querySelector("[data-claim-edit]");
+  const bookingOpenBtn = root.querySelector("[data-booking-open]");
+  const bookingCloseBtn = bookingDialog.querySelector("[data-booking-close]");
   const closeBtn = dialog.querySelector("[data-claim-close]");
   const chooserCloseBtn = chooser.querySelector("[data-chooser-close]");
-  const signOutBtn = root.querySelector("[data-claim-signout]");
-  const retryBtn = root.querySelector("[data-claim-retry]");
-  const resetBtn = root.querySelector("[data-booking-reset]");
-  const expectedHandle = String(root.dataset.xHandle || "NeilJacobs").replace(/^@/, "");
+  const signOutBtn = claimRoot.querySelector("[data-claim-signout]");
+  const retryBtn = claimRoot.querySelector("[data-claim-retry]");
+  const resetBtn = claimRoot.querySelector("[data-booking-reset]");
+  const expectedHandle = String(claimRoot.dataset.xHandle || root.dataset.xHandle || "NeilJacobs").replace(/^@/, "");
   const fallbackBio = originalBio(root);
   let preview = loadPreview(fallbackBio);
   let usingPreview = Boolean(localStorage.getItem(STORAGE_KEY));
@@ -410,6 +430,7 @@ export function bindSpeakerBookingPilot() {
 
   renderCard(root, preview, usingPreview, fallbackBio);
   if (form) fillForm(form, preview);
+  markBookingLoaded(bookingForm);
 
   function openEditor() {
     if (!verified) return;
@@ -445,9 +466,24 @@ export function bindSpeakerBookingPilot() {
     openBtn?.focus();
   }
 
+  function closeBookingDialog() {
+    closeDialogElement(bookingDialog);
+    bookingOpenBtn?.focus();
+  }
+
+  function openBookingDialog() {
+    setStatus(bookingDialog.querySelector("[data-booking-status]"), "", "");
+    markBookingLoaded(bookingForm);
+    openDialogElement(bookingDialog);
+    resetDialogScroll(bookingDialog);
+    focusWithoutScroll(bookingForm?.querySelector("[name=organizer_name]"));
+    requestAnimationFrame(() => resetDialogScroll(bookingDialog));
+  }
+
   function closePilotDialogs() {
     closeDialogElement(dialog);
     closeDialogElement(chooser);
+    closeDialogElement(bookingDialog);
   }
 
   async function loadSession() {
@@ -467,7 +503,7 @@ export function bindSpeakerBookingPilot() {
     }
 
     verified = Boolean(session.matched);
-    setVerifiedUi(root, verified);
+    setVerifiedUi(claimRoot, verified);
     if (retryBtn) retryBtn.hidden = claim !== "mismatch";
 
     if (verified || claim === "verified") {
@@ -475,11 +511,11 @@ export function bindSpeakerBookingPilot() {
         const signedIn = session.provider && session.provider !== "x"
           ? session.username
           : `@${session.username || expectedHandle}`;
-        setBanner(root, "ok", `Signed in as ${signedIn}. You can edit this profile.`);
+        setBanner(claimRoot, "ok", `Signed in as ${signedIn}. You can edit this profile.`);
         // Open once after a fresh OAuth redirect, then drop the query so Back/revisit cannot reopen it.
         if (claim === "verified") openEditor();
       } else {
-        setBanner(root, "err", "Sign-in finished, but this browser is not verified as Neil Jacobs yet.");
+        setBanner(claimRoot, "err", "Sign-in finished, but this browser is not verified as Neil Jacobs yet.");
       }
       stripClaimQueryParams();
       return;
@@ -490,7 +526,7 @@ export function bindSpeakerBookingPilot() {
       const usedProvider = provider || session.provider || "x";
       const accountLabel = usedProvider === "x" ? `@${other.replace(/^@/, "")}` : other;
       setBanner(
-        root,
+        claimRoot,
         "err",
         `The ${providerLabel(usedProvider)} account ${accountLabel} doesn't match Neil Jacobs (@NeilJacobs).`,
       );
@@ -513,7 +549,7 @@ export function bindSpeakerBookingPilot() {
           ? "https://www.proofofconference.com/api/x-oauth-callback"
           : "https://www.proofofconference.com/api/oauth-callback";
       setBanner(
-        root,
+        claimRoot,
         "err",
         `${providerLabel(usedProvider)} OAuth sign-in is wired up and waiting for the OAuth app credentials (${envName}) in Vercel. Callback URL: ${callback}`,
       );
@@ -522,13 +558,13 @@ export function bindSpeakerBookingPilot() {
     }
 
     if (claim === "cancelled") {
-      setBanner(root, "err", "Sign-in was cancelled. Claim this profile again when you are ready.");
+      setBanner(claimRoot, "err", "Sign-in was cancelled. Claim this profile again when you are ready.");
       stripClaimQueryParams();
       return;
     }
 
     if (claim === "error") {
-      setBanner(root, "err", "Sign-in could not be completed. Please try again.");
+      setBanner(claimRoot, "err", "Sign-in could not be completed. Please try again.");
       stripClaimQueryParams();
     }
   }
@@ -536,8 +572,17 @@ export function bindSpeakerBookingPilot() {
   openBtn?.addEventListener("click", openChooser);
   retryBtn?.addEventListener("click", openChooser);
   editBtn?.addEventListener("click", openEditor);
+  bookingOpenBtn?.addEventListener("click", openBookingDialog);
+  bookingCloseBtn?.addEventListener("click", closeBookingDialog);
   closeBtn?.addEventListener("click", closeDialog);
   chooserCloseBtn?.addEventListener("click", closeChooser);
+  bookingDialog.addEventListener("click", (event) => {
+    if (event.target === bookingDialog) closeBookingDialog();
+  });
+  bookingDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeBookingDialog();
+  });
   chooser.addEventListener("click", (event) => {
     if (event.target === chooser) closeChooser();
   });
@@ -677,6 +722,80 @@ export function bindSpeakerBookingPilot() {
       submit.textContent = "Save booking details";
     }
     closeDialog();
+  });
+
+  bookingForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const status = bookingDialog.querySelector("[data-booking-status]");
+    const submit = bookingForm.querySelector("[data-booking-submit]");
+    const honey = bookingForm.querySelector("[name=_gotcha], [name=website_confirm]");
+    if (honey?.value) {
+      setStatus(status, "ok", "Thanks — your booking request was sent. Neil will follow up by email.");
+      return;
+    }
+
+    const payload = bookingPayload(bookingForm);
+    if (!String(payload.organizer_name || "").trim()) {
+      setStatus(status, "err", "Organizer's name is required.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(payload.organizer_email || "").trim())) {
+      setStatus(status, "err", "Enter a valid organizer email address.");
+      return;
+    }
+    if (!String(payload.event_name || "").trim()) {
+      setStatus(status, "err", "Event name is required.");
+      return;
+    }
+    if (!String(payload.event_date || "").trim()) {
+      setStatus(status, "err", "Event date is required.");
+      return;
+    }
+    if (!String(payload.message || "").trim()) {
+      setStatus(status, "err", "Message is required.");
+      return;
+    }
+
+    if (submit) {
+      submit.disabled = true;
+      submit.textContent = "Sending…";
+    }
+    setStatus(status, "", "");
+
+    try {
+      const response = await fetch("/api/booking-request", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.ok === false) {
+        throw new Error(result.error || "Please check the form and try again.");
+      }
+      const speakerSlug = bookingForm.querySelector("[name=speaker_slug]")?.value || "neil-jacobs";
+      const speakerName = bookingForm.querySelector("[name=speaker_name]")?.value || "Neil Jacobs";
+      bookingForm.reset();
+      const slugField = bookingForm.querySelector("[name=speaker_slug]");
+      const nameField = bookingForm.querySelector("[name=speaker_name]");
+      if (slugField) slugField.value = speakerSlug;
+      if (nameField) nameField.value = speakerName;
+      markBookingLoaded(bookingForm);
+      setStatus(
+        status,
+        "ok",
+        result.message || "Thanks — your booking request was sent. Neil will follow up by email.",
+      );
+    } catch (error) {
+      setStatus(status, "err", error.message || "Something went wrong. Please try again.");
+    } finally {
+      if (submit) {
+        submit.disabled = false;
+        submit.textContent = "Send booking request";
+      }
+    }
   });
 
   resetBtn?.addEventListener("click", () => {

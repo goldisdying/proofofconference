@@ -1851,6 +1851,9 @@ h1, h2, h3 {
   overflow-wrap: anywhere;
   word-break: break-word;
 }
+.speaker-profile-claim {
+  margin: 14px 0 12px;
+}
 .speaker-stat-row {
   display: flex;
   flex-wrap: wrap;
@@ -1981,6 +1984,44 @@ h1, h2, h3 {
 }
 .speaker-claim-travel-breakdown[hidden] { display: none; }
 .speaker-booking-claim { display: grid; gap: 6px; justify-items: start; }
+.speaker-booking-request {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.speaker-booking-request-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.speaker-book-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff4e4;
+  color: #160b00;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(253, 145, 10, 0.28);
+}
+.speaker-book-btn:hover,
+.speaker-book-btn:focus-visible {
+  background: #fff;
+  outline: none;
+  box-shadow:
+    0 0 0 2px #070707,
+    0 0 0 4px #fff4e4,
+    0 10px 28px rgba(253, 145, 10, 0.28);
+}
+.speaker-book-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
 .speaker-booking-claim-note {
   margin: 0;
   color: var(--muted);
@@ -2193,8 +2234,10 @@ body:has(.speaker-claim-dialog[open]) {
 }
 .speaker-claim-form input[type="text"],
 .speaker-claim-form input[type="email"],
+.speaker-claim-form input[type="date"],
 .speaker-claim-form select,
 .speaker-claim-form textarea {
+  color-scheme: dark;
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
@@ -2377,7 +2420,8 @@ body:has(.speaker-claim-dialog[open]) {
   gap: 8px;
   flex-wrap: wrap;
 }
-.speaker-claim-actions .primary-btn {
+.speaker-claim-actions .primary-btn,
+.speaker-claim-actions .speaker-book-btn {
   width: 100%;
   max-width: 100%;
 }
@@ -2425,4 +2469,5 @@ body:has(.speaker-claim-dialog[open]) {
   .speaker-booking { padding: 16px; }
   .speaker-booking-grid { grid-template-columns: 1fr; }
   .speaker-booking-free { max-width: none; }
+  .speaker-book-btn { width: 100%; }
 }
