@@ -269,7 +269,7 @@ function scrollToConferenceList() {
 function copyCode(code, btn) {
   navigator.clipboard?.writeText(code).then(() => {
     const original = btn.textContent;
-    btn.textContent = "Copied";
+    btn.textContent = btn.dataset.copied || "Copied";
     setTimeout(() => { btn.textContent = original; }, 1200);
   }).catch(() => {});
 }
