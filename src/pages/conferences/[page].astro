@@ -81,7 +81,7 @@ export function getStaticPaths() {
 const { conf } = Astro.props as { conf: Conference };
 const loc = locationLabel(conf);
 const speakers = listedSpeakers(conf.speakers);
-const related = conferences.filter((item) => item.active && item.slug !== conf.slug && item.country === conf.country && (item.endDate || "") >= "2026-12-21").slice(0, 4);
+const related = conferences.filter((item) => item.active && !item.hideFromDirectory && item.slug !== conf.slug && item.country === conf.country && (item.endDate || "") >= "2026-12-21").slice(0, 4);
 const guide = (blogIndex as { slug: string; path: string; title: string }[]).find((post) => post.slug === conf.blogSlug);
 const regionPath = regionOf(conf) === "europe" ? "/conferences/europe.html" : regionOf(conf) === "usa" ? "/conferences/united-states.html" : "/";
 const regionName = regionOf(conf) === "europe" ? "Europe" : regionOf(conf) === "usa" ? "United States" : "All conferences";
@@ -160,6 +160,17 @@ const faqs = conf.faqs?.length ? conf.faqs : [
         )}
         {guide && (
           <p style="margin-top:18px"><a href={guide.path}>Read the {guide.title} →</a></p>
+        )}
+        {conf.preview && (
+          <section class="fact-block">
+            <h2>{conf.preview.heading}</h2>
+            <p>{conf.preview.body}</p>
+            <ul>
+              {conf.preview.links.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </section>
         )}
         <h2>FAQ</h2>
         {faqs.map((faq) => (

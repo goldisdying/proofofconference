@@ -11938,7 +11938,21 @@
     ],
     "seoTitle": "Bitcoin 2027 Conference | Nashville, Tennessee | 10% Off with Code FOMO",
     "description": "Bitcoin 2027 Conference — July 15-17, 2027 at the Music City Center in Nashville, Tennessee. Use code FOMO for 10% off tickets.",
-    "aboutHtml": "<p>The annual Bitcoin Conference is the world's largest gathering dedicated exclusively to Bitcoin. Previous editions have been held in Miami (2021, 2022), Miami Beach (2023), Nashville (2024), and Las Vegas (2025, 2026). Bitcoin 2027 marks a return to Nashville, where Bitcoin 2024 drew over 20,000 attendees and became one of the most talked-about conferences in Bitcoin history.</p>"
+    "aboutHtml": "<p>The annual Bitcoin Conference is the world's largest gathering dedicated exclusively to Bitcoin. Previous editions have been held in Miami (2021, 2022), Miami Beach (2023), Nashville (2024), and Las Vegas (2025, 2026). Bitcoin 2027 marks a return to Nashville, where Bitcoin 2024 drew over 20,000 attendees and became one of the most talked-about conferences in Bitcoin history.</p>",
+    "preview": {
+      "heading": "Looking ahead to Bitcoin 2028",
+      "body": "Dates, host city, venue, speaker lineup, and ticket prices for Bitcoin 2028 have not been announced. The conference page stays live for official updates, and the guide explains what Proof of Conference has verified, including code FOMO for when tickets go on sale.",
+      "links": [
+        {
+          "href": "/conferences/bitcoin-2028.html",
+          "label": "Bitcoin 2028 conference page"
+        },
+        {
+          "href": "/blog/bitcoin-2028-guide.html",
+          "label": "Bitcoin 2028 guide"
+        }
+      ]
+    }
   },
   {
     "id": "bitcoin-mena",
@@ -12015,6 +12029,7 @@
     "imageJpg": null,
     "recentlyAdded": "",
     "active": true,
+    "hideFromDirectory": true,
     "pinned": false,
     "blogSlug": "bitcoin-2028-guide",
     "summary": "Bitcoin 2028 details have not been announced yet. This page tracks confirmed dates, location, and ticket discounts as they are released.",
@@ -12025,22 +12040,22 @@
       },
       {
         "question": "Where is Bitcoin 2028?",
-        "answer": "The Bitcoin 2028 location has not been announced. The conference has previously been held in Miami (2021, 2022, 2023), Nashville (2024, 2027), and Las Vegas (2025, 2026). Miami, Nashville, Las Vegas, or a new city are all possibilities for 2028."
+        "answer": "The host city and venue have not been announced. The Bitcoin 2027 page records earlier editions in Miami (2021 and 2022), Miami Beach (2023), Nashville (2024), and Las Vegas (2025 and 2026). Bitcoin 2027 itself is July 15-17, 2027 at the Music City Center in Nashville. None of those cities is confirmed for 2028."
       },
       {
         "question": "How do I get a discount on Bitcoin 2028 tickets?",
-        "answer": "Use promo code FOMO at checkout when tickets go on sale. FOMO has been a verified 10% discount code across every Bitcoin Magazine conference since 2024."
+        "answer": "Bitcoin 2028 tickets are not on sale yet, and no early-bird price has been announced. The conference record lists code FOMO for 10% off when tickets go on sale. That is the same code currently listed for Bitcoin 2027."
       },
       {
         "question": "Where has the Bitcoin Conference been held before?",
-        "answer": "The Bitcoin Conference has rotated between three U.S. cities: Miami hosted in 2021, 2022, and 2023. Nashville hosted in 2024 and 2027. Las Vegas hosted in 2025 and 2026. Any of these cities could return for 2028."
+        "answer": "The Bitcoin 2027 page records Miami in 2021 and 2022, Miami Beach in 2023, Nashville in 2024, and Las Vegas in 2025 and 2026. Bitcoin 2025 and Bitcoin 2026 were at The Venetian in Las Vegas. Bitcoin 2027 is at the Music City Center in Nashville. The 2028 host city has not been announced."
       },
       {
         "question": "How many people attend the Bitcoin Conference?",
-        "answer": "The Bitcoin Conference typically draws 15,000 to 30,000 attendees. Bitcoin 2025 in Las Vegas set a record with over 30,000 attendees. Attendance has grown significantly since the first Miami edition in 2021."
+        "answer": "Bitcoin 2028 attendance has not been announced. The Bitcoin 2027 page describes the series as typically drawing 15,000 to 25,000 attendees, and says Bitcoin 2024 in Nashville drew over 20,000."
       }
     ],
-    "seoTitle": "Bitcoin 2028 Conference | Dates, Location & Discount Code | Proof of Conference",
+    "seoTitle": "Bitcoin 2028 Conference | Dates and Location TBA",
     "description": "Bitcoin 2028 Conference details. No official announcement yet. Track confirmed dates, location, venue, and ticket discount codes here. Use code FOMO for 10% off when tickets go on sale.",
     "aboutHtml": "<p>The annual Bitcoin Conference is the world's largest gathering dedicated exclusively to Bitcoin. It brings together developers, investors, miners, companies, and Bitcoin enthusiasts from around the world. Previous editions have featured keynotes from industry leaders, politicians, and cultural figures. Bitcoin 2024 in Nashville made headlines when then-presidential candidate Donald Trump appeared on stage, becoming one of the most talked-about moments in Bitcoin conference history.</p>"
   },
