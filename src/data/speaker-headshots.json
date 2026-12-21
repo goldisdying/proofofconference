@@ -8938,6 +8938,13 @@
     "conference": "bitcoin++ Nairobi",
     "conferenceDate": "2026-06-17"
   },
+  "sharon-dow": {
+    "name": "Sharon Dow",
+    "image": "/images/speakers/sharon-dow.webp",
+    "source": "https://pbs.twimg.com/profile_images/1882914148679372800/n8UfJovK_400x400.jpg",
+    "conference": "BTC Prague 2025",
+    "conferenceDate": "2025-06-19"
+  },
   "shaun-gao": {
     "name": "Shaun Gao",
     "image": "/images/speakers/shaun-gao.webp",

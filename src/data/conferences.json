@@ -7570,7 +7570,8 @@
     "speakers": [
       "Ed Juline",
       "Tim Kotzman",
-      "Pete Rizzo"
+      "Pete Rizzo",
+      "Sharon Dow"
     ],
     "attendance": 499,
     "attendanceLabel": "499",
@@ -14153,7 +14154,8 @@
       "Roger Huang",
       "Sagun Garg",
       "Rikki",
-      "Niko Jilch"
+      "Niko Jilch",
+      "Sharon Dow"
     ],
     "attendance": null,
     "attendanceLabel": "",
@@ -15260,7 +15262,9 @@
     "venue": "Lavan Midtown New York",
     "discount": null,
     "ticketUrl": "https://lu.ma/z176rgsb",
-    "speakers": [],
+    "speakers": [
+      "Sharon Dow"
+    ],
     "attendance": null,
     "attendanceLabel": "",
     "format": "In-Person",
