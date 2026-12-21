@@ -2300,6 +2300,24 @@ h1, h2, h3 {
   gap: 8px;
   justify-items: start;
 }
+.speaker-booking-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.speaker-booking-soon {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #1c1c1c;
+  color: #d0d0d0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
 .speaker-booking-request-note {
   margin: 0;
   color: var(--muted);
@@ -2332,6 +2350,18 @@ h1, h2, h3 {
 .speaker-book-btn:disabled {
   opacity: 0.65;
   cursor: wait;
+}
+.speaker-book-btn.is-coming-soon,
+.speaker-book-btn.is-coming-soon:disabled,
+.speaker-book-btn.is-coming-soon:hover,
+.speaker-book-btn.is-coming-soon:focus-visible {
+  background: #2a2a2a;
+  color: #8d8d8d;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 1;
+  outline: none;
+  pointer-events: none;
 }
 .speaker-booking-claim-note {
   margin: 0;
@@ -2997,6 +3027,7 @@ body:has(.speaker-claim-dialog[open]) {
   .speaker-booking-grid { grid-template-columns: 1fr; }
   .speaker-booking-free { max-width: none; }
   .speaker-book-btn { width: 100%; }
+  .speaker-booking-cta .speaker-book-btn { width: auto; }
   .speaker-claim-photo-editor { grid-template-columns: 1fr; }
   .speaker-booking-head-side { justify-items: start; margin-left: 0; }
   .speaker-booking-owner { justify-content: flex-start; }

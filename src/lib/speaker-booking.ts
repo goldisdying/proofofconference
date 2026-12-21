@@ -1,3 +1,5 @@
+export { SPEAKER_BOOKING_ENABLED } from "./config";
+
 export type SpeakerBookingPilot = {
   /** Profile is already verified. Hides the public "Claim this profile" button. */
   claimed?: boolean;

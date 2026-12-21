@@ -20,6 +20,7 @@ import {
   GET as bookingResponseGet,
   HEAD as bookingResponseHead,
 } from "./_booking-response.js";
+import { SPEAKER_BOOKING_ENABLED } from "../src/lib/config.ts";
 
 const PILOT_SLUG = "neil-jacobs";
 const PILOT_PROFILES = {
@@ -56,6 +57,12 @@ export async function HEAD(request) {
 }
 
 export async function POST(request) {
+  if (!SPEAKER_BOOKING_ENABLED) {
+    return json(503, {
+      ok: false,
+      error: "Direct speaker booking is coming soon for verified organizers.",
+    });
+  }
   try {
     const fields = normalizeBookingFields(await parseBody(request));
 

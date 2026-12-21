@@ -757,7 +757,9 @@ export function bindSpeakerBookingPilot() {
   const dialog = document.querySelector("[data-claim-dialog]");
   const chooser = document.querySelector("[data-claim-chooser]");
   const bookingDialog = document.querySelector("[data-booking-dialog]");
-  if (!root || !claimRoot || !dialog || !chooser || !bookingDialog || root.dataset.bound === "true") return;
+  const bookingEnabled = root?.dataset.bookingEnabled === "true";
+  if (!root || !claimRoot || !dialog || !chooser || root.dataset.bound === "true") return;
+  if (bookingEnabled && !bookingDialog) return;
   root.dataset.bound = "true";
 
   const pageSlug = String(root.dataset.speakerSlug || "neil-jacobs");
@@ -776,10 +778,10 @@ export function bindSpeakerBookingPilot() {
       };
 
   const form = dialog.querySelector("[data-claim-form]");
-  const bookingForm = bookingDialog.querySelector("[data-booking-form]");
+  const bookingForm = bookingDialog?.querySelector("[data-booking-form]");
   const openBtn = claimRoot.querySelector("[data-claim-open]");
   const bookingOpenBtn = root.querySelector("[data-booking-open]");
-  const bookingCloseBtn = bookingDialog.querySelector("[data-booking-close]");
+  const bookingCloseBtn = bookingDialog?.querySelector("[data-booking-close]");
   const closeBtn = dialog.querySelector("[data-claim-close]");
   const chooserCloseBtn = chooser.querySelector("[data-chooser-close]");
   const signOutBtn = document.querySelector("[data-claim-signout]");
@@ -944,6 +946,7 @@ export function bindSpeakerBookingPilot() {
   }
 
   function openBookingDialog() {
+    if (!bookingEnabled || !bookingDialog) return;
     setStatus(bookingDialog.querySelector("[data-booking-status]"), "", "");
     markBookingLoaded(bookingForm);
     openDialogElement(bookingDialog);
@@ -1137,10 +1140,10 @@ export function bindSpeakerBookingPilot() {
   bookingCloseBtn?.addEventListener("click", closeBookingDialog);
   closeBtn?.addEventListener("click", closeDialog);
   chooserCloseBtn?.addEventListener("click", closeChooser);
-  bookingDialog.addEventListener("click", (event) => {
+  bookingDialog?.addEventListener("click", (event) => {
     if (event.target === bookingDialog) closeBookingDialog();
   });
-  bookingDialog.addEventListener("cancel", (event) => {
+  bookingDialog?.addEventListener("cancel", (event) => {
     event.preventDefault();
     closeBookingDialog();
   });
@@ -1314,6 +1317,7 @@ export function bindSpeakerBookingPilot() {
 
   bookingForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (!bookingEnabled || !bookingDialog) return;
     const status = bookingDialog.querySelector("[data-booking-status]");
     const submit = bookingForm.querySelector("[data-booking-submit]");
     const honey = bookingForm.querySelector("[name=_gotcha], [name=website_confirm]");

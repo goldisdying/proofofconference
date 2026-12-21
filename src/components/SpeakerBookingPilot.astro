@@ -1,5 +1,6 @@
 ---
 import VerifiedSpeakerMark from "./VerifiedSpeakerMark.astro";
+import { SPEAKER_BOOKING_ENABLED } from "../lib/config";
 
 const {
   speakerName,
@@ -58,6 +59,7 @@ const originalSocials = socialLinks.map((link) => ({
   data-x-handle={handle}
   data-claimed={claimed ? "true" : "false"}
   data-oauth-signin={oauthSignIn ? "true" : "false"}
+  data-booking-enabled={SPEAKER_BOOKING_ENABLED ? "true" : "false"}
   data-original-bio={bio}
   data-original-headline={defaults.headline}
   data-original-socials={JSON.stringify(originalSocials)}
@@ -122,14 +124,27 @@ const originalSocials = socialLinks.map((link) => ({
   </dl>
 
   <div class="speaker-booking-request" data-booking-public>
-    <button class="speaker-book-btn" type="button" data-booking-open>
-      Book this speaker
-    </button>
-    <p class="speaker-booking-request-note">Send a free booking request. No fees or checkout.</p>
+    <div class="speaker-booking-cta">
+      <button
+        class:list={["speaker-book-btn", !SPEAKER_BOOKING_ENABLED && "is-coming-soon"]}
+        type="button"
+        data-booking-open
+        disabled={!SPEAKER_BOOKING_ENABLED}
+        aria-disabled={SPEAKER_BOOKING_ENABLED ? undefined : "true"}
+      >
+        Book this speaker
+      </button>
+      {!SPEAKER_BOOKING_ENABLED && <span class="speaker-booking-soon">Coming soon</span>}
+    </div>
+    <p class="speaker-booking-request-note">
+      {SPEAKER_BOOKING_ENABLED
+        ? "Send a free booking request. No fees or checkout."
+        : "Direct speaker booking opens soon for verified conference organizers."}
+    </p>
   </div>
 </section>
 
-<dialog
+{SPEAKER_BOOKING_ENABLED && <dialog
   class="speaker-claim-dialog"
   data-booking-dialog
   aria-labelledby="speaker-booking-title"
@@ -190,7 +205,7 @@ const originalSocials = socialLinks.map((link) => ({
       </div>
     </div>
   </form>
-</dialog>
+</dialog>}
 
 <dialog
   class="speaker-claim-dialog"
