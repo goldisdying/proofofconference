@@ -86,6 +86,7 @@ const regionPath = regionOf(conf) === "europe" ? "/conferences/europe.html" : re
 const regionName = regionOf(conf) === "europe" ? "Europe" : regionOf(conf) === "usa" ? "United States" : "All conferences";
 const title = conferenceTitle(conf);
 const description = conferenceDescription(conf);
+const aboutHtml = (conf.aboutHtml || "").replace(/(<\/div>\s*)+$/i, "");
 const faqs = conf.faqs?.length ? conf.faqs : [
   { question: `When is ${conf.name}?`, answer: `${conf.name} is scheduled for ${conf.dateLabel}.` },
   { question: `Where is ${conf.name}?`, answer: `${conf.name} is listed in ${loc || "a location to be announced"}${conf.venue ? ` at ${conf.venue}` : ""}.` },
@@ -145,7 +146,7 @@ const faqs = conf.faqs?.length ? conf.faqs : [
         {conf.venue && <div class="kv"><span>Venue</span><b>{conf.venue}</b></div>}
         {conf.attendanceLabel && <div class="kv"><span>Attendance</span><b>{conf.attendanceLabel}</b></div>}
         <div class="kv"><span>Format</span><b>{conf.format}</b></div>
-        {conf.aboutHtml && <div class="prose" set:html={conf.aboutHtml} />}
+        {aboutHtml && <div class="prose" set:html={aboutHtml} />}
         {conf.speakers.length > 0 && (
           <>
             <h2>Speakers and notable attendees</h2>

@@ -8,7 +8,7 @@ const sheet = document.getElementById("filter-sheet");
 const backdrop = document.getElementById("filter-backdrop");
 
 const state = {
-  view: "list",
+  view: "grid",
   chip: "upcoming",
   query: "",
   when: "upcoming",
@@ -45,6 +45,10 @@ function apply() {
     const show = matches(el);
     el.hidden = !show;
     if (show) visible += 1;
+  });
+  const showAds = !state.query && !state.region && !state.country && !state.attendance && !state.discount && !state.speaker && (state.chip === "upcoming" || state.chip === "2027") && state.when === "upcoming";
+  document.querySelectorAll("[data-ad-slot]").forEach((el) => {
+    el.hidden = !showAds;
   });
   if (resultCount) resultCount.textContent = `${visible} conference${visible === 1 ? "" : "s"}`;
   if (state.view === "calendar") renderCalendar();
