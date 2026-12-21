@@ -650,8 +650,8 @@ def main():
             city="Dublin",
             country="Ireland",
             venue="The Green Isle Hotel",
-            ticketUrl="https://fomo21.com/IRELAND",
-            discount={"label": "Media partner listing · tickets via FOMO21", "code": None, "percent": None},
+            ticketUrl="https://bitcoinireland.eu/",
+            discount=None,
             image=ireland["image"] or "/conference-images/bitcoin-ireland-conference-2026-card.webp",
             imageJpg=ireland["imageJpg"] or "/conference-images/bitcoin-ireland-conference-2026-card.jpg",
             summary="Bitcoin Ireland Conference 2027 returns to The Green Isle Hotel in Dublin for three days of Bitcoin-only talks and workshops.",
@@ -808,8 +808,8 @@ def main():
             conf["seoTitle"] = f"{conf['name']} | Proof of Conference"
         if conf["slug"] == "btc-prague":
             # Keep the historical 2026 URL, but make the copy accurate now that the event is past.
-            conf["seoTitle"] = "BTC Prague 2026 | Tickets, Speakers & 10% Discount Code"
-            conf["description"] = "BTC Prague 2026 ran June 11-13 at PVA Expo Praha. The next edition is BTC Prague 2027 on May 6-8. Use code FOMO for 10% off when tickets are available."
+            conf["seoTitle"] = "BTC Prague 2026 | Tickets & Speakers"
+            conf["description"] = "BTC Prague 2026 ran June 11-13 at PVA Expo Praha. The next edition is BTC Prague 2027 on May 6-8."
 
     # Generate default FAQs for pages that lack them.
     for conf in conferences:
