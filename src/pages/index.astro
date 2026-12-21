@@ -10,13 +10,15 @@ import {
   ads,
   attendanceBucket,
   isUpcoming,
+  listedConferences,
   listedSpeakers,
   regionOf,
   speakers,
 } from "../lib/conferences";
 import { faqJsonLd, graph, itemListJsonLd } from "../lib/seo";
 
-const conferences = activeConferences().sort((a, b) => {
+const directoryHidden = activeConferences().filter((conf) => conf.hideFromDirectory);
+const conferences = listedConferences().sort((a, b) => {
   if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
   return (a.startDate || "9999").localeCompare(b.startDate || "9999");
 });
@@ -28,7 +30,10 @@ const searchIndex = {
   speakers: speakers
     .filter((speaker) => speaker.name && speaker.name !== "Coming Soon...")
     .map((speaker) => ({ name: speaker.name, count: speaker.count })),
-  conferences: conferences.map((conf) => ({ name: conf.name })),
+  conferences: [
+    ...conferences.map((conf) => ({ name: conf.name })),
+    ...directoryHidden.map((conf) => ({ name: conf.name, path: conf.path, dateLabel: conf.dateLabel })),
+  ],
   places: [
     ...new Set(conferences.map((conf) => conf.city).filter(Boolean)),
   ].map((name) => ({ name, kind: "City" })).concat(
@@ -134,6 +139,7 @@ const faqs = [
       <div id="result-count">{upcoming.length} conferences</div>
       <button class="ghost-btn" type="button" id="reset-filters">Reset</button>
     </div>
+    <div id="search-pages" class="fact-block" hidden></div>
 
     <div id="list-view" class="card-grid">
       {conferences.map((conf) => {

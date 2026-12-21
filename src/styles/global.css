@@ -539,6 +539,8 @@ h1, h2, h3 {
   color: var(--text);
 }
 .footer-links { display: flex; gap: 14px; flex-wrap: wrap; margin: 10px 0; }
+.footer-ahead { margin: 16px 0 4px; }
+.footer-ahead a { font-weight: 700; }
 
 .detail-hero {
   display: grid;

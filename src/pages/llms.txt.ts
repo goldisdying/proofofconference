@@ -29,6 +29,8 @@ export const GET: APIRoute = () => {
     "- Europe: https://www.proofofconference.com/conferences/europe.html",
     "- United States: https://www.proofofconference.com/conferences/united-states.html",
     "- Discount codes: https://www.proofofconference.com/blog/bitcoin-conference-discount-codes-2026.html",
+    "- Bitcoin 2028 (dates and location TBA): https://www.proofofconference.com/conferences/bitcoin-2028.html",
+    "- Bitcoin 2028 guide: https://www.proofofconference.com/blog/bitcoin-2028-guide.html",
   ];
   return new Response(lines.join("\n") + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };
