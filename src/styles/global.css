@@ -173,6 +173,14 @@ button, input, select, textarea { font: inherit; }
   font-weight: 600;
   white-space: nowrap;
 }
+.nav button.nav-link {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
 .nav a:hover, .nav button.nav-link:hover { background: rgba(255,255,255,0.06); color: #fff; }
 .nav-cta {
   background: var(--orange) !important;
@@ -1452,7 +1460,9 @@ h1, h2, h3 {
     flex-direction: column;
     align-items: stretch;
   }
-  .nav.open a {
+  .nav.open a,
+  .nav.open button.nav-link {
+    width: 100%;
     white-space: nowrap;
   }
 }
@@ -1542,7 +1552,9 @@ h1, h2, h3 {
     flex-direction: column;
     align-items: stretch;
   }
-  .nav.open a {
+  .nav.open a,
+  .nav.open button.nav-link {
+    width: 100%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1987,6 +1999,37 @@ h1, h2, h3 {
   font-weight: 700;
   max-width: 28ch;
 }
+.speaker-booking-head-side {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  margin-left: auto;
+}
+.speaker-booking-owner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px 14px;
+}
+.speaker-booking-owner .speaker-booking-edit,
+.speaker-booking-owner .speaker-booking-owner-signout {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.speaker-booking-edit { color: var(--orange-2); }
+.speaker-booking-owner-signout { color: var(--muted); font-weight: 700; }
+.speaker-booking-edit:hover,
+.speaker-booking-edit:focus-visible,
+.speaker-booking-owner-signout:hover,
+.speaker-booking-owner-signout:focus-visible { color: var(--orange-2); }
 .speaker-booking-headline {
   margin: 0 0 16px;
   color: #efe8de;
@@ -2754,4 +2797,6 @@ body:has(.speaker-claim-dialog[open]) {
   .speaker-booking-free { max-width: none; }
   .speaker-book-btn { width: 100%; }
   .speaker-claim-photo-editor { grid-template-columns: 1fr; }
+  .speaker-booking-head-side { justify-items: start; margin-left: 0; }
+  .speaker-booking-owner { justify-content: flex-start; }
 }

@@ -73,7 +73,17 @@ const originalSocials = socialLinks.map((link) => ({
         </p>
       )}
     </div>
-    <p class="speaker-booking-free">Booking and claiming a speaker profile is 100% free.</p>
+    <div class="speaker-booking-head-side">
+      <p class="speaker-booking-free">Booking and claiming a speaker profile is 100% free.</p>
+      {claimed && (
+        <div class="speaker-booking-owner" data-claim-verified hidden>
+          <button class="speaker-booking-edit" type="button" data-claim-edit>Edit profile</button>
+          <button class="speaker-booking-reset speaker-booking-owner-signout" type="button" data-claim-signout>
+            Sign out
+          </button>
+        </div>
+      )}
+    </div>
   </div>
 
   <p class="speaker-booking-headline" data-booking-headline>{defaults.headline}</p>
@@ -117,13 +127,6 @@ const originalSocials = socialLinks.map((link) => ({
     </button>
     <p class="speaker-booking-request-note">Send a free booking request. No fees or checkout.</p>
   </div>
-  {claimed && (
-    <p class="speaker-booking-signin" data-booking-signin>
-      <button class="speaker-booking-signin-link" type="button" data-magic-open>
-        Sign in to edit
-      </button>
-    </p>
-  )}
 </section>
 
 <dialog
@@ -460,58 +463,6 @@ const originalSocials = socialLinks.map((link) => ({
     </div>
   </form>
 </dialog>
-
-{claimed && (
-  <dialog
-    class="speaker-claim-dialog"
-    data-magic-dialog
-    aria-labelledby="speaker-magic-title"
-    aria-describedby="speaker-magic-copy"
-  >
-    <form class="speaker-claim-form" data-magic-form method="dialog">
-      <div class="speaker-claim-top">
-        <div>
-          <p class="kicker">Email sign-in</p>
-          <h2 id="speaker-magic-title">Sign in to edit your profile</h2>
-        </div>
-        <button class="speaker-claim-close" type="button" data-magic-close aria-label="Close sign-in dialog">
-          Close
-        </button>
-      </div>
-      <div class="speaker-claim-fields" data-claim-scroll>
-        <p id="speaker-magic-copy" class="speaker-claim-copy" data-magic-copy>
-          Enter the email address on file for this profile and we'll send you a sign-in link.
-        </p>
-        <div data-magic-fields>
-          <div class="speaker-claim-group">
-            <label>
-              Email
-              <input
-                type="email"
-                name="email"
-                required
-                maxlength="254"
-                autocomplete="email"
-                data-magic-email
-              />
-            </label>
-          </div>
-        </div>
-        <p class="form-status" data-magic-status hidden role="status" aria-live="polite" tabindex="-1"></p>
-        <div class="speaker-claim-actions" data-magic-actions>
-          <button class="primary-btn" type="submit" data-magic-submit>Send sign-in link</button>
-        </div>
-        {oauthSignIn && (
-          <p class="speaker-magic-alt" data-magic-alt>
-            <button class="speaker-booking-signin-link" type="button" data-magic-oauth>
-              Or sign in with X or LinkedIn
-            </button>
-          </p>
-        )}
-      </div>
-    </form>
-  </dialog>
-)}
 
 <script>
   import { bindSpeakerBookingPilot } from "../scripts/speaker-booking-pilot.js";

@@ -24,6 +24,7 @@ import {
   jsonWithCookies,
   magicEditProfile,
   magicRequestCoolingDown,
+  matchClaimedSpeakerByEmail,
   normalizeEmail,
   readMagicEditToken,
   readOAuthState,
@@ -142,15 +143,23 @@ async function requestMagicLink(request: Request, fields: Record<string, unknown
   }
 
   const coolingDown = magicRequestCoolingDown(request);
-  const slug = String(fields.slug || "").trim();
+  const requestedSlug = String(fields.slug || "").trim();
   const neutral = jsonWithCookies(
     200,
     { ok: true, message: MAGIC_LINK_SENT_MESSAGE },
     coolingDown ? [] : [cookieHeader(request, MAGIC_REQUEST_COOKIE, "1", MAGIC_REQUEST_COOLDOWN_SEC)],
   );
 
-  const profile = claimedMagicEditProfile(slug);
-  const matched = speakerEmailMatches(slug, email);
+  let slug = requestedSlug;
+  const emailMatched = requestedSlug ? speakerEmailMatches(requestedSlug, email) : false;
+  let profile = requestedSlug ? claimedMagicEditProfile(requestedSlug) : null;
+  let matched = Boolean(profile) && emailMatched;
+  if (!requestedSlug) {
+    const found = matchClaimedSpeakerByEmail(email);
+    slug = found?.slug || "";
+    profile = found?.profile || null;
+    matched = Boolean(found);
+  }
   if (coolingDown || !profile || !matched) return neutral;
 
   const minted = signMagicEditToken(slug, MAGIC_LINK_REQUEST_TTL_MS);

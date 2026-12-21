@@ -105,6 +105,41 @@ export function speakerEmailMatches(slug: string, normalizedEmail: string) {
   return configured.length > 0 && matched;
 }
 
+function speakerEmailDirectory() {
+  const raw = (process.env.SPEAKER_EMAILS_JSON || "").trim();
+  if (!raw) return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return [];
+  return Object.entries(parsed as Record<string, unknown>).map(([slug, value]) => {
+    const list = Array.isArray(value) ? value : typeof value === "string" ? [value] : [];
+    const emails = list.map((item) => normalizeEmail(item)).filter(Boolean);
+    return { slug, emails };
+  });
+}
+
+/** Find a claimed profile for this email without stopping at the first slug. */
+export function matchClaimedSpeakerByEmail(normalizedEmail: string) {
+  const needle = createHash("sha256").update(normalizedEmail).digest();
+  const directory = speakerEmailDirectory();
+  const rows = directory.length ? directory : [{ slug: "", emails: ["\0"] }];
+  let matchedSlug = "";
+  for (const row of rows) {
+    const emails = row.emails.length ? row.emails : ["\0"];
+    for (const candidate of emails) {
+      const equal = timingSafeEqual(needle, createHash("sha256").update(candidate).digest());
+      if (equal && !matchedSlug && claimedMagicEditProfile(row.slug)) matchedSlug = row.slug;
+    }
+  }
+  if (!matchedSlug) return null;
+  const profile = claimedMagicEditProfile(matchedSlug);
+  return profile ? { slug: matchedSlug, profile } : null;
+}
+
 export function magicRequestCoolingDown(request: Request) {
   return Boolean(parseCookies(request)[MAGIC_REQUEST_COOKIE]);
 }

@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Logo from "../components/Logo.astro";
+import { SPEAKER_BOOKING_PILOTS } from "../lib/speaker-booking";
 import ads from "../data/ads.json";
 import { absoluteUrl, organizationJsonLd } from "../lib/seo";
 
@@ -19,6 +20,10 @@ const riverAd = ads.find((ad) => ad?.name === "River" && typeof ad?.url === "str
 const btcPriceTitle = riverAd
   ? "Live Bitcoin price · Buy Bitcoin on River"
   : "Live Bitcoin price";
+const oauthSpeakerSlugs = Object.entries(SPEAKER_BOOKING_PILOTS)
+  .filter(([, pilot]) => pilot.oauth)
+  .map(([slug]) => slug)
+  .join(" ");
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -119,10 +124,59 @@ const btcPriceTitle = riverAd
           <a href="/about">About</a>
           <a href="/submit-event/">Submit an event</a>
           <a href="/submit-speaker/">Submit a speaker</a>
+          <button
+            class="nav-link"
+            type="button"
+            data-speaker-signin
+            data-oauth-slugs={oauthSpeakerSlugs}
+          >
+            Speaker sign in
+          </button>
           <a class="nav-cta" href="/#subscribe">Alerts</a>
         </nav>
       </div>
     </header>
+    <dialog
+      class="speaker-claim-dialog"
+      id="speaker-signin-dialog"
+      data-speaker-signin-dialog
+      aria-labelledby="speaker-signin-title"
+      aria-describedby="speaker-signin-copy"
+    >
+      <form class="speaker-claim-form" data-speaker-signin-form method="dialog">
+        <div class="speaker-claim-top">
+          <div>
+            <p class="kicker">Speakers</p>
+            <h2 id="speaker-signin-title">Speaker sign in</h2>
+          </div>
+          <button class="speaker-claim-close" type="button" data-speaker-signin-close aria-label="Close speaker sign-in">
+            Close
+          </button>
+        </div>
+        <div class="speaker-claim-fields" data-claim-scroll>
+          <p id="speaker-signin-copy" class="speaker-claim-copy" data-speaker-signin-copy>
+            Enter the email address on file for your speaker profile and we'll send you a sign-in link.
+          </p>
+          <div data-speaker-signin-fields>
+            <div class="speaker-claim-group">
+              <label>
+                Email
+                <input type="email" name="email" required maxlength="254" autocomplete="email" data-speaker-signin-email />
+              </label>
+            </div>
+          </div>
+          <p class="form-status" data-speaker-signin-status hidden role="status" aria-live="polite" tabindex="-1"></p>
+          <div class="speaker-claim-actions" data-speaker-signin-actions>
+            <button class="primary-btn" type="submit" data-speaker-signin-submit>Send sign-in link</button>
+          </div>
+          <p class="speaker-magic-alt" data-speaker-signin-oauth hidden>
+            <button class="speaker-booking-signin-link" type="button" data-speaker-signin-oauth-open>
+              Or sign in with X or LinkedIn
+            </button>
+          </p>
+        </div>
+      </form>
+    </dialog>
     <main id="main">
       <slot />
     </main>
@@ -163,6 +217,130 @@ const btcPriceTitle = riverAd
         const open = nav?.classList.toggle("open");
         btn.setAttribute("aria-expanded", open ? "true" : "false");
         btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
+
+      const signInBtn = document.querySelector("[data-speaker-signin]");
+      const signInDialog = document.querySelector("[data-speaker-signin-dialog]");
+      const signInForm = signInDialog?.querySelector("[data-speaker-signin-form]");
+      const signInCopy = "Enter the email address on file for your speaker profile and we'll send you a sign-in link.";
+      const signInSent = "If that email matches this profile, we've sent a sign-in link. Check your inbox—it expires in 30 minutes.";
+      const oauthSlugs = new Set(String(signInBtn?.dataset.oauthSlugs || "").split(/\s+/).filter(Boolean));
+
+      function closeMenu() {
+        nav?.classList.remove("open");
+        btn?.setAttribute("aria-expanded", "false");
+        btn?.setAttribute("aria-label", "Open menu");
+      }
+
+      function setSignInStatus(kind, message) {
+        const status = signInDialog?.querySelector("[data-speaker-signin-status]");
+        if (!status) return;
+        status.hidden = !message;
+        status.classList.toggle("ok", kind === "ok");
+        status.classList.toggle("err", kind === "err");
+        status.textContent = message || "";
+      }
+
+      function currentOauthPage() {
+        const match = window.location.pathname.match(/^\/speakers\/([^/]+)\/?$/);
+        return Boolean(match && oauthSlugs.has(match[1]));
+      }
+
+      function resetSignInDialog() {
+        const copy = signInDialog?.querySelector("[data-speaker-signin-copy]");
+        const fields = signInDialog?.querySelector("[data-speaker-signin-fields]");
+        const actions = signInDialog?.querySelector("[data-speaker-signin-actions]");
+        const oauth = signInDialog?.querySelector("[data-speaker-signin-oauth]");
+        const submit = signInForm?.querySelector("[data-speaker-signin-submit]");
+        if (copy) {
+          copy.hidden = false;
+          copy.textContent = signInCopy;
+        }
+        if (fields) fields.hidden = false;
+        if (actions) actions.hidden = false;
+        if (oauth) oauth.hidden = !currentOauthPage();
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = "Send sign-in link";
+        }
+        setSignInStatus("", "");
+      }
+
+      function openSignInDialog() {
+        if (!signInDialog) return;
+        closeMenu();
+        resetSignInDialog();
+        if (typeof signInDialog.showModal === "function") signInDialog.showModal();
+        else signInDialog.setAttribute("open", "");
+        signInForm?.querySelector("[data-speaker-signin-email]")?.focus({ preventScroll: true });
+      }
+
+      function closeSignInDialog() {
+        if (!signInDialog) return;
+        if (typeof signInDialog.close === "function" && signInDialog.open) signInDialog.close();
+        else signInDialog.removeAttribute("open");
+        signInBtn?.focus();
+      }
+
+      signInBtn?.addEventListener("click", openSignInDialog);
+      signInDialog?.querySelector("[data-speaker-signin-close]")?.addEventListener("click", closeSignInDialog);
+      signInDialog?.addEventListener("click", (event) => {
+        if (event.target === signInDialog) closeSignInDialog();
+      });
+      signInDialog?.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        closeSignInDialog();
+      });
+      signInDialog?.querySelector("[data-speaker-signin-oauth-open]")?.addEventListener("click", () => {
+        closeSignInDialog();
+        const chooser = document.querySelector("[data-claim-chooser]");
+        if (chooser && typeof chooser.showModal === "function") chooser.showModal();
+      });
+      signInForm?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const status = signInDialog.querySelector("[data-speaker-signin-status]");
+        const submit = signInForm.querySelector("[data-speaker-signin-submit]");
+        const email = String(signInForm.querySelector("[data-speaker-signin-email]")?.value || "").trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setSignInStatus("err", "Enter a valid email address.");
+          return;
+        }
+        if (submit) {
+          submit.disabled = true;
+          submit.textContent = "Sending…";
+        }
+        setSignInStatus("", "");
+        try {
+          const response = await fetch("/api/oauth-callback", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({ action: "request_magic_link", email }),
+          });
+          const result = await response.json().catch(() => ({}));
+          if (response.ok) {
+            const copy = signInDialog.querySelector("[data-speaker-signin-copy]");
+            const fields = signInDialog.querySelector("[data-speaker-signin-fields]");
+            const actions = signInDialog.querySelector("[data-speaker-signin-actions]");
+            const oauth = signInDialog.querySelector("[data-speaker-signin-oauth]");
+            if (copy) copy.hidden = true;
+            if (fields) fields.hidden = true;
+            if (actions) actions.hidden = true;
+            if (oauth) oauth.hidden = true;
+            setSignInStatus("ok", result.message || signInSent);
+            status?.focus?.({ preventScroll: true });
+            return;
+          }
+          setSignInStatus("err", response.status === 400 && result.error
+            ? result.error
+            : "We couldn't send a sign-in link right now. Please try again.");
+        } catch {
+          setSignInStatus("err", "We couldn't send a sign-in link right now. Please try again.");
+        }
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = "Send sign-in link";
+        }
       });
 
       if ("serviceWorker" in navigator) {

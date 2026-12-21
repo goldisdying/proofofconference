@@ -143,16 +143,13 @@ const jsonLd = {
               <span class="speaker-claim-beam-label">Claim this profile</span>
             </button>
             <p class="speaker-booking-claim-note" data-claim-note hidden={isClaimed}>Are you this speaker?</p>
-            <div class="speaker-booking-verified" data-claim-verified hidden>
-              {isClaimed && (
-                <button class="primary-btn speaker-claim-edit" type="button" data-claim-edit>
-                  Edit profile
+            {!isClaimed && (
+              <div class="speaker-booking-verified" data-claim-verified hidden>
+                <button class="speaker-booking-reset" type="button" data-claim-signout>
+                  Sign out of @{claimHandle}
                 </button>
-              )}
-              <button class="speaker-booking-reset" type="button" data-claim-signout>
-                {isClaimed ? "Sign out" : `Sign out of @${claimHandle}`}
-              </button>
-            </div>
+              </div>
+            )}
             <button class="ghost-btn" type="button" data-claim-retry hidden>
               Try another sign-in
             </button>

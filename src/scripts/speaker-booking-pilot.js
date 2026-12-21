@@ -687,8 +687,8 @@ function setVerifiedUi(root, verified, ownerDevice = hasOwnerDeviceFlag()) {
   const claimBtn = root.querySelector("[data-claim-open]");
   const label = claimBtn?.querySelector(".speaker-claim-beam-label");
   const note = root.querySelector("[data-claim-note]");
-  const verifiedBox = root.querySelector("[data-claim-verified]");
-  const signIn = booking?.querySelector("[data-booking-signin]");
+  const verifiedBox = document.querySelector("[data-claim-verified]");
+  const signIn = document.querySelector("[data-booking-signin]");
   if (claimed) {
     if (claimBtn) claimBtn.hidden = true;
     if (note) note.hidden = true;
@@ -782,7 +782,7 @@ export function bindSpeakerBookingPilot() {
   const bookingCloseBtn = bookingDialog.querySelector("[data-booking-close]");
   const closeBtn = dialog.querySelector("[data-claim-close]");
   const chooserCloseBtn = chooser.querySelector("[data-chooser-close]");
-  const signOutBtn = claimRoot.querySelector("[data-claim-signout]");
+  const signOutBtn = document.querySelector("[data-claim-signout]");
   const retryBtn = claimRoot.querySelector("[data-claim-retry]");
   const resetBtn = claimRoot.querySelector("[data-booking-reset]");
   const expectedHandle = activeHandle;
@@ -867,9 +867,9 @@ export function bindSpeakerBookingPilot() {
 
   function closeDialog() {
     closeDialogElement(dialog);
-    const verifiedBox = claimRoot.querySelector("[data-claim-verified]");
+    const verifiedBox = document.querySelector("[data-claim-verified]");
     const focusTarget = verified && verifiedBox && !verifiedBox.hidden
-      ? claimRoot.querySelector("[data-claim-edit]")
+      ? document.querySelector("[data-claim-edit]")
       : magicOpenBtn || openBtn;
     focusTarget?.focus();
   }
@@ -1063,7 +1063,7 @@ export function bindSpeakerBookingPilot() {
   }
 
   openBtn?.addEventListener("click", openChooser);
-  claimRoot.querySelector("[data-claim-edit]")?.addEventListener("click", openEditor);
+  document.querySelector("[data-claim-edit]")?.addEventListener("click", openEditor);
   retryBtn?.addEventListener("click", openChooser);
   magicOpenBtn?.addEventListener("click", openMagicDialog);
   magicDialog?.querySelector("[data-magic-close]")?.addEventListener("click", closeMagicDialog);
