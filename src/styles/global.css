@@ -2180,6 +2180,9 @@ body:has(.speaker-claim-dialog[open]) {
   min-width: 0;
   max-width: 100%;
 }
+.speaker-claim-formats-group {
+  gap: 6px;
+}
 .speaker-claim-form label,
 .speaker-claim-fieldset {
   display: grid;
@@ -2260,7 +2263,7 @@ body:has(.speaker-claim-dialog[open]) {
   color: var(--orange-2);
 }
 .speaker-claim-moderating {
-  margin-top: 4px;
+  margin: 0;
 }
 .speaker-booking-moderating {
   display: inline-flex;
