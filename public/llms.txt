@@ -49,7 +49,7 @@ The site is founded and maintained by Neil Jacobs, a Bitcoin brand and marketing
 ## Discount Code Information
 
 Code FOMO gives 10% off tickets at the following conferences (21% off at Midwest Bitcoin Summit):
-Bitcoin 2027 (Nashville), BTC Prague, Bitcoin Ireland, MAD Bitcoin Summit, BitBlockBoom 2027, Midwest Bitcoin Summit (21% off), bitcoin++ Nevada, bitcoin++ Austria, bitcoin++ Germany, bitcoin++ Kenya, bitcoin++ Canada, Camp Nakamoto, Bitcoin Beyond 66, Bitcoin Asia, Bitcoin Amsterdam, Bitcoin MENA, Bitcoin Treasuries Unconference, Bitcoin is for Everyone, and more.
+Bitcoin 2027 (Nashville), MAD Bitcoin Summit, Midwest Bitcoin Summit (21% off), bitcoin++ Nevada, bitcoin++ Austria, bitcoin++ Germany, bitcoin++ Kenya, bitcoin++ Canada, Camp Nakamoto, Bitcoin Beyond 66, Bitcoin Asia, Bitcoin Amsterdam, Bitcoin MENA, Bitcoin Treasuries Unconference, Bitcoin is for Everyone, and more.
 
 ## Editorial Standards
 

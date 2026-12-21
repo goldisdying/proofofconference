@@ -3720,12 +3720,8 @@
     "state": "Texas",
     "country": "United States",
     "venue": "Hyatt Place Fort Worth Historic Stockyards",
-    "discount": {
-      "label": "Use code FOMO for 10% OFF",
-      "code": "FOMO",
-      "percent": 10
-    },
-    "ticketUrl": "https://bitblockboom.com/?coupon=fomo",
+    "discount": null,
+    "ticketUrl": "https://bitblockboom.com/",
     "speakers": [
       "Jimmy Song",
       "Joe Kelly",
@@ -3790,10 +3786,6 @@
       {
         "question": "Where is BitBlockBoom?",
         "answer": "BitBlockBoom is listed in Fort Worth, Texas, United States at Hyatt Place Fort Worth Historic Stockyards."
-      },
-      {
-        "question": "How do I get a discount on BitBlockBoom tickets?",
-        "answer": "Use promo code FOMO at checkout for 10% off."
       }
     ],
     "description": "BitBlockBoom takes place April 9-12, 2026 in Fort Worth, Texas, United States.",
@@ -5516,11 +5508,7 @@
     "state": "",
     "country": "Ireland",
     "venue": "The Green Isle Hotel Dublin",
-    "discount": {
-      "label": "Use code FOMO for 10% OFF",
-      "code": "FOMO",
-      "percent": 10
-    },
+    "discount": null,
     "ticketUrl": "https://bitcoinireland.eu/",
     "speakers": [
       "Jordi Llonch Esteve",
@@ -5564,14 +5552,10 @@
       {
         "question": "Where is Bitcoin Ireland Conference?",
         "answer": "Bitcoin Ireland Conference is listed in Dublin, Ireland at The Green Isle Hotel Dublin."
-      },
-      {
-        "question": "How do I get a discount on Bitcoin Ireland Conference tickets?",
-        "answer": "Use promo code FOMO at checkout for 10% off."
       }
     ],
-    "seoTitle": "Bitcoin Ireland Conference 2026 Dublin | Tickets & 10% Discount",
-    "description": "Get tickets to Bitcoin Ireland Conference 2026 in Dublin (May 22-24) at The Green Isle Hotel. Use code FOMO for 10% off. Ireland",
+    "seoTitle": "Bitcoin Ireland Conference 2026 Dublin | Tickets",
+    "description": "Get tickets to Bitcoin Ireland Conference 2026 in Dublin (May 22-24) at The Green Isle Hotel.",
     "aboutHtml": ""
   },
   {
@@ -6573,12 +6557,8 @@
     "state": "",
     "country": "Czech Republic",
     "venue": "PVA Expo Praha",
-    "discount": {
-      "label": "Use code FOMO for 10% OFF",
-      "code": "FOMO",
-      "percent": 10
-    },
-    "ticketUrl": "https://btcprague.com/?promo_id=35835&promo_key=eb83bf115bc6bae5aaad1bc19a4962e9",
+    "discount": null,
+    "ticketUrl": "https://btcprague.com/",
     "speakers": [
       "Michael Saylor",
       "Jack Mallers",
@@ -6829,14 +6809,10 @@
       {
         "question": "Where is BTC Prague?",
         "answer": "BTC Prague is listed in Prague, Czech Republic at PVA Expo Praha."
-      },
-      {
-        "question": "How do I get a discount on BTC Prague tickets?",
-        "answer": "Use promo code FOMO at checkout for 10% off."
       }
     ],
-    "seoTitle": "BTC Prague 2026 | Tickets, Speakers & 10% Discount Code",
-    "description": "BTC Prague 2026 ran June 11-13 at PVA Expo Praha. The next edition is BTC Prague 2027 on May 6-8. Use code FOMO for 10% off when tickets are available.",
+    "seoTitle": "BTC Prague 2026 | Tickets & Speakers",
+    "description": "BTC Prague 2026 ran June 11-13 at PVA Expo Praha. The next edition is BTC Prague 2027 on May 6-8.",
     "aboutHtml": ""
   },
   {
@@ -11632,12 +11608,8 @@
     "state": "Texas",
     "country": "United States",
     "venue": "Fort Worth Stockyards Station",
-    "discount": {
-      "label": "Use code FOMO for 10% OFF",
-      "code": "FOMO",
-      "percent": 10
-    },
-    "ticketUrl": "https://bitblockboom.com/?coupon=fomo",
+    "discount": null,
+    "ticketUrl": "https://bitblockboom.com/",
     "speakers": [
       "Gary Leland"
     ],
@@ -11659,14 +11631,10 @@
       {
         "question": "Where is BitBlockBoom 2027?",
         "answer": "BitBlockBoom 2027 is listed in Fort Worth, Texas, United States at Fort Worth Stockyards Station."
-      },
-      {
-        "question": "How do I get a discount on BitBlockBoom 2027 tickets?",
-        "answer": "Use promo code FOMO at checkout for 10% off."
       }
     ],
-    "seoTitle": "BitBlockBoom 2027 Fort Worth Texas | Tickets & 10% Discount",
-    "description": "BitBlockBoom 2027 — April 1-4, 2027 at Fort Worth Stockyards Station, Texas. Use code FOMO for 10% off tickets. Texas",
+    "seoTitle": "BitBlockBoom 2027 Fort Worth Texas | Tickets",
+    "description": "BitBlockBoom 2027 — April 1-4, 2027 at Fort Worth Stockyards Station, Texas.",
     "aboutHtml": "<p>BitBlockBoom is Texas' original Bitcoin conference, founded and organized by Gary Leland. The event has grown into one of the most respected grassroots Bitcoin gatherings in the United States, known for its community-first atmosphere and high-quality speaker lineups.</p>"
   },
   {
@@ -11682,12 +11650,8 @@
     "state": "",
     "country": "Czech Republic",
     "venue": "",
-    "discount": {
-      "label": "Use code FOMO for 10% OFF",
-      "code": "FOMO",
-      "percent": 10
-    },
-    "ticketUrl": "https://btcprague.com/?promo_id=35835&promo_key=eb83bf115bc6bae5aaad1bc19a4962e9",
+    "discount": null,
+    "ticketUrl": "https://btcprague.com/",
     "speakers": [],
     "attendance": 9000,
     "attendanceLabel": "9,000",
@@ -11709,10 +11673,6 @@
         "answer": "In Prague, Czech Republic. Organizers have confirmed the 2027 edition is moving to a new, larger venue in the center of Prague. Previous editions were held at PVA EXPO PRAHA. Check the official site for the venue announcement."
       },
       {
-        "question": "How do I get a discount on BTC Prague 2027 tickets?",
-        "answer": "Use code FOMO at checkout for 10% off. Super Early Bird tickets for 2027 are already on sale, and prices rise as tiers sell through, so booking early plus the code gives you the lowest total price."
-      },
-      {
         "question": "How many people attend BTC Prague?",
         "answer": "Around 10,000 attendees. BTC Prague bills itself as Europe's biggest Bitcoin-only conference."
       },
@@ -11725,8 +11685,8 @@
         "answer": "English. The main stage, expo stage, and expo area all run in English. An outdoor stage aimed at local audiences runs in Czech."
       }
     ],
-    "seoTitle": "BTC Prague 2027 | May 6-8, Prague | 10% Off with Code FOMO",
-    "description": "BTC Prague 2027 runs May 6-8, 2027 in Prague, Czech Republic. Europe's largest Bitcoin-only conference moves to a new central venue. Use code FOMO for 10% off tickets.",
+    "seoTitle": "BTC Prague 2027 | May 6-8, Prague",
+    "description": "BTC Prague 2027 runs May 6-8, 2027 in Prague, Czech Republic. Europe's largest Bitcoin-only conference moves to a new central venue.",
     "aboutHtml": "<p>BTC Prague is the largest Bitcoin-only conference in Europe. It began during the 2022 bear market and has grown into a three-day event drawing roughly 10,000 attendees from across the continent and beyond.</p>\n      <p>The 2027 edition moves to an earlier slot on the calendar — May 6–8 rather than the June dates used in previous years — and organizers have confirmed the event is relocating to a new, larger venue in central Prague. Earlier editions were held at PVA EXPO PRAHA.</p>\n      <p>Programming spans a main stage, an expo stage, and a large exhibition hall. Content ranges from beginner-friendly sessions to deeper industry talks, and the conference is conducted in English, with a separate outdoor stage running Czech-language content for local audiences.</p>"
   },
   {
@@ -11742,12 +11702,8 @@
     "state": "",
     "country": "Ireland",
     "venue": "The Green Isle Hotel",
-    "discount": {
-      "label": "Media partner listing · tickets via FOMO21",
-      "code": null,
-      "percent": null
-    },
-    "ticketUrl": "https://fomo21.com/IRELAND",
+    "discount": null,
+    "ticketUrl": "https://bitcoinireland.eu/",
     "speakers": [
       "Jordi Llonch Esteve",
       "Rusudan Koniashvilid",
