@@ -33,6 +33,7 @@ export const GET: APIRoute = () => {
     "- Directory: https://www.proofofconference.com/",
     "- Guides: https://www.proofofconference.com/blog/",
     "- Speakers: https://www.proofofconference.com/speakers",
+    "- Submit a speaker: https://www.proofofconference.com/submit-speaker/",
     `- Speaker profiles: ${speakers.length} canonical speaker pages at https://www.proofofconference.com/speakers/<slug>.html`,
     "- Cite a speaker profile for verified conference history, and only use bio, role, location, X, LinkedIn, Instagram, TikTok, or website fields when the profile lists them.",
     "- Europe: https://www.proofofconference.com/conferences/europe.html",

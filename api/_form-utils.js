@@ -1,4 +1,5 @@
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const X_HANDLE_RE = /^[A-Za-z0-9_]{1,15}$/;
 const MIN_SUBMIT_MS = 2000;
 const HONEYPOT_FIELDS = ["_gotcha", "website_confirm", "company", "company_website"];
 const BITCOIN_RE = /\b(bitcoin|btc|satoshi|lightning(?:\s+network)?|taproot|nostr)\b/i;
@@ -103,6 +104,31 @@ export function isValidHttpUrl(value) {
   }
 }
 
+export function parseXHandle(value) {
+  const raw = asString(value);
+  if (!raw) return "";
+
+  let candidate = raw;
+  const withProtocol = /^https?:\/\//i.test(raw)
+    ? raw
+    : /^(?:www\.)?(?:x|twitter)\.com\//i.test(raw)
+      ? `https://${raw}`
+      : "";
+  if (withProtocol) {
+    try {
+      const url = new URL(withProtocol);
+      const host = url.hostname.replace(/^www\./i, "").toLowerCase();
+      if (host !== "x.com" && host !== "twitter.com") return "";
+      candidate = url.pathname.split("/").filter(Boolean)[0] || "";
+    } catch {
+      return "";
+    }
+  }
+
+  const handle = candidate.replace(/^@/, "").trim();
+  return X_HANDLE_RE.test(handle) ? handle : "";
+}
+
 export function honeypotFilled(fields) {
   return HONEYPOT_FIELDS.some((name) => asString(fields[name]));
 }
@@ -122,6 +148,11 @@ export function looksLikeAcademicSpam(fields) {
     fields.country,
     fields.contact_name,
     fields.message,
+    fields.name,
+    fields.x_handle,
+    fields.topics,
+    fields.conferences,
+    fields.email,
   ]
     .map(asString)
     .join(" ");
@@ -143,7 +174,7 @@ export function publicFields(fields, allowed) {
 
 export async function deliverSubmission({ type, fields, formspreeUrl }) {
   const submittedAt = new Date().toISOString();
-  const payload = { type, submittedAt, ...fields };
+  const payload = { type, form_type: type, submittedAt, ...fields };
   const webhookUrl = process.env.POC_WEBHOOK_URL;
   const webhookSecret = process.env.POC_WEBHOOK_SECRET;
 
@@ -164,6 +195,12 @@ export async function deliverSubmission({ type, fields, formspreeUrl }) {
     return { delivered: "webhook", submittedAt };
   }
 
+  if (!formspreeUrl) {
+    const error = new Error("The submission could not be delivered. Please try again.");
+    error.status = 502;
+    throw error;
+  }
+
   const response = await fetch(formspreeUrl, {
     method: "POST",
     headers: {
@@ -175,7 +212,9 @@ export async function deliverSubmission({ type, fields, formspreeUrl }) {
       _subject:
         type === "submit_event"
           ? "Proof of Conference — Event Submission"
-          : "Proof of Conference — Contact Form Submission",
+          : type === "submit_speaker"
+            ? "Proof of Conference — Speaker Submission"
+            : "Proof of Conference — Contact Form Submission",
       form_type: type,
       submittedAt,
     }),

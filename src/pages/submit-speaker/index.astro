@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Submit a Speaker | Proof of Conference"
+  description="Add yourself as a Bitcoin conference speaker on Proof of Conference. Submissions are reviewed before they appear in the directory."
+  canonical="https://www.proofofconference.com/submit-speaker/"
+>
+  <section class="wrap form-card" style="margin-top:22px">
+    <p class="kicker">Speakers</p>
+    <h1>Submit a speaker</h1>
+    <p class="lede">Add yourself as a speaker. Listings are 100% free — there are no fees. Every submission is reviewed before it is added to the directory.</p>
+    <form
+      class="stack-form"
+      action="/api/submit-speaker"
+      method="POST"
+      data-api-form
+      data-success-message="Thanks — we received your speaker submission and will review it before adding anyone to the directory."
+      data-loading-label="Submitting…"
+    >
+      <p class="form-status" data-form-status hidden role="status" aria-live="polite"></p>
+      <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" />
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+      <input class="hp" type="text" name="website_confirm" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="_loadedAt" id="submit-speaker-loaded-at" />
+      <label>Your name * <input type="text" name="name" required maxlength="120" autocomplete="name" /></label>
+      <label>X handle * <input type="text" name="x_handle" required maxlength="80" placeholder="@yourhandle or https://x.com/yourhandle" autocomplete="username" /></label>
+      <label>What do you speak on? *
+        <textarea name="topics" required maxlength="500" rows="3" placeholder="Topics, areas of focus, or your speaking headline"></textarea>
+      </label>
+      <label>Which Bitcoin conferences have you spoken at? *
+        <textarea name="conferences" required maxlength="2000" rows="4" placeholder="Conference names and years so we can verify, e.g. Bitcoin 2025, BTC Prague 2024"></textarea>
+      </label>
+      <label>Contact email
+        <input type="email" name="email" maxlength="254" autocomplete="email" />
+        <span class="form-hint">Optional and private. Used only if we need to follow up on your submission.</span>
+      </label>
+      <button class="primary-btn" type="submit">Submit speaker</button>
+      <noscript>
+        <p class="lede">JavaScript is optional. Submitting this form still sends your speaker profile for review.</p>
+      </noscript>
+    </form>
+  </section>
+  <script>
+    import { bindPageForms } from "../../scripts/form-submit.js";
+    bindPageForms();
+  </script>
+</BaseLayout>

@@ -3,6 +3,7 @@ export function methodNotAllowed(): Response;
 export function parseBody(request: Request): Promise<Record<string, unknown>>;
 export function asString(value: unknown): string;
 export function isValidEmail(value: unknown): boolean;
+export function parseXHandle(value: unknown): string;
 export function runNodeHandler(
   req: unknown,
   res: unknown,

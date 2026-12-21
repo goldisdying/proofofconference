@@ -9,6 +9,7 @@ export const GET: APIRoute = () => {
     { loc: "/about", lastmod: today, priority: "0.7" },
     { loc: "/contact", lastmod: today, priority: "0.5" },
     { loc: "/submit-event/", lastmod: today, priority: "0.6" },
+    { loc: "/submit-speaker/", lastmod: today, priority: "0.6" },
     { loc: "/blog/", lastmod: today, priority: "0.9" },
     { loc: "/speakers", lastmod: today, priority: "0.7" },
     ...speakers.map((speaker) => ({

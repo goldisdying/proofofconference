@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { POST as submitEvent } from "../api/submit-event.js";
+import { POST as submitSpeaker } from "../api/submit-speaker.js";
 import { POST as contact } from "../api/contact.js";
+import { parseXHandle } from "../api/_form-utils.js";
 
 const calls = [];
 const originalFetch = globalThis.fetch;
@@ -73,6 +75,15 @@ const validContact = {
   topic: "General question",
   message: "I am planning a trip around several Bitcoin conferences next year and want to confirm a listing date.",
   bitcoin_related: "yes",
+  _loadedAt: loadedAt(),
+};
+
+const validSpeaker = {
+  name: "Ada Speaker",
+  x_handle: "@adaspeaks",
+  topics: "Bitcoin self-custody, Lightning payments, and conference keynotes",
+  conferences: "Bitcoin 2025, BTC Prague 2024",
+  email: "ada@example.com",
   _loadedAt: loadedAt(),
 };
 
@@ -182,11 +193,110 @@ try {
     assert(status === 200 && body.ok === true, "webhook path should succeed");
     assert(calls[0].url === "https://hooks.example.test/poc", "should POST to POC_WEBHOOK_URL");
     assert(calls[0].body.type === "submit_event", "webhook payload should include type");
+    assert(calls[0].body.form_type === "submit_event", "webhook payload should include form_type");
     assert(calls[0].body.submittedAt, "webhook payload should include submittedAt");
     assert(calls[0].headers["Content-Type"] === "application/json", "webhook should send JSON");
     assert(calls[0].headers.Authorization === "Bearer test-secret", "webhook should send bearer secret");
     delete process.env.POC_WEBHOOK_URL;
     delete process.env.POC_WEBHOOK_SECRET;
+  });
+
+  await check("parse X handles from @name and profile URLs", async () => {
+    assert(parseXHandle("@AdaSpeaks") === "AdaSpeaks", "should accept @handle");
+    assert(parseXHandle("https://x.com/AdaSpeaks") === "AdaSpeaks", "should accept x.com URLs");
+    assert(parseXHandle("https://twitter.com/AdaSpeaks/") === "AdaSpeaks", "should accept twitter.com URLs");
+    assert(parseXHandle("not a handle!") === "", "should reject invalid handles");
+  });
+
+  await check("valid submit-speaker JSON uses webhook", async () => {
+    process.env.POC_WEBHOOK_URL = "https://hooks.example.test/poc";
+    process.env.POC_WEBHOOK_SECRET = "test-secret";
+    const { status, body } = await read(
+      await submitSpeaker(jsonRequest("/api/submit-speaker", { ...validSpeaker, x_handle: "https://x.com/adaspeaks" })),
+    );
+    assert(status === 200 && body.ok === true, `expected 200 ok, got ${status} ${JSON.stringify(body)}`);
+    assert(calls.length === 1, "valid speaker submission should be forwarded once");
+    assert(calls[0].url === "https://hooks.example.test/poc", "should POST to POC_WEBHOOK_URL");
+    assert(calls[0].body.type === "submit_speaker", "webhook payload should include type");
+    assert(calls[0].body.form_type === "submit_speaker", "webhook payload should include form_type");
+    assert(calls[0].body.x_handle === "adaspeaks", "webhook payload should normalize the X handle");
+    assert(calls[0].headers.Authorization === "Bearer test-secret", "webhook should send bearer secret");
+    delete process.env.POC_WEBHOOK_URL;
+    delete process.env.POC_WEBHOOK_SECRET;
+  });
+
+  await check("optional speaker email can be omitted", async () => {
+    process.env.POC_WEBHOOK_URL = "https://hooks.example.test/poc";
+    process.env.POC_WEBHOOK_SECRET = "test-secret";
+    const { email, ...withoutEmail } = validSpeaker;
+    const { status, body } = await read(await submitSpeaker(jsonRequest("/api/submit-speaker", withoutEmail)));
+    assert(status === 200 && body.ok === true, "speaker submission without email should succeed");
+    assert(!calls[0].body.email, "omitted email should not be forwarded");
+    delete process.env.POC_WEBHOOK_URL;
+    delete process.env.POC_WEBHOOK_SECRET;
+  });
+
+  await check("speaker honeypot spam is silent", async () => {
+    const { status, body } = await read(
+      await submitSpeaker(jsonRequest("/api/submit-speaker", { ...validSpeaker, company: "Spam LLC" })),
+    );
+    assert(status === 200 && body.ok === true, "honeypot should return silent 200");
+    assert(calls.length === 0, "honeypot submissions must not be forwarded");
+  });
+
+  await check("speaker timing spam is dropped", async () => {
+    const { status, body } = await read(
+      await submitSpeaker(jsonRequest("/api/submit-speaker", { ...validSpeaker, _loadedAt: loadedAt(200) })),
+    );
+    assert(status === 200 && body.ok === true, "too-fast submissions should be dropped silently");
+    assert(calls.length === 0, "too-fast submissions must not be forwarded");
+  });
+
+  await check("speaker academic spam is rejected", async () => {
+    const { status, body } = await read(
+      await submitSpeaker(
+        jsonRequest("/api/submit-speaker", {
+          ...validSpeaker,
+          topics: "IEEE International Conference on Diabetes Nursing — Call for Papers, Scopus journal",
+          conferences: "IEEE 2024",
+        }),
+      ),
+    );
+    assert(status === 400, `academic spam should return 400, got ${status}`);
+    assert(/Bitcoin conference speakers only/i.test(body.error || ""), "academic spam should get the Bitcoin-only message");
+    assert(calls.length === 0, "academic spam must not be forwarded");
+  });
+
+  await check("missing submit-speaker fields", async () => {
+    const { status, body } = await read(
+      await submitSpeaker(jsonRequest("/api/submit-speaker", { _loadedAt: loadedAt(), email: "not-an-email" })),
+    );
+    assert(status === 400 && body.ok === false, "missing fields should return 400");
+    assert(body.error, "missing fields should include a helpful error");
+    assert(calls.length === 0, "invalid submissions must not be forwarded");
+  });
+
+  await check("invalid speaker X handle", async () => {
+    const { status, body } = await read(
+      await submitSpeaker(jsonRequest("/api/submit-speaker", { ...validSpeaker, x_handle: "https://example.com/nope" })),
+    );
+    assert(status === 400 && /X handle/i.test(body.error || ""), "invalid handle should return a 400");
+  });
+
+  await check("invalid optional speaker email", async () => {
+    const { status, body } = await read(
+      await submitSpeaker(jsonRequest("/api/submit-speaker", { ...validSpeaker, email: "nope" })),
+    );
+    assert(status === 400 && /valid contact email/i.test(body.error || ""), "invalid email should return a 400");
+  });
+
+  await check("speaker webhook requires URL and secret", async () => {
+    process.env.POC_WEBHOOK_URL = "https://hooks.example.test/poc";
+    delete process.env.POC_WEBHOOK_SECRET;
+    const { status, body } = await read(await submitSpeaker(jsonRequest("/api/submit-speaker", validSpeaker)));
+    assert(status === 502 && body.ok === false, "speaker delivery without a secret should fail closed");
+    assert(calls.length === 0, "speaker submissions must not fall back to an unrelated Formspree inbox");
+    delete process.env.POC_WEBHOOK_URL;
   });
 
   console.log(`Smoke tests passed (${results.length}):`);
