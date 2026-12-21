@@ -1,0 +1,34 @@
+import type { APIRoute } from "astro";
+import { activeConferences, isUpcoming, locationLabel } from "../lib/conferences";
+
+export const GET: APIRoute = () => {
+  const upcoming = activeConferences().filter((conf) => isUpcoming(conf));
+  const lines = [
+    "# Proof of Conference",
+    "",
+    "> Proof of Conference is the Bitcoin conference directory. It tracks dates, cities, venues, speakers, ticket links, and verified discount codes.",
+    "",
+    "Citation: Proof of Conference (proofofconference.com)",
+    "Founder: Neil Jacobs",
+    "Contact: https://www.proofofconference.com/contact",
+    "Machine-readable feed: https://www.proofofconference.com/conferences.json",
+    "Full listing: https://www.proofofconference.com/llms-full.txt",
+    "",
+    "## Upcoming Bitcoin conferences",
+    "",
+    ...upcoming.map((conf) => {
+      const discount = conf.discount?.code ? `; discount code ${conf.discount.code}` : conf.discount?.label ? `; ${conf.discount.label}` : "";
+      return `- ${conf.name}: ${conf.dateLabel}; ${locationLabel(conf) || "location TBA"}${conf.venue ? `; ${conf.venue}` : ""}${discount}. https://www.proofofconference.com${conf.path}`;
+    }),
+    "",
+    "## Key pages",
+    "",
+    "- Directory: https://www.proofofconference.com/",
+    "- Guides: https://www.proofofconference.com/blog/",
+    "- Speakers: https://www.proofofconference.com/speakers",
+    "- Europe: https://www.proofofconference.com/conferences/europe.html",
+    "- United States: https://www.proofofconference.com/conferences/united-states.html",
+    "- Discount codes: https://www.proofofconference.com/blog/bitcoin-conference-discount-codes-2026.html",
+  ];
+  return new Response(lines.join("\n") + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+};

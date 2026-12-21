@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { breadcrumbJsonLd, graph } from "../lib/seo";
+---
+<BaseLayout
+  title="About Proof of Conference | Bitcoin Conference Directory"
+  description="Proof of Conference is the leading Bitcoin conference directory, tracking events in 30+ countries. Founded by Neil Jacobs."
+  canonical="https://www.proofofconference.com/about"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(graph([
+      breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }]),
+      { "@type": "AboutPage", name: "About Proof of Conference", url: "https://www.proofofconference.com/about" },
+    ]))} />
+  </Fragment>
+  <article class="wrap legal prose" style="margin-top:22px">
+    <p class="kicker">About</p>
+    <h1>The directory for people who actually go</h1>
+    <p>Proof of Conference tracks Bitcoin conferences worldwide — dates, venues, speakers, ticket links, and verified discount codes — so you can plan a conference year in one place.</p>
+    <p>The site is independent. Some listings include affiliate or partner links, and those are marked on the page. Always confirm details with the organizer before you travel.</p>
+    <h2>Who runs it</h2>
+    <p>Proof of Conference was founded by <a href="https://neiljacobs.info">Neil Jacobs</a>, a Bitcoin brand and marketing strategist who has spoken at Bitcoin 2023, 2024, 2025, BTC Prague, and other events. Neil also founded <a href="https://fomo21.com">FOMO21</a>.</p>
+    <h2>The FOMO code</h2>
+    <p>Use code <strong>FOMO</strong> for 10% off tickets at participating conferences. Each event page shows whether the code applies, and the promo pill copies it in one tap.</p>
+    <p><a class="primary-btn" href="/submit-event/" style="display:inline-block">Submit a conference</a></p>
+  </article>
+</BaseLayout>

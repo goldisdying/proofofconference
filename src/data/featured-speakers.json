@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Michael Saylor",
+    "featured": true
+  },
+  {
+    "name": "Max Keiser",
+    "featured": true
+  },
+  {
+    "name": "Jeff Booth",
+    "featured": true
+  },
+  {
+    "name": "Lyn Alden",
+    "featured": true
+  },
+  {
+    "name": "Natalie Brunell",
+    "featured": true
+  },
+  {
+    "name": "Saifedean Ammous",
+    "featured": true
+  },
+  {
+    "name": "Adam Back",
+    "featured": true
+  },
+  {
+    "name": "Jimmy Song",
+    "featured": true
+  },
+  {
+    "name": "Vijay Boyapati",
+    "featured": false
+  },
+  {
+    "name": "Cory Klippsten",
+    "featured": false
+  },
+  {
+    "name": "Matt Odell",
+    "featured": false
+  },
+  {
+    "name": "Marty Bent",
+    "featured": false
+  },
+  {
+    "name": "Robert Breedlove",
+    "featured": false
+  },
+  {
+    "name": "Samson Mow",
+    "featured": false
+  }
+]

@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ConferenceCard from "../../components/ConferenceCard.astro";
+import { activeConferences, isUpcoming, locationLabel, regionOf } from "../../lib/conferences";
+import { breadcrumbJsonLd, graph, itemListJsonLd } from "../../lib/seo";
+const conferences = activeConferences().filter((conf) => regionOf(conf) === "europe" && isUpcoming(conf));
+---
+<BaseLayout
+  title="Bitcoin Conferences in Europe | Proof of Conference"
+  description="Upcoming Bitcoin conferences in Europe, with dates, cities, venues, speakers, and discount codes."
+  canonical="https://www.proofofconference.com/conferences/europe.html"
+  image="https://www.proofofconference.com/region-images/region-europe.webp"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(graph([
+      breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Europe", path: "/conferences/europe.html" }]),
+      itemListJsonLd("Upcoming Bitcoin conferences in Europe", conferences.map((conf) => ({ name: conf.name, path: conf.path }))),
+    ]))} />
+  </Fragment>
+  <section class="wrap" style="padding:28px 0">
+    <p class="crumb"><a href="/">Home</a> · Europe</p>
+    <p class="kicker">Europe</p>
+    <h1>Bitcoin conferences in Europe</h1>
+    <div class="fact-block">
+      <p>Proof of Conference lists <strong>{conferences.length} upcoming Bitcoin conferences in Europe</strong>.</p>
+      <ul>
+        {conferences.map((conf) => (
+          <li><a href={conf.path}>{conf.name}</a>: {conf.dateLabel}, {locationLabel(conf)}{conf.venue ? `, ${conf.venue}` : ""}.</li>
+        ))}
+      </ul>
+    </div>
+    <div class="card-grid" style="margin-top:18px">
+      {conferences.map((conf) => <ConferenceCard conf={conf} />)}
+    </div>
+  </section>
+</BaseLayout>

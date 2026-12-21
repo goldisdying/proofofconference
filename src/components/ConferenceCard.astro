@@ -1,0 +1,48 @@
+---
+import { locationLabel, type Conference } from "../lib/conferences";
+const { conf } = Astro.props as { conf: Conference };
+const loc = locationLabel(conf);
+---
+<article
+  class="card"
+  data-card
+  data-name={conf.name}
+  data-slug={conf.slug}
+  data-start={conf.startDate || ""}
+  data-end={conf.endDate || ""}
+  data-country={conf.country}
+  data-city={conf.city}
+  data-region=""
+  data-discount={conf.discount ? "1" : "0"}
+  data-code={conf.discount?.code || ""}
+  data-attendance={conf.attendance || ""}
+  data-speakers={conf.speakers.join("|")}
+  data-upcoming=""
+  data-pinned={conf.pinned ? "1" : "0"}
+>
+  <a href={conf.path} aria-label={conf.name}>
+    {conf.image ? (
+      <img src={conf.image} alt={`${conf.name} conference artwork`} width="640" height="360" loading="lazy" decoding="async" />
+    ) : (
+      <div class="ph"></div>
+    )}
+  </a>
+  <div class="card-body">
+    <div>
+      {conf.pinned && <span class="pill">Featured partner</span>}
+      {conf.discount?.code && <span class="pill">{conf.discount.percent || 10}% off</span>}
+    </div>
+    <h3><a href={conf.path} style="color:inherit">{conf.name}</a></h3>
+    <div class="meta">{conf.dateLabel}{loc ? ` · ${loc}` : ""}</div>
+    {conf.venue && <div class="meta">{conf.venue}</div>}
+    <div class="card-actions">
+      {conf.discount?.code && (
+        <button class="code-pill" type="button" data-copy={conf.discount.code}>Copy {conf.discount.code}</button>
+      )}
+      {conf.ticketUrl && (
+        <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">Tickets</a>
+      )}
+      <a class="save-btn" href={conf.path}>Details</a>
+    </div>
+  </div>
+</article>

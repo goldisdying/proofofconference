@@ -1,0 +1,7 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import privacy from "../data/privacy.html?raw";
+---
+<BaseLayout title="Privacy Policy | Proof of Conference" canonical="https://www.proofofconference.com/privacy.html">
+  <article class="wrap legal prose" style="margin-top:22px" set:html={privacy} />
+</BaseLayout>

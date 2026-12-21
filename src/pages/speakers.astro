@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { speakers, featuredSpeakers, conferenceBySlug } from "../lib/conferences";
+import { breadcrumbJsonLd, graph, itemListJsonLd } from "../lib/seo";
+---
+<BaseLayout
+  title="Bitcoin Conference Speakers | Proof of Conference"
+  description="Browse Bitcoin conference speakers and the events they appear on."
+  canonical="https://www.proofofconference.com/speakers"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(graph([
+      breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Speakers", path: "/speakers" }]),
+      itemListJsonLd("Bitcoin conference speakers", speakers.slice(0, 100).map((speaker) => ({ name: speaker.name, path: `/speakers?q=${encodeURIComponent(speaker.name)}` }))),
+    ]))} />
+  </Fragment>
+  <section class="wrap" style="padding:28px 0">
+    <p class="kicker">Speaker index</p>
+    <h1>Find a speaker, then the room</h1>
+    <p class="lede">Names are normalized across capitalization and apostrophes so the same person is not listed twice.</p>
+    <input class="field" id="speaker-q" type="search" placeholder="Search speakers" style="max-width:420px;margin:16px 0" />
+    <div class="blog-grid" id="speaker-grid">
+      {speakers.slice(0, 400).map((speaker) => (
+        <article class="blog-card" data-speaker={speaker.name.toLowerCase()}>
+          <div>
+            <h2 style="font-size:1.1rem">{speaker.name}</h2>
+            <p class="meta">{speaker.count} conference{speaker.count === 1 ? "" : "s"}</p>
+            {speaker.conferences.slice(0, 4).map((slug) => {
+              const conf = conferenceBySlug(slug);
+              return conf ? <p><a href={conf.path}>{conf.name}</a></p> : null;
+            })}
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="meta" style="margin-top:18px">Featured circuit voices: {featuredSpeakers.filter((s) => s.featured).map((s) => s.name).join(", ")}</p>
+  </section>
+  <script>
+    const input = document.getElementById("speaker-q");
+    const params = new URLSearchParams(location.search);
+    if (params.get("q") && input) input.value = params.get("q");
+    function filter() {
+      const q = (input?.value || "").trim().toLowerCase();
+      document.querySelectorAll("[data-speaker]").forEach((el) => {
+        el.hidden = q && !el.dataset.speaker.includes(q);
+      });
+    }
+    input?.addEventListener("input", filter);
+    filter();
+  </script>
+</BaseLayout>

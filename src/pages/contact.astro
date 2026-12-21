@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Contact | Proof of Conference"
+  description="Contact Proof of Conference with questions, partnerships, media inquiries, or technical issues."
+  canonical="https://www.proofofconference.com/contact"
+>
+  <section class="wrap form-card" style="margin-top:22px">
+    <p class="kicker">Contact</p>
+    <h1>Send a note</h1>
+    <p class="lede">Questions, partnerships, press, or a broken listing — this form goes straight to the directory team.</p>
+    <form class="stack-form" action="https://formspree.io/f/xykzrjqg" method="POST">
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+      <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="_subject" value="Proof of Conference — Contact Form Submission" />
+      <input type="hidden" name="form_started" id="contact-started" />
+      <label>Name <input type="text" name="name" required /></label>
+      <label>Email <input type="email" name="email" required /></label>
+      <label>Topic
+        <select name="topic" required>
+          <option value="" disabled selected>Select an option</option>
+          <option>General question</option>
+          <option>Partnership / sponsorship</option>
+          <option>Submit an event</option>
+          <option>Media / press</option>
+          <option>Technical issue</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Message
+        <textarea name="message" minlength="100" maxlength="400" required placeholder="Please include as much detail as possible (100–400 characters)."></textarea>
+      </label>
+      <label><input type="checkbox" name="bitcoin_related" value="yes" required /> This message is about Bitcoin conferences or Proof of Conference.</label>
+      <button class="primary-btn" type="submit">Send message</button>
+    </form>
+  </section>
+  <script>
+    const started = document.getElementById("contact-started");
+    if (started) started.value = String(Date.now());
+    document.querySelector("form")?.addEventListener("submit", (event) => {
+      const form = event.currentTarget;
+      const honey = form.querySelector("[name=company_website]");
+      const startedAt = Number(form.querySelector("[name=form_started]")?.value || 0);
+      if (honey?.value || Date.now() - startedAt < 2500) event.preventDefault();
+    });
+  </script>
+</BaseLayout>

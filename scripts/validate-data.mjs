@@ -1,0 +1,105 @@
+#!/usr/bin/env node
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
+
+const root = resolve(new URL("..", import.meta.url).pathname);
+const errors = [];
+
+function load(rel) {
+  return JSON.parse(readFileSync(resolve(root, rel), "utf8"));
+}
+
+function fail(message) {
+  errors.push(message);
+}
+
+const conferences = load("src/data/conferences.json");
+const ads = load("src/data/ads.json");
+const posts = load("src/data/blog-index.json");
+const slugs = new Set();
+const paths = new Set();
+
+if (!Array.isArray(conferences) || conferences.length < 60) {
+  fail(`Expected a full conference directory, found ${conferences.length}`);
+}
+
+for (const conf of conferences) {
+  const required = ["id", "slug", "path", "name", "dateLabel", "active"];
+  for (const key of required) {
+    if (conf[key] === undefined || conf[key] === null || conf[key] === "") {
+      fail(`${conf.name || conf.slug || "unknown"} missing ${key}`);
+    }
+  }
+  if (slugs.has(conf.slug)) fail(`Duplicate slug: ${conf.slug}`);
+  slugs.add(conf.slug);
+  if (paths.has(conf.path)) fail(`Duplicate path: ${conf.path}`);
+  paths.add(conf.path);
+  if (conf.path !== `/conferences/${conf.slug}.html`) {
+    fail(`${conf.slug} path must stay /conferences/${conf.slug}.html`);
+  }
+  if (conf.startDate && !/^\d{4}-\d{2}-\d{2}$/.test(conf.startDate)) {
+    fail(`${conf.slug} has invalid startDate ${conf.startDate}`);
+  }
+  if (conf.endDate && conf.startDate && conf.endDate < conf.startDate) {
+    fail(`${conf.slug} ends before it starts`);
+  }
+  if (conf.country === "Taiwain" || conf.country === "New Hampshire" || conf.country === "England" || conf.country === "The Netherlands") {
+    fail(`${conf.slug} still has un-normalized country ${conf.country}`);
+  }
+  if ((conf.city || "").toLowerCase() === "olso") {
+    fail(`${conf.slug} still has Oslo typo`);
+  }
+  if (conf.active && conf.image) {
+    const imagePath = resolve(root, "public", conf.image.replace(/^\//, ""));
+    if (!existsSync(imagePath)) {
+      fail(`${conf.slug} image missing: ${conf.image}`);
+    }
+  }
+}
+
+const requiredActive = [
+  "max-stacy-golf-invitational-2027",
+  "bitcoin-day-naples-2027",
+  "heatpunk-summit-2027",
+  "sound-money-soiree-2027",
+  "oslo-freedom-forum-2027",
+  "adopting-bitcoin-arnhem-2027",
+  "bitcoin-film-fest-2027",
+  "bitcoin-ireland-2027",
+  "the-sovereign-summit-2027",
+  "bitcoin-mena",
+];
+for (const slug of requiredActive) {
+  const conf = conferences.find((item) => item.slug === slug);
+  if (!conf) fail(`Missing required conference ${slug}`);
+  else if (!conf.active) fail(`${slug} should be active`);
+}
+
+const mena = conferences.filter((item) => item.name === "Bitcoin MENA 2027");
+if (mena.length !== 1) fail(`Expected one Bitcoin MENA 2027 record, found ${mena.length}`);
+if (mena[0] && mena[0].dateLabel === "2027") fail("Bitcoin MENA 2027 still has the broken year-only date");
+
+const naples = conferences.find((item) => item.slug === "bitcoin-day-naples-2027");
+if (naples && /naples27/.test(naples.ticketUrl || "")) {
+  fail("Bitcoin Day Naples 2027 still points at the 404 naples27 URL");
+}
+
+if (!Array.isArray(ads) || ads.length < 4) fail("Expected the active partner ad list");
+if (posts.length < 64) fail(`Expected 64 blog posts, found ${posts.length}`);
+
+for (const post of posts) {
+  const file = resolve(root, "src/data/posts", `${post.slug}.json`);
+  if (!existsSync(file)) fail(`Missing blog content for ${post.slug}`);
+  if (post.path !== `/blog/${post.slug}.html`) fail(`Blog path changed for ${post.slug}`);
+}
+
+const blogFiles = readdirSync(resolve(root, "src/data/posts")).filter((name) => name.endsWith(".json"));
+if (blogFiles.length < 64) fail(`Expected 64 blog JSON files, found ${blogFiles.length}`);
+
+if (errors.length) {
+  console.error(`Data validation failed with ${errors.length} error(s):`);
+  for (const error of errors) console.error(`- ${error}`);
+  process.exit(1);
+}
+
+console.log(`Validated ${conferences.length} conferences, ${posts.length} posts, and ${ads.length} ads.`);
