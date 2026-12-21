@@ -29,7 +29,7 @@ const speakers = listedSpeakers(conf.speakers);
     )}
   </a>
   <div class="card-body">
-    <div>
+    <div class="card-pills">
       {conf.pinned && <span class="pill">Featured partner</span>}
       {conf.discount?.code && <span class="pill">{conf.discount.percent || 10}% off</span>}
     </div>
