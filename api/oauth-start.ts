@@ -23,7 +23,7 @@ export async function GET(request: Request) {
   if (slug !== PILOT_SLUG) {
     return redirectWithCookies("/speakers", []);
   }
-  if (!isOauthProvider(provider)) {
+  if (!isOauthProvider(provider) || provider !== "linkedin") {
     return redirectWithCookies(claimRedirect("error"), []);
   }
   if (!providerConfigured(provider)) {

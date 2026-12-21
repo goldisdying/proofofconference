@@ -2522,21 +2522,19 @@ body:has(.speaker-claim-dialog[open]) {
 }
 .speaker-claim-oauth-secondary {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 8px;
 }
 .speaker-claim-oauth-secondary .ghost-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   min-width: 0;
   max-width: 100%;
   text-decoration: none;
   color: var(--muted);
   background: #141414;
-}
-@media (max-width: 640px) {
-  .speaker-claim-oauth-secondary { grid-template-columns: 1fr; }
 }
 .speaker-claim-form .hp {
   position: absolute;

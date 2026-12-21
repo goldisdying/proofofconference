@@ -38,7 +38,7 @@ export async function GET(request: Request) {
 
   const code = (url.searchParams.get("code") || "").trim();
   const state = (url.searchParams.get("state") || "").trim();
-  if (!code || !state || !stored || stored.state !== state || !isOauthProvider(provider)) {
+  if (!code || !state || !stored || stored.state !== state || !isOauthProvider(provider) || provider !== "linkedin") {
     return redirectWithCookies(claimRedirect("error"), [clearOauth]);
   }
   if (!providerConfigured(provider)) {

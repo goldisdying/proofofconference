@@ -514,8 +514,6 @@ function sanitizeIdentity(value) {
 
 function providerLabel(provider) {
   if (provider === "linkedin") return "LinkedIn";
-  if (provider === "google") return "Google";
-  if (provider === "github") return "GitHub";
   return "X";
 }
 
@@ -869,11 +867,7 @@ export function bindSpeakerBookingPilot() {
       const envName =
         usedProvider === "linkedin"
           ? "LINKEDIN_OAUTH_CLIENT_ID"
-          : usedProvider === "google"
-            ? "GOOGLE_OAUTH_CLIENT_ID"
-            : usedProvider === "github"
-              ? "GITHUB_OAUTH_CLIENT_ID"
-              : "X_OAUTH_CLIENT_ID";
+          : "X_OAUTH_CLIENT_ID";
       const callback =
         usedProvider === "x"
           ? "https://www.proofofconference.com/api/x-oauth-callback"
