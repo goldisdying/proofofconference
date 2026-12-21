@@ -18,6 +18,8 @@ export function organizationJsonLd() {
     logo: {
       "@type": "ImageObject",
       url: `${SITE}/icons/icon-512.png`,
+      width: 512,
+      height: 512,
     },
     sameAs: ["https://x.com/ProofOfConf"],
     founder: {
