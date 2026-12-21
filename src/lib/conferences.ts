@@ -79,6 +79,13 @@ export function isUpcoming(conf: Conference, today = TODAY) {
   return (conf.endDate || conf.startDate || "") >= today;
 }
 
+export function listedSpeakers(speakers: string[] = []) {
+  return speakers.filter((name) => {
+    const value = name.trim();
+    return value && !/^coming soon\.?\.?\.?$/i.test(value);
+  });
+}
+
 export function locationLabel(conf: Conference) {
   return [conf.city, conf.state, conf.country].filter(Boolean).join(", ");
 }

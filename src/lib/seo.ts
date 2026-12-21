@@ -1,4 +1,4 @@
-import { locationLabel, type Conference } from "./conferences";
+import { listedSpeakers, locationLabel, type Conference } from "./conferences";
 
 export const SITE = "https://www.proofofconference.com";
 export const ORG_NAME = "Proof of Conference";
@@ -67,7 +67,7 @@ export function eventJsonLd(conf: Conference) {
       },
     },
     organizer: { "@id": `${SITE}/#organization` },
-    performer: conf.speakers.slice(0, 12).map((name) => ({ "@type": "Person", name })),
+    performer: listedSpeakers(conf.speakers).slice(0, 12).map((name) => ({ "@type": "Person", name })),
     offers: conf.ticketUrl
       ? {
           "@type": "Offer",

@@ -1,7 +1,8 @@
 ---
-import { locationLabel, type Conference } from "../lib/conferences";
+import { listedSpeakers, locationLabel, type Conference } from "../lib/conferences";
 const { conf } = Astro.props as { conf: Conference };
 const loc = locationLabel(conf);
+const speakers = listedSpeakers(conf.speakers);
 ---
 <article
   class="card"
@@ -16,7 +17,7 @@ const loc = locationLabel(conf);
   data-discount={conf.discount ? "1" : "0"}
   data-code={conf.discount?.code || ""}
   data-attendance={conf.attendance || ""}
-  data-speakers={conf.speakers.join("|")}
+  data-speakers={speakers.join("|")}
   data-upcoming=""
   data-pinned={conf.pinned ? "1" : "0"}
 >
@@ -35,14 +36,14 @@ const loc = locationLabel(conf);
     <h3><a href={conf.path} style="color:inherit">{conf.name}</a></h3>
     <div class="meta">{conf.dateLabel}{loc ? ` · ${loc}` : ""}</div>
     {conf.venue && <div class="meta">{conf.venue}</div>}
-    {conf.speakers.length > 0 && (
+    {speakers.length > 0 && (
       <div class="card-speakers" data-speaker-preview>
-        {conf.speakers.slice(0, 3).map((speaker) => (
+        {speakers.slice(0, 3).map((speaker) => (
           <a class="speaker-tag" href={`/speakers?q=${encodeURIComponent(speaker)}`} title={speaker}>{speaker}</a>
         ))}
-        {conf.speakers.length > 3 && (
+        {speakers.length > 3 && (
           <button class="speaker-more" type="button" data-speakers-toggle aria-expanded="false">
-            +{conf.speakers.length - 3} more
+            +{speakers.length - 3} more
           </button>
         )}
       </div>

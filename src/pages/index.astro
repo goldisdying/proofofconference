@@ -9,6 +9,7 @@ import {
   attendanceBucket,
   isUpcoming,
   locationLabel,
+  listedSpeakers,
   regionOf,
   speakers,
 } from "../lib/conferences";
@@ -21,7 +22,7 @@ const conferences = activeConferences().sort((a, b) => {
 const upcoming = conferences.filter((conf) => isUpcoming(conf));
 const featured = conferences.find((conf) => conf.pinned) || upcoming[0];
 const countries = new Set(conferences.map((conf) => conf.country).filter(Boolean));
-const speakerCount = new Set(conferences.flatMap((conf) => conf.speakers)).size;
+const speakerCount = new Set(conferences.flatMap((conf) => listedSpeakers(conf.speakers))).size;
 const searchIndex = {
   speakers: speakers
     .filter((speaker) => speaker.name && speaker.name !== "Coming Soon...")
@@ -147,7 +148,7 @@ const faqs = [
               data-region={regionOf(conf)}
               data-discount={conf.discount ? "1" : "0"}
               data-attendance={attendanceBucket(conf)}
-              data-speakers={conf.speakers.join("|")}
+              data-speakers={listedSpeakers(conf.speakers).join("|")}
               data-format={conf.format}
               data-upcoming={upcoming ? "1" : "0"}
               hidden={!upcoming}
