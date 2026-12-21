@@ -25,9 +25,9 @@ const oauthSpeakerSlugs = Object.entries(SPEAKER_BOOKING_PILOTS)
   .map(([slug]) => slug)
   .join(" ");
 const signInRoles = [
-  { id: "speaker", label: "Sign in as speaker", enabled: true },
-  { id: "organizer", label: "Sign in as organizer", enabled: false },
-  { id: "sponsor", label: "Sign in as sponsor", enabled: false },
+  { id: "speaker", label: "As speaker", enabled: true },
+  { id: "organizer", label: "As organizer", enabled: false },
+  { id: "sponsor", label: "As sponsor", enabled: false },
 ];
 ---
 <!DOCTYPE html>
@@ -138,7 +138,7 @@ const signInRoles = [
               aria-controls="nav-signin-menu"
               data-nav-signin-toggle
             >
-              Sign in
+              Log in / Sign up
               <svg class="nav-signin-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
                 <path d="M2 3.75 5 6.75 8 3.75" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -166,39 +166,64 @@ const signInRoles = [
       aria-labelledby="speaker-signin-title"
       aria-describedby="speaker-signin-copy"
     >
-      <form class="speaker-claim-form" data-speaker-signin-form method="dialog">
+      <div class="speaker-claim-form">
         <div class="speaker-claim-top">
           <div>
             <p class="kicker">Speakers</p>
-            <h2 id="speaker-signin-title">Speaker sign in</h2>
+            <h2 id="speaker-signin-title">Speaker account</h2>
           </div>
-          <button class="speaker-claim-close" type="button" data-speaker-signin-close aria-label="Close speaker sign-in">
+          <button class="speaker-claim-close" type="button" data-speaker-signin-close aria-label="Close speaker account">
             Close
           </button>
         </div>
-        <div class="speaker-claim-fields" data-claim-scroll>
-          <p id="speaker-signin-copy" class="speaker-claim-copy" data-speaker-signin-copy>
-            Enter the email address on file for your speaker profile and we'll send you a sign-in link.
-          </p>
-          <div data-speaker-signin-fields>
-            <div class="speaker-claim-group">
-              <label>
-                Email
-                <input type="email" name="email" required maxlength="254" autocomplete="email" data-speaker-signin-email />
-              </label>
-            </div>
-          </div>
-          <p class="form-status" data-speaker-signin-status hidden role="status" aria-live="polite" tabindex="-1"></p>
-          <div class="speaker-claim-actions" data-speaker-signin-actions>
-            <button class="primary-btn" type="submit" data-speaker-signin-submit>Send sign-in link</button>
-          </div>
-          <p class="speaker-magic-alt" data-speaker-signin-oauth hidden>
-            <button class="speaker-booking-signin-link" type="button" data-speaker-signin-oauth-open>
-              Or sign in with X or LinkedIn
-            </button>
-          </p>
+        <div class="speaker-account-tabs" role="tablist" aria-label="Speaker account">
+          <button class="speaker-account-tab" type="button" role="tab" id="speaker-account-login-tab" aria-selected="true" aria-controls="speaker-account-login" data-account-tab="login">
+            Log in
+          </button>
+          <button class="speaker-account-tab" type="button" role="tab" id="speaker-account-signup-tab" aria-selected="false" aria-controls="speaker-account-signup" tabindex="-1" data-account-tab="signup">
+            Sign up
+          </button>
         </div>
-      </form>
+        <div class="speaker-claim-fields" id="speaker-account-login" role="tabpanel" aria-labelledby="speaker-account-login-tab" data-account-panel="login" data-claim-scroll>
+          <form data-speaker-signin-form>
+            <p id="speaker-signin-copy" class="speaker-claim-copy" data-speaker-signin-copy>
+              Already claimed your profile? Enter the email on file and we'll send you a 30-minute sign-in link.
+            </p>
+            <div data-speaker-signin-fields>
+              <div class="speaker-claim-group">
+                <label>
+                  Email
+                  <input type="email" name="email" required maxlength="254" autocomplete="email" data-speaker-signin-email />
+                </label>
+              </div>
+            </div>
+            <p class="form-status" data-speaker-signin-status hidden role="status" aria-live="polite" tabindex="-1"></p>
+            <p class="speaker-account-next" data-speaker-signin-next hidden>
+              Haven't claimed your profile yet? Switch to the Sign up tab to claim or submit your profile.
+            </p>
+            <div class="speaker-claim-actions" data-speaker-signin-actions>
+              <button class="primary-btn" type="submit" data-speaker-signin-submit>Send sign-in link</button>
+            </div>
+            <p class="speaker-magic-alt" data-speaker-signin-oauth hidden>
+              <button class="speaker-booking-signin-link" type="button" data-speaker-signin-oauth-open>
+                Or sign in with X or LinkedIn
+              </button>
+            </p>
+          </form>
+        </div>
+        <div class="speaker-claim-fields speaker-account-signup" id="speaker-account-signup" role="tabpanel" aria-labelledby="speaker-account-signup-tab" data-account-panel="signup" hidden>
+          <div class="speaker-account-choice">
+            <p class="speaker-account-choice-title">Already listed in our directory?</p>
+            <p class="speaker-claim-help">Search your name and open your profile to claim it.</p>
+            <a class="primary-btn" href="/speakers">Find &amp; claim your profile</a>
+          </div>
+          <div class="speaker-account-choice">
+            <p class="speaker-account-choice-title">Not listed yet?</p>
+            <p class="speaker-claim-help">Send your details and we'll add you to Proof of Conference.</p>
+            <a class="ghost-btn speaker-account-secondary" href="/submit-speaker/">Submit yourself as a speaker</a>
+          </div>
+        </div>
+      </div>
     </dialog>
     <main id="main">
       <slot />
@@ -247,7 +272,7 @@ const signInRoles = [
       const signInMenu = signInRoot?.querySelector("#nav-signin-menu");
       const signInDialog = document.querySelector("[data-speaker-signin-dialog]");
       const signInForm = signInDialog?.querySelector("[data-speaker-signin-form]");
-      const signInCopy = "Enter the email address on file for your speaker profile and we'll send you a sign-in link.";
+      const signInCopy = "Already claimed your profile? Enter the email on file and we'll send you a 30-minute sign-in link.";
       const signInSent = "If that email matches this profile, we've sent a sign-in link. Check your inbox—it expires in 30 minutes.";
       const oauthSlugs = new Set(String(signInRoot?.dataset.oauthSlugs || "").split(/\s+/).filter(Boolean));
 
@@ -259,7 +284,7 @@ const signInRoles = [
         if (!signInMenu) return;
         signInMenu.style.left = "";
         signInMenu.style.right = "";
-        if (window.matchMedia("(max-width: 1259px)").matches) return;
+        if (window.matchMedia("(max-width: 1299px)").matches) return;
         signInMenu.style.right = "0px";
         const margin = 12;
         let rect = signInMenu.getBoundingClientRect();
@@ -302,12 +327,26 @@ const signInRoles = [
         return Boolean(match && oauthSlugs.has(match[1]));
       }
 
+      function showAccountTab(name) {
+        if (!signInDialog) return;
+        for (const tab of signInDialog.querySelectorAll("[data-account-tab]")) {
+          const selected = tab.dataset.accountTab === name;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          tab.tabIndex = selected ? 0 : -1;
+        }
+        for (const panel of signInDialog.querySelectorAll("[data-account-panel]")) {
+          panel.hidden = panel.dataset.accountPanel !== name;
+        }
+      }
+
       function resetSignInDialog() {
         const copy = signInDialog?.querySelector("[data-speaker-signin-copy]");
         const fields = signInDialog?.querySelector("[data-speaker-signin-fields]");
         const actions = signInDialog?.querySelector("[data-speaker-signin-actions]");
         const oauth = signInDialog?.querySelector("[data-speaker-signin-oauth]");
+        const next = signInDialog?.querySelector("[data-speaker-signin-next]");
         const submit = signInForm?.querySelector("[data-speaker-signin-submit]");
+        showAccountTab("login");
         if (copy) {
           copy.hidden = false;
           copy.textContent = signInCopy;
@@ -315,6 +354,7 @@ const signInRoles = [
         if (fields) fields.hidden = false;
         if (actions) actions.hidden = false;
         if (oauth) oauth.hidden = !currentOauthPage();
+        if (next) next.hidden = true;
         if (submit) {
           submit.disabled = false;
           submit.textContent = "Send sign-in link";
@@ -338,6 +378,9 @@ const signInRoles = [
         signInToggle?.focus();
       }
 
+      signInDialog?.querySelectorAll("[data-account-tab]").forEach((tab) => {
+        tab.addEventListener("click", () => showAccountTab(tab.dataset.accountTab));
+      });
       signInToggle?.addEventListener("click", (event) => {
         event.stopPropagation();
         setSignInMenu(!signInMenuOpen());
@@ -401,10 +444,12 @@ const signInRoles = [
             const fields = signInDialog.querySelector("[data-speaker-signin-fields]");
             const actions = signInDialog.querySelector("[data-speaker-signin-actions]");
             const oauth = signInDialog.querySelector("[data-speaker-signin-oauth]");
+            const next = signInDialog.querySelector("[data-speaker-signin-next]");
             if (copy) copy.hidden = true;
             if (fields) fields.hidden = true;
             if (actions) actions.hidden = true;
             if (oauth) oauth.hidden = true;
+            if (next) next.hidden = false;
             setSignInStatus("ok", result.message || signInSent);
             status?.focus?.({ preventScroll: true });
             return;

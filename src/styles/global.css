@@ -181,6 +181,7 @@ button, input, select, textarea { font: inherit; }
   position: relative;
   display: flex;
   align-items: center;
+  flex: none;
 }
 .nav .nav-signin-trigger {
   display: inline-flex;
@@ -260,6 +261,77 @@ button, input, select, textarea { font: inherit; }
   line-height: 1.4;
   letter-spacing: 0.01em;
 }
+[data-account-panel="login"] form {
+  display: grid;
+  gap: 14px;
+}
+.speaker-account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 18px 4px;
+}
+.speaker-account-tab {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #141414;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.speaker-account-tab[aria-selected="true"] {
+  border-color: rgba(253, 145, 10, 0.5);
+  background: rgba(253, 145, 10, 0.12);
+  color: var(--orange-2);
+}
+.speaker-account-tab:focus-visible {
+  outline: 2px solid var(--orange-2);
+  outline-offset: 2px;
+}
+.speaker-account-next {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.speaker-account-signup {
+  display: grid;
+  gap: 12px;
+}
+.speaker-account-choice {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #141414;
+}
+.speaker-account-choice-title {
+  margin: 0;
+  font-weight: 800;
+}
+.speaker-account-choice .speaker-claim-help { margin: 0; }
+.speaker-account-choice .primary-btn,
+.speaker-account-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  text-decoration: none;
+}
+.speaker-account-secondary {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #101010;
+  color: var(--text);
+  font-weight: 800;
+}
+.speaker-account-secondary:hover { color: var(--orange-2); border-color: rgba(253, 145, 10, 0.45); }
 .nav a:hover, .nav .nav-signin-trigger:hover,
 .nav .nav-signin-trigger[aria-expanded="true"] { background: rgba(255,255,255,0.06); color: #fff; }
 .menu-btn {
@@ -1517,7 +1589,7 @@ h1, h2, h3 {
 .guide-links { margin-top: 28px; }
 
 
-@media (max-width: 1259px) {
+@media (max-width: 1299px) {
   .menu-btn {
     display: inline-flex;
     align-items: center;
