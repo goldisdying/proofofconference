@@ -10158,7 +10158,7 @@
     "city": "Prague",
     "state": "",
     "country": "Czech Republic",
-    "venue": "",
+    "venue": "Industrial Palace (Průmyslový palác)",
     "discount": null,
     "ticketUrl": "https://btcprague.com/",
     "speakers": [],
@@ -10179,7 +10179,7 @@
       },
       {
         "question": "Where is BTC Prague 2027 held?",
-        "answer": "In Prague, Czech Republic. Organizers have confirmed the 2027 edition is moving to a new, larger venue in the center of Prague. Previous editions were held at PVA EXPO PRAHA. Check the official site for the venue announcement."
+        "answer": "BTC Prague 2027 will be held at the Industrial Palace (Průmyslový palác) in Prague, Czech Republic. Previous editions were held at PVA EXPO PRAHA."
       },
       {
         "question": "How many people attend BTC Prague?",
@@ -10195,8 +10195,8 @@
       }
     ],
     "seoTitle": "BTC Prague 2027 | May 6-8, Prague",
-    "description": "BTC Prague 2027 runs May 6-8, 2027 in Prague, Czech Republic. Europe's largest Bitcoin-only conference moves to a new central venue.",
-    "aboutHtml": "<p>BTC Prague is the largest Bitcoin-only conference in Europe. It began during the 2022 bear market and has grown into a three-day event drawing roughly 10,000 attendees from across the continent and beyond.</p>\n      <p>The 2027 edition moves to an earlier slot on the calendar — May 6–8 rather than the June dates used in previous years — and organizers have confirmed the event is relocating to a new, larger venue in central Prague. Earlier editions were held at PVA EXPO PRAHA.</p>\n      <p>Programming spans a main stage, an expo stage, and a large exhibition hall. Content ranges from beginner-friendly sessions to deeper industry talks, and the conference is conducted in English, with a separate outdoor stage running Czech-language content for local audiences.</p>"
+    "description": "BTC Prague 2027 runs May 6-8, 2027 at the Industrial Palace (Průmyslový palác) in Prague, Czech Republic.",
+    "aboutHtml": "<p>BTC Prague is the largest Bitcoin-only conference in Europe. It began during the 2022 bear market and has grown into a three-day event drawing roughly 10,000 attendees from across the continent and beyond.</p>\n      <p>The 2027 edition moves to an earlier slot on the calendar — May 6–8 rather than the June dates used in previous years — and will be held at the Industrial Palace (Průmyslový palác). Earlier editions were held at PVA EXPO PRAHA.</p>\n      <p>Programming spans a main stage, an expo stage, and a large exhibition hall. Content ranges from beginner-friendly sessions to deeper industry talks, and the conference is conducted in English, with a separate outdoor stage running Czech-language content for local audiences.</p>"
   },
   {
     "id": "bitcoin-ireland-2027",
@@ -10283,9 +10283,9 @@
     "slug": "oslo-freedom-forum-2027",
     "path": "/conferences/oslo-freedom-forum-2027.html",
     "name": "Oslo Freedom Forum 2027",
-    "dateLabel": "May 31 - June 2, 2027",
+    "dateLabel": "May 31 - June 1, 2027",
     "startDate": "2027-05-31",
-    "endDate": "2027-06-02",
+    "endDate": "2027-06-01",
     "datePrecision": "day",
     "city": "Oslo",
     "state": "",
@@ -10303,18 +10303,18 @@
     "active": true,
     "pinned": false,
     "blogSlug": null,
-    "summary": "Oslo Freedom Forum 2027 takes place May 31 - June 2, 2027 in Oslo, Norway.",
+    "summary": "Oslo Freedom Forum 2027 takes place May 31 - June 1, 2027 in Oslo, Norway.",
     "faqs": [
       {
         "question": "When is Oslo Freedom Forum 2027?",
-        "answer": "Oslo Freedom Forum 2027 is scheduled for May 31 - June 2, 2027."
+        "answer": "Oslo Freedom Forum 2027 is scheduled for May 31 - June 1, 2027."
       },
       {
         "question": "Where is Oslo Freedom Forum 2027?",
         "answer": "Oslo Freedom Forum 2027 is listed in Oslo, Norway at Oslo."
       }
     ],
-    "description": "Oslo Freedom Forum 2027 takes place May 31 - June 2, 2027 in Oslo, Norway.",
+    "description": "Oslo Freedom Forum 2027 takes place May 31 - June 1, 2027 in Oslo, Norway.",
     "seoTitle": "Oslo Freedom Forum 2027 | Proof of Conference",
     "aboutHtml": ""
   },
@@ -10544,6 +10544,58 @@
     "seoTitle": "Bitcoin 2028 Conference | Dates and Location TBA",
     "description": "Bitcoin 2028 Conference details. No official announcement yet. Track confirmed dates, location, venue, and ticket discount codes here. Use code FOMO for 10% off when tickets go on sale.",
     "aboutHtml": "<p>The annual Bitcoin Conference is the world's largest gathering dedicated exclusively to Bitcoin. It brings together developers, investors, miners, companies, and Bitcoin enthusiasts from around the world. Previous editions have featured keynotes from industry leaders, politicians, and cultural figures. Bitcoin 2024 in Nashville made headlines when then-presidential candidate Donald Trump appeared on stage, becoming one of the most talked-about moments in Bitcoin conference history.</p>"
+  },
+  {
+    "id": "bitcoin-japan-2028",
+    "slug": "bitcoin-japan-2028",
+    "path": "/conferences/bitcoin-japan-2028.html",
+    "name": "Bitcoin Japan 2028",
+    "dateLabel": "February 2028",
+    "startDate": "2028-02-01",
+    "endDate": "2028-02-29",
+    "datePrecision": "month",
+    "city": "Tokyo",
+    "state": "",
+    "country": "Japan",
+    "venue": "Tokyo International Forum, Marunouchi, Tokyo",
+    "discount": null,
+    "ticketUrl": "https://japan.b.tc/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-japan-2028-card.webp",
+    "imageJpg": "/conference-images/bitcoin-japan-2028-card.jpg",
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Bitcoin Japan 2028 is a two-day BTC Inc conference presented by Metaplanet. The official site lists February 2028 at Tokyo International Forum in Marunouchi, Tokyo. Exact days have not been announced.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Japan 2028?",
+        "answer": "February 2028. The official site says exact dates will be announced later and describes a two-day event."
+      },
+      {
+        "question": "Where is Bitcoin Japan 2028?",
+        "answer": "Tokyo International Forum, Marunouchi, Tokyo, Japan."
+      },
+      {
+        "question": "Who is speaking at Bitcoin Japan 2028?",
+        "answer": "Speakers have not been announced. The official site says the first speakers will be announced soon."
+      },
+      {
+        "question": "Who presents Bitcoin Japan 2028?",
+        "answer": "Bitcoin Japan 2028 is a BTC Inc conference, presented by Metaplanet."
+      },
+      {
+        "question": "Is there a discount code for Bitcoin Japan 2028?",
+        "answer": "No discount code was announced. Passes are listed on the official site."
+      }
+    ],
+    "seoTitle": "Bitcoin Japan 2028 | Tokyo, February 2028",
+    "description": "Bitcoin Japan 2028 is a two-day BTC Inc conference presented by Metaplanet. February 2028 at Tokyo International Forum, Marunouchi, Tokyo. Exact days TBA.",
+    "aboutHtml": "<p>Bitcoin Japan 2028 is a two-day conference from BTC Inc, presented by Metaplanet. The official site lists February 2028 at Tokyo International Forum in Marunouchi, Tokyo. Exact days have not been announced.</p>\n<p>The first speakers will be announced soon. Passes are listed on japan.b.tc. No discount code was announced.</p>"
   },
   {
     "id": "bitcoin-forum-india-2027",
@@ -11658,7 +11710,25 @@
     "venue": "Stormen Konserthus",
     "discount": null,
     "ticketUrl": "https://www.satlantis.io/events/1945/Bitcoin-Beyond-66",
-    "speakers": [],
+    "speakers": [
+      "Torbjørn Bull Jensen",
+      "Christopher Bendiksen",
+      "Martin Bech Holte",
+      "Sander Andersen",
+      "Karl O. Strøm",
+      "Johan Torås Halseth",
+      "Bjorn Svinterud",
+      "Erik Krohnstad",
+      "Peder Østbye",
+      "Zarina Björklund Rehn",
+      "Morten Søberg",
+      "Madeleine Bjørnestad Røed",
+      "Marco Poblete",
+      "Johannes Schmith",
+      "Kaja Vagle",
+      "Magnus Jones",
+      "Torkel Rogstad"
+    ],
     "attendance": null,
     "attendanceLabel": "",
     "format": "In-Person",
@@ -11684,12 +11754,12 @@
       },
       {
         "question": "Who is speaking?",
-        "answer": "Names on the site are not explicitly tagged as 2027 speakers, so they are not listed on this page."
+        "answer": "The official site lists these confirmed speakers for the 2027 edition: Torbjørn Bull Jensen, Christopher Bendiksen, Martin Bech Holte, Sander Andersen, Karl O. Strøm, Johan Torås Halseth, Bjorn Svinterud, Erik Krohnstad, Peder Østbye, Zarina Björklund Rehn, Morten Søberg, Madeleine Bjørnestad Røed, Marco Poblete, Johannes Schmith, Kaja Vagle, Magnus Jones, and Torkel Rogstad. The full lineup is still being announced."
       }
     ],
-    "description": "Bitcoin Beyond 66 2027 is Norway's one-day Bitcoin conference at Stormen Konserthus in Bodo. The official site says August 2027. Speakers on the site are not explicitly tagged as the 2027 lineup, so they are not listed.",
+    "description": "Bitcoin Beyond 66 2027 is Norway's one-day Bitcoin conference at Stormen Konserthus in Bodo. The official site says August 2027 and lists 17 confirmed speakers.",
     "seoTitle": "Bitcoin Beyond 66 2027 | Bodo, August 2027",
-    "aboutHtml": "<p>Bitcoin Beyond 66 2027 is Norway's Bitcoin conference above the Arctic Circle. It is a one-day conference at Stormen Konserthus in Bodo.</p>\n<p>The official site says August 2027. Third-party listings have said August 14, 2027, but that day is not what the official site states, so this directory does not lock a day. The site lists speakers, and those names are not explicitly tagged as the 2027 lineup, so they are omitted.</p>"
+    "aboutHtml": "<p>Bitcoin Beyond 66 2027 is Norway's Bitcoin conference above the Arctic Circle. It is a one-day conference at Stormen Konserthus in Bodo.</p>\n<p>The official site says August 2027. Third-party listings have said August 14, 2027, but that day is not what the official site states, so this directory does not lock a day. The official site lists 17 confirmed speakers for the 2027 edition.</p>"
   },
   {
     "id": "bitcoin-hong-kong-2027",
