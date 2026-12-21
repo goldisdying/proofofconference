@@ -15,6 +15,7 @@ import { locationLabel } from "../../lib/conferences";
 import { absoluteUrl, breadcrumbJsonLd, graph, SITE } from "../../lib/seo";
 import { speakerSameAs } from "../../lib/speaker-socials";
 import SpeakerSocialLinks from "../../components/SpeakerSocialLinks.astro";
+import SpeakerBookingPilot from "../../components/SpeakerBookingPilot.astro";
 
 export function getStaticPaths() {
   return speakers.map((speaker) => ({
@@ -45,6 +46,7 @@ const title = `${speaker.name} | Bitcoin Conference Speaker | Proof of Conferenc
 const description = bio
   || `${speaker.name} has spoken at ${speaker.count} Bitcoin conference${speaker.count === 1 ? "" : "s"}${yearSpan ? ` from ${yearSpan}` : ""}. See upcoming appearances and past conference history.`;
 const sameAs = speakerSameAs(profile);
+const isBookingPilot = speaker.slug === "neil-jacobs";
 const jsonLd = {
   "@type": "Person",
   "@id": `${SITE}${path}#person`,
@@ -122,6 +124,14 @@ const jsonLd = {
       <span class="speaker-stat">{past.length} past</span>
       {yearSpan && <span class="speaker-stat">{yearSpan}</span>}
     </div>
+
+    {isBookingPilot && (
+      <SpeakerBookingPilot
+        speakerName={speaker.name}
+        speakerSlug={speaker.slug}
+        xHandle={profile?.xHandle || "NeilJacobs"}
+      />
+    )}
 
     {upcoming.length > 0 && (
       <section class="speaker-history" aria-labelledby="upcoming-conferences">

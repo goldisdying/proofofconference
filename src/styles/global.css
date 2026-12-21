@@ -1733,3 +1733,239 @@ h1, h2, h3 {
   .speaker-profile-hero { grid-template-columns: 1fr; }
   .speaker-profile-avatar { width: 120px; height: 120px; }
 }
+
+.speaker-booking {
+  margin: 0 0 28px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(253, 145, 10, 0.08), transparent 42%),
+    var(--bg-card);
+  box-shadow: var(--shadow);
+}
+.speaker-booking-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.speaker-booking h2 { margin: 4px 0 0; }
+.speaker-booking-free {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  max-width: 28ch;
+}
+.speaker-booking-headline {
+  margin: 0 0 16px;
+  color: #efe8de;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.speaker-booking-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin: 0 0 18px;
+}
+.speaker-booking-field { min-width: 0; }
+.speaker-booking-field-wide { grid-column: 1 / -1; }
+.speaker-booking-field dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+.speaker-booking-field dd { margin: 0; overflow-wrap: anywhere; }
+.speaker-booking-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.speaker-booking-yesno {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 145, 10, 0.4);
+  color: var(--orange-2);
+  font-weight: 800;
+}
+.speaker-booking-mailto {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(253, 145, 10, 0.4);
+  background: rgba(253, 145, 10, 0.1);
+  font-weight: 800;
+}
+.speaker-booking-claim { display: grid; gap: 6px; justify-items: start; }
+.speaker-booking-claim-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.speaker-booking-reset {
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.speaker-booking-reset:hover { color: var(--orange-2); }
+
+.speaker-claim-dialog {
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #101010;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.speaker-claim-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+.speaker-claim-form {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+.speaker-claim-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+.speaker-claim-top h2 { margin: 4px 0 0; }
+.speaker-claim-close {
+  border: 1px solid var(--line);
+  background: #161616;
+  color: #fff;
+  border-radius: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.speaker-claim-copy { margin: 0; color: #efe8de; }
+.speaker-claim-form label,
+.speaker-claim-fieldset {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.speaker-claim-form input[type="text"],
+.speaker-claim-form input[type="email"],
+.speaker-claim-form select {
+  width: 100%;
+  min-width: 0;
+  background: #161616;
+  color: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 14px;
+}
+.speaker-claim-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.speaker-claim-fieldset legend { padding: 0; }
+.speaker-claim-form .check-label,
+.speaker-claim-toggle label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 600;
+}
+.speaker-claim-form input[type="checkbox"],
+.speaker-claim-form input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--orange);
+}
+.speaker-claim-toggle {
+  display: flex;
+  gap: 8px;
+}
+.speaker-claim-toggle label {
+  flex: 1;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #161616;
+}
+.speaker-claim-codebox {
+  padding: 14px;
+  border: 1px solid rgba(253, 145, 10, 0.28);
+  border-radius: 16px;
+  background: rgba(253, 145, 10, 0.06);
+}
+.speaker-claim-code-label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.speaker-claim-code-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.speaker-claim-code-row code {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #161616;
+  color: var(--orange-2);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.speaker-claim-help {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.speaker-claim-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.speaker-claim-form .hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (max-width: 640px) {
+  .speaker-booking { padding: 16px; }
+  .speaker-booking-grid { grid-template-columns: 1fr; }
+  .speaker-booking-free { max-width: none; }
+  .speaker-claim-form { padding: 16px; }
+}

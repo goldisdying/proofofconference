@@ -1,0 +1,181 @@
+---
+const {
+  speakerName,
+  speakerSlug,
+  xHandle,
+} = Astro.props as {
+  speakerName: string;
+  speakerSlug: string;
+  xHandle: string;
+};
+
+const defaults = {
+  headline: "Bitcoin brand strategy, marketing, and conference growth",
+  formats: ["Keynotes", "Panels", "Workshops"],
+  travelCovered: "Yes",
+  feeType: "It depends",
+  feeAmount: "",
+  contactEmail: "neil@proofofconference.com",
+};
+const handle = xHandle.replace(/^@/, "");
+---
+<section
+  class="speaker-booking"
+  aria-labelledby="speaking-booking-heading"
+  data-speaker-booking-pilot
+  data-speaker-slug={speakerSlug}
+  data-x-handle={handle}
+>
+  <div class="speaker-booking-head">
+    <div>
+      <p class="kicker">Pilot listing</p>
+      <h2 id="speaking-booking-heading">Speaking &amp; Booking</h2>
+    </div>
+    <p class="speaker-booking-free">Claiming and listing a speaker profile is 100% free.</p>
+  </div>
+
+  <p class="speaker-booking-headline" data-booking-headline>{defaults.headline}</p>
+
+  <dl class="speaker-booking-grid">
+    <div class="speaker-booking-field">
+      <dt>Speaking Headline</dt>
+      <dd data-booking-headline-field>{defaults.headline}</dd>
+    </div>
+    <div class="speaker-booking-field">
+      <dt>Formats</dt>
+      <dd>
+        <ul class="speaker-booking-pills" data-booking-formats>
+          {defaults.formats.map((format) => (
+            <li class="pill">{format}</li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+    <div class="speaker-booking-field">
+      <dt>Travel Covered</dt>
+      <dd>
+        <span class="speaker-booking-yesno" data-booking-travel>{defaults.travelCovered}</span>
+      </dd>
+    </div>
+    <div class="speaker-booking-field">
+      <dt>Speaking Fee</dt>
+      <dd data-booking-fee>{defaults.feeType}</dd>
+    </div>
+    <div class="speaker-booking-field speaker-booking-field-wide">
+      <dt>Booking Contact</dt>
+      <dd>
+        <a class="speaker-booking-mailto" data-booking-email href={`mailto:${defaults.contactEmail}`}>
+          {defaults.contactEmail}
+        </a>
+      </dd>
+    </div>
+  </dl>
+
+  <div class="speaker-booking-claim">
+    <button class="primary-btn" type="button" data-claim-open>
+      Claim this profile
+    </button>
+    <p class="speaker-booking-claim-note">Are you this speaker?</p>
+    <button class="speaker-booking-reset" type="button" data-booking-reset hidden>
+      Reset preview
+    </button>
+  </div>
+</section>
+
+<dialog
+  class="speaker-claim-dialog"
+  data-claim-dialog
+  aria-labelledby="speaker-claim-title"
+  aria-describedby="speaker-claim-copy"
+>
+  <form class="speaker-claim-form" data-claim-form method="dialog">
+    <div class="speaker-claim-top">
+      <div>
+        <p class="kicker">Free claim</p>
+        <h2 id="speaker-claim-title">Claim this profile</h2>
+      </div>
+      <button class="speaker-claim-close" type="button" data-claim-close aria-label="Close claim dialog">
+        Close
+      </button>
+    </div>
+
+    <div data-claim-step="1">
+      <p id="speaker-claim-copy" class="speaker-claim-copy">
+        Claiming is free. Verify ownership through this speaker’s X account,
+        <strong>@{handle}</strong>, which is already matched to {speakerName}’s profile.
+      </p>
+      <label>
+        Speaker X handle
+        <input type="text" name="xHandle" value={`@${handle}`} autocomplete="username" data-claim-handle />
+      </label>
+      <div class="speaker-claim-codebox">
+        <p class="speaker-claim-code-label">One-time verification code</p>
+        <div class="speaker-claim-code-row">
+          <code data-claim-code>POC-XXXX</code>
+          <button class="ghost-btn" type="button" data-claim-copy>Copy</button>
+        </div>
+        <p class="speaker-claim-help">
+          Post this code from @{handle}, add it to the X bio, or send it in a DM from @{handle}.
+          Then continue to speaker details to preview the public booking card.
+        </p>
+      </div>
+      <p class="form-status" data-claim-step1-status hidden role="status" aria-live="polite"></p>
+      <button class="primary-btn" type="button" data-claim-continue>
+        Continue to Speaker Details
+      </button>
+    </div>
+
+    <div data-claim-step="2" hidden>
+      <p class="speaker-claim-copy">
+        Update the five public booking fields. Saving is free and refreshes the Speaking &amp; Booking card on this page.
+      </p>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+      <label>
+        Short headline about what you speak on
+        <input type="text" name="headline" maxlength="140" required value={defaults.headline} data-claim-headline />
+      </label>
+      <fieldset class="speaker-claim-fieldset">
+        <legend>Speaking formats</legend>
+        <label class="check-label"><input type="checkbox" name="formats" value="Keynotes" checked /> Keynotes</label>
+        <label class="check-label"><input type="checkbox" name="formats" value="Panels" checked /> Panels</label>
+        <label class="check-label"><input type="checkbox" name="formats" value="Workshops" checked /> Workshops</label>
+      </fieldset>
+      <fieldset class="speaker-claim-fieldset">
+        <legend>Travel covered</legend>
+        <div class="speaker-claim-toggle" role="radiogroup" aria-label="Travel covered">
+          <label><input type="radio" name="travelCovered" value="Yes" checked /> Yes</label>
+          <label><input type="radio" name="travelCovered" value="No" /> No</label>
+        </div>
+      </fieldset>
+      <label>
+        Speaking fee
+        <select name="feeType" data-claim-fee-type>
+          <option value="Set fee">Set fee</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+          <option value="It depends" selected>It depends</option>
+        </select>
+      </label>
+      <label data-claim-fee-amount-wrap>
+        Optional amount
+        <input type="text" name="feeAmount" maxlength="40" inputmode="decimal" placeholder="e.g. 5000" data-claim-fee-amount />
+      </label>
+      <p class="speaker-claim-help" data-claim-fee-note hidden>
+        Shows “This information is not available” on your public profile
+      </p>
+      <label>
+        Contact email for booking requests
+        <input type="email" name="contactEmail" required value={defaults.contactEmail} data-claim-email />
+      </label>
+      <p class="form-status" data-claim-status hidden role="status" aria-live="polite"></p>
+      <div class="speaker-claim-actions">
+        <button class="ghost-btn" type="button" data-claim-back>Back</button>
+        <button class="primary-btn" type="submit" data-claim-submit>Save booking details</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  import { bindSpeakerBookingPilot } from "../scripts/speaker-booking-pilot.js";
+  bindSpeakerBookingPilot();
+</script>

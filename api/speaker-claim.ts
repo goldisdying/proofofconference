@@ -1,0 +1,124 @@
+import {
+  asString,
+  isValidEmail,
+  json,
+  methodNotAllowed,
+  parseBody,
+  runNodeHandler,
+} from "./_form-utils.js";
+
+const PILOT_SLUG = "neil-jacobs";
+const PILOT_HANDLE = "neiljacobs";
+const FEE_TYPES = new Set(["Set fee", "Prefer not to say", "It depends"]);
+const FORMATS = new Set(["Keynotes", "Panels", "Workshops"]);
+const TRAVEL = new Set(["Yes", "No"]);
+
+type ClaimFields = Record<string, unknown>;
+
+export async function GET() {
+  return methodNotAllowed();
+}
+
+export async function POST(request: Request) {
+  try {
+    const fields = (await parseBody(request)) as ClaimFields;
+    const errors = validateClaim(fields);
+    if (errors.length) {
+      return json(400, { ok: false, error: errors[0], errors });
+    }
+
+    const clean = publicClaim(fields);
+    await forwardClaim(clean);
+    return json(200, { ok: true });
+  } catch (error) {
+    const status = typeof error === "object" && error && "status" in error ? Number(error.status) || 500 : 500;
+    const message =
+      status !== 500 && error instanceof Error
+        ? error.message
+        : "Something went wrong. Please try again.";
+    return json(status, { ok: false, error: message });
+  }
+}
+
+export default async function handler(req: any, res?: any) {
+  if (typeof Request !== "undefined" && req instanceof Request) {
+    if (req.method === "POST") return POST(req);
+    return GET();
+  }
+  const method = String(req.method || "GET").toUpperCase();
+  await runNodeHandler(req, res, method === "POST" ? POST : GET);
+}
+
+function asList(value: unknown) {
+  if (Array.isArray(value)) return value.map(asString).filter(Boolean);
+  return asString(value)
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function validateClaim(fields: ClaimFields) {
+  const errors: string[] = [];
+  const slug = asString(fields.speakerSlug);
+  const handle = asString(fields.xHandle).replace(/^@/, "").toLowerCase();
+  const headline = asString(fields.headline);
+  const formats = asList(fields.formats);
+  const travelCovered = asString(fields.travelCovered);
+  const feeType = asString(fields.feeType);
+  const contactEmail = asString(fields.contactEmail);
+
+  if (slug !== PILOT_SLUG) errors.push("This claim pilot is limited to the Neil Jacobs profile.");
+  if (!handle) errors.push("X handle is required.");
+  else if (handle !== PILOT_HANDLE) errors.push("X handle must match the verified profile handle.");
+  if (!headline) errors.push("Speaking headline is required.");
+  else if (headline.length > 140) errors.push("Keep the speaking headline to 140 characters or fewer.");
+  if (!formats.length) errors.push("Select at least one speaking format.");
+  else if (formats.some((format) => !FORMATS.has(format))) errors.push("Select valid speaking formats.");
+  if (!TRAVEL.has(travelCovered)) errors.push("Travel covered must be Yes or No.");
+  if (!FEE_TYPES.has(feeType)) errors.push("Select a valid speaking fee option.");
+  if (!contactEmail) errors.push("Booking contact email is required.");
+  else if (!isValidEmail(contactEmail)) errors.push("Enter a valid booking contact email.");
+  return errors;
+}
+
+function publicClaim(fields: ClaimFields) {
+  const feeType = asString(fields.feeType);
+  return {
+    speakerSlug: PILOT_SLUG,
+    xHandle: asString(fields.xHandle).replace(/^@/, ""),
+    verificationCode: asString(fields.verificationCode),
+    headline: asString(fields.headline),
+    formats: asList(fields.formats).filter((format) => FORMATS.has(format)),
+    travelCovered: asString(fields.travelCovered),
+    feeType,
+    feeAmount: feeType === "Prefer not to say" ? "" : asString(fields.feeAmount),
+    contactEmail: asString(fields.contactEmail),
+  };
+}
+
+async function forwardClaim(fields: Record<string, unknown>) {
+  const webhookUrl = process.env.POC_WEBHOOK_URL;
+  if (!webhookUrl) return { delivered: "none" };
+
+  const webhookSecret = process.env.POC_WEBHOOK_SECRET;
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (webhookSecret) headers.Authorization = `Bearer ${webhookSecret}`;
+
+  const response = await fetch(webhookUrl, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      type: "speaker_claim",
+      submittedAt: new Date().toISOString(),
+      ...fields,
+    }),
+  });
+  if (!response.ok) {
+    const error = new Error("The claim could not be delivered. Please try again.") as Error & { status?: number };
+    error.status = 502;
+    throw error;
+  }
+  return { delivered: "webhook" };
+}
