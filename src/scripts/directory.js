@@ -1,6 +1,7 @@
 const TODAY = "2026-12-21";
 const wraps = [...document.querySelectorAll("[data-wrap]")];
 const listView = document.getElementById("list-view");
+const originalDirectoryOrder = listView ? [...listView.children] : [];
 const calendarView = document.getElementById("calendar-view");
 const search = document.getElementById("search");
 const resultCount = document.getElementById("result-count");
@@ -73,9 +74,56 @@ function syncResetButton() {
   if (reset) reset.hidden = isDefaultDirectoryState();
 }
 
+function newestFirst() {
+  return state.when === "all" || state.when === "past";
+}
+
+function sortValue(el) {
+  return el.dataset.sort || el.dataset.start || "";
+}
+
+function compareUpcoming(a, b) {
+  const pinA = a.dataset.pinned === "1" ? 0 : 1;
+  const pinB = b.dataset.pinned === "1" ? 0 : 1;
+  if (pinA !== pinB) return pinA - pinB;
+  return sortValue(a).localeCompare(sortValue(b)) || (a.dataset.name || "").localeCompare(b.dataset.name || "");
+}
+
+function compareNewest(a, b) {
+  return sortValue(b).localeCompare(sortValue(a)) || (a.dataset.name || "").localeCompare(b.dataset.name || "");
+}
+
+function reorderDirectory() {
+  if (!listView) return;
+  if (!newestFirst()) {
+    originalDirectoryOrder.forEach((node) => listView.appendChild(node));
+    wraps.sort(compareUpcoming);
+    return;
+  }
+  wraps.sort(compareNewest);
+  wraps.forEach((node) => listView.appendChild(node));
+  [...listView.querySelectorAll("[data-ad-slot]")].forEach((node) => listView.appendChild(node));
+}
+
+function monthFromDate(value) {
+  if (!value || !/^\d{4}-\d{2}/.test(value)) return null;
+  return new Date(Number(value.slice(0, 4)), Number(value.slice(5, 7)) - 1, 1);
+}
+
+function latestVisibleMonth() {
+  const dated = wraps.filter((el) => matches(el) && el.dataset.start);
+  const dayDates = dated
+    .filter((el) => el.dataset.precision === "day")
+    .map((el) => el.dataset.start)
+    .sort();
+  const dates = (dayDates.length ? dayDates : dated.map((el) => el.dataset.start)).sort();
+  return monthFromDate(dates[dates.length - 1]);
+}
+
 function apply() {
   syncYearUi();
   syncResetButton();
+  reorderDirectory();
   let visible = 0;
   wraps.forEach((el) => {
     const show = matches(el);
@@ -180,7 +228,15 @@ function renderCalendar() {
   const visibleSlugs = new Set(
     wraps.filter((el) => !el.hidden).map((el) => el.querySelector("[data-slug]")?.dataset.slug)
   );
-  const events = data.filter((event) => event.startDate && event.endDate && event.datePrecision === "day" && visibleSlugs.has(event.path.split("/").pop().replace(".html", "")));
+  const events = data
+    .filter((event) => event.startDate && event.endDate && event.datePrecision === "day" && visibleSlugs.has(event.path.split("/").pop().replace(".html", "")))
+    .sort((a, b) => {
+      if (newestFirst()) {
+        return (b.sortKey || b.startDate || "").localeCompare(a.sortKey || a.startDate || "") || (a.name || "").localeCompare(b.name || "");
+      }
+      if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+      return (a.sortKey || a.startDate || "").localeCompare(b.sortKey || b.startDate || "") || (a.name || "").localeCompare(b.name || "");
+    });
   const year = state.month.getFullYear();
   const month = state.month.getMonth();
   const first = new Date(year, month, 1);
@@ -233,7 +289,12 @@ document.querySelectorAll("#quick-chips [data-chip]").forEach((btn) => {
     if (state.chip === "past") {
       state.when = "past";
       if (!state.year) state.month = new Date(2026, 11, 1);
-    } else if (state.chip === "all") state.when = "all";
+    } else if (state.chip === "all") {
+      state.when = "all";
+      state.year = "";
+      const month = latestVisibleMonth();
+      if (month) state.month = month;
+    }
     else {
       state.when = "upcoming";
       state.year = "";
@@ -292,6 +353,11 @@ backdrop?.addEventListener("click", () => {
       }
       if (value === "past") state.month = state.year ? new Date(Number(state.year), 0, 1) : new Date(2026, 11, 1);
       if (value === "upcoming") state.month = new Date(2027, 0, 1);
+      if (value === "all") {
+        state.year = "";
+        const month = latestVisibleMonth();
+        if (month) state.month = month;
+      }
     }
     if (id === "filter-region") state.region = value;
     if (id === "filter-country") state.country = value;

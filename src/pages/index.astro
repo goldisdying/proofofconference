@@ -173,6 +173,9 @@ const faqs = [
               data-name={conf.name}
               data-start={conf.startDate || ""}
               data-end={conf.endDate || ""}
+              data-sort={sortKey(conf)}
+              data-precision={conf.datePrecision}
+              data-pinned={conf.pinned ? "1" : "0"}
               data-start-year={(conf.startDate || "").slice(0, 4)}
               data-country={conf.country}
               data-region={regionOf(conf)}
@@ -313,6 +316,8 @@ const faqs = [
     startDate: conf.startDate,
     endDate: conf.endDate,
     datePrecision: conf.datePrecision,
+    sortKey: sortKey(conf),
+    pinned: Boolean(conf.pinned),
     upcoming: isUpcoming(conf),
     status: conf.status || "",
     cancellationNote: conf.cancellationNote || "",
