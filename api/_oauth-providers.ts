@@ -28,13 +28,13 @@ export function providerConfigured(provider: OauthProvider) {
 }
 
 export function providerClientId(provider: OauthProvider) {
-  if (provider === "linkedin") return process.env.LINKEDIN_OAUTH_CLIENT_ID || "";
+  if (provider === "linkedin") return process.env.LINKEDIN_OAUTH_CLIENT_ID || process.env.LINKEDIN_CLIENT_ID || "";
   if (provider === "google") return process.env.GOOGLE_OAUTH_CLIENT_ID || "";
   return process.env.GITHUB_OAUTH_CLIENT_ID || "";
 }
 
 export function providerClientSecret(provider: OauthProvider) {
-  if (provider === "linkedin") return process.env.LINKEDIN_OAUTH_CLIENT_SECRET || "";
+  if (provider === "linkedin") return process.env.LINKEDIN_OAUTH_CLIENT_SECRET || process.env.LINKEDIN_CLIENT_SECRET || "";
   if (provider === "google") return process.env.GOOGLE_OAUTH_CLIENT_SECRET || "";
   return process.env.GITHUB_OAUTH_CLIENT_SECRET || "";
 }

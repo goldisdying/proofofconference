@@ -866,7 +866,7 @@ export function bindSpeakerBookingPilot() {
       const usedProvider = provider || "x";
       const envName =
         usedProvider === "linkedin"
-          ? "LINKEDIN_OAUTH_CLIENT_ID"
+          ? "LINKEDIN_OAUTH_CLIENT_ID or LINKEDIN_CLIENT_ID"
           : "X_OAUTH_CLIENT_ID";
       const callback =
         usedProvider === "x"
