@@ -6,6 +6,7 @@ import {
   speakerBySlug,
   speakerConferences,
   speakerInitials,
+  speakerJobTitle,
   speakers,
   speakerYearSpan,
   splitSpeakerConferences,
@@ -35,6 +36,8 @@ const confs = speakerConferences(speaker);
 const { upcoming, past } = splitSpeakerConferences(confs);
 const yearSpan = speakerYearSpan(confs);
 const role = profile?.role || "";
+const company = profile?.company || "";
+const jobTitle = speakerJobTitle(profile);
 const location = profile?.location || "";
 const bio = profile?.bio || "";
 const path = speaker.path;
@@ -47,7 +50,8 @@ const jsonLd = {
   "@id": `${SITE}${path}#person`,
   name: speaker.name,
   url: `${SITE}${path}`,
-  ...(role ? { jobTitle: role } : {}),
+  ...(jobTitle ? { jobTitle } : {}),
+  ...(company ? { worksFor: { "@type": "Organization", name: company } } : {}),
   ...(bio ? { description: bio } : {}),
   ...(location ? { homeLocation: { "@type": "Place", name: location } } : {}),
   ...(sameAs.length ? { sameAs } : {}),

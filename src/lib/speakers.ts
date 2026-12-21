@@ -30,6 +30,7 @@ export type SpeakerProfile = {
   slug: string;
   name: string;
   role?: string;
+  company?: string;
   location?: string;
   bio?: string;
   website?: string;
@@ -77,6 +78,21 @@ export function profileFor(nameOrSlug: string): SpeakerProfile | null {
   const canonical = canonicalSpeakerName(nameOrSlug);
   const slug = speakerSlug(canonical || nameOrSlug);
   return profiles[slug] || profiles[canonical] || profiles[nameOrSlug] || null;
+}
+
+export function speakerJobTitle(profile: SpeakerProfile | null | undefined) {
+  const role = (profile?.role || "").trim();
+  if (!role) return "";
+  const company = (profile?.company || "").trim();
+  const primary = role.split(" · ")[0].trim();
+  if (company) {
+    const suffix = new RegExp(`[,\\s]+${company.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i");
+    const stripped = primary.replace(suffix, "").trim();
+    if (stripped && stripped.toLowerCase() !== primary.toLowerCase()) return stripped;
+  }
+  const comma = primary.indexOf(",");
+  if (comma > 0) return primary.slice(0, comma).trim();
+  return primary;
 }
 
 function creditedConferences() {

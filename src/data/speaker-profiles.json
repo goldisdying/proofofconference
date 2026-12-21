@@ -2,26 +2,28 @@
   "efrat-fenigson": {
     "slug": "efrat-fenigson",
     "name": "Efrat Fenigson",
-    "role": "Journalist & Host \"You're The Voice\"",
-    "bio": "Efrat Fenigson, a speaker at the BTC Prague conference. Read about their career, achievements, and contributions to the cryptocurrency industry.",
+    "role": "Independent Journalist · Host, You're The Voice",
+    "bio": "Efrat Fenigson is an independent journalist and host of the You're The Voice podcast. She writes on freedom, money, Bitcoin, and government overreach. She is a former chief marketing officer and a public speaker.",
     "website": "https://linktr.ee/efenigson",
     "sourceUrl": "https://btcprague.com/speakers/efrat-fenigson/",
     "xHandle": "efenigson",
     "xUrl": "https://x.com/efenigson",
     "linkedin": "https://www.linkedin.com/in/efrat",
-    "instagram": "https://www.instagram.com/efenigson"
+    "instagram": "https://www.instagram.com/efenigson",
+    "company": "You're The Voice"
   },
   "Efrat Fenigson": {
     "slug": "efrat-fenigson",
     "name": "Efrat Fenigson",
-    "role": "Journalist & Host \"You're The Voice\"",
-    "bio": "Efrat Fenigson, a speaker at the BTC Prague conference. Read about their career, achievements, and contributions to the cryptocurrency industry.",
+    "role": "Independent Journalist · Host, You're The Voice",
+    "bio": "Efrat Fenigson is an independent journalist and host of the You're The Voice podcast. She writes on freedom, money, Bitcoin, and government overreach. She is a former chief marketing officer and a public speaker.",
     "website": "https://linktr.ee/efenigson",
     "sourceUrl": "https://btcprague.com/speakers/efrat-fenigson/",
     "xHandle": "efenigson",
     "xUrl": "https://x.com/efenigson",
     "linkedin": "https://www.linkedin.com/in/efrat",
-    "instagram": "https://www.instagram.com/efenigson"
+    "instagram": "https://www.instagram.com/efenigson",
+    "company": "You're The Voice"
   },
   "knut-svanholm": {
     "slug": "knut-svanholm",
@@ -222,28 +224,30 @@
   "michael-saylor": {
     "slug": "michael-saylor",
     "name": "Michael Saylor",
-    "role": "Founder & Executive Chairman",
+    "role": "Founder & Executive Chairman, Strategy",
     "location": "Miami Beach, FL",
-    "bio": "Founder and Executive Chairman of Strategy (MSTR), the publicly traded business intelligence firm holding roughly 4% of the total Bitcoin supply. Also the founder of Alarm.com, named inventor on 48+ patents, author of The Mobile Wave, and founder of Saylor Academy, a nonprofit that has provided free education to over 2.8 million students.",
+    "bio": "Michael Saylor is the founder and Executive Chairman of Strategy, the Bitcoin treasury company formerly known as MicroStrategy. He is also the founder of Saylor Academy and the author of The Mobile Wave. Previously, he served as Strategy's CEO from 1989 to 2022.",
     "website": "https://michael.com",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "saylor",
     "xUrl": "https://x.com/saylor",
     "linkedin": "https://www.linkedin.com/in/mjsaylor",
-    "instagram": "https://www.instagram.com/michael_saylor"
+    "instagram": "https://www.instagram.com/michael_saylor",
+    "company": "Strategy"
   },
   "Michael Saylor": {
     "slug": "michael-saylor",
     "name": "Michael Saylor",
-    "role": "Founder & Executive Chairman",
+    "role": "Founder & Executive Chairman, Strategy",
     "location": "Miami Beach, FL",
-    "bio": "Founder and Executive Chairman of Strategy (MSTR), the publicly traded business intelligence firm holding roughly 4% of the total Bitcoin supply. Also the founder of Alarm.com, named inventor on 48+ patents, author of The Mobile Wave, and founder of Saylor Academy, a nonprofit that has provided free education to over 2.8 million students.",
+    "bio": "Michael Saylor is the founder and Executive Chairman of Strategy, the Bitcoin treasury company formerly known as MicroStrategy. He is also the founder of Saylor Academy and the author of The Mobile Wave. Previously, he served as Strategy's CEO from 1989 to 2022.",
     "website": "https://michael.com",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "saylor",
     "xUrl": "https://x.com/saylor",
     "linkedin": "https://www.linkedin.com/in/mjsaylor",
-    "instagram": "https://www.instagram.com/michael_saylor"
+    "instagram": "https://www.instagram.com/michael_saylor",
+    "company": "Strategy"
   },
   "cynthia-lummis": {
     "slug": "cynthia-lummis",
@@ -304,52 +308,56 @@
   "adam-back": {
     "slug": "adam-back",
     "name": "Adam Back",
-    "role": "CEO and Co-founder, Blockstream",
+    "role": "Co-Founder & CEO, Blockstream",
     "location": "Malta",
-    "bio": "Dr. Adam Back is the Co-founder and CEO of Blockstream. Back invented Hashcash, the proof-of-work algorithm cited by Satoshi Nakamoto in the Bitcoin whitepaper, as the future basis for its mining function.",
+    "bio": "Dr. Adam Back is co-founder and CEO of Blockstream. He invented Hashcash, the proof-of-work system cited in the Bitcoin white paper and used in Bitcoin mining. He is a longtime cryptographer, cypherpunk, and Bitcoin conference speaker.",
     "website": "http://www.cypherspace.org/adam/",
     "sourceUrl": "https://btcprague.com/speakers/adam-back/",
     "xHandle": "adam3us",
     "xUrl": "https://x.com/adam3us",
     "linkedin": "https://www.linkedin.com/in/adam-back-043342",
-    "instagram": "https://www.instagram.com/adam3uss"
+    "instagram": "https://www.instagram.com/adam3uss",
+    "company": "Blockstream"
   },
   "Adam Back": {
     "slug": "adam-back",
     "name": "Adam Back",
-    "role": "CEO and Co-founder, Blockstream",
+    "role": "Co-Founder & CEO, Blockstream",
     "location": "Malta",
-    "bio": "Dr. Adam Back is the Co-founder and CEO of Blockstream. Back invented Hashcash, the proof-of-work algorithm cited by Satoshi Nakamoto in the Bitcoin whitepaper, as the future basis for its mining function.",
+    "bio": "Dr. Adam Back is co-founder and CEO of Blockstream. He invented Hashcash, the proof-of-work system cited in the Bitcoin white paper and used in Bitcoin mining. He is a longtime cryptographer, cypherpunk, and Bitcoin conference speaker.",
     "website": "http://www.cypherspace.org/adam/",
     "sourceUrl": "https://btcprague.com/speakers/adam-back/",
     "xHandle": "adam3us",
     "xUrl": "https://x.com/adam3us",
     "linkedin": "https://www.linkedin.com/in/adam-back-043342",
-    "instagram": "https://www.instagram.com/adam3uss"
+    "instagram": "https://www.instagram.com/adam3uss",
+    "company": "Blockstream"
   },
   "jack-mallers": {
     "slug": "jack-mallers",
     "name": "Jack Mallers",
-    "role": "Founder, CEO , Strike",
+    "role": "Founder & CEO, Strike",
     "location": "Chicago, IL",
-    "bio": "Jack Mallers is the Founder and CEO of Strike, the global Bitcoin app, and Co-Founder and CEO of Twenty One, a Bitcoin-native company. Jack has spent the last decade building at the frontier of Bitcoin infrastructure, from early Lightning Network applications to institutional-grade financial systems.",
+    "bio": "Jack Mallers is the founder and CEO of Strike, a global Bitcoin financial services app. He has spent more than a decade building Bitcoin infrastructure, from early Lightning applications to consumer financial products. Previously, he founded Twenty One Capital and served as its CEO until July 2026.",
     "website": "https://strike.me",
     "sourceUrl": "https://btcprague.com/speakers/jack-mallers/",
     "xHandle": "jackmallers",
     "xUrl": "https://x.com/jackmallers",
-    "instagram": "https://www.instagram.com/jackmallers"
+    "instagram": "https://www.instagram.com/jackmallers",
+    "company": "Strike"
   },
   "Jack Mallers": {
     "slug": "jack-mallers",
     "name": "Jack Mallers",
-    "role": "Founder, CEO , Strike",
+    "role": "Founder & CEO, Strike",
     "location": "Chicago, IL",
-    "bio": "Jack Mallers is the Founder and CEO of Strike, the global Bitcoin app, and Co-Founder and CEO of Twenty One, a Bitcoin-native company. Jack has spent the last decade building at the frontier of Bitcoin infrastructure, from early Lightning Network applications to institutional-grade financial systems.",
+    "bio": "Jack Mallers is the founder and CEO of Strike, a global Bitcoin financial services app. He has spent more than a decade building Bitcoin infrastructure, from early Lightning applications to consumer financial products. Previously, he founded Twenty One Capital and served as its CEO until July 2026.",
     "website": "https://strike.me",
     "sourceUrl": "https://btcprague.com/speakers/jack-mallers/",
     "xHandle": "jackmallers",
     "xUrl": "https://x.com/jackmallers",
-    "instagram": "https://www.instagram.com/jackmallers"
+    "instagram": "https://www.instagram.com/jackmallers",
+    "company": "Strike"
   },
   "paolo-ardoino": {
     "slug": "paolo-ardoino",
@@ -446,18 +454,20 @@
   "lyn-alden": {
     "slug": "lyn-alden",
     "name": "Lyn Alden",
-    "role": "American investment strategist",
-    "bio": "Madelyn \"Lyn\" Alden Schwartzer is an American investment strategist and founder of Lyn Alden Investment Strategy. She is known for her macroeconomic analysis of U.S.",
+    "role": "Founder, Lyn Alden Investment Strategy · Author, Broken Money",
+    "bio": "Lyn Alden is the founder of Lyn Alden Investment Strategy and a general partner at Ego Death Capital. She is the author of the bestselling book Broken Money. Her work focuses on macroeconomics and the intersection of money and technology.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Lyn_Alden",
-    "linkedin": "https://www.linkedin.com/in/lynalden"
+    "linkedin": "https://www.linkedin.com/in/lynalden",
+    "company": "Lyn Alden Investment Strategy"
   },
   "Lyn Alden": {
     "slug": "lyn-alden",
     "name": "Lyn Alden",
-    "role": "American investment strategist",
-    "bio": "Madelyn \"Lyn\" Alden Schwartzer is an American investment strategist and founder of Lyn Alden Investment Strategy. She is known for her macroeconomic analysis of U.S.",
+    "role": "Founder, Lyn Alden Investment Strategy · Author, Broken Money",
+    "bio": "Lyn Alden is the founder of Lyn Alden Investment Strategy and a general partner at Ego Death Capital. She is the author of the bestselling book Broken Money. Her work focuses on macroeconomics and the intersection of money and technology.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Lyn_Alden",
-    "linkedin": "https://www.linkedin.com/in/lynalden"
+    "linkedin": "https://www.linkedin.com/in/lynalden",
+    "company": "Lyn Alden Investment Strategy"
   },
   "marsha-blackburn": {
     "slug": "marsha-blackburn",
@@ -504,8 +514,8 @@
   "saifedean-ammous": {
     "slug": "saifedean-ammous",
     "name": "Saifedean Ammous",
-    "role": "Economist, Author and Bitcoin Educator",
-    "bio": "Saifedean is an economist and the author of the best-selling book, The Bitcoin Standard. as well as The Fiat Standard, The Gold Standard, and Principles of Economics.",
+    "role": "Economist & Author, The Bitcoin Standard",
+    "bio": "Saifedean Ammous is an economist and the author of The Bitcoin Standard, The Fiat Standard, The Gold Standard, and Principles of Economics. He hosts The Bitcoin Standard Podcast and teaches courses on Bitcoin, money, and Austrian economics.",
     "website": "http://saifedean.com",
     "sourceUrl": "https://b.tc/conference/mena/speakers",
     "xHandle": "saifedean",
@@ -517,8 +527,8 @@
   "Saifedean Ammous": {
     "slug": "saifedean-ammous",
     "name": "Saifedean Ammous",
-    "role": "Economist, Author and Bitcoin Educator",
-    "bio": "Saifedean is an economist and the author of the best-selling book, The Bitcoin Standard. as well as The Fiat Standard, The Gold Standard, and Principles of Economics.",
+    "role": "Economist & Author, The Bitcoin Standard",
+    "bio": "Saifedean Ammous is an economist and the author of The Bitcoin Standard, The Fiat Standard, The Gold Standard, and Principles of Economics. He hosts The Bitcoin Standard Podcast and teaches courses on Bitcoin, money, and Austrian economics.",
     "website": "http://saifedean.com",
     "sourceUrl": "https://b.tc/conference/mena/speakers",
     "xHandle": "saifedean",
@@ -604,16 +614,18 @@
   "david-bailey": {
     "slug": "david-bailey",
     "name": "David Bailey",
-    "role": "CEO & Chairman , Nakamoto Inc.",
-    "bio": "As the co-founder and chief executive officer of BTC Inc., David Bailey is an industry leader and evangelist for the decentralized future. Since 2013, BTC Inc has grown to offer critical intelligence, brand-building expertise and technical incubation specialized for the Bitcoin ecosystem, as well as industry-leading projects like Bitcoin Magazine, the Bitcoin 2022 conference, and Carrot.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "role": "CEO & Chairman, Nakamoto Inc.",
+    "bio": "David Bailey is CEO and Chairman of Nakamoto Inc. He co-founded BTC Inc., publisher of Bitcoin Magazine and organizer of The Bitcoin Conference, and is co-founder of UTXO Management. Previously, he served as CEO of BTC Inc.",
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "company": "Nakamoto Inc."
   },
   "David Bailey": {
     "slug": "david-bailey",
     "name": "David Bailey",
-    "role": "CEO & Chairman , Nakamoto Inc.",
-    "bio": "As the co-founder and chief executive officer of BTC Inc., David Bailey is an industry leader and evangelist for the decentralized future. Since 2013, BTC Inc has grown to offer critical intelligence, brand-building expertise and technical incubation specialized for the Bitcoin ecosystem, as well as industry-leading projects like Bitcoin Magazine, the Bitcoin 2022 conference, and Carrot.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "role": "CEO & Chairman, Nakamoto Inc.",
+    "bio": "David Bailey is CEO and Chairman of Nakamoto Inc. He co-founded BTC Inc., publisher of Bitcoin Magazine and organizer of The Bitcoin Conference, and is co-founder of UTXO Management. Previously, he served as CEO of BTC Inc.",
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "company": "Nakamoto Inc."
   },
   "eric-trump": {
     "slug": "eric-trump",
@@ -734,20 +746,22 @@
   "aaron-van-wirdum": {
     "slug": "aaron-van-wirdum",
     "name": "Aaron van Wirdum",
-    "bio": "Bitcoin journalist. Author of The Genesis Book. (Mostly quit X.) Nostr: #npub1art8cs66ffvnqns5zs5qa9fwlctmusj5lj38j94lv0ulw0j54wjqhpm0w5",
+    "bio": "Aaron van Wirdum is a Bitcoin journalist and the author of The Genesis Book. He has written about Bitcoin since 2013 and continues to publish technical analysis of Bitcoin development. Previously, he served as Editor-in-Chief of Bitcoin Magazine.",
     "website": "https://thegenesisbook.com/",
     "sourceUrl": "https://x.com/AaronvanW",
     "xHandle": "AaronvanW",
-    "xUrl": "https://x.com/AaronvanW"
+    "xUrl": "https://x.com/AaronvanW",
+    "role": "Bitcoin Journalist · Author, The Genesis Book"
   },
   "Aaron van Wirdum": {
     "slug": "aaron-van-wirdum",
     "name": "Aaron van Wirdum",
-    "bio": "Bitcoin journalist. Author of The Genesis Book. (Mostly quit X.) Nostr: #npub1art8cs66ffvnqns5zs5qa9fwlctmusj5lj38j94lv0ulw0j54wjqhpm0w5",
+    "bio": "Aaron van Wirdum is a Bitcoin journalist and the author of The Genesis Book. He has written about Bitcoin since 2013 and continues to publish technical analysis of Bitcoin development. Previously, he served as Editor-in-Chief of Bitcoin Magazine.",
     "website": "https://thegenesisbook.com/",
     "sourceUrl": "https://x.com/AaronvanW",
     "xHandle": "AaronvanW",
-    "xUrl": "https://x.com/AaronvanW"
+    "xUrl": "https://x.com/AaronvanW",
+    "role": "Bitcoin Journalist · Author, The Genesis Book"
   },
   "adam-obrien": {
     "slug": "adam-obrien",
@@ -938,18 +952,22 @@
   "andrew-poelstra": {
     "slug": "andrew-poelstra",
     "name": "Andrew Poelstra",
-    "role": "Blockstream",
+    "role": "Director of Research, Blockstream",
     "location": "Austin, TX, USA",
     "website": "https://www.wpsoftware.net/andrew",
-    "sourceUrl": "https://github.com/apoelstra"
+    "sourceUrl": "https://github.com/apoelstra",
+    "company": "Blockstream",
+    "bio": "Andrew Poelstra is Director of Research at Blockstream. He is known for work on Scriptless Scripts, Simplicity, and Bitcoin cryptography. He joined Blockstream as a mathematician and now leads its research team."
   },
   "Andrew Poelstra": {
     "slug": "andrew-poelstra",
     "name": "Andrew Poelstra",
-    "role": "Blockstream",
+    "role": "Director of Research, Blockstream",
     "location": "Austin, TX, USA",
     "website": "https://www.wpsoftware.net/andrew",
-    "sourceUrl": "https://github.com/apoelstra"
+    "sourceUrl": "https://github.com/apoelstra",
+    "company": "Blockstream",
+    "bio": "Andrew Poelstra is Director of Research at Blockstream. He is known for work on Scriptless Scripts, Simplicity, and Bitcoin cryptography. He joined Blockstream as a mathematician and now leads its research team."
   },
   "andrew-webley": {
     "slug": "andrew-webley",
@@ -1495,19 +1513,23 @@
     "slug": "elizabeth-stark",
     "name": "Elizabeth Stark",
     "location": "brooklyn",
-    "bio": "big fan of the internet. like building things. ceo/founder @lightning labs, fellow @coincenter.",
+    "bio": "Elizabeth Stark is CEO and co-founder of Lightning Labs, which builds Lightning Network infrastructure including lnd. She leads the company's work on Bitcoin payments, liquidity, and related protocols. She is a frequent speaker on open networks and Bitcoin.",
     "sourceUrl": "https://x.com/starkness",
     "xHandle": "starkness",
-    "xUrl": "https://x.com/starkness"
+    "xUrl": "https://x.com/starkness",
+    "role": "CEO & Co-Founder, Lightning Labs",
+    "company": "Lightning Labs"
   },
   "Elizabeth Stark": {
     "slug": "elizabeth-stark",
     "name": "Elizabeth Stark",
     "location": "brooklyn",
-    "bio": "big fan of the internet. like building things. ceo/founder @lightning labs, fellow @coincenter.",
+    "bio": "Elizabeth Stark is CEO and co-founder of Lightning Labs, which builds Lightning Network infrastructure including lnd. She leads the company's work on Bitcoin payments, liquidity, and related protocols. She is a frequent speaker on open networks and Bitcoin.",
     "sourceUrl": "https://x.com/starkness",
     "xHandle": "starkness",
-    "xUrl": "https://x.com/starkness"
+    "xUrl": "https://x.com/starkness",
+    "role": "CEO & Co-Founder, Lightning Labs",
+    "company": "Lightning Labs"
   },
   "eric-semler": {
     "slug": "eric-semler",
@@ -1796,22 +1818,24 @@
   "jameson-lopp": {
     "slug": "jameson-lopp",
     "name": "Jameson Lopp",
-    "role": "Casa",
-    "bio": "Insights on security, privacy, technology, money · Co-founder & Chief Security Officer @CasaHODL · creator of",
+    "role": "Co-Founder & Chief Security Officer, Casa",
+    "bio": "Jameson Lopp is co-founder and Chief Security Officer of Casa, a Bitcoin self-custody company. He is a longtime Bitcoin developer, security researcher, and writer. He publishes guides on operational security, privacy, and key management.",
     "website": "https://lopp.net",
     "sourceUrl": "https://x.com/lopp",
     "xHandle": "lopp",
-    "xUrl": "https://x.com/lopp"
+    "xUrl": "https://x.com/lopp",
+    "company": "Casa"
   },
   "Jameson Lopp": {
     "slug": "jameson-lopp",
     "name": "Jameson Lopp",
-    "role": "Casa",
-    "bio": "Insights on security, privacy, technology, money · Co-founder & Chief Security Officer @CasaHODL · creator of",
+    "role": "Co-Founder & Chief Security Officer, Casa",
+    "bio": "Jameson Lopp is co-founder and Chief Security Officer of Casa, a Bitcoin self-custody company. He is a longtime Bitcoin developer, security researcher, and writer. He publishes guides on operational security, privacy, and key management.",
     "website": "https://lopp.net",
     "sourceUrl": "https://x.com/lopp",
     "xHandle": "lopp",
-    "xUrl": "https://x.com/lopp"
+    "xUrl": "https://x.com/lopp",
+    "company": "Casa"
   },
   "jason-fang": {
     "slug": "jason-fang",
@@ -1976,24 +2000,26 @@
   "kevin-loaec": {
     "slug": "kevin-loaec",
     "name": "Kevin Loaec",
-    "role": "Wizardsardine",
+    "role": "CEO & Co-Founder, Wizardsardine",
     "location": "Azores, Portugal",
-    "bio": "@wizardsardine CEO 🪄🐟. ⬛🟨 Working on @lianabitcoin, self custody done right. Organized Breaking Bitcoin, BoB and @btcazores technical bitcoin confs.",
+    "bio": "Kevin Loaec is CEO and co-founder of Wizardsardine, the Bitcoin security company behind the Liana wallet. He co-organizes BTCAzores and works on open-source custody tools. Wizardsardine builds security products for individuals and institutions.",
     "website": "https://wizardsardine.com",
     "sourceUrl": "https://x.com/KLoaec",
     "xHandle": "KLoaec",
-    "xUrl": "https://x.com/KLoaec"
+    "xUrl": "https://x.com/KLoaec",
+    "company": "Wizardsardine"
   },
   "Kevin Loaec": {
     "slug": "kevin-loaec",
     "name": "Kevin Loaec",
-    "role": "Wizardsardine",
+    "role": "CEO & Co-Founder, Wizardsardine",
     "location": "Azores, Portugal",
-    "bio": "@wizardsardine CEO 🪄🐟. ⬛🟨 Working on @lianabitcoin, self custody done right. Organized Breaking Bitcoin, BoB and @btcazores technical bitcoin confs.",
+    "bio": "Kevin Loaec is CEO and co-founder of Wizardsardine, the Bitcoin security company behind the Liana wallet. He co-organizes BTCAzores and works on open-source custody tools. Wizardsardine builds security products for individuals and institutions.",
     "website": "https://wizardsardine.com",
     "sourceUrl": "https://x.com/KLoaec",
     "xHandle": "KLoaec",
-    "xUrl": "https://x.com/KLoaec"
+    "xUrl": "https://x.com/KLoaec",
+    "company": "Wizardsardine"
   },
   "kevin-zhang": {
     "slug": "kevin-zhang",
@@ -2106,22 +2132,24 @@
   "mark-moss": {
     "slug": "mark-moss",
     "name": "Mark Moss",
-    "role": "CEO of Market Disruptors",
-    "bio": "Mark Moss, a speaker at the BTC Prague conference. Read about their career, achievements, and contributions to the cryptocurrency industry.",
+    "role": "Founder, Market Disruptors",
+    "bio": "Mark Moss is the founder of Market Disruptors, a financial education brand focused on Bitcoin and sovereign wealth. He is a macro investor, entrepreneur, and speaker.",
     "website": "https://www.1markmoss.com",
     "sourceUrl": "https://btcprague.com/speakers/mark-moss/",
     "xHandle": "1MarkMoss",
-    "xUrl": "https://x.com/1MarkMoss"
+    "xUrl": "https://x.com/1MarkMoss",
+    "company": "Market Disruptors"
   },
   "Mark Moss": {
     "slug": "mark-moss",
     "name": "Mark Moss",
-    "role": "CEO of Market Disruptors",
-    "bio": "Mark Moss, a speaker at the BTC Prague conference. Read about their career, achievements, and contributions to the cryptocurrency industry.",
+    "role": "Founder, Market Disruptors",
+    "bio": "Mark Moss is the founder of Market Disruptors, a financial education brand focused on Bitcoin and sovereign wealth. He is a macro investor, entrepreneur, and speaker.",
     "website": "https://www.1markmoss.com",
     "sourceUrl": "https://btcprague.com/speakers/mark-moss/",
     "xHandle": "1MarkMoss",
-    "xUrl": "https://x.com/1MarkMoss"
+    "xUrl": "https://x.com/1MarkMoss",
+    "company": "Market Disruptors"
   },
   "martti-malmi": {
     "slug": "martti-malmi",
@@ -2149,23 +2177,27 @@
     "slug": "marty-bent",
     "name": "Marty Bent",
     "location": "Philadelphia, PA",
-    "bio": "Founder @TFTC21 | @rabbitholerecap | #bitcoin | We're going to win.",
+    "bio": "Marty Bent is the founder of TFTC and a managing partner at Ten31. He writes The Commoner newsletter and co-hosts Rabbit Hole Recap with Matt Odell. Previously, he co-founded the flare-gas mining company Great American Mining.",
     "website": "https://tftc.io",
     "sourceUrl": "https://x.com/MartyBent",
     "xHandle": "MartyBent",
     "xUrl": "https://x.com/MartyBent",
-    "linkedin": "https://www.linkedin.com/in/marty-bent-635b2a297"
+    "linkedin": "https://www.linkedin.com/in/marty-bent-635b2a297",
+    "role": "Founder, TFTC · Managing Partner, Ten31",
+    "company": "Ten31"
   },
   "Marty Bent": {
     "slug": "marty-bent",
     "name": "Marty Bent",
     "location": "Philadelphia, PA",
-    "bio": "Founder @TFTC21 | @rabbitholerecap | #bitcoin | We're going to win.",
+    "bio": "Marty Bent is the founder of TFTC and a managing partner at Ten31. He writes The Commoner newsletter and co-hosts Rabbit Hole Recap with Matt Odell. Previously, he co-founded the flare-gas mining company Great American Mining.",
     "website": "https://tftc.io",
     "sourceUrl": "https://x.com/MartyBent",
     "xHandle": "MartyBent",
     "xUrl": "https://x.com/MartyBent",
-    "linkedin": "https://www.linkedin.com/in/marty-bent-635b2a297"
+    "linkedin": "https://www.linkedin.com/in/marty-bent-635b2a297",
+    "role": "Founder, TFTC · Managing Partner, Ten31",
+    "company": "Ten31"
   },
   "matt-prusak": {
     "slug": "matt-prusak",
@@ -2184,24 +2216,26 @@
   "matt-corallo": {
     "slug": "matt-corallo",
     "name": "Matt Corallo",
-    "role": "Spiral",
+    "role": "Open Source Engineer, Spiral",
     "location": "NY/SF, usually",
-    "bio": "10th known contributor to Bitcoin Core. Full-Time Open-Source Bitcoin+Lightning Projects @spiral_xyz. Open-Source Bitcoin for 15 years.",
+    "bio": "Matt Corallo is an open-source engineer at Spiral, where he works on Bitcoin and Lightning software including the Lightning Development Kit. He has contributed to Bitcoin Core since 2011. He is a longtime Bitcoin protocol developer.",
     "website": "https://bluematt.bitcoin.ninja",
     "sourceUrl": "https://x.com/TheBlueMatt",
     "xHandle": "TheBlueMatt",
-    "xUrl": "https://x.com/TheBlueMatt"
+    "xUrl": "https://x.com/TheBlueMatt",
+    "company": "Spiral"
   },
   "Matt Corallo": {
     "slug": "matt-corallo",
     "name": "Matt Corallo",
-    "role": "Spiral",
+    "role": "Open Source Engineer, Spiral",
     "location": "NY/SF, usually",
-    "bio": "10th known contributor to Bitcoin Core. Full-Time Open-Source Bitcoin+Lightning Projects @spiral_xyz. Open-Source Bitcoin for 15 years.",
+    "bio": "Matt Corallo is an open-source engineer at Spiral, where he works on Bitcoin and Lightning software including the Lightning Development Kit. He has contributed to Bitcoin Core since 2011. He is a longtime Bitcoin protocol developer.",
     "website": "https://bluematt.bitcoin.ninja",
     "sourceUrl": "https://x.com/TheBlueMatt",
     "xHandle": "TheBlueMatt",
-    "xUrl": "https://x.com/TheBlueMatt"
+    "xUrl": "https://x.com/TheBlueMatt",
+    "company": "Spiral"
   },
   "matt-cole": {
     "slug": "matt-cole",
@@ -2352,78 +2386,82 @@
   "natalie-brunell": {
     "slug": "natalie-brunell",
     "name": "Natalie Brunell",
-    "role": "Author",
-    "location": "No Financial Advice",
-    "bio": "Host of Coin Stories, the No. 1 woman-hosted show in the Bitcoin genre, Top 10 in Apple Podcasts Business News, and averaging more than 1 million views and audio downloads monthly.",
+    "role": "Host, Coin Stories · Author, Bitcoin is for Everyone",
+    "bio": "Natalie Brunell is the host of Coin Stories, a leading Bitcoin podcast, and the author of Bitcoin is for Everyone. She is an Emmy-winning journalist and former television news reporter. She speaks and writes on money, Bitcoin, and financial freedom.",
     "website": "https://linktr.ee/nataliebrunell",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "natbrunell",
     "xUrl": "https://x.com/natbrunell",
     "linkedin": "https://www.linkedin.com/in/nataliebrunell",
     "instagram": "https://www.instagram.com/nataliebrunell",
-    "tiktok": "https://www.tiktok.com/@natbrunell"
+    "tiktok": "https://www.tiktok.com/@natbrunell",
+    "company": "Coin Stories"
   },
   "Natalie Brunell": {
     "slug": "natalie-brunell",
     "name": "Natalie Brunell",
-    "role": "Author",
-    "location": "No Financial Advice",
-    "bio": "Host of Coin Stories, the No. 1 woman-hosted show in the Bitcoin genre, Top 10 in Apple Podcasts Business News, and averaging more than 1 million views and audio downloads monthly.",
+    "role": "Host, Coin Stories · Author, Bitcoin is for Everyone",
+    "bio": "Natalie Brunell is the host of Coin Stories, a leading Bitcoin podcast, and the author of Bitcoin is for Everyone. She is an Emmy-winning journalist and former television news reporter. She speaks and writes on money, Bitcoin, and financial freedom.",
     "website": "https://linktr.ee/nataliebrunell",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "natbrunell",
     "xUrl": "https://x.com/natbrunell",
     "linkedin": "https://www.linkedin.com/in/nataliebrunell",
     "instagram": "https://www.instagram.com/nataliebrunell",
-    "tiktok": "https://www.tiktok.com/@natbrunell"
+    "tiktok": "https://www.tiktok.com/@natbrunell",
+    "company": "Coin Stories"
   },
   "neil-jacobs": {
     "slug": "neil-jacobs",
     "name": "Neil Jacobs",
-    "role": "Sovereign Summit",
-    "bio": "Neil Jacobs is a brand and marketing strategist in the Bitcoin industry. He started his career as a Big Four CPA before shifting his focus to Bitcoin.",
+    "role": "Chief Strategy Officer, The Sovereign Summit · Founder, FOMO21",
+    "bio": "Neil Jacobs is Chief Strategy Officer at The Sovereign Summit, founder of FOMO21, and founder of Proof of Conference. A former Big Four CPA, he is a Bitcoin brand and marketing strategist and regular speaker at Bitcoin conferences worldwide. Previously, he served as Head of Brand Engagement at Swan Bitcoin.",
     "website": "https://www.thesovereignsummit.com/",
     "sourceUrl": "https://bitcoinday.io/",
     "xHandle": "NeilJacobs",
     "xUrl": "https://x.com/NeilJacobs",
     "linkedin": "https://www.linkedin.com/in/neiljacobs",
     "instagram": "https://www.instagram.com/therealneiljacobs",
-    "tiktok": "https://www.tiktok.com/@therealneiljacobs"
+    "tiktok": "https://www.tiktok.com/@therealneiljacobs",
+    "company": "The Sovereign Summit"
   },
   "Neil Jacobs": {
     "slug": "neil-jacobs",
     "name": "Neil Jacobs",
-    "role": "Sovereign Summit",
-    "bio": "Neil Jacobs is a brand and marketing strategist in the Bitcoin industry. He started his career as a Big Four CPA before shifting his focus to Bitcoin.",
+    "role": "Chief Strategy Officer, The Sovereign Summit · Founder, FOMO21",
+    "bio": "Neil Jacobs is Chief Strategy Officer at The Sovereign Summit, founder of FOMO21, and founder of Proof of Conference. A former Big Four CPA, he is a Bitcoin brand and marketing strategist and regular speaker at Bitcoin conferences worldwide. Previously, he served as Head of Brand Engagement at Swan Bitcoin.",
     "website": "https://www.thesovereignsummit.com/",
     "sourceUrl": "https://bitcoinday.io/",
     "xHandle": "NeilJacobs",
     "xUrl": "https://x.com/NeilJacobs",
     "linkedin": "https://www.linkedin.com/in/neiljacobs",
     "instagram": "https://www.instagram.com/therealneiljacobs",
-    "tiktok": "https://www.tiktok.com/@therealneiljacobs"
+    "tiktok": "https://www.tiktok.com/@therealneiljacobs",
+    "company": "The Sovereign Summit"
   },
   "nico-moran": {
     "slug": "nico-moran",
     "name": "Nico Moran",
-    "role": "Founder",
+    "role": "Founder & Host, Simply Bitcoin",
     "location": "Miami Beach, FL",
     "bio": "Founder and Host of Simply Bitcoin, one of the most watched Bitcoin-only media platforms on Earth. His mission is to guide people to thrive in an ever-growing future towards individuals claiming back full financial sovereignty through Bitcoin.",
     "website": "https://simplybitcoin.com/",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "BITVOLT",
-    "xUrl": "https://x.com/BITVOLT"
+    "xUrl": "https://x.com/BITVOLT",
+    "company": "Simply Bitcoin"
   },
   "Nico Moran": {
     "slug": "nico-moran",
     "name": "Nico Moran",
-    "role": "Founder",
+    "role": "Founder & Host, Simply Bitcoin",
     "location": "Miami Beach, FL",
     "bio": "Founder and Host of Simply Bitcoin, one of the most watched Bitcoin-only media platforms on Earth. His mission is to guide people to thrive in an ever-growing future towards individuals claiming back full financial sovereignty through Bitcoin.",
     "website": "https://simplybitcoin.com/",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "BITVOLT",
-    "xUrl": "https://x.com/BITVOLT"
+    "xUrl": "https://x.com/BITVOLT",
+    "company": "Simply Bitcoin"
   },
   "nik-bhatia": {
     "slug": "nik-bhatia",
@@ -2496,24 +2534,26 @@
   "peter-todd": {
     "slug": "peter-todd",
     "name": "Peter Todd",
-    "role": "OpenTimestamps - Founder",
+    "role": "Founder, OpenTimestamps",
     "location": "Toronto",
     "bio": "Peter Todd is the Founder of OpenTimestamps, a long-time Bitcoin developer and public speaker.",
     "website": "https://petertodd.org",
     "sourceUrl": "https://btcprague.com/speakers/peter-todd/",
     "xHandle": "peterktodd",
-    "xUrl": "https://x.com/peterktodd"
+    "xUrl": "https://x.com/peterktodd",
+    "company": "OpenTimestamps"
   },
   "Peter Todd": {
     "slug": "peter-todd",
     "name": "Peter Todd",
-    "role": "OpenTimestamps - Founder",
+    "role": "Founder, OpenTimestamps",
     "location": "Toronto",
     "bio": "Peter Todd is the Founder of OpenTimestamps, a long-time Bitcoin developer and public speaker.",
     "website": "https://petertodd.org",
     "sourceUrl": "https://btcprague.com/speakers/peter-todd/",
     "xHandle": "peterktodd",
-    "xUrl": "https://x.com/peterktodd"
+    "xUrl": "https://x.com/peterktodd",
+    "company": "OpenTimestamps"
   },
   "phong-le": {
     "slug": "phong-le",
@@ -2539,19 +2579,23 @@
     "slug": "pierre-rochard",
     "name": "Pierre Rochard",
     "location": "Austin, TX",
-    "bio": "Follow for Bitcoin & capital markets insights. CEO of The Bitcoin Bond Company, Steward of @CatholicBitcoin, host of the @BitcoinForCorps Show, Board @Strive",
+    "bio": "Pierre Rochard is the founder and CEO of The Bitcoin Bond Company, which advises on Bitcoin-collateralized debt, and an independent director of Strive. He writes and speaks on Bitcoin capital markets. Previously, he served as Vice President of Research at Riot Platforms and as a Bitcoin strategist at Kraken.",
     "sourceUrl": "https://x.com/BitcoinPierre",
     "xHandle": "BitcoinPierre",
-    "xUrl": "https://x.com/BitcoinPierre"
+    "xUrl": "https://x.com/BitcoinPierre",
+    "role": "Founder & CEO, The Bitcoin Bond Company",
+    "company": "The Bitcoin Bond Company"
   },
   "Pierre Rochard": {
     "slug": "pierre-rochard",
     "name": "Pierre Rochard",
     "location": "Austin, TX",
-    "bio": "Follow for Bitcoin & capital markets insights. CEO of The Bitcoin Bond Company, Steward of @CatholicBitcoin, host of the @BitcoinForCorps Show, Board @Strive",
+    "bio": "Pierre Rochard is the founder and CEO of The Bitcoin Bond Company, which advises on Bitcoin-collateralized debt, and an independent director of Strive. He writes and speaks on Bitcoin capital markets. Previously, he served as Vice President of Research at Riot Platforms and as a Bitcoin strategist at Kraken.",
     "sourceUrl": "https://x.com/BitcoinPierre",
     "xHandle": "BitcoinPierre",
-    "xUrl": "https://x.com/BitcoinPierre"
+    "xUrl": "https://x.com/BitcoinPierre",
+    "role": "Founder & CEO, The Bitcoin Bond Company",
+    "company": "The Bitcoin Bond Company"
   },
   "richard-byworth": {
     "slug": "richard-byworth",
@@ -2720,22 +2764,24 @@
   "roy-sheinfeld": {
     "slug": "roy-sheinfeld",
     "name": "Roy Sheinfeld",
-    "role": "Co-founder & CEO",
+    "role": "Co-Founder & CEO, Breez",
     "bio": "Roy Sheinfeld is the co-founder and CEO of Breez, building open-source, non-custodial Bitcoin infrastructure. He focuses on making global value transfer as simple and interoperable as the internet itself.",
     "website": "https://breez.technology",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "roy_breez",
-    "xUrl": "https://x.com/roy_breez"
+    "xUrl": "https://x.com/roy_breez",
+    "company": "Breez"
   },
   "Roy Sheinfeld": {
     "slug": "roy-sheinfeld",
     "name": "Roy Sheinfeld",
-    "role": "Co-founder & CEO",
+    "role": "Co-Founder & CEO, Breez",
     "bio": "Roy Sheinfeld is the co-founder and CEO of Breez, building open-source, non-custodial Bitcoin infrastructure. He focuses on making global value transfer as simple and interoperable as the internet itself.",
     "website": "https://breez.technology",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "roy_breez",
-    "xUrl": "https://x.com/roy_breez"
+    "xUrl": "https://x.com/roy_breez",
+    "company": "Breez"
   },
   "sagun-garg": {
     "slug": "sagun-garg",
@@ -2872,24 +2918,26 @@
   "stephan-livera": {
     "slug": "stephan-livera",
     "name": "Stephan Livera",
-    "role": "Podcaster, Stephan Livera Podcast",
+    "role": "Host, Stephan Livera Podcast",
     "location": "Dubai, UAE",
-    "bio": "Stephan Livera is a Bitcoin Podcaster and speaker at the BTC Prague conference.",
+    "bio": "Stephan Livera hosts the Stephan Livera Podcast, a long-running show on Bitcoin economics and technology. He is a former chartered accountant and co-founder of Ministry of Nodes, based in Dubai. Previously, he served as Head of Education and Managing Director at Swan Bitcoin.",
     "website": "https://stephanlivera.com/",
     "sourceUrl": "https://btcprague.com/speakers/stephan-livera/",
     "xHandle": "stephanlivera",
-    "xUrl": "https://x.com/stephanlivera"
+    "xUrl": "https://x.com/stephanlivera",
+    "company": "Stephan Livera Podcast"
   },
   "Stephan Livera": {
     "slug": "stephan-livera",
     "name": "Stephan Livera",
-    "role": "Podcaster, Stephan Livera Podcast",
+    "role": "Host, Stephan Livera Podcast",
     "location": "Dubai, UAE",
-    "bio": "Stephan Livera is a Bitcoin Podcaster and speaker at the BTC Prague conference.",
+    "bio": "Stephan Livera hosts the Stephan Livera Podcast, a long-running show on Bitcoin economics and technology. He is a former chartered accountant and co-founder of Ministry of Nodes, based in Dubai. Previously, he served as Head of Education and Managing Director at Swan Bitcoin.",
     "website": "https://stephanlivera.com/",
     "sourceUrl": "https://btcprague.com/speakers/stephan-livera/",
     "xHandle": "stephanlivera",
-    "xUrl": "https://x.com/stephanlivera"
+    "xUrl": "https://x.com/stephanlivera",
+    "company": "Stephan Livera Podcast"
   },
   "stephen-delorme": {
     "slug": "stephen-delorme",
@@ -2945,19 +2993,21 @@
     "slug": "tadge-dryja",
     "name": "Tadge Dryja",
     "location": "Cambridge, MA",
-    "bio": "Individual Contributor",
+    "bio": "Tadge Dryja co-authored the Lightning Network paper with Joseph Poon and created Utreexo and Discreet Log Contracts. He currently works independently on Bitcoin research, including post-quantum rescue protocols. Previously, he was a research scientist at MIT's Digital Currency Initiative.",
     "sourceUrl": "https://x.com/tdryja",
     "xHandle": "tdryja",
-    "xUrl": "https://x.com/tdryja"
+    "xUrl": "https://x.com/tdryja",
+    "role": "Bitcoin Researcher · Co-Author, Lightning Network Paper"
   },
   "Tadge Dryja": {
     "slug": "tadge-dryja",
     "name": "Tadge Dryja",
     "location": "Cambridge, MA",
-    "bio": "Individual Contributor",
+    "bio": "Tadge Dryja co-authored the Lightning Network paper with Joseph Poon and created Utreexo and Discreet Log Contracts. He currently works independently on Bitcoin research, including post-quantum rescue protocols. Previously, he was a research scientist at MIT's Digital Currency Initiative.",
     "sourceUrl": "https://x.com/tdryja",
     "xHandle": "tdryja",
-    "xUrl": "https://x.com/tdryja"
+    "xUrl": "https://x.com/tdryja",
+    "role": "Bitcoin Researcher · Co-Author, Lightning Network Paper"
   },
   "timo-steipe": {
     "slug": "timo-steipe",
@@ -3034,22 +3084,24 @@
     "name": "Francis Pouliot",
     "role": "Founder & CEO, Bull Bitcoin",
     "location": "Canada, France, Costa Rica",
-    "bio": "Francis Pouliot has been building infrastructure for Bitcoin self-custody since 2013. Founder of BULLBITCOIN.COM.",
+    "bio": "Francis Pouliot is the founder and CEO of Bull Bitcoin. He has been building infrastructure for Bitcoin self-custody since 2013. He speaks regularly on Bitcoin exchanges, privacy, and self-custody.",
     "website": "https://bullbitcoin.com",
     "sourceUrl": "https://btcprague.com/speakers/francis-pouliot/",
     "xHandle": "francispouliot_",
-    "xUrl": "https://x.com/francispouliot_"
+    "xUrl": "https://x.com/francispouliot_",
+    "company": "Bull Bitcoin"
   },
   "Francis Pouliot": {
     "slug": "francis-pouliot",
     "name": "Francis Pouliot",
     "role": "Founder & CEO, Bull Bitcoin",
     "location": "Canada, France, Costa Rica",
-    "bio": "Francis Pouliot has been building infrastructure for Bitcoin self-custody since 2013. Founder of BULLBITCOIN.COM.",
+    "bio": "Francis Pouliot is the founder and CEO of Bull Bitcoin. He has been building infrastructure for Bitcoin self-custody since 2013. He speaks regularly on Bitcoin exchanges, privacy, and self-custody.",
     "website": "https://bullbitcoin.com",
     "sourceUrl": "https://btcprague.com/speakers/francis-pouliot/",
     "xHandle": "francispouliot_",
-    "xUrl": "https://x.com/francispouliot_"
+    "xUrl": "https://x.com/francispouliot_",
+    "company": "Bull Bitcoin"
   },
   "ben-perrin": {
     "slug": "ben-perrin",
@@ -3146,22 +3198,24 @@
   "giacomo-zucco": {
     "slug": "giacomo-zucco",
     "name": "Giacomo Zucco",
-    "role": "Founder & President of Plan B Network",
-    "bio": "Giacomo Zucco is Director of Plan B Network and a well-known Bitcoin maximalist. He's also an advisor/investor for OCEAN, Relai, Ark Labs, Twentytwo, Geyser, Lightning Ventures, Breez, and more.",
+    "role": "President, Plan B Network",
+    "bio": "Giacomo Zucco is president of Plan B Network, a Bitcoin education and community initiative. He has worked full time in Bitcoin since 2013 as an educator, entrepreneur, and consultant. He also runs Cypher Tank, which funds Bitcoin projects.",
     "website": "http://giacomozucco.com",
     "sourceUrl": "https://btcprague.com/speakers/giacomo-zucco/",
     "xHandle": "giacomozucco",
-    "xUrl": "https://x.com/giacomozucco"
+    "xUrl": "https://x.com/giacomozucco",
+    "company": "Plan B Network"
   },
   "Giacomo Zucco": {
     "slug": "giacomo-zucco",
     "name": "Giacomo Zucco",
-    "role": "Founder & President of Plan B Network",
-    "bio": "Giacomo Zucco is Director of Plan B Network and a well-known Bitcoin maximalist. He's also an advisor/investor for OCEAN, Relai, Ark Labs, Twentytwo, Geyser, Lightning Ventures, Breez, and more.",
+    "role": "President, Plan B Network",
+    "bio": "Giacomo Zucco is president of Plan B Network, a Bitcoin education and community initiative. He has worked full time in Bitcoin since 2013 as an educator, entrepreneur, and consultant. He also runs Cypher Tank, which funds Bitcoin projects.",
     "website": "http://giacomozucco.com",
     "sourceUrl": "https://btcprague.com/speakers/giacomo-zucco/",
     "xHandle": "giacomozucco",
-    "xUrl": "https://x.com/giacomozucco"
+    "xUrl": "https://x.com/giacomozucco",
+    "company": "Plan B Network"
   },
   "preston-pysh": {
     "slug": "preston-pysh",
@@ -3171,7 +3225,10 @@
     "xHandle": "PrestonPysh",
     "xUrl": "https://x.com/PrestonPysh",
     "linkedin": "https://www.linkedin.com/in/prestonpysh",
-    "tiktok": "https://www.tiktok.com/@prestonpysh"
+    "tiktok": "https://www.tiktok.com/@prestonpysh",
+    "role": "Co-Founder, The Investor's Podcast Network · General Partner, Ego Death Capital",
+    "company": "Ego Death Capital",
+    "bio": "Preston Pysh is co-founder of The Investor's Podcast Network and host of We Study Billionaires and Bitcoin Fundamentals. He is a general partner at Ego Death Capital. He is also the founder of BuffettsBooks.com and an author on investing."
   },
   "Preston Pysh": {
     "slug": "preston-pysh",
@@ -3181,29 +3238,32 @@
     "xHandle": "PrestonPysh",
     "xUrl": "https://x.com/PrestonPysh",
     "linkedin": "https://www.linkedin.com/in/prestonpysh",
-    "tiktok": "https://www.tiktok.com/@prestonpysh"
+    "tiktok": "https://www.tiktok.com/@prestonpysh",
+    "role": "Co-Founder, The Investor's Podcast Network · General Partner, Ego Death Capital",
+    "company": "Ego Death Capital",
+    "bio": "Preston Pysh is co-founder of The Investor's Podcast Network and host of We Study Billionaires and Bitcoin Fundamentals. He is a general partner at Ego Death Capital. He is also the founder of BuffettsBooks.com and an author on investing."
   },
   "calle": {
     "slug": "calle",
     "name": "Calle",
-    "role": "Cashu",
-    "location": "testnet",
-    "bio": "bitcoin, machine learning, physics phd dangerously skipping permissions",
+    "role": "Creator, Cashu",
+    "bio": "Calle is the creator of Cashu, an open-source Chaumian ecash protocol built on Bitcoin and Lightning. He holds a PhD in physics and maintains Cashu implementations including Nutshell. OpenSats has provided long-term support for his Cashu work.",
     "website": "https://github.com/callebtc",
     "sourceUrl": "https://x.com/callebtc",
     "xHandle": "callebtc",
-    "xUrl": "https://x.com/callebtc"
+    "xUrl": "https://x.com/callebtc",
+    "company": "Cashu"
   },
   "Calle": {
     "slug": "calle",
     "name": "Calle",
-    "role": "Cashu",
-    "location": "testnet",
-    "bio": "bitcoin, machine learning, physics phd dangerously skipping permissions",
+    "role": "Creator, Cashu",
+    "bio": "Calle is the creator of Cashu, an open-source Chaumian ecash protocol built on Bitcoin and Lightning. He holds a PhD in physics and maintains Cashu implementations including Nutshell. OpenSats has provided long-term support for his Cashu work.",
     "website": "https://github.com/callebtc",
     "sourceUrl": "https://x.com/callebtc",
     "xHandle": "callebtc",
-    "xUrl": "https://x.com/callebtc"
+    "xUrl": "https://x.com/callebtc",
+    "company": "Cashu"
   },
   "luna": {
     "slug": "luna",
@@ -3230,62 +3290,70 @@
   "allen-farrington": {
     "slug": "allen-farrington",
     "name": "Allen Farrington",
-    "location": "the interwebs",
     "website": "http://axiomventures.vc",
     "sourceUrl": "https://www.btcplusplus.dev/conf/berlin26",
     "xHandle": "allenf32",
-    "xUrl": "https://x.com/allenf32"
+    "xUrl": "https://x.com/allenf32",
+    "role": "General Partner, Axiom",
+    "company": "Axiom",
+    "bio": "Allen Farrington is a general partner at Axiom, a Bitcoin-native venture firm. He co-wrote Bitcoin Is Venice and Only The Strong Survive. He previously worked as an investment manager at Baillie Gifford."
   },
   "Allen Farrington": {
     "slug": "allen-farrington",
     "name": "Allen Farrington",
-    "location": "the interwebs",
     "website": "http://axiomventures.vc",
     "sourceUrl": "https://www.btcplusplus.dev/conf/berlin26",
     "xHandle": "allenf32",
-    "xUrl": "https://x.com/allenf32"
+    "xUrl": "https://x.com/allenf32",
+    "role": "General Partner, Axiom",
+    "company": "Axiom",
+    "bio": "Allen Farrington is a general partner at Axiom, a Bitcoin-native venture firm. He co-wrote Bitcoin Is Venice and Only The Strong Survive. He previously worked as an investment manager at Baillie Gifford."
   },
   "abubakar-nur-khalil": {
     "slug": "abubakar-nur-khalil",
     "name": "Abubakar Nur Khalil",
-    "role": "CEO at Btrust",
-    "bio": "Abubakar Nur Khalil, a speaker at the BTC Prague conference. Read about their career, achievements, and contributions to the cryptocurrency industry.",
+    "role": "CEO, Btrust",
+    "bio": "Abubakar Nur Khalil is CEO of Btrust, a nonprofit supporting open-source Bitcoin development. He is a Bitcoin Core contributor and co-founded Btrust Builders. He is also managing partner at Recursive Capital.",
     "website": "https://primal.net/abubakar",
     "sourceUrl": "https://btcprague.com/speakers/abubakar-nur-khalil-2/",
     "xHandle": "ihate1999",
-    "xUrl": "https://x.com/ihate1999"
+    "xUrl": "https://x.com/ihate1999",
+    "company": "Btrust"
   },
   "Abubakar Nur Khalil": {
     "slug": "abubakar-nur-khalil",
     "name": "Abubakar Nur Khalil",
-    "role": "CEO at Btrust",
-    "bio": "Abubakar Nur Khalil, a speaker at the BTC Prague conference. Read about their career, achievements, and contributions to the cryptocurrency industry.",
+    "role": "CEO, Btrust",
+    "bio": "Abubakar Nur Khalil is CEO of Btrust, a nonprofit supporting open-source Bitcoin development. He is a Bitcoin Core contributor and co-founded Btrust Builders. He is also managing partner at Recursive Capital.",
     "website": "https://primal.net/abubakar",
     "sourceUrl": "https://btcprague.com/speakers/abubakar-nur-khalil-2/",
     "xHandle": "ihate1999",
-    "xUrl": "https://x.com/ihate1999"
+    "xUrl": "https://x.com/ihate1999",
+    "company": "Btrust"
   },
   "lisa-neigut": {
     "slug": "lisa-neigut",
     "name": "Lisa Neigut",
-    "role": "Blockstream Inc",
+    "role": "Founder, bitcoin++ · Co-Founder, Base58",
     "location": "ATX",
-    "bio": "irreverent orange-pilled texan. too many projects ⚡ but check out my soundcloud(s): @btcplusplus @core_ln @base58school",
+    "bio": "Lisa Neigut, known as niftynei, is the founder of bitcoin++, an international Bitcoin developer conference series, and co-founder of Base58. She focuses on Bitcoin protocol education and developer conferences. Previously, she worked as a Lightning protocol engineer at Blockstream on Core Lightning.",
     "website": "https://btcpp.dev",
     "sourceUrl": "https://x.com/niftynei",
     "xHandle": "niftynei",
-    "xUrl": "https://x.com/niftynei"
+    "xUrl": "https://x.com/niftynei",
+    "company": "bitcoin++"
   },
   "Lisa Neigut": {
     "slug": "lisa-neigut",
     "name": "Lisa Neigut",
-    "role": "Blockstream Inc",
+    "role": "Founder, bitcoin++ · Co-Founder, Base58",
     "location": "ATX",
-    "bio": "irreverent orange-pilled texan. too many projects ⚡ but check out my soundcloud(s): @btcplusplus @core_ln @base58school",
+    "bio": "Lisa Neigut, known as niftynei, is the founder of bitcoin++, an international Bitcoin developer conference series, and co-founder of Base58. She focuses on Bitcoin protocol education and developer conferences. Previously, she worked as a Lightning protocol engineer at Blockstream on Core Lightning.",
     "website": "https://btcpp.dev",
     "sourceUrl": "https://x.com/niftynei",
     "xHandle": "niftynei",
-    "xUrl": "https://x.com/niftynei"
+    "xUrl": "https://x.com/niftynei",
+    "company": "bitcoin++"
   },
   "max-kei": {
     "slug": "max-kei",
@@ -3744,48 +3812,52 @@
   "jeff-booth": {
     "slug": "jeff-booth",
     "name": "Jeff Booth",
-    "role": "General Partner",
+    "role": "Founding Partner, Ego Death Capital · Author, The Price of Tomorrow",
     "location": "Miami, FL",
-    "bio": "Author of The Price of Tomorrow and general partner at Ego Death Capital. He spent two decades building technology companies and writes on deflation, technology and the future of money.",
+    "bio": "Jeff Booth is a founding partner at Ego Death Capital and the author of The Price of Tomorrow. He is also co-founder of Orange Juice, a permanent capital company backed by a Bitcoin treasury. He writes and speaks on technology, deflation, and the future of money.",
     "website": "http://Jeffreybooth.com",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "JeffBooth",
     "xUrl": "https://x.com/JeffBooth",
-    "linkedin": "https://www.linkedin.com/in/jeffdbooth"
+    "linkedin": "https://www.linkedin.com/in/jeffdbooth",
+    "company": "Ego Death Capital"
   },
   "Jeff Booth": {
     "slug": "jeff-booth",
     "name": "Jeff Booth",
-    "role": "General Partner",
+    "role": "Founding Partner, Ego Death Capital · Author, The Price of Tomorrow",
     "location": "Miami, FL",
-    "bio": "Author of The Price of Tomorrow and general partner at Ego Death Capital. He spent two decades building technology companies and writes on deflation, technology and the future of money.",
+    "bio": "Jeff Booth is a founding partner at Ego Death Capital and the author of The Price of Tomorrow. He is also co-founder of Orange Juice, a permanent capital company backed by a Bitcoin treasury. He writes and speaks on technology, deflation, and the future of money.",
     "website": "http://Jeffreybooth.com",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "JeffBooth",
     "xUrl": "https://x.com/JeffBooth",
-    "linkedin": "https://www.linkedin.com/in/jeffdbooth"
+    "linkedin": "https://www.linkedin.com/in/jeffdbooth",
+    "company": "Ego Death Capital"
   },
   "samson-mow": {
     "slug": "samson-mow",
     "name": "Samson Mow",
-    "role": "CEO",
-    "bio": "Samson Mow, a speaker at the BTC Prague conference. Read about their career, achievements, and contributions to the cryptocurrency industry.",
+    "role": "CEO, JAN3",
+    "bio": "Samson Mow is the CEO of JAN3, a Bitcoin technology company focused on adoption and nation-state Bitcoin infrastructure, and CEO of Pixelmatic. He is a frequent speaker on Bitcoin adoption. Previously, he served as Chief Strategy Officer at Blockstream and COO of BTCC.",
     "website": "http://jan3.com",
     "sourceUrl": "https://btcprague.com/speakers/samson-mow/",
     "xHandle": "Excellion",
     "xUrl": "https://x.com/Excellion",
-    "linkedin": "https://www.linkedin.com/in/samson"
+    "linkedin": "https://www.linkedin.com/in/samson",
+    "company": "JAN3"
   },
   "Samson Mow": {
     "slug": "samson-mow",
     "name": "Samson Mow",
-    "role": "CEO",
-    "bio": "Samson Mow, a speaker at the BTC Prague conference. Read about their career, achievements, and contributions to the cryptocurrency industry.",
+    "role": "CEO, JAN3",
+    "bio": "Samson Mow is the CEO of JAN3, a Bitcoin technology company focused on adoption and nation-state Bitcoin infrastructure, and CEO of Pixelmatic. He is a frequent speaker on Bitcoin adoption. Previously, he served as Chief Strategy Officer at Blockstream and COO of BTCC.",
     "website": "http://jan3.com",
     "sourceUrl": "https://btcprague.com/speakers/samson-mow/",
     "xHandle": "Excellion",
     "xUrl": "https://x.com/Excellion",
-    "linkedin": "https://www.linkedin.com/in/samson"
+    "linkedin": "https://www.linkedin.com/in/samson",
+    "company": "JAN3"
   },
   "warren-davidson": {
     "slug": "warren-davidson",
@@ -3804,22 +3876,24 @@
   "parker-lewis": {
     "slug": "parker-lewis",
     "name": "Parker Lewis",
-    "role": "Zaprite",
-    "bio": "Parker Lewis is the author of Gradually, Then Suddenly, a framework for understanding Bitcoin as money, and Head of Business Development at Zaprite, a company that helps businesses accept Bitcoin and Lightning payments. He previously held the same role at Unchained.",
+    "role": "Head of Business Development, Zaprite",
+    "bio": "Parker Lewis is the author of Gradually, Then Suddenly and Head of Business Development at Zaprite, a Bitcoin and Lightning payments platform. He writes and speaks on Bitcoin as money and merchant adoption. Previously, he was Head of Business Development at Unchained.",
     "website": "https://zaprite.com/",
     "sourceUrl": "https://bitcoinday.io/",
     "xHandle": "parkeralewis",
-    "xUrl": "https://x.com/parkeralewis"
+    "xUrl": "https://x.com/parkeralewis",
+    "company": "Zaprite"
   },
   "Parker Lewis": {
     "slug": "parker-lewis",
     "name": "Parker Lewis",
-    "role": "Zaprite",
-    "bio": "Parker Lewis is the author of Gradually, Then Suddenly, a framework for understanding Bitcoin as money, and Head of Business Development at Zaprite, a company that helps businesses accept Bitcoin and Lightning payments. He previously held the same role at Unchained.",
+    "role": "Head of Business Development, Zaprite",
+    "bio": "Parker Lewis is the author of Gradually, Then Suddenly and Head of Business Development at Zaprite, a Bitcoin and Lightning payments platform. He writes and speaks on Bitcoin as money and merchant adoption. Previously, he was Head of Business Development at Unchained.",
     "website": "https://zaprite.com/",
     "sourceUrl": "https://bitcoinday.io/",
     "xHandle": "parkeralewis",
-    "xUrl": "https://x.com/parkeralewis"
+    "xUrl": "https://x.com/parkeralewis",
+    "company": "Zaprite"
   },
   "sen-ron-wyden": {
     "slug": "sen-ron-wyden",
@@ -3853,41 +3927,49 @@
     "slug": "stacy-herbert",
     "name": "Stacy Herbert",
     "location": "El Salvador",
-    "bio": "Married to @maxkeiser | Building @theaiagencysv | Director @BitcoinOfficeSV of @nayibbukele | Ready for @MaxAndStacyGolf",
+    "bio": "Stacy Herbert is Director of El Salvador's National Bitcoin Office. She co-hosts the Orange Pill Podcast with Max Keiser and has advocated for Bitcoin since 2011. She leads education and adoption programs for Bitcoin Country.",
     "website": "https://maxandstacyinvitational.com",
     "sourceUrl": "https://x.com/stacyherbert",
     "xHandle": "stacyherbert",
-    "xUrl": "https://x.com/stacyherbert"
+    "xUrl": "https://x.com/stacyherbert",
+    "role": "Director, National Bitcoin Office of El Salvador",
+    "company": "National Bitcoin Office of El Salvador"
   },
   "Stacy Herbert": {
     "slug": "stacy-herbert",
     "name": "Stacy Herbert",
     "location": "El Salvador",
-    "bio": "Married to @maxkeiser | Building @theaiagencysv | Director @BitcoinOfficeSV of @nayibbukele | Ready for @MaxAndStacyGolf",
+    "bio": "Stacy Herbert is Director of El Salvador's National Bitcoin Office. She co-hosts the Orange Pill Podcast with Max Keiser and has advocated for Bitcoin since 2011. She leads education and adoption programs for Bitcoin Country.",
     "website": "https://maxandstacyinvitational.com",
     "sourceUrl": "https://x.com/stacyherbert",
     "xHandle": "stacyherbert",
-    "xUrl": "https://x.com/stacyherbert"
+    "xUrl": "https://x.com/stacyherbert",
+    "role": "Director, National Bitcoin Office of El Salvador",
+    "company": "National Bitcoin Office of El Salvador"
   },
   "max-keiser": {
     "slug": "max-keiser",
     "name": "Max Keiser",
-    "bio": "Sr. Bitcoin Advisor @nayibbukele 🧡 @stacyherbert @MaxAndStacyGolf @orangepillpod @LaCajitaKitchen @LaCajitaExpress @MaxAndStacyVibe",
+    "bio": "Max Keiser is a senior Bitcoin advisor to El Salvador President Nayib Bukele. He co-hosts the Orange Pill Podcast with Stacy Herbert and previously hosted The Keiser Report. He is a longtime Bitcoin advocate and conference speaker.",
     "website": "http://maxkeiser.com",
     "sourceUrl": "https://x.com/maxkeiser",
     "xHandle": "maxkeiser",
     "xUrl": "https://x.com/maxkeiser",
-    "tiktok": "https://www.tiktok.com/@maxkeiser"
+    "tiktok": "https://www.tiktok.com/@maxkeiser",
+    "role": "Senior Bitcoin Advisor, Office of the President of El Salvador",
+    "company": "Office of the President of El Salvador"
   },
   "Max Keiser": {
     "slug": "max-keiser",
     "name": "Max Keiser",
-    "bio": "Sr. Bitcoin Advisor @nayibbukele 🧡 @stacyherbert @MaxAndStacyGolf @orangepillpod @LaCajitaKitchen @LaCajitaExpress @MaxAndStacyVibe",
+    "bio": "Max Keiser is a senior Bitcoin advisor to El Salvador President Nayib Bukele. He co-hosts the Orange Pill Podcast with Stacy Herbert and previously hosted The Keiser Report. He is a longtime Bitcoin advocate and conference speaker.",
     "website": "http://maxkeiser.com",
     "sourceUrl": "https://x.com/maxkeiser",
     "xHandle": "maxkeiser",
     "xUrl": "https://x.com/maxkeiser",
-    "tiktok": "https://www.tiktok.com/@maxkeiser"
+    "tiktok": "https://www.tiktok.com/@maxkeiser",
+    "role": "Senior Bitcoin Advisor, Office of the President of El Salvador",
+    "company": "Office of the President of El Salvador"
   },
   "will-cole": {
     "slug": "will-cole",
@@ -5312,20 +5394,24 @@
   "obi-nwosu": {
     "slug": "obi-nwosu",
     "name": "Obi Nwosu",
-    "bio": "@fedibtc @fedimint 🔅 — Reynolds Foundation @finneyprize @GridlessCompute — #Community #Privacy #Freedom #Bitcoin",
+    "bio": "Obi Nwosu is co-founder and CEO of Fedi, which builds a Bitcoin app powered by the Fedimint protocol. He is a board member of Btrust. Previously, he founded and led the UK Bitcoin exchange Coinfloor.",
     "website": "https://fedi.xyz",
     "sourceUrl": "https://x.com/obi",
     "xHandle": "obi",
-    "xUrl": "https://x.com/obi"
+    "xUrl": "https://x.com/obi",
+    "role": "Co-Founder & CEO, Fedi",
+    "company": "Fedi"
   },
   "Obi Nwosu": {
     "slug": "obi-nwosu",
     "name": "Obi Nwosu",
-    "bio": "@fedibtc @fedimint 🔅 — Reynolds Foundation @finneyprize @GridlessCompute — #Community #Privacy #Freedom #Bitcoin",
+    "bio": "Obi Nwosu is co-founder and CEO of Fedi, which builds a Bitcoin app powered by the Fedimint protocol. He is a board member of Btrust. Previously, he founded and led the UK Bitcoin exchange Coinfloor.",
     "website": "https://fedi.xyz",
     "sourceUrl": "https://x.com/obi",
     "xHandle": "obi",
-    "xUrl": "https://x.com/obi"
+    "xUrl": "https://x.com/obi",
+    "role": "Co-Founder & CEO, Fedi",
+    "company": "Fedi"
   },
   "rahim-taghizadegan": {
     "slug": "rahim-taghizadegan",
@@ -6114,9 +6200,9 @@
   "jimmy-song": {
     "slug": "jimmy-song",
     "name": "Jimmy Song",
-    "role": "Director, ProductionReady",
-    "location": "Learn more",
-    "bio": "Jimmy Song is a Bitcoin developer, educator, and author of five books including Programming Bitcoin. He is a board member of ProductionReady, a 501(c)(3) funding a conservative Bitcoin node implementation, and publishes the weekly Bitcoin Tech Talk newsletter.",
+    "role": "Bitcoin Developer, Educator & Author",
+    "location": "Austin, Texas",
+    "bio": "Jimmy Song is a Bitcoin developer, educator, and author of five books, including Programming Bitcoin. He hosts the Bitcoin Fixes This podcast, writes the Bitcoin Tech Talk newsletter, and teaches Programming Blockchain seminars. Previously, he was VP of Engineering at Armory Technologies and Principal Architect at Paxos.",
     "website": "https://jimmysong.org",
     "sourceUrl": "https://btcprague.com/speakers/jimmy-song/",
     "xHandle": "jimmysong",
@@ -6126,9 +6212,9 @@
   "Jimmy Song": {
     "slug": "jimmy-song",
     "name": "Jimmy Song",
-    "role": "Director, ProductionReady",
-    "location": "Learn more",
-    "bio": "Jimmy Song is a Bitcoin developer, educator, and author of five books including Programming Bitcoin. He is a board member of ProductionReady, a 501(c)(3) funding a conservative Bitcoin node implementation, and publishes the weekly Bitcoin Tech Talk newsletter.",
+    "role": "Bitcoin Developer, Educator & Author",
+    "location": "Austin, Texas",
+    "bio": "Jimmy Song is a Bitcoin developer, educator, and author of five books, including Programming Bitcoin. He hosts the Bitcoin Fixes This podcast, writes the Bitcoin Tech Talk newsletter, and teaches Programming Blockchain seminars. Previously, he was VP of Engineering at Armory Technologies and Principal Architect at Paxos.",
     "website": "https://jimmysong.org",
     "sourceUrl": "https://btcprague.com/speakers/jimmy-song/",
     "xHandle": "jimmysong",
@@ -6138,62 +6224,70 @@
   "joe-nakamoto": {
     "slug": "joe-nakamoto",
     "name": "Joe Nakamoto",
-    "role": "Bitcoin journalist - Joe Nakamoto Media",
+    "role": "Bitcoin Journalist · Founder, Joe Nakamoto Media",
     "location": "Portugal",
-    "bio": "Joe Nakamoto, a speaker at the BTC Prague conference. Read about their career, achievements, and contributions to the cryptocurrency industry.",
+    "bio": "Joe Nakamoto is a Bitcoin journalist, presenter, and founder of Joe Nakamoto Media. He produces on-the-ground documentaries and street interviews about Bitcoin adoption, and he hosts and MCs Bitcoin conferences. Previously, he was a reporter at Cointelegraph.",
     "website": "https://joenakamoto.com/",
     "sourceUrl": "https://btcprague.com/speakers/joe-nakamoto/",
     "xHandle": "JoeNakamoto",
-    "xUrl": "https://x.com/JoeNakamoto"
+    "xUrl": "https://x.com/JoeNakamoto",
+    "company": "Joe Nakamoto Media"
   },
   "Joe Nakamoto": {
     "slug": "joe-nakamoto",
     "name": "Joe Nakamoto",
-    "role": "Bitcoin journalist - Joe Nakamoto Media",
+    "role": "Bitcoin Journalist · Founder, Joe Nakamoto Media",
     "location": "Portugal",
-    "bio": "Joe Nakamoto, a speaker at the BTC Prague conference. Read about their career, achievements, and contributions to the cryptocurrency industry.",
+    "bio": "Joe Nakamoto is a Bitcoin journalist, presenter, and founder of Joe Nakamoto Media. He produces on-the-ground documentaries and street interviews about Bitcoin adoption, and he hosts and MCs Bitcoin conferences. Previously, he was a reporter at Cointelegraph.",
     "website": "https://joenakamoto.com/",
     "sourceUrl": "https://btcprague.com/speakers/joe-nakamoto/",
     "xHandle": "JoeNakamoto",
-    "xUrl": "https://x.com/JoeNakamoto"
+    "xUrl": "https://x.com/JoeNakamoto",
+    "company": "Joe Nakamoto Media"
   },
   "guy-swann": {
     "slug": "guy-swann",
     "name": "Guy Swann",
-    "bio": "Liberty is a technology problem • Host of @BitcoinAudible • Professional Memecraft • Audiobook Narrator",
+    "bio": "Guy Swann is the host and creator of Bitcoin Audible, a podcast that turns Bitcoin essays, articles, and books into audio. He has narrated thousands of articles and spoken at Bitcoin conferences. He also builds peer-to-peer tools with Peardrive.",
     "website": "http://bitcoinaudible.com",
     "sourceUrl": "https://x.com/TheGuySwann",
     "xHandle": "TheGuySwann",
-    "xUrl": "https://x.com/TheGuySwann"
+    "xUrl": "https://x.com/TheGuySwann",
+    "role": "Host, Bitcoin Audible",
+    "company": "Bitcoin Audible"
   },
   "Guy Swann": {
     "slug": "guy-swann",
     "name": "Guy Swann",
-    "bio": "Liberty is a technology problem • Host of @BitcoinAudible • Professional Memecraft • Audiobook Narrator",
+    "bio": "Guy Swann is the host and creator of Bitcoin Audible, a podcast that turns Bitcoin essays, articles, and books into audio. He has narrated thousands of articles and spoken at Bitcoin conferences. He also builds peer-to-peer tools with Peardrive.",
     "website": "http://bitcoinaudible.com",
     "sourceUrl": "https://x.com/TheGuySwann",
     "xHandle": "TheGuySwann",
-    "xUrl": "https://x.com/TheGuySwann"
+    "xUrl": "https://x.com/TheGuySwann",
+    "role": "Host, Bitcoin Audible",
+    "company": "Bitcoin Audible"
   },
   "john-carvalho": {
     "slug": "john-carvalho",
     "name": "John Carvalho",
-    "role": "CEO",
-    "bio": "John Carvalho, a speaker at the BTC Prague conference. Read about their career, achievements, and contributions to the cryptocurrency industry.",
+    "role": "CEO, Synonym",
+    "bio": "John Carvalho is CEO of Synonym, the Bitcoin software company behind Bitkit and Pubky. He writes as Bitcoin Error Log and speaks on self-sovereign identity and payments. Synonym builds open products for a user-owned digital economy.",
     "website": "https://synonym.to",
     "sourceUrl": "https://btcprague.com/speakers/john-carvalho/",
     "xHandle": "BitcoinErrorLog",
-    "xUrl": "https://x.com/BitcoinErrorLog"
+    "xUrl": "https://x.com/BitcoinErrorLog",
+    "company": "Synonym"
   },
   "John Carvalho": {
     "slug": "john-carvalho",
     "name": "John Carvalho",
-    "role": "CEO",
-    "bio": "John Carvalho, a speaker at the BTC Prague conference. Read about their career, achievements, and contributions to the cryptocurrency industry.",
+    "role": "CEO, Synonym",
+    "bio": "John Carvalho is CEO of Synonym, the Bitcoin software company behind Bitkit and Pubky. He writes as Bitcoin Error Log and speaks on self-sovereign identity and payments. Synonym builds open products for a user-owned digital economy.",
     "website": "https://synonym.to",
     "sourceUrl": "https://btcprague.com/speakers/john-carvalho/",
     "xHandle": "BitcoinErrorLog",
-    "xUrl": "https://x.com/BitcoinErrorLog"
+    "xUrl": "https://x.com/BitcoinErrorLog",
+    "company": "Synonym"
   },
   "tone-vays": {
     "slug": "tone-vays",
@@ -6730,22 +6824,26 @@
   "alex-gladstein": {
     "slug": "alex-gladstein",
     "name": "Alex Gladstein",
-    "bio": "Chief Strategy Officer: @HRF + @OsloFF / Author: / Nostr: npub1trr5r2nrpsk6xkjk5a7p6pfcryyt6yzsflwjmz6r7uj7lfkjxxtq78hdpu",
+    "bio": "Alex Gladstein is Chief Strategy Officer at the Human Rights Foundation and has served as Vice President of Strategy for the Oslo Freedom Forum since 2009. He is the author of Check Your Financial Privilege and Hidden Repression. He writes and speaks about Bitcoin, financial privilege, and freedom technology.",
     "website": "http://www.hrf.org",
     "sourceUrl": "https://x.com/gladstein",
     "xHandle": "gladstein",
     "xUrl": "https://x.com/gladstein",
-    "linkedin": "https://www.linkedin.com/in/alexgladstein"
+    "linkedin": "https://www.linkedin.com/in/alexgladstein",
+    "role": "Chief Strategy Officer, Human Rights Foundation",
+    "company": "Human Rights Foundation"
   },
   "Alex Gladstein": {
     "slug": "alex-gladstein",
     "name": "Alex Gladstein",
-    "bio": "Chief Strategy Officer: @HRF + @OsloFF / Author: / Nostr: npub1trr5r2nrpsk6xkjk5a7p6pfcryyt6yzsflwjmz6r7uj7lfkjxxtq78hdpu",
+    "bio": "Alex Gladstein is Chief Strategy Officer at the Human Rights Foundation and has served as Vice President of Strategy for the Oslo Freedom Forum since 2009. He is the author of Check Your Financial Privilege and Hidden Repression. He writes and speaks about Bitcoin, financial privilege, and freedom technology.",
     "website": "http://www.hrf.org",
     "sourceUrl": "https://x.com/gladstein",
     "xHandle": "gladstein",
     "xUrl": "https://x.com/gladstein",
-    "linkedin": "https://www.linkedin.com/in/alexgladstein"
+    "linkedin": "https://www.linkedin.com/in/alexgladstein",
+    "role": "Chief Strategy Officer, Human Rights Foundation",
+    "company": "Human Rights Foundation"
   },
   "lisa-hough": {
     "slug": "lisa-hough",
@@ -6831,21 +6929,25 @@
     "slug": "ben-arc",
     "name": "Ben Arc",
     "location": "Wales, United Kingdom",
-    "bio": "₿engineer: LNbits Makerbits Nostr (benarc@nostr.com)",
+    "bio": "Ben Arc is the founder of LNbits, open-source Lightning accounts software that sits on top of a Lightning funding source. He also created the Bowser hardware wallet. He is a Bitcoin developer based in Wales.",
     "website": "https://github.com/arcbtc",
     "sourceUrl": "https://x.com/arcbtc",
     "xHandle": "arcbtc",
-    "xUrl": "https://x.com/arcbtc"
+    "xUrl": "https://x.com/arcbtc",
+    "role": "Founder, LNbits",
+    "company": "LNbits"
   },
   "Ben Arc": {
     "slug": "ben-arc",
     "name": "Ben Arc",
     "location": "Wales, United Kingdom",
-    "bio": "₿engineer: LNbits Makerbits Nostr (benarc@nostr.com)",
+    "bio": "Ben Arc is the founder of LNbits, open-source Lightning accounts software that sits on top of a Lightning funding source. He also created the Bowser hardware wallet. He is a Bitcoin developer based in Wales.",
     "website": "https://github.com/arcbtc",
     "sourceUrl": "https://x.com/arcbtc",
     "xHandle": "arcbtc",
-    "xUrl": "https://x.com/arcbtc"
+    "xUrl": "https://x.com/arcbtc",
+    "role": "Founder, LNbits",
+    "company": "LNbits"
   },
   "katie-ananina": {
     "slug": "katie-ananina",
@@ -13495,7 +13597,10 @@
     "xUrl": "https://x.com/Breedlove22",
     "linkedin": "https://www.linkedin.com/in/breedlove22",
     "instagram": "https://www.instagram.com/breedlove_22",
-    "tiktok": "https://www.tiktok.com/@breedlove22"
+    "tiktok": "https://www.tiktok.com/@breedlove22",
+    "role": "Founder & CEO, WiM Media · Host, The \"What is Money?\" Show",
+    "company": "WiM Media",
+    "bio": "Robert Breedlove is the founder and CEO of WiM Media and host of The \"What is Money?\" Show. He is a former hedge fund manager and writer on money, freedom, and Bitcoin. His podcast features long-form conversations on the nature of money."
   },
   "Robert Breedlove": {
     "slug": "robert-breedlove",
@@ -13505,16 +13610,107 @@
     "xUrl": "https://x.com/Breedlove22",
     "linkedin": "https://www.linkedin.com/in/breedlove22",
     "instagram": "https://www.instagram.com/breedlove_22",
-    "tiktok": "https://www.tiktok.com/@breedlove22"
+    "tiktok": "https://www.tiktok.com/@breedlove22",
+    "role": "Founder & CEO, WiM Media · Host, The \"What is Money?\" Show",
+    "company": "WiM Media",
+    "bio": "Robert Breedlove is the founder and CEO of WiM Media and host of The \"What is Money?\" Show. He is a former hedge fund manager and writer on money, freedom, and Bitcoin. His podcast features long-form conversations on the nature of money."
   },
   "cory-klippsten": {
     "slug": "cory-klippsten",
     "name": "Cory Klippsten",
-    "linkedin": "https://www.linkedin.com/in/coryklippsten"
+    "linkedin": "https://www.linkedin.com/in/coryklippsten",
+    "role": "Founder & CEO, Swan Bitcoin",
+    "company": "Swan Bitcoin",
+    "bio": "Cory Klippsten is the founder and CEO of Swan Bitcoin. He started Swan in 2019 to help people accumulate Bitcoin. He previously worked at Google, McKinsey, Microsoft, and Morgan Stanley."
   },
   "Cory Klippsten": {
     "slug": "cory-klippsten",
     "name": "Cory Klippsten",
-    "linkedin": "https://www.linkedin.com/in/coryklippsten"
+    "linkedin": "https://www.linkedin.com/in/coryklippsten",
+    "role": "Founder & CEO, Swan Bitcoin",
+    "company": "Swan Bitcoin",
+    "bio": "Cory Klippsten is the founder and CEO of Swan Bitcoin. He started Swan in 2019 to help people accumulate Bitcoin. He previously worked at Google, McKinsey, Microsoft, and Morgan Stanley."
+  },
+  "matt-odell": {
+    "slug": "matt-odell",
+    "name": "Matt Odell",
+    "role": "Managing Partner, Ten31 · Co-Founder, OpenSats",
+    "company": "Ten31",
+    "bio": "Matt Odell is managing partner at Ten31, a Bitcoin-only venture firm, and co-founder of OpenSats, a nonprofit that funds open-source Bitcoin developers. He hosts Citadel Dispatch and co-hosts Rabbit Hole Recap. He also co-founded Bitcoin Park in Nashville."
+  },
+  "Matt Odell": {
+    "slug": "matt-odell",
+    "name": "Matt Odell",
+    "role": "Managing Partner, Ten31 · Co-Founder, OpenSats",
+    "company": "Ten31",
+    "bio": "Matt Odell is managing partner at Ten31, a Bitcoin-only venture firm, and co-founder of OpenSats, a nonprofit that funds open-source Bitcoin developers. He hosts Citadel Dispatch and co-hosts Rabbit Hole Recap. He also co-founded Bitcoin Park in Nashville."
+  },
+  "vijay-boyapati": {
+    "slug": "vijay-boyapati",
+    "name": "Vijay Boyapati",
+    "role": "Author, The Bullish Case for Bitcoin",
+    "bio": "Vijay Boyapati is the author of The Bullish Case for Bitcoin, first published as a long-form essay and later as a book. He is a former Google engineer with a background in Austrian economics. He writes and speaks on Bitcoin as money."
+  },
+  "Vijay Boyapati": {
+    "slug": "vijay-boyapati",
+    "name": "Vijay Boyapati",
+    "role": "Author, The Bullish Case for Bitcoin",
+    "bio": "Vijay Boyapati is the author of The Bullish Case for Bitcoin, first published as a long-form essay and later as a book. He is a former Google engineer with a background in Austrian economics. He writes and speaks on Bitcoin as money."
+  },
+  "dan-held": {
+    "slug": "dan-held",
+    "name": "Dan Held",
+    "role": "Co-Founder, Perception",
+    "company": "Perception",
+    "bio": "Dan Held is co-founder of Perception and a Bitcoin educator known for explaining Bitcoin to a large social audience. He co-founded ZeroBlock and Interchange, which were acquired by Blockchain.com and Kraken. Previously, he served as Head of Marketing at Kraken."
+  },
+  "Dan Held": {
+    "slug": "dan-held",
+    "name": "Dan Held",
+    "role": "Co-Founder, Perception",
+    "company": "Perception",
+    "bio": "Dan Held is co-founder of Perception and a Bitcoin educator known for explaining Bitcoin to a large social audience. He co-founded ZeroBlock and Interchange, which were acquired by Blockchain.com and Kraken. Previously, he served as Head of Marketing at Kraken."
+  },
+  "anita-posch": {
+    "slug": "anita-posch",
+    "name": "Anita Posch",
+    "role": "Founder, Bitcoin for Fairness",
+    "company": "Bitcoin for Fairness",
+    "bio": "Anita Posch is the founder of Bitcoin for Fairness, a nonprofit focused on Bitcoin education in the Global South. She is the author of (L)earn Bitcoin and founder of the Crack the Orange academy. She has worked with Bitcoin communities across Africa."
+  },
+  "Anita Posch": {
+    "slug": "anita-posch",
+    "name": "Anita Posch",
+    "role": "Founder, Bitcoin for Fairness",
+    "company": "Bitcoin for Fairness",
+    "bio": "Anita Posch is the founder of Bitcoin for Fairness, a nonprofit focused on Bitcoin education in the Global South. She is the author of (L)earn Bitcoin and founder of the Crack the Orange academy. She has worked with Bitcoin communities across Africa."
+  },
+  "dennis-porter": {
+    "slug": "dennis-porter",
+    "name": "Dennis Porter",
+    "role": "CEO & Co-Founder, Satoshi Action Fund",
+    "company": "Satoshi Action Fund",
+    "bio": "Dennis Porter is CEO and co-founder of Satoshi Action Fund, a nonprofit focused on Bitcoin policy at the state level. He works with lawmakers on legislation covering mining, self-custody, and Bitcoin rights. He also serves as president of Satoshi Action Education."
+  },
+  "Dennis Porter": {
+    "slug": "dennis-porter",
+    "name": "Dennis Porter",
+    "role": "CEO & Co-Founder, Satoshi Action Fund",
+    "company": "Satoshi Action Fund",
+    "bio": "Dennis Porter is CEO and co-founder of Satoshi Action Fund, a nonprofit focused on Bitcoin policy at the state level. He works with lawmakers on legislation covering mining, self-custody, and Bitcoin rights. He also serves as president of Satoshi Action Education."
+  },
+  "greg-foss": {
+    "slug": "greg-foss",
+    "name": "Greg Foss",
+    "role": "Co-Founder & Advisory Partner, Bitcoin Opportunity Fund",
+    "company": "Bitcoin Opportunity Fund",
+    "bio": "Greg Foss is a Bitcoin strategist and co-founder and advisory partner at the Bitcoin Opportunity Fund. He spent more than thirty years in high-yield credit markets and was a founding shareholder of 3iQ. He is also a co-founder of Looking Glass Education."
+  },
+  "Greg Foss": {
+    "slug": "greg-foss",
+    "name": "Greg Foss",
+    "role": "Co-Founder & Advisory Partner, Bitcoin Opportunity Fund",
+    "company": "Bitcoin Opportunity Fund",
+    "bio": "Greg Foss is a Bitcoin strategist and co-founder and advisory partner at the Bitcoin Opportunity Fund. He spent more than thirty years in high-yield credit markets and was a founding shareholder of 3iQ. He is also a co-founder of Looking Glass Education."
   }
 }
