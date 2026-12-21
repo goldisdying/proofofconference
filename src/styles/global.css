@@ -58,8 +58,9 @@ button, input, select, textarea { font: inherit; }
   min-height: var(--header);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 12px;
 }
 .brand {
   display: flex;
@@ -99,6 +100,58 @@ button, input, select, textarea { font: inherit; }
   text-transform: uppercase;
   margin-top: 4px;
 }
+.btc-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 5px 10px 5px 9px;
+  border: 1px solid rgba(253, 145, 10, 0.28);
+  border-radius: 999px;
+  background: rgba(253, 145, 10, 0.08);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+  line-height: 1;
+}
+.btc-price:hover { color: var(--text); border-color: rgba(253, 145, 10, 0.5); }
+.btc-price-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 0 rgba(253, 145, 10, 0.55);
+  animation: btc-pulse 1.8s ease-out infinite;
+}
+.btc-price-mark {
+  display: none;
+  color: var(--orange);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+.btc-price-value {
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.btc-price-change {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.btc-price-change.is-up { color: var(--green); }
+.btc-price-change.is-down { color: var(--danger); }
+@keyframes btc-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(253, 145, 10, 0.5); }
+  70% { box-shadow: 0 0 0 7px rgba(253, 145, 10, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(253, 145, 10, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btc-price-pulse { animation: none; }
+}
 .nav {
   display: flex;
   align-items: center;
@@ -124,6 +177,7 @@ button, input, select, textarea { font: inherit; }
   border-radius: 12px;
   width: 44px;
   height: 44px;
+  flex: 0 0 auto;
 }
 
 .hero {
@@ -952,8 +1006,18 @@ h1, h2, h3 {
 @media (max-width: 760px) {
   .wrap { width: min(1280px, calc(100% - 40px)); }
   .logo-mark { height: 36px; }
+  .brand { gap: 8px; }
   .brand-word strong { font-size: 1.02rem; }
   .brand-word span { letter-spacing: 0.12em; }
+  .header-inner { gap: 8px; }
+  .btc-price {
+    min-height: 32px;
+    padding: 5px 9px;
+    gap: 5px;
+  }
+  .btc-price-pulse { display: none; }
+  .btc-price-mark { display: inline; }
+  .btc-price-value { font-size: 0.8rem; }
   .home-close { margin-top: 56px; }
   .newsletter { padding: 22px 20px 24px; }
   .newsletter form { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -1047,6 +1111,11 @@ h1, h2, h3 {
   }
   .blog-article { overflow-x: visible; }
   .hero .lede, .hero .stats { display: none; }
+}
+@media (max-width: 429px) {
+  .brand-word span { display: none; }
+  .btc-price-change { display: none !important; }
+  .btc-price { padding: 6px 8px; }
 }
 
 .speaker-page { padding: 28px 0 8px; }

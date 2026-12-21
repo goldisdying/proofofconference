@@ -118,6 +118,27 @@ function openFilters(open) {
   backdrop?.classList.toggle("open", open);
 }
 
+function stickyOffset() {
+  const header = document.querySelector(".site-header");
+  const toolbar = document.querySelector(".toolbar");
+  const headerH = header?.getBoundingClientRect().height || 72;
+  const toolbarH = toolbar?.getBoundingClientRect().height || 0;
+  return headerH + toolbarH + 10;
+}
+
+function scrollToConferenceList() {
+  const firstCard = wraps.find((el) => !el.hidden);
+  const target = firstCard
+    || (state.view === "calendar" ? calendarView : listView)
+    || document.querySelector(".results-meta");
+  if (!target) return;
+
+  const offset = stickyOffset();
+  const top = target.getBoundingClientRect().top + window.scrollY - offset;
+  if (window.scrollY <= top + 2) return;
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+}
+
 function copyCode(code, btn) {
   navigator.clipboard?.writeText(code).then(() => {
     const original = btn.textContent;
@@ -195,6 +216,7 @@ document.querySelectorAll("#quick-chips [data-chip]").forEach((btn) => {
     const when = document.getElementById("filter-when");
     if (when) when.value = state.when;
     apply();
+    scrollToConferenceList();
   });
 });
 document.querySelectorAll("#year-chips [data-year]").forEach((btn) => {
@@ -208,6 +230,7 @@ document.querySelectorAll("#year-chips [data-year]").forEach((btn) => {
     if (state.year) state.month = new Date(Number(state.year), 0, 1);
     else state.month = new Date(2026, 11, 1);
     apply();
+    scrollToConferenceList();
   });
 });
 document.getElementById("show-archive")?.addEventListener("click", () => {
