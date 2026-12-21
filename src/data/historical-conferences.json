@@ -1,0 +1,4682 @@
+[
+  {
+    "id": "bitcoin-conference-and-world-expo-2011",
+    "slug": "bitcoin-conference-and-world-expo-2011",
+    "path": "/conferences/bitcoin-conference-and-world-expo-2011.html",
+    "name": "Bitcoin Conference & World Expo 2011",
+    "dateLabel": "August 19-21, 2011",
+    "startDate": "2011-08-19",
+    "endDate": "2011-08-21",
+    "datePrecision": "day",
+    "city": "New York",
+    "state": "New York",
+    "country": "United States",
+    "venue": "The Roosevelt Hotel",
+    "discount": null,
+    "ticketUrl": "https://observer.com/2011/08/bitcoin-enthusiasts-gather-in-nyc-to-meet-irl-and-show-off-bitcoin-start-ups/",
+    "speakers": [
+      "Gavin Andresen",
+      "Jeff Garzik",
+      "Stefan Thomas",
+      "Bruce Wagner"
+    ],
+    "attendance": 75,
+    "attendanceLabel": "~75",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-conference-and-world-expo-2011.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The first in-person Bitcoin conference ever held, gathering roughly 75 early developers, miners, and exchange founders in Midtown Manhattan at the Roosevelt Hotel.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin Conference & World Expo 2011 take place?",
+        "answer": "Bitcoin Conference & World Expo 2011 took place August 19-21, 2011."
+      },
+      {
+        "question": "Where was Bitcoin Conference & World Expo 2011 held?",
+        "answer": "Bitcoin Conference & World Expo 2011 was held in New York, New York, United States at The Roosevelt Hotel."
+      }
+    ],
+    "description": "The first in-person Bitcoin conference ever held, gathering roughly 75 early developers, miners, and exchange founders in Midtown Manhattan at the Roosevelt Hotel.",
+    "seoTitle": "Bitcoin Conference & World Expo 2011 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First dedicated in-person Bitcoin conference in history, organized by The Bitcoin Show / OnlyOneTV and upgraded to the Roosevelt Hotel in Midtown Manhattan.",
+      "Bitcoin lead developer Gavin Andresen delivered the keynote shortly after Satoshi Nakamoto's final email in April 2011, calling for paid QA support and hoping Bitcoin would become 'boring' within five years.",
+      "Jeff Garzik delivered 'The State of the Coin' when the entire Bitcoin economy stood near $81 million and BTC traded around $11."
+    ],
+    "sources": [
+      "https://observer.com/2011/08/bitcoin-enthusiasts-gather-in-nyc-to-meet-irl-and-show-off-bitcoin-start-ups/",
+      "https://observer.com/2011/08/bitcoin-conference-and-world-expo-moved-to-roosevelt-hotel/",
+      "https://spectrum.ieee.org/the-worlds-first-bitcoin-conference"
+    ]
+  },
+  {
+    "id": "european-bitcoin-conference-2011",
+    "slug": "european-bitcoin-conference-2011",
+    "path": "/conferences/european-bitcoin-conference-2011.html",
+    "name": "European Bitcoin Conference 2011",
+    "dateLabel": "November 25-27, 2011",
+    "startDate": "2011-11-25",
+    "endDate": "2011-11-27",
+    "datePrecision": "day",
+    "city": "Prague",
+    "state": "",
+    "country": "Czech Republic",
+    "venue": "Prague",
+    "discount": null,
+    "ticketUrl": "https://bitcoinblog.de/2011/11/04/bitcoin-konferenz-prag-redner/",
+    "speakers": [
+      "Amir Taaki",
+      "Rick Falkvinge",
+      "Max Keiser",
+      "David Birch",
+      "Stefan Thomas",
+      "Vladimir Marchenko",
+      "Clemens Cap"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/european-bitcoin-conference-2011.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Europe's first Bitcoin conference, a three-day gathering in Prague organized in association with the Bitcoin Consultancy where registration and expenses could be paid in bitcoin.",
+    "faqs": [
+      {
+        "question": "When did European Bitcoin Conference 2011 take place?",
+        "answer": "European Bitcoin Conference 2011 took place November 25-27, 2011."
+      },
+      {
+        "question": "Where was European Bitcoin Conference 2011 held?",
+        "answer": "European Bitcoin Conference 2011 was held in Prague, Czech Republic."
+      }
+    ],
+    "description": "Europe's first Bitcoin conference, a three-day gathering in Prague organized in association with the Bitcoin Consultancy where registration and expenses could be paid in bitcoin.",
+    "seoTitle": "European Bitcoin Conference 2011 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First European Bitcoin conference, establishing Prague as one of Bitcoin's earliest community capitals.",
+      "Drew early outside-community voices including Pirate Party founder Rick Falkvinge, broadcaster Max Keiser, and payments expert David Birch.",
+      "Accepted bitcoin exclusively for the €165 conference registration fee."
+    ],
+    "sources": [
+      "https://bitcoinblog.de/2011/11/04/bitcoin-konferenz-prag-redner/",
+      "https://bitcoinmagazine.com/industry-events/annual-bitcoin-conference-takes-place-in-london-1348247615",
+      "https://bitcointalk.org/index.php?topic=40272.0"
+    ]
+  },
+  {
+    "id": "bitcoin-2012-london",
+    "slug": "bitcoin-2012-london",
+    "path": "/conferences/bitcoin-2012-london.html",
+    "name": "Bitcoin 2012 London",
+    "dateLabel": "September 15-16, 2012",
+    "startDate": "2012-09-15",
+    "endDate": "2012-09-16",
+    "datePrecision": "day",
+    "city": "London",
+    "state": "",
+    "country": "United Kingdom",
+    "venue": "London",
+    "discount": null,
+    "ticketUrl": "https://bitcoinmagazine.com/industry-events/annual-bitcoin-conference-takes-place-in-london-1348247615",
+    "speakers": [
+      "Richard Stallman",
+      "Amir Taaki",
+      "Mike Hearn",
+      "Tony Gallippi",
+      "Birgitta Jonsdottir",
+      "Dennis Roio (Jaromil)",
+      "Caleb James Delisle",
+      "Cody Wilson",
+      "Mihai Alisie"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-2012-london.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The 2012 European Bitcoin conference in London, organized by Amir Taaki and the Bitcoin Consultancy, bridging Bitcoin with the free software, cryptography, and open-source communities.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin 2012 London take place?",
+        "answer": "Bitcoin 2012 London took place September 15-16, 2012."
+      },
+      {
+        "question": "Where was Bitcoin 2012 London held?",
+        "answer": "Bitcoin 2012 London was held in London, United Kingdom."
+      }
+    ],
+    "description": "The 2012 European Bitcoin conference in London, organized by Amir Taaki and the Bitcoin Consultancy, bridging Bitcoin with the free software, cryptography, and open-source communities.",
+    "seoTitle": "Bitcoin 2012 London | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First Bitcoin conference in the United Kingdom, drawing hundreds of attendees across the Bitcoin and Linux/free-software communities.",
+      "Featured GNU creator Richard Stallman alongside Icelandic MP Birgitta Jónsdóttir and early BitcoinJ developer Mike Hearn.",
+      "BitPay CEO Tony Gallippi reported crossing 1,000 Bitcoin-accepting merchants."
+    ],
+    "sources": [
+      "https://bitcoinmagazine.com/industry-events/annual-bitcoin-conference-takes-place-in-london-1348247615",
+      "https://lists.w3.org/Archives/Public/public-webpayments/2012Aug/0020.html"
+    ]
+  },
+  {
+    "id": "bitcoin-2013-san-jose",
+    "slug": "bitcoin-2013-san-jose",
+    "path": "/conferences/bitcoin-2013-san-jose.html",
+    "name": "Bitcoin 2013: The Future of Payments",
+    "dateLabel": "May 17-19, 2013",
+    "startDate": "2013-05-17",
+    "endDate": "2013-05-19",
+    "datePrecision": "day",
+    "city": "San Jose",
+    "state": "California",
+    "country": "United States",
+    "venue": "San Jose McEnery Convention Center",
+    "discount": null,
+    "ticketUrl": "https://web.archive.org/web/20130520213134/http:/www.bitcoin2013.com/",
+    "speakers": [
+      "Cameron Winklevoss",
+      "Tyler Winklevoss",
+      "Peter Vessenes",
+      "Tony Gallippi",
+      "Elizabeth Ploshay",
+      "Jeff Garzik"
+    ],
+    "attendance": 1000,
+    "attendanceLabel": "~1,000",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-2013-san-jose.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Bitcoin's first Silicon Valley flagship conference, organized by the Bitcoin Foundation in San Jose with roughly 1,000 attendees and 19 exhibitors following Bitcoin's first run past $200.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin 2013: The Future of Payments take place?",
+        "answer": "Bitcoin 2013: The Future of Payments took place May 17-19, 2013."
+      },
+      {
+        "question": "Where was Bitcoin 2013: The Future of Payments held?",
+        "answer": "Bitcoin 2013: The Future of Payments was held in San Jose, California, United States at San Jose McEnery Convention Center."
+      }
+    ],
+    "description": "Bitcoin's first Silicon Valley flagship conference, organized by the Bitcoin Foundation in San Jose with roughly 1,000 attendees and 19 exhibitors following Bitcoin's first run past $200.",
+    "seoTitle": "Bitcoin 2013: The Future of Payments | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First major Silicon Valley Bitcoin conference, drawing roughly 1,000 attendees and mainstream tech press as Bitcoin's price broke past $200 earlier that spring.",
+      "Cameron and Tyler Winklevoss delivered a high-profile opening address, signaling early institutional and venture interest.",
+      "Bitcoin Foundation chairman Peter Vessenes opened the event noting $45 million in daily Bitcoin network volume and 18 million cumulative transactions."
+    ],
+    "sources": [
+      "https://www.pcworld.com/article/451937/bitcoin-finding-its-feet-at-first-silicon-valley-conference.html",
+      "https://bitcoinmagazine.com/industry-events/bitcoin-2013-day-1-1368906536",
+      "https://web.archive.org/web/20130520213134/http:/www.bitcoin2013.com/"
+    ]
+  },
+  {
+    "id": "european-bitcoin-conference-2013-amsterdam",
+    "slug": "european-bitcoin-conference-2013-amsterdam",
+    "path": "/conferences/european-bitcoin-conference-2013-amsterdam.html",
+    "name": "European Bitcoin Conference 2013",
+    "dateLabel": "September 26-28, 2013",
+    "startDate": "2013-09-26",
+    "endDate": "2013-09-28",
+    "datePrecision": "day",
+    "city": "Amsterdam",
+    "state": "",
+    "country": "Netherlands",
+    "venue": "Amsterdam",
+    "discount": null,
+    "ticketUrl": "https://bitcoinmagazine.com/industry-events/bitcoiners-from-around-the-world-meet-in-amsterdam-1380482873",
+    "speakers": [
+      "Vitalik Buterin",
+      "Tony Gallippi"
+    ],
+    "attendance": 200,
+    "attendanceLabel": "~200",
+    "format": "In-Person",
+    "image": "/images/conferences/european-bitcoin-conference-2013-amsterdam.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Three-day European Bitcoin business and developer conference in Amsterdam bringing together ~200 attendees, early hardware wallet Trezor, BitPay, and Coinbase.",
+    "faqs": [
+      {
+        "question": "When did European Bitcoin Conference 2013 take place?",
+        "answer": "European Bitcoin Conference 2013 took place September 26-28, 2013."
+      },
+      {
+        "question": "Where was European Bitcoin Conference 2013 held?",
+        "answer": "European Bitcoin Conference 2013 was held in Amsterdam, Netherlands."
+      }
+    ],
+    "description": "Three-day European Bitcoin business and developer conference in Amsterdam bringing together ~200 attendees, early hardware wallet Trezor, BitPay, and Coinbase.",
+    "seoTitle": "European Bitcoin Conference 2013 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Showcased early Bitcoin hardware wallet pioneer Trezor alongside merchant processors BitPay (then at 10,000 merchants) and Coinbase.",
+      "Served as the European precursor to the North American Bitcoin Conference launched in Miami four months later."
+    ],
+    "sources": [
+      "https://bitcoinmagazine.com/industry-events/bitcoiners-from-around-the-world-meet-in-amsterdam-1380482873"
+    ]
+  },
+  {
+    "id": "labitconf-2013",
+    "slug": "labitconf-2013",
+    "path": "/conferences/labitconf-2013.html",
+    "name": "LABITCONF 2013",
+    "dateLabel": "December 7-8, 2013",
+    "startDate": "2013-12-07",
+    "endDate": "2013-12-08",
+    "datePrecision": "day",
+    "city": "Buenos Aires",
+    "state": "",
+    "country": "Argentina",
+    "venue": "Hotel Meliá",
+    "discount": null,
+    "ticketUrl": "https://www.elojodigital.com/contenido/12715-labitconf-conferencia-internacional-de-bitcoin",
+    "speakers": [
+      "Jeff Garzik",
+      "Tony Gallippi"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/labitconf-2013.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural Latin American Bitcoin Conference (LABITCONF), organized by Fundación Bitcoin Argentina in Buenos Aires with over 25 international speakers from 15+ countries.",
+    "faqs": [
+      {
+        "question": "When did LABITCONF 2013 take place?",
+        "answer": "LABITCONF 2013 took place December 7-8, 2013."
+      },
+      {
+        "question": "Where was LABITCONF 2013 held?",
+        "answer": "LABITCONF 2013 was held in Buenos Aires, Argentina at Hotel Meliá."
+      }
+    ],
+    "description": "The inaugural Latin American Bitcoin Conference (LABITCONF), organized by Fundación Bitcoin Argentina in Buenos Aires with over 25 international speakers from 15+ countries.",
+    "seoTitle": "LABITCONF 2013 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First international Bitcoin conference in Latin America, launching what became the longest-running annual Bitcoin conference series in the region.",
+      "Took place at the height of Bitcoin's late-2013 bull run in Argentina, where capital controls and inflation drove early grassroots adoption."
+    ],
+    "sources": [
+      "https://www.elojodigital.com/contenido/12715-labitconf-conferencia-internacional-de-bitcoin"
+    ]
+  },
+  {
+    "id": "north-american-bitcoin-conference-2014",
+    "slug": "north-american-bitcoin-conference-2014",
+    "path": "/conferences/north-american-bitcoin-conference-2014.html",
+    "name": "The North American Bitcoin Conference 2014",
+    "dateLabel": "January 24-26, 2014",
+    "startDate": "2014-01-24",
+    "endDate": "2014-01-26",
+    "datePrecision": "day",
+    "city": "Miami Beach",
+    "state": "Florida",
+    "country": "United States",
+    "venue": "Miami Beach Convention Center",
+    "discount": null,
+    "ticketUrl": "https://www.globenewswire.com/news-release/2014/01/08/1061356/0/en/North-American-Bitcoin-Conference-Coming-to-Miami.html",
+    "speakers": [
+      "Tony Gallippi",
+      "Roger Ver",
+      "Charlie Shrem",
+      "Michael Terpin",
+      "Matthew Roszak",
+      "Jeffrey Tucker",
+      "Elizabeth Ploshay",
+      "Charlie Lee",
+      "Vitalik Buterin",
+      "Jason King",
+      "Carol van Cleef",
+      "Chris Odom"
+    ],
+    "attendance": 500,
+    "attendanceLabel": "500+",
+    "format": "In-Person",
+    "image": "/images/conferences/north-american-bitcoin-conference-2014.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural North American Bitcoin Conference at the Miami Beach Convention Center, drawing over 500 attendees and admitting local merchants free for Bitcoin payment workshops.",
+    "faqs": [
+      {
+        "question": "When did The North American Bitcoin Conference 2014 take place?",
+        "answer": "The North American Bitcoin Conference 2014 took place January 24-26, 2014."
+      },
+      {
+        "question": "Where was The North American Bitcoin Conference 2014 held?",
+        "answer": "The North American Bitcoin Conference 2014 was held in Miami Beach, Florida, United States at Miami Beach Convention Center."
+      }
+    ],
+    "description": "The inaugural North American Bitcoin Conference at the Miami Beach Convention Center, drawing over 500 attendees and admitting local merchants free for Bitcoin payment workshops.",
+    "seoTitle": "The North American Bitcoin Conference 2014 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Debut edition of Miami's long-running North American Bitcoin Conference, establishing Miami Beach as a recurring Bitcoin conference hub.",
+      "Hosted a pre-conference networking party at the Clevelander South Beach where the entire property accepted Bitcoin via BitPay."
+    ],
+    "sources": [
+      "https://www.globenewswire.com/news-release/2014/01/08/1061356/0/en/North-American-Bitcoin-Conference-Coming-to-Miami.html"
+    ]
+  },
+  {
+    "id": "texas-bitcoin-conference-2014",
+    "slug": "texas-bitcoin-conference-2014",
+    "path": "/conferences/texas-bitcoin-conference-2014.html",
+    "name": "Texas Bitcoin Conference 2014",
+    "dateLabel": "March 5-6, 2014",
+    "startDate": "2014-03-05",
+    "endDate": "2014-03-06",
+    "datePrecision": "day",
+    "city": "Austin",
+    "state": "Texas",
+    "country": "United States",
+    "venue": "Circuit of the Americas",
+    "discount": null,
+    "ticketUrl": "https://www.globenewswire.com/news-release/2014/02/19/1061377/0/en/texas-bitcoin-conference-coming-to-austin.html",
+    "speakers": [
+      "Andreas Antonopoulos",
+      "Tony Gallippi",
+      "Tuur Demeester",
+      "Jeffrey Tucker",
+      "Michael Goldstein",
+      "Ryan Selkis",
+      "Ben Swann",
+      "Jason King",
+      "Michael Terpin",
+      "Tatiana Moroz",
+      "Kristov Atlas",
+      "James D'Angelo"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/texas-bitcoin-conference-2014.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural Texas Bitcoin Conference organized by the Texas Bitcoin Association at Austin's Circuit of the Americas, featuring three speaking tracks and a Bitcoin-ticketed concert.",
+    "faqs": [
+      {
+        "question": "When did Texas Bitcoin Conference 2014 take place?",
+        "answer": "Texas Bitcoin Conference 2014 took place March 5-6, 2014."
+      },
+      {
+        "question": "Where was Texas Bitcoin Conference 2014 held?",
+        "answer": "Texas Bitcoin Conference 2014 was held in Austin, Texas, United States at Circuit of the Americas."
+      }
+    ],
+    "description": "The inaugural Texas Bitcoin Conference organized by the Texas Bitcoin Association at Austin's Circuit of the Americas, featuring three speaking tracks and a Bitcoin-ticketed concert.",
+    "seoTitle": "Texas Bitcoin Conference 2014 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First Texas Bitcoin Conference, launching Austin's tradition as a major U.S. Bitcoin center.",
+      "Featured a Bitcoin-only benefit concert by Grammy-nominated artist Carolyn Malachi raising funds for Sean's Outpost."
+    ],
+    "sources": [
+      "https://www.globenewswire.com/news-release/2014/02/19/1061377/0/en/texas-bitcoin-conference-coming-to-austin.html"
+    ]
+  },
+  {
+    "id": "mit-bitcoin-expo-2014",
+    "slug": "mit-bitcoin-expo-2014",
+    "path": "/conferences/mit-bitcoin-expo-2014.html",
+    "name": "MIT Bitcoin Expo 2014",
+    "dateLabel": "May 3, 2014",
+    "startDate": "2014-05-03",
+    "endDate": "2014-05-03",
+    "datePrecision": "day",
+    "city": "Cambridge",
+    "state": "Massachusetts",
+    "country": "United States",
+    "venue": "MIT Compton Laboratories (Building 26-100)",
+    "discount": null,
+    "ticketUrl": "https://bitcoinmagazine.com/culture/mits-bitcoin-entrepreneurs-1399055747",
+    "speakers": [
+      "Gavin Andresen",
+      "Jeremy Rubin",
+      "Dan Elitzer",
+      "James D'Angelo",
+      "Alan Reiner"
+    ],
+    "attendance": 300,
+    "attendanceLabel": "300+",
+    "format": "In-Person",
+    "image": "/images/conferences/mit-bitcoin-expo-2014.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural student-run MIT Bitcoin Expo organized by Jeremy Rubin and Dan Elitzer, drawing over 300 students, faculty, and community members.",
+    "faqs": [
+      {
+        "question": "When did MIT Bitcoin Expo 2014 take place?",
+        "answer": "MIT Bitcoin Expo 2014 took place May 3, 2014."
+      },
+      {
+        "question": "Where was MIT Bitcoin Expo 2014 held?",
+        "answer": "MIT Bitcoin Expo 2014 was held in Cambridge, Massachusetts, United States at MIT Compton Laboratories (Building 26-100)."
+      }
+    ],
+    "description": "The inaugural student-run MIT Bitcoin Expo organized by Jeremy Rubin and Dan Elitzer, drawing over 300 students, faculty, and community members.",
+    "seoTitle": "MIT Bitcoin Expo 2014 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Inaugural MIT Bitcoin Expo, launched alongside the $500,000 MIT Bitcoin Project that distributed $100 in bitcoin to every MIT undergraduate in fall 2014.",
+      "Started one of the longest-running academic Bitcoin conference series in the world."
+    ],
+    "sources": [
+      "https://bitcoinmagazine.com/culture/mits-bitcoin-entrepreneurs-1399055747",
+      "https://www.coinspeaker.com/300-mit-students-visited-bitcoin-expo-organized-by-rubin-and-elitzer/"
+    ]
+  },
+  {
+    "id": "bitcoin-2014-amsterdam",
+    "slug": "bitcoin-2014-amsterdam",
+    "path": "/conferences/bitcoin-2014-amsterdam.html",
+    "name": "Bitcoin 2014 Amsterdam",
+    "dateLabel": "May 15-17, 2014",
+    "startDate": "2014-05-15",
+    "endDate": "2014-05-17",
+    "datePrecision": "day",
+    "city": "Amsterdam",
+    "state": "",
+    "country": "Netherlands",
+    "venue": "Passenger Terminal Amsterdam",
+    "discount": null,
+    "ticketUrl": "https://bitcoinmagazine.com/industry-events/bitcoin-2014-roundup-1400746586",
+    "speakers": [
+      "Gavin Andresen",
+      "Patrick Byrne",
+      "Wladimir van der Laan"
+    ],
+    "attendance": 1000,
+    "attendanceLabel": "1,000+",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-2014-amsterdam.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The Bitcoin Foundation's 2014 flagship international conference in Amsterdam, drawing over 1,000 attendees across four parallel tracks and ~40 exhibitors.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin 2014 Amsterdam take place?",
+        "answer": "Bitcoin 2014 Amsterdam took place May 15-17, 2014."
+      },
+      {
+        "question": "Where was Bitcoin 2014 Amsterdam held?",
+        "answer": "Bitcoin 2014 Amsterdam was held in Amsterdam, Netherlands at Passenger Terminal Amsterdam."
+      }
+    ],
+    "description": "The Bitcoin Foundation's 2014 flagship international conference in Amsterdam, drawing over 1,000 attendees across four parallel tracks and ~40 exhibitors.",
+    "seoTitle": "Bitcoin 2014 Amsterdam | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Overstock.com CEO Patrick Byrne delivered the headline keynote after making Overstock the first major online retailer to accept Bitcoin.",
+      "Gavin Andresen delivered his 'State of Bitcoin' address shortly after handing over the role of Bitcoin Core lead maintainer to Wladimir van der Laan."
+    ],
+    "sources": [
+      "https://bitcoinmagazine.com/industry-events/bitcoin-2014-roundup-1400746586",
+      "https://epicenter.tv/episode/bonus-bitcoin-2014-amsterdam-keynote-by-ceo-of-overstockcom"
+    ]
+  },
+  {
+    "id": "mit-bitcoin-expo-2015",
+    "slug": "mit-bitcoin-expo-2015",
+    "path": "/conferences/mit-bitcoin-expo-2015.html",
+    "name": "MIT Bitcoin Expo 2015",
+    "dateLabel": "March 7-8, 2015",
+    "startDate": "2015-03-07",
+    "endDate": "2015-03-08",
+    "datePrecision": "day",
+    "city": "Cambridge",
+    "state": "Massachusetts",
+    "country": "United States",
+    "venue": "Massachusetts Institute of Technology",
+    "discount": null,
+    "ticketUrl": "https://www.coinspeaker.com/mit-bitcoin-expo-2015-will-be-held-in-march/",
+    "speakers": [
+      "Gavin Andresen",
+      "Peter Todd",
+      "Elizabeth Stark",
+      "Jeremy Allaire",
+      "Adam Ludwin",
+      "Charlie Lee",
+      "Madars Virza",
+      "Juthica Chou",
+      "Melanie Shapiro"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/mit-bitcoin-expo-2015.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual MIT Bitcoin Expo expanding to two full days of technical and industry talks at MIT.",
+    "faqs": [
+      {
+        "question": "When did MIT Bitcoin Expo 2015 take place?",
+        "answer": "MIT Bitcoin Expo 2015 took place March 7-8, 2015."
+      },
+      {
+        "question": "Where was MIT Bitcoin Expo 2015 held?",
+        "answer": "MIT Bitcoin Expo 2015 was held in Cambridge, Massachusetts, United States at Massachusetts Institute of Technology."
+      }
+    ],
+    "description": "Second annual MIT Bitcoin Expo expanding to two full days of technical and industry talks at MIT.",
+    "seoTitle": "MIT Bitcoin Expo 2015 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Expanded from a single-day campus showcase to a two-day international academic and developer conference.",
+      "Brought together Bitcoin Core contributors Gavin Andresen and Peter Todd alongside Lightning Labs co-founder Elizabeth Stark and Circle CEO Jeremy Allaire."
+    ],
+    "sources": [
+      "https://www.coinspeaker.com/mit-bitcoin-expo-2015-will-be-held-in-march/"
+    ]
+  },
+  {
+    "id": "scaling-bitcoin-montreal-2015",
+    "slug": "scaling-bitcoin-montreal-2015",
+    "path": "/conferences/scaling-bitcoin-montreal-2015.html",
+    "name": "Scaling Bitcoin Montreal 2015",
+    "dateLabel": "September 12-13, 2015",
+    "startDate": "2015-09-12",
+    "endDate": "2015-09-13",
+    "datePrecision": "day",
+    "city": "Montreal",
+    "state": "",
+    "country": "Canada",
+    "venue": "Montreal",
+    "discount": null,
+    "ticketUrl": "https://scalingbitcoin.org/schedule/montreal2015",
+    "speakers": [
+      "Jeremy Rubin",
+      "Bryan Bishop",
+      "Matt Corallo",
+      "Cory Fields",
+      "Rusty Russell",
+      "Peter Todd",
+      "Joseph Poon",
+      "Thaddeus Dryja",
+      "Emin Gün Sirer",
+      "Bram Cohen",
+      "Paul Sztorc",
+      "Andrew Miller"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/scaling-bitcoin-montreal-2015.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Phase I of the Scaling Bitcoin technical workshop series in Montreal, uniting Bitcoin Core developers, cryptographers, and researchers to evaluate scaling proposals scientifically.",
+    "faqs": [
+      {
+        "question": "When did Scaling Bitcoin Montreal 2015 take place?",
+        "answer": "Scaling Bitcoin Montreal 2015 took place September 12-13, 2015."
+      },
+      {
+        "question": "Where was Scaling Bitcoin Montreal 2015 held?",
+        "answer": "Scaling Bitcoin Montreal 2015 was held in Montreal, Canada."
+      }
+    ],
+    "description": "Phase I of the Scaling Bitcoin technical workshop series in Montreal, uniting Bitcoin Core developers, cryptographers, and researchers to evaluate scaling proposals scientifically.",
+    "seoTitle": "Scaling Bitcoin Montreal 2015 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Inaugural Scaling Bitcoin workshop convened during the height of the 2015 blocksize debate to establish peer-reviewed engineering criteria for protocol scaling.",
+      "Featured Joseph Poon and Thaddeus Dryja presenting the Lightning Network alongside early work on block propagation, IBLT, and fee markets."
+    ],
+    "sources": [
+      "https://scalingbitcoin.org/schedule/montreal2015"
+    ]
+  },
+  {
+    "id": "scaling-bitcoin-hong-kong-2015",
+    "slug": "scaling-bitcoin-hong-kong-2015",
+    "path": "/conferences/scaling-bitcoin-hong-kong-2015.html",
+    "name": "Scaling Bitcoin Hong Kong 2015",
+    "dateLabel": "December 5-6, 2015",
+    "startDate": "2015-12-05",
+    "endDate": "2015-12-06",
+    "datePrecision": "day",
+    "city": "Hong Kong",
+    "state": "",
+    "country": "Hong Kong",
+    "venue": "Hong Kong",
+    "discount": null,
+    "ticketUrl": "https://scalingbitcoin.org/schedule/hongkong2015",
+    "speakers": [
+      "Pieter Wuille",
+      "Adam Back",
+      "Peter Todd",
+      "Andrew Poelstra",
+      "Tadge Dryja",
+      "Joseph Poon",
+      "Rusty Russell",
+      "Jeff Garzik",
+      "Mark Friedenbach",
+      "Jonas Nick",
+      "Jorge Timon",
+      "Wang Chun"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/scaling-bitcoin-hong-kong-2015.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Phase II of the Scaling Bitcoin workshops in Hong Kong, bringing together Bitcoin Core developers and major Asian mining pool operators.",
+    "faqs": [
+      {
+        "question": "When did Scaling Bitcoin Hong Kong 2015 take place?",
+        "answer": "Scaling Bitcoin Hong Kong 2015 took place December 5-6, 2015."
+      },
+      {
+        "question": "Where was Scaling Bitcoin Hong Kong 2015 held?",
+        "answer": "Scaling Bitcoin Hong Kong 2015 was held in Hong Kong, Hong Kong."
+      }
+    ],
+    "description": "Phase II of the Scaling Bitcoin workshops in Hong Kong, bringing together Bitcoin Core developers and major Asian mining pool operators.",
+    "seoTitle": "Scaling Bitcoin Hong Kong 2015 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Pieter Wuille publicly presented Segregated Witness (SegWit) for Bitcoin, offering a soft-fork path to fix transaction malleability and increase block capacity.",
+      "Marked a pivotal turning point in the blocksize scaling roadmap, laying the foundation for SegWit activation and the Lightning Network."
+    ],
+    "sources": [
+      "https://scalingbitcoin.org/schedule/hongkong2015",
+      "https://news.bitcoin.com/scaling-bitcoin-workshop-hong-kong-wrap/"
+    ]
+  },
+  {
+    "id": "mit-bitcoin-expo-2016",
+    "slug": "mit-bitcoin-expo-2016",
+    "path": "/conferences/mit-bitcoin-expo-2016.html",
+    "name": "MIT Bitcoin Expo 2016",
+    "dateLabel": "March 5-6, 2016",
+    "startDate": "2016-03-05",
+    "endDate": "2016-03-06",
+    "datePrecision": "day",
+    "city": "Cambridge",
+    "state": "Massachusetts",
+    "country": "United States",
+    "venue": "Samberg Conference Center, MIT",
+    "discount": null,
+    "ticketUrl": "https://bitcoinmagazine.com/industry-events/mit-hosts-annual-bitcoin-expo-march-and-to-explore-challenges-facing-bitcoin-1456421669",
+    "speakers": [
+      "Joseph Poon",
+      "Jonas Schnelli",
+      "Shaul Kfir"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/mit-bitcoin-expo-2016.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Third annual student-run MIT Bitcoin Expo at the Samberg Conference Center, examining protocol scaling, Lightning Network design, and Bitcoin security.",
+    "faqs": [
+      {
+        "question": "When did MIT Bitcoin Expo 2016 take place?",
+        "answer": "MIT Bitcoin Expo 2016 took place March 5-6, 2016."
+      },
+      {
+        "question": "Where was MIT Bitcoin Expo 2016 held?",
+        "answer": "MIT Bitcoin Expo 2016 was held in Cambridge, Massachusetts, United States at Samberg Conference Center, MIT."
+      }
+    ],
+    "description": "Third annual student-run MIT Bitcoin Expo at the Samberg Conference Center, examining protocol scaling, Lightning Network design, and Bitcoin security.",
+    "seoTitle": "MIT Bitcoin Expo 2016 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Hosted Lightning Network co-author Joseph Poon and Bitcoin Core developer Jonas Schnelli as SegWit and Layer 2 scaling moved into active development."
+    ],
+    "sources": [
+      "https://bitcoinmagazine.com/industry-events/mit-hosts-annual-bitcoin-expo-march-and-to-explore-challenges-facing-bitcoin-1456421669"
+    ]
+  },
+  {
+    "id": "scaling-bitcoin-milan-2016",
+    "slug": "scaling-bitcoin-milan-2016",
+    "path": "/conferences/scaling-bitcoin-milan-2016.html",
+    "name": "Scaling Bitcoin Milan 2016",
+    "dateLabel": "October 8-9, 2016",
+    "startDate": "2016-10-08",
+    "endDate": "2016-10-09",
+    "datePrecision": "day",
+    "city": "Milan",
+    "state": "",
+    "country": "Italy",
+    "venue": "Politecnico di Milano",
+    "discount": null,
+    "ticketUrl": "https://milan2016.scalingbitcoin.org/schedule/milan2016",
+    "speakers": [
+      "Adam Back",
+      "Matt Corallo",
+      "Pieter Wuille",
+      "Andrew Poelstra",
+      "Tadge Dryja",
+      "Olaoluwa Osuntokun",
+      "Jonas Schnelli",
+      "Mark Erhardt",
+      "Greg Sanders",
+      "Peter Todd",
+      "Eric Lombrozo",
+      "Meltem Demirors"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/scaling-bitcoin-milan-2016.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Third Scaling Bitcoin workshop held in Milan, expanding its technical scope to fungibility, privacy, Schnorr signatures, Mimblewimble, and Lightning Network routing.",
+    "faqs": [
+      {
+        "question": "When did Scaling Bitcoin Milan 2016 take place?",
+        "answer": "Scaling Bitcoin Milan 2016 took place October 8-9, 2016."
+      },
+      {
+        "question": "Where was Scaling Bitcoin Milan 2016 held?",
+        "answer": "Scaling Bitcoin Milan 2016 was held in Milan, Italy at Politecnico di Milano."
+      }
+    ],
+    "description": "Third Scaling Bitcoin workshop held in Milan, expanding its technical scope to fungibility, privacy, Schnorr signatures, Mimblewimble, and Lightning Network routing.",
+    "seoTitle": "Scaling Bitcoin Milan 2016 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Andrew Poelstra presented on Mimblewimble, bringing the newly published privacy-and-scaling protocol into mainstream Bitcoin developer discussion.",
+      "Featured early Lightning Network engineering talks by Tadge Dryja and Olaoluwa Osuntokun alongside Bitcoin Core contributors Pieter Wuille and Matt Corallo."
+    ],
+    "sources": [
+      "https://milan2016.scalingbitcoin.org/schedule/milan2016",
+      "https://bitcoinmagazine.com/industry-events/as-scaling-bitcoin-retargets-in-milan-focus-shifts-to-fungibility-1476193042"
+    ]
+  },
+  {
+    "id": "breaking-bitcoin-2017",
+    "slug": "breaking-bitcoin-2017",
+    "path": "/conferences/breaking-bitcoin-2017.html",
+    "name": "Breaking Bitcoin 2017",
+    "dateLabel": "September 9-10, 2017",
+    "startDate": "2017-09-09",
+    "endDate": "2017-09-10",
+    "datePrecision": "day",
+    "city": "Paris",
+    "state": "",
+    "country": "France",
+    "venue": "Paris",
+    "discount": null,
+    "ticketUrl": "https://bitcoinmagazine.com/technical/breaking-bitcoin-paris-set-host-new-technical-bitcoin-conference",
+    "speakers": [
+      "Elizabeth Stark",
+      "Eric Lombrozo",
+      "Peter Todd",
+      "Amir Taaki",
+      "Eric Voskuil",
+      "Christian Decker",
+      "Olaoluwa Osuntokun",
+      "Jameson Lopp",
+      "Thomas Voegtlin",
+      "Alyse Killeen",
+      "Nicolas Bacca",
+      "Kevin Loaec"
+    ],
+    "attendance": 300,
+    "attendanceLabel": "~300",
+    "format": "In-Person",
+    "image": "/images/conferences/breaking-bitcoin-2017.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Inaugural Breaking Bitcoin technical security conference in Paris, organized by French Bitcoin community volunteers and focused exclusively on attack vectors and protocol resilience.",
+    "faqs": [
+      {
+        "question": "When did Breaking Bitcoin 2017 take place?",
+        "answer": "Breaking Bitcoin 2017 took place September 9-10, 2017."
+      },
+      {
+        "question": "Where was Breaking Bitcoin 2017 held?",
+        "answer": "Breaking Bitcoin 2017 was held in Paris, France."
+      }
+    ],
+    "description": "Inaugural Breaking Bitcoin technical security conference in Paris, organized by French Bitcoin community volunteers and focused exclusively on attack vectors and protocol resilience.",
+    "seoTitle": "Breaking Bitcoin 2017 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Sold-out inaugural edition of Breaking Bitcoin, creating Europe's premier adversarial security conference for Bitcoin protocol developers.",
+      "Held weeks after SegWit activated on Bitcoin mainnet in August 2017, with Lightning developers Christian Decker and Olaoluwa Osuntokun presenting."
+    ],
+    "sources": [
+      "https://bitcoinmagazine.com/technical/breaking-bitcoin-paris-set-host-new-technical-bitcoin-conference"
+    ]
+  },
+  {
+    "id": "scaling-bitcoin-stanford-2017",
+    "slug": "scaling-bitcoin-stanford-2017",
+    "path": "/conferences/scaling-bitcoin-stanford-2017.html",
+    "name": "Scaling Bitcoin Stanford 2017",
+    "dateLabel": "November 4-5, 2017",
+    "startDate": "2017-11-04",
+    "endDate": "2017-11-05",
+    "datePrecision": "day",
+    "city": "Stanford",
+    "state": "California",
+    "country": "United States",
+    "venue": "Stanford University",
+    "discount": null,
+    "ticketUrl": "https://scalingbitcoin.org/schedule/stanford2017",
+    "speakers": [
+      "Thaddeus Dryja",
+      "Andrew Poelstra",
+      "Olaoluwa Osuntokun",
+      "Johnson Lau",
+      "Benedikt Bünz",
+      "Tim Ruffing",
+      "Anthony Towns",
+      "Karl-Johan Alm",
+      "Bobby Lee",
+      "Joi Ito",
+      "Aviv Zohar",
+      "Yonatan Sompolinsky"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/scaling-bitcoin-stanford-2017.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Fourth Scaling Bitcoin workshop ('Scaling the Edge') hosted at Stanford University, centered on privacy, Bulletproofs, scriptless scripts, and Layer 2 scaling.",
+    "faqs": [
+      {
+        "question": "When did Scaling Bitcoin Stanford 2017 take place?",
+        "answer": "Scaling Bitcoin Stanford 2017 took place November 4-5, 2017."
+      },
+      {
+        "question": "Where was Scaling Bitcoin Stanford 2017 held?",
+        "answer": "Scaling Bitcoin Stanford 2017 was held in Stanford, California, United States at Stanford University."
+      }
+    ],
+    "description": "Fourth Scaling Bitcoin workshop ('Scaling the Edge') hosted at Stanford University, centered on privacy, Bulletproofs, scriptless scripts, and Layer 2 scaling.",
+    "seoTitle": "Scaling Bitcoin Stanford 2017 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Took place days before the SegWit2x hard-fork attempt was called off, keeping focus strictly on peer-reviewed cryptography and engineering rather than fork politics.",
+      "Featured Benedikt Bünz and Andrew Poelstra on Bulletproofs and zero-knowledge range proofs for confidential transactions."
+    ],
+    "sources": [
+      "https://scalingbitcoin.org/schedule/stanford2017",
+      "https://bitcoinmagazine.com/industry-events/scaling-bitcoin-2017-science-central-stanford-and-politics-ignored"
+    ]
+  },
+  {
+    "id": "baltic-honeybadger-2017",
+    "slug": "baltic-honeybadger-2017",
+    "path": "/conferences/baltic-honeybadger-2017.html",
+    "name": "Baltic Honeybadger 2017",
+    "dateLabel": "November 25-26, 2017",
+    "startDate": "2017-11-25",
+    "endDate": "2017-11-26",
+    "datePrecision": "day",
+    "city": "Riga",
+    "state": "",
+    "country": "Latvia",
+    "venue": "Riga",
+    "discount": null,
+    "ticketUrl": "https://forklog.com/en/bitcoin-on-baltic-hodlhodl-founders-on-latvias-first-bitcoin-conference-and-their-platform-launch/",
+    "speakers": [
+      "Andreas Antonopoulos",
+      "Elizabeth Stark",
+      "Peter Todd",
+      "Eric Lombrozo",
+      "WhalePanda",
+      "Max Keidun",
+      "Roman Snitko"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/baltic-honeybadger-2017.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural Baltic Honeybadger conference in Riga, Latvia, organized by HodlHodl as a strictly Bitcoin-focused, no-ICO gathering.",
+    "faqs": [
+      {
+        "question": "When did Baltic Honeybadger 2017 take place?",
+        "answer": "Baltic Honeybadger 2017 took place November 25-26, 2017."
+      },
+      {
+        "question": "Where was Baltic Honeybadger 2017 held?",
+        "answer": "Baltic Honeybadger 2017 was held in Riga, Latvia."
+      }
+    ],
+    "description": "The inaugural Baltic Honeybadger conference in Riga, Latvia, organized by HodlHodl as a strictly Bitcoin-focused, no-ICO gathering.",
+    "seoTitle": "Baltic Honeybadger 2017 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First international Bitcoin conference in Latvia, launching what became Europe's iconic annual cypherpunk Bitcoin-only conference.",
+      "Deliberately banned ICO pitches and altcoin shilling at the peak of the 2017 ICO mania."
+    ],
+    "sources": [
+      "https://forklog.com/en/bitcoin-on-baltic-hodlhodl-founders-on-latvias-first-bitcoin-conference-and-their-platform-launch/",
+      "https://cryptodaily.co.uk/2017/11/developers-discuss-state-bitcoin-privacy-baltic-honeybadger-conference"
+    ]
+  },
+  {
+    "id": "tabconf-2018",
+    "slug": "tabconf-2018",
+    "path": "/conferences/tabconf-2018.html",
+    "name": "TABConf 2018",
+    "dateLabel": "January 27, 2018",
+    "startDate": "2018-01-27",
+    "endDate": "2018-01-27",
+    "datePrecision": "day",
+    "city": "Atlanta",
+    "state": "Georgia",
+    "country": "United States",
+    "venue": "General Assembly, Ponce City Market",
+    "discount": null,
+    "ticketUrl": "https://7.tabconf.com/history.html",
+    "speakers": [
+      "Michael Tidwell",
+      "Brandon Iglesias"
+    ],
+    "attendance": 210,
+    "attendanceLabel": "210",
+    "format": "In-Person",
+    "image": "/images/conferences/tabconf-2018.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural Atlanta Bitcoin Conference (TABConf), a grassroots one-day $10-ticket community event at Ponce City Market that sold out 210 tickets in its first week.",
+    "faqs": [
+      {
+        "question": "When did TABConf 2018 take place?",
+        "answer": "TABConf 2018 took place January 27, 2018."
+      },
+      {
+        "question": "Where was TABConf 2018 held?",
+        "answer": "TABConf 2018 was held in Atlanta, Georgia, United States at General Assembly, Ponce City Market."
+      }
+    ],
+    "description": "The inaugural Atlanta Bitcoin Conference (TABConf), a grassroots one-day $10-ticket community event at Ponce City Market that sold out 210 tickets in its first week.",
+    "seoTitle": "TABConf 2018 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First-ever TABConf, selling out 210 tickets at $10 each within one week and launching one of the most influential grassroots Bitcoin developer conferences in the U.S."
+    ],
+    "sources": [
+      "https://7.tabconf.com/history.html",
+      "https://2018.tabconf.com/"
+    ]
+  },
+  {
+    "id": "building-on-bitcoin-2018",
+    "slug": "building-on-bitcoin-2018",
+    "path": "/conferences/building-on-bitcoin-2018.html",
+    "name": "Building on Bitcoin 2018",
+    "dateLabel": "July 3-4, 2018",
+    "startDate": "2018-07-03",
+    "endDate": "2018-07-04",
+    "datePrecision": "day",
+    "city": "Lisbon",
+    "state": "",
+    "country": "Portugal",
+    "venue": "Lisbon",
+    "discount": null,
+    "ticketUrl": "https://bitcoinmagazine.com/industry-events/breaking-bitcoin-conference-heading-lisbon-summer-building-bitcoin",
+    "speakers": [
+      "Paul Sztorc",
+      "Nicolas Dorier",
+      "Ádám Ficsór",
+      "Bryan Bishop",
+      "Kevin Loaec"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/building-on-bitcoin-2018.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Follow-up to Breaking Bitcoin held in Lisbon, dedicated to Layer 2 protocols, BTCPay Server, privacy wallets, and building applications on top of Bitcoin.",
+    "faqs": [
+      {
+        "question": "When did Building on Bitcoin 2018 take place?",
+        "answer": "Building on Bitcoin 2018 took place July 3-4, 2018."
+      },
+      {
+        "question": "Where was Building on Bitcoin 2018 held?",
+        "answer": "Building on Bitcoin 2018 was held in Lisbon, Portugal."
+      }
+    ],
+    "description": "Follow-up to Breaking Bitcoin held in Lisbon, dedicated to Layer 2 protocols, BTCPay Server, privacy wallets, and building applications on top of Bitcoin.",
+    "seoTitle": "Building on Bitcoin 2018 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Spotlit early Layer 2 and self-sovereign Bitcoin infrastructure including BTCPay Server (Nicolas Dorier), ZeroLink/Wasabi privacy (Ádám Ficsór), and Drivechains (Paul Sztorc)."
+    ],
+    "sources": [
+      "https://bitcoinmagazine.com/industry-events/breaking-bitcoin-conference-heading-lisbon-summer-building-bitcoin"
+    ]
+  },
+  {
+    "id": "bitblockboom-2018",
+    "slug": "bitblockboom-2018",
+    "path": "/conferences/bitblockboom-2018.html",
+    "name": "BitBlockBoom 2018",
+    "dateLabel": "August 2018",
+    "startDate": "2018-08-01",
+    "endDate": "2018-08-31",
+    "datePrecision": "month",
+    "city": "Dallas",
+    "state": "Texas",
+    "country": "United States",
+    "venue": "Dallas",
+    "discount": null,
+    "ticketUrl": "https://bitblockboom.com/",
+    "speakers": [
+      "Saifedean Ammous",
+      "Gary Leland",
+      "Tony Cecala",
+      "Austin Akers"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitblockboom-2018.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural BitBlockBoom Bitcoin-only conference founded by Gary Leland in Dallas, Texas.",
+    "faqs": [
+      {
+        "question": "When did BitBlockBoom 2018 take place?",
+        "answer": "BitBlockBoom 2018 took place August 2018."
+      },
+      {
+        "question": "Where was BitBlockBoom 2018 held?",
+        "answer": "BitBlockBoom 2018 was held in Dallas, Texas, United States."
+      }
+    ],
+    "description": "The inaugural BitBlockBoom Bitcoin-only conference founded by Gary Leland in Dallas, Texas.",
+    "seoTitle": "BitBlockBoom 2018 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Launched one of North America's longest-running annual Bitcoin-only conferences.",
+      "Featured Saifedean Ammous just months after the publication of The Bitcoin Standard."
+    ],
+    "sources": [
+      "https://www.listennotes.com/podcasts/bitcoin-podcaster/bitblockboom-a-session-by-m0N2Fuicst6/"
+    ]
+  },
+  {
+    "id": "baltic-honeybadger-2018",
+    "slug": "baltic-honeybadger-2018",
+    "path": "/conferences/baltic-honeybadger-2018.html",
+    "name": "Baltic Honeybadger 2018",
+    "dateLabel": "September 22-23, 2018",
+    "startDate": "2018-09-22",
+    "endDate": "2018-09-23",
+    "datePrecision": "day",
+    "city": "Riga",
+    "state": "",
+    "country": "Latvia",
+    "venue": "Riga",
+    "discount": null,
+    "ticketUrl": "https://www.crowdfundinsider.com/2018/09/139292-baltic-honey-badger-bitcoin-conference-closes-with-heavyweight-panel/",
+    "speakers": [
+      "Adam Back",
+      "Giacomo Zucco",
+      "Tone Vays",
+      "Eric Lombrozo",
+      "Matthew Mežinskis",
+      "Tuur Demeester"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/baltic-honeybadger-2018.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual Baltic Honeybadger conference in Riga, cementing its reputation as Europe's premier Bitcoin-only gathering during the 2018 bear market.",
+    "faqs": [
+      {
+        "question": "When did Baltic Honeybadger 2018 take place?",
+        "answer": "Baltic Honeybadger 2018 took place September 22-23, 2018."
+      },
+      {
+        "question": "Where was Baltic Honeybadger 2018 held?",
+        "answer": "Baltic Honeybadger 2018 was held in Riga, Latvia."
+      }
+    ],
+    "description": "Second annual Baltic Honeybadger conference in Riga, cementing its reputation as Europe's premier Bitcoin-only gathering during the 2018 bear market.",
+    "seoTitle": "Baltic Honeybadger 2018 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Closed with a landmark heavyweight monetary-sovereignty panel featuring Adam Back, Giacomo Zucco, Tone Vays, and Eric Lombrozo."
+    ],
+    "sources": [
+      "https://www.crowdfundinsider.com/2018/09/139292-baltic-honey-badger-bitcoin-conference-closes-with-heavyweight-panel/",
+      "https://cryptoevents.global/baltic-honeybadger-2019-welcomes-saifedean-ammous-dr-adam-back-and-other-prominent-bitcoin-experts/"
+    ]
+  },
+  {
+    "id": "scaling-bitcoin-tokyo-2018",
+    "slug": "scaling-bitcoin-tokyo-2018",
+    "path": "/conferences/scaling-bitcoin-tokyo-2018.html",
+    "name": "Scaling Bitcoin Tokyo 2018",
+    "dateLabel": "October 6-7, 2018",
+    "startDate": "2018-10-06",
+    "endDate": "2018-10-07",
+    "datePrecision": "day",
+    "city": "Tokyo",
+    "state": "",
+    "country": "Japan",
+    "venue": "Keio University",
+    "discount": null,
+    "ticketUrl": "https://scalingbitcoin.org/schedule/tokyo2018",
+    "speakers": [
+      "Jun Murai",
+      "Olaoluwa Osuntokun",
+      "Conner Fromknecht",
+      "Anthony Towns",
+      "Mark Friedenbach",
+      "Nicolas Dorier",
+      "Ruben Somsen",
+      "Dan Boneh",
+      "Benedikt Bünz",
+      "Ian Miers",
+      "Aviv Zohar",
+      "Yonatan Sompolinsky"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/scaling-bitcoin-tokyo-2018.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Fifth Scaling Bitcoin technical workshop ('Kaizen') hosted at Keio University in Tokyo, covering Lightning watchtowers, accumulators, covenants, and Layer 2 privacy.",
+    "faqs": [
+      {
+        "question": "When did Scaling Bitcoin Tokyo 2018 take place?",
+        "answer": "Scaling Bitcoin Tokyo 2018 took place October 6-7, 2018."
+      },
+      {
+        "question": "Where was Scaling Bitcoin Tokyo 2018 held?",
+        "answer": "Scaling Bitcoin Tokyo 2018 was held in Tokyo, Japan at Keio University."
+      }
+    ],
+    "description": "Fifth Scaling Bitcoin technical workshop ('Kaizen') hosted at Keio University in Tokyo, covering Lightning watchtowers, accumulators, covenants, and Layer 2 privacy.",
+    "seoTitle": "Scaling Bitcoin Tokyo 2018 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Opened by 'Father of the Internet in Japan' Professor Jun Murai of Keio University.",
+      "Featured foundational Lightning Labs research by Olaoluwa Osuntokun and Conner Fromknecht alongside Dan Boneh and Benedikt Bünz on RSA accumulators."
+    ],
+    "sources": [
+      "https://scalingbitcoin.org/schedule/tokyo2018"
+    ]
+  },
+  {
+    "id": "unconfiscatable-2019",
+    "slug": "unconfiscatable-2019",
+    "path": "/conferences/unconfiscatable-2019.html",
+    "name": "Unconfiscatable 2019",
+    "dateLabel": "January 24-26, 2019",
+    "startDate": "2019-01-24",
+    "endDate": "2019-01-26",
+    "datePrecision": "day",
+    "city": "Las Vegas",
+    "state": "Nevada",
+    "country": "United States",
+    "venue": "The D Hotel Las Vegas",
+    "discount": null,
+    "ticketUrl": "https://icoholder.com/en/events/unconfiscatable-conference-25009",
+    "speakers": [
+      "Tone Vays",
+      "Saifedean Ammous",
+      "Max Keiser",
+      "Stacy Herbert",
+      "Jimmy Song",
+      "Peter Todd",
+      "Trace Mayer",
+      "Willy Woo",
+      "Tyler Jenks"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/unconfiscatable-2019.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural Unconfiscatable Bitcoin-only conference organized by Tone Vays at The D Hotel in downtown Las Vegas.",
+    "faqs": [
+      {
+        "question": "When did Unconfiscatable 2019 take place?",
+        "answer": "Unconfiscatable 2019 took place January 24-26, 2019."
+      },
+      {
+        "question": "Where was Unconfiscatable 2019 held?",
+        "answer": "Unconfiscatable 2019 was held in Las Vegas, Nevada, United States at The D Hotel Las Vegas."
+      }
+    ],
+    "description": "The inaugural Unconfiscatable Bitcoin-only conference organized by Tone Vays at The D Hotel in downtown Las Vegas.",
+    "seoTitle": "Unconfiscatable 2019 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Inaugural edition of Unconfiscatable, famous for its strict 'Bitcoin, not Blockchain' rule and downtown Las Vegas poker tournament."
+    ],
+    "sources": [
+      "https://icoholder.com/en/events/unconfiscatable-conference-25009"
+    ]
+  },
+  {
+    "id": "advancing-bitcoin-2019",
+    "slug": "advancing-bitcoin-2019",
+    "path": "/conferences/advancing-bitcoin-2019.html",
+    "name": "Advancing Bitcoin 2019",
+    "dateLabel": "February 7-8, 2019",
+    "startDate": "2019-02-07",
+    "endDate": "2019-02-08",
+    "datePrecision": "day",
+    "city": "London",
+    "state": "",
+    "country": "United Kingdom",
+    "venue": "CodeNode",
+    "discount": null,
+    "ticketUrl": "https://icoholder.com/en/events/advancing-bitcoin-25144",
+    "speakers": [
+      "Matt Corallo",
+      "Jameson Lopp",
+      "Jimmy Song",
+      "Nicolas Dorier",
+      "Ádám Ficsór",
+      "Fabrice Drouin",
+      "Karl-Johan Alm",
+      "Stepan Snigirev",
+      "Justin Moon",
+      "Patrick McCorry",
+      "Jeremy Welch",
+      "Patrícia Estevão"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/advancing-bitcoin-2019.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Inaugural two-day Advancing Bitcoin developer conference at CodeNode in London, featuring deep technical talks and hands-on Bitcoin engineering workshops.",
+    "faqs": [
+      {
+        "question": "When did Advancing Bitcoin 2019 take place?",
+        "answer": "Advancing Bitcoin 2019 took place February 7-8, 2019."
+      },
+      {
+        "question": "Where was Advancing Bitcoin 2019 held?",
+        "answer": "Advancing Bitcoin 2019 was held in London, United Kingdom at CodeNode."
+      }
+    ],
+    "description": "Inaugural two-day Advancing Bitcoin developer conference at CodeNode in London, featuring deep technical talks and hands-on Bitcoin engineering workshops.",
+    "seoTitle": "Advancing Bitcoin 2019 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Launched London's flagship Bitcoin developer conference, bringing together Chaincode Labs, ACINQ, BTCPay Server, Wasabi Wallet, and Casa engineers."
+    ],
+    "sources": [
+      "https://icoholder.com/en/events/advancing-bitcoin-25144"
+    ]
+  },
+  {
+    "id": "tabconf-2019",
+    "slug": "tabconf-2019",
+    "path": "/conferences/tabconf-2019.html",
+    "name": "TABConf 2019",
+    "dateLabel": "February 9, 2019",
+    "startDate": "2019-02-09",
+    "endDate": "2019-02-09",
+    "datePrecision": "day",
+    "city": "Atlanta",
+    "state": "Georgia",
+    "country": "United States",
+    "venue": "Georgia State University",
+    "discount": null,
+    "ticketUrl": "https://7.tabconf.com/history.html",
+    "speakers": [
+      "Michael Tidwell",
+      "Brandon Iglesias"
+    ],
+    "attendance": 500,
+    "attendanceLabel": "500+",
+    "format": "In-Person",
+    "image": "/images/conferences/tabconf-2019.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual TABConf in Atlanta, expanding to four simultaneous ballrooms at Georgia State University with over 500 attendees and in-depth technical workshops.",
+    "faqs": [
+      {
+        "question": "When did TABConf 2019 take place?",
+        "answer": "TABConf 2019 took place February 9, 2019."
+      },
+      {
+        "question": "Where was TABConf 2019 held?",
+        "answer": "TABConf 2019 was held in Atlanta, Georgia, United States at Georgia State University."
+      }
+    ],
+    "description": "Second annual TABConf in Atlanta, expanding to four simultaneous ballrooms at Georgia State University with over 500 attendees and in-depth technical workshops.",
+    "seoTitle": "TABConf 2019 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "More than doubled attendance to 500+ at Georgia State University and introduced dedicated technical workshops to the TABConf format."
+    ],
+    "sources": [
+      "https://7.tabconf.com/history.html",
+      "https://www.meetup.com/atlantabitdevs/events/255944219/"
+    ]
+  },
+  {
+    "id": "breaking-bitcoin-2019",
+    "slug": "breaking-bitcoin-2019",
+    "path": "/conferences/breaking-bitcoin-2019.html",
+    "name": "Breaking Bitcoin 2019",
+    "dateLabel": "June 8-9, 2019",
+    "startDate": "2019-06-08",
+    "endDate": "2019-06-09",
+    "datePrecision": "day",
+    "city": "Amsterdam",
+    "state": "",
+    "country": "Netherlands",
+    "venue": "Beurs van Berlage",
+    "discount": null,
+    "ticketUrl": "https://en.cryptonomist.ch/2019/06/10/breaking-bitcoin-amsterdam-event/",
+    "speakers": [
+      "Matt Corallo",
+      "Greg Sanders",
+      "Jonas Nick",
+      "Jimmy Song",
+      "Justin Camarena"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/breaking-bitcoin-2019.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Breaking Bitcoin returned to Europe at Amsterdam's historic Beurs van Berlage for two days of adversarial Bitcoin security research.",
+    "faqs": [
+      {
+        "question": "When did Breaking Bitcoin 2019 take place?",
+        "answer": "Breaking Bitcoin 2019 took place June 8-9, 2019."
+      },
+      {
+        "question": "Where was Breaking Bitcoin 2019 held?",
+        "answer": "Breaking Bitcoin 2019 was held in Amsterdam, Netherlands at Beurs van Berlage."
+      }
+    ],
+    "description": "Breaking Bitcoin returned to Europe at Amsterdam's historic Beurs van Berlage for two days of adversarial Bitcoin security research.",
+    "seoTitle": "Breaking Bitcoin 2019 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Hosted at Amsterdam's historic Beurs van Berlage stock exchange building, featuring deep-dive talks on light-client privacy, Neutrino, and Bitcoin protocol security."
+    ],
+    "sources": [
+      "https://en.cryptonomist.ch/2019/06/10/breaking-bitcoin-amsterdam-event/",
+      "https://icoholder.com/en/events/breaking-bitcoin-25608"
+    ]
+  },
+  {
+    "id": "bitcoin-2019-san-francisco",
+    "slug": "bitcoin-2019-san-francisco",
+    "path": "/conferences/bitcoin-2019-san-francisco.html",
+    "name": "Bitcoin 2019",
+    "dateLabel": "June 25-26, 2019",
+    "startDate": "2019-06-25",
+    "endDate": "2019-06-26",
+    "datePrecision": "day",
+    "city": "San Francisco",
+    "state": "California",
+    "country": "United States",
+    "venue": "SVN West",
+    "discount": null,
+    "ticketUrl": "https://icoholder.com/en/events/bitcoin-2019-25755",
+    "speakers": [
+      "Edward Snowden",
+      "Cathie Wood",
+      "Andrew Poelstra",
+      "Jack Mallers",
+      "Anthony Pompliano",
+      "Eric Lombrozo",
+      "Giacomo Zucco",
+      "Francis Pouliot",
+      "Dhruv Bansal",
+      "Aaron van Wirdum",
+      "Dan Held",
+      "David Bailey"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-2019-san-francisco.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "BTC Inc's inaugural modern 'Bitcoin Conference' flagship at SVN West in San Francisco, setting the template for the massive Miami and Nashville editions that followed.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin 2019 take place?",
+        "answer": "Bitcoin 2019 took place June 25-26, 2019."
+      },
+      {
+        "question": "Where was Bitcoin 2019 held?",
+        "answer": "Bitcoin 2019 was held in San Francisco, California, United States at SVN West."
+      }
+    ],
+    "description": "BTC Inc's inaugural modern 'Bitcoin Conference' flagship at SVN West in San Francisco, setting the template for the massive Miami and Nashville editions that followed.",
+    "seoTitle": "Bitcoin 2019 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Inaugural edition of BTC Inc / Bitcoin Magazine's flagship Bitcoin Conference series.",
+      "Featured a surprise remote keynote conversation with whistleblower Edward Snowden alongside early mainstage appearances by Cathie Wood and Jack Mallers."
+    ],
+    "sources": [
+      "https://icoholder.com/en/events/bitcoin-2019-25755",
+      "https://www.youtube.com/watch?v=w7XpI0fRnIg"
+    ]
+  },
+  {
+    "id": "bitblockboom-2019",
+    "slug": "bitblockboom-2019",
+    "path": "/conferences/bitblockboom-2019.html",
+    "name": "BitBlockBoom 2019",
+    "dateLabel": "August 17-18, 2019",
+    "startDate": "2019-08-17",
+    "endDate": "2019-08-18",
+    "datePrecision": "day",
+    "city": "Dallas",
+    "state": "Texas",
+    "country": "United States",
+    "venue": "Renaissance Dallas Addison Hotel",
+    "discount": null,
+    "ticketUrl": "https://icoholder.com/en/events/bit-block-boom-conference-2019-25533",
+    "speakers": [
+      "Saifedean Ammous",
+      "Tone Vays",
+      "Pierre Rochard",
+      "Michael Goldstein",
+      "Tony Cecala",
+      "Gary Leland",
+      "Matthew Aaron"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitblockboom-2019.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual BitBlockBoom Bitcoin-only conference in Dallas/Addison, Texas, known for its intimate maximalist community atmosphere.",
+    "faqs": [
+      {
+        "question": "When did BitBlockBoom 2019 take place?",
+        "answer": "BitBlockBoom 2019 took place August 17-18, 2019."
+      },
+      {
+        "question": "Where was BitBlockBoom 2019 held?",
+        "answer": "BitBlockBoom 2019 was held in Dallas, Texas, United States at Renaissance Dallas Addison Hotel."
+      }
+    ],
+    "description": "Second annual BitBlockBoom Bitcoin-only conference in Dallas/Addison, Texas, known for its intimate maximalist community atmosphere.",
+    "seoTitle": "BitBlockBoom 2019 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Featured Saifedean Ammous's memorable 'Fiat Money and Fiat Food' talk alongside Satoshi Nakamoto Institute co-founders Pierre Rochard and Michael Goldstein."
+    ],
+    "sources": [
+      "https://icoholder.com/en/events/bit-block-boom-conference-2019-25533",
+      "https://player.captivate.fm/episode/5df4656f-2770-4af1-9f81-f02c3a3b9344"
+    ]
+  },
+  {
+    "id": "scaling-bitcoin-tel-aviv-2019",
+    "slug": "scaling-bitcoin-tel-aviv-2019",
+    "path": "/conferences/scaling-bitcoin-tel-aviv-2019.html",
+    "name": "Scaling Bitcoin Tel Aviv 2019",
+    "dateLabel": "September 11-12, 2019",
+    "startDate": "2019-09-11",
+    "endDate": "2019-09-12",
+    "datePrecision": "day",
+    "city": "Tel Aviv",
+    "state": "",
+    "country": "Israel",
+    "venue": "Tel Aviv",
+    "discount": null,
+    "ticketUrl": "https://scalingbitcoin.org/schedule/telaviv2019",
+    "speakers": [
+      "Pieter Wuille",
+      "Gregory Maxwell",
+      "Gleb Naumenko",
+      "Jeremy Rubin",
+      "Bastien Teinturier",
+      "Meni Rosenfeld",
+      "Lloyd Fournier",
+      "Karl-Johan Alm",
+      "Patrick McCorry",
+      "Andrew Miller",
+      "Sarah Meiklejohn",
+      "Ben Fisch"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/scaling-bitcoin-tel-aviv-2019.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Sixth Scaling Bitcoin workshop ('Yesod') in Tel Aviv, featuring Erlay bandwidth reduction, covenants, and Lightning Network protocol upgrades.",
+    "faqs": [
+      {
+        "question": "When did Scaling Bitcoin Tel Aviv 2019 take place?",
+        "answer": "Scaling Bitcoin Tel Aviv 2019 took place September 11-12, 2019."
+      },
+      {
+        "question": "Where was Scaling Bitcoin Tel Aviv 2019 held?",
+        "answer": "Scaling Bitcoin Tel Aviv 2019 was held in Tel Aviv, Israel."
+      }
+    ],
+    "description": "Sixth Scaling Bitcoin workshop ('Yesod') in Tel Aviv, featuring Erlay bandwidth reduction, covenants, and Lightning Network protocol upgrades.",
+    "seoTitle": "Scaling Bitcoin Tel Aviv 2019 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Gleb Naumenko, Gregory Maxwell, and Pieter Wuille presented Erlay (BIP 330), a set-reconciliation protocol designed to cut Bitcoin node transaction-relay bandwidth dramatically.",
+      "Marked the final in-person edition of the historic 2015–2019 Scaling Bitcoin workshop series."
+    ],
+    "sources": [
+      "https://scalingbitcoin.org/schedule/telaviv2019"
+    ]
+  },
+  {
+    "id": "baltic-honeybadger-2019",
+    "slug": "baltic-honeybadger-2019",
+    "path": "/conferences/baltic-honeybadger-2019.html",
+    "name": "Baltic Honeybadger 2019",
+    "dateLabel": "September 14-15, 2019",
+    "startDate": "2019-09-14",
+    "endDate": "2019-09-15",
+    "datePrecision": "day",
+    "city": "Riga",
+    "state": "",
+    "country": "Latvia",
+    "venue": "Riga",
+    "discount": null,
+    "ticketUrl": "https://cryptoevents.global/baltic-honeybadger-2019-welcomes-saifedean-ammous-dr-adam-back-and-other-prominent-bitcoin-experts/",
+    "speakers": [
+      "Adam Back",
+      "Saifedean Ammous",
+      "Jimmy Song",
+      "Rodolfo Novak",
+      "Max Keiser",
+      "Murad Mahmudov"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/baltic-honeybadger-2019.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Third annual Baltic Honeybadger Bitcoin-only conference in Riga, bringing together global cypherpunks, developers, and Austrian economists.",
+    "faqs": [
+      {
+        "question": "When did Baltic Honeybadger 2019 take place?",
+        "answer": "Baltic Honeybadger 2019 took place September 14-15, 2019."
+      },
+      {
+        "question": "Where was Baltic Honeybadger 2019 held?",
+        "answer": "Baltic Honeybadger 2019 was held in Riga, Latvia."
+      }
+    ],
+    "description": "Third annual Baltic Honeybadger Bitcoin-only conference in Riga, bringing together global cypherpunks, developers, and Austrian economists.",
+    "seoTitle": "Baltic Honeybadger 2019 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Third consecutive Riga edition before the pandemic pause, uniting Adam Back, Saifedean Ammous, Jimmy Song, and Rodolfo Novak."
+    ],
+    "sources": [
+      "https://cryptoevents.global/baltic-honeybadger-2019-welcomes-saifedean-ammous-dr-adam-back-and-other-prominent-bitcoin-experts/",
+      "https://peakd.com/bitcoin/@jeffjagoe/hodlhodl-s-baltic-honeybadger-2019-riga-latvia-september-14th-and-15th"
+    ]
+  },
+  {
+    "id": "the-lightning-conference-2019",
+    "slug": "the-lightning-conference-2019",
+    "path": "/conferences/the-lightning-conference-2019.html",
+    "name": "The Lightning Conference 2019",
+    "dateLabel": "October 19-20, 2019",
+    "startDate": "2019-10-19",
+    "endDate": "2019-10-20",
+    "datePrecision": "day",
+    "city": "Berlin",
+    "state": "",
+    "country": "Germany",
+    "venue": "Berlin",
+    "discount": null,
+    "ticketUrl": "https://cryptoevents.global/lightning-conference-2019-highlights/",
+    "speakers": [
+      "Jameson Lopp",
+      "Rusty Russell",
+      "Olaoluwa Osuntokun"
+    ],
+    "attendance": 500,
+    "attendanceLabel": "500+",
+    "format": "In-Person",
+    "image": "/images/conferences/the-lightning-conference-2019.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The world's first global conference dedicated exclusively to the Bitcoin Lightning Network, bringing together 500+ attendees and 90 speakers in Berlin.",
+    "faqs": [
+      {
+        "question": "When did The Lightning Conference 2019 take place?",
+        "answer": "The Lightning Conference 2019 took place October 19-20, 2019."
+      },
+      {
+        "question": "Where was The Lightning Conference 2019 held?",
+        "answer": "The Lightning Conference 2019 was held in Berlin, Germany."
+      }
+    ],
+    "description": "The world's first global conference dedicated exclusively to the Bitcoin Lightning Network, bringing together 500+ attendees and 90 speakers in Berlin.",
+    "seoTitle": "The Lightning Conference 2019 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First global conference dedicated 100% to the Lightning Network, uniting core teams from all three major implementations (LND, c-lightning, and Eclair) on one stage."
+    ],
+    "sources": [
+      "https://cryptoevents.global/lightning-conference-2019-highlights/",
+      "https://bitcoinmagazine.com/industry-events/the-lightning-conference-preview-in-six-stories"
+    ]
+  },
+  {
+    "id": "advancing-bitcoin-2020",
+    "slug": "advancing-bitcoin-2020",
+    "path": "/conferences/advancing-bitcoin-2020.html",
+    "name": "Advancing Bitcoin 2020",
+    "dateLabel": "February 6-7, 2020",
+    "startDate": "2020-02-06",
+    "endDate": "2020-02-07",
+    "datePrecision": "day",
+    "city": "London",
+    "state": "",
+    "country": "United Kingdom",
+    "venue": "London",
+    "discount": null,
+    "ticketUrl": "https://cryptoevents.global/advancing-bitcoin-developer-conference-2020/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/advancing-bitcoin-2020.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual Advancing Bitcoin developer conference in London, held just weeks before global COVID-19 travel restrictions began.",
+    "faqs": [
+      {
+        "question": "When did Advancing Bitcoin 2020 take place?",
+        "answer": "Advancing Bitcoin 2020 took place February 6-7, 2020."
+      },
+      {
+        "question": "Where was Advancing Bitcoin 2020 held?",
+        "answer": "Advancing Bitcoin 2020 was held in London, United Kingdom."
+      }
+    ],
+    "description": "Second annual Advancing Bitcoin developer conference in London, held just weeks before global COVID-19 travel restrictions began.",
+    "seoTitle": "Advancing Bitcoin 2020 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "One of the final major in-person European Bitcoin developer conferences held before the 2020 pandemic lockdowns."
+    ],
+    "sources": [
+      "https://cryptoevents.global/advancing-bitcoin-developer-conference-2020/"
+    ]
+  },
+  {
+    "id": "unconfiscatable-2020",
+    "slug": "unconfiscatable-2020",
+    "path": "/conferences/unconfiscatable-2020.html",
+    "name": "Unconfiscatable 2020",
+    "dateLabel": "February 20-23, 2020",
+    "startDate": "2020-02-20",
+    "endDate": "2020-02-23",
+    "datePrecision": "day",
+    "city": "Las Vegas",
+    "state": "Nevada",
+    "country": "United States",
+    "venue": "The D Hotel Las Vegas",
+    "discount": null,
+    "ticketUrl": "https://icoholder.com/en/events/unconfiscatable-26425",
+    "speakers": [
+      "Tone Vays",
+      "Adam Back",
+      "Saifedean Ammous",
+      "Jimmy Song",
+      "Peter Todd",
+      "Max Keiser",
+      "Stacy Herbert",
+      "Giacomo Zucco",
+      "Trace Mayer",
+      "Willy Woo",
+      "Leah Wald"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/unconfiscatable-2020.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual Unconfiscatable Bitcoin-only conference at The D Hotel in Las Vegas, featuring talks on Bitcoin privacy, scaling, and monetary sovereignty.",
+    "faqs": [
+      {
+        "question": "When did Unconfiscatable 2020 take place?",
+        "answer": "Unconfiscatable 2020 took place February 20-23, 2020."
+      },
+      {
+        "question": "Where was Unconfiscatable 2020 held?",
+        "answer": "Unconfiscatable 2020 was held in Las Vegas, Nevada, United States at The D Hotel Las Vegas."
+      }
+    ],
+    "description": "Second annual Unconfiscatable Bitcoin-only conference at The D Hotel in Las Vegas, featuring talks on Bitcoin privacy, scaling, and monetary sovereignty.",
+    "seoTitle": "Unconfiscatable 2020 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Last major U.S. in-person Bitcoin-only conference held immediately before the March 2020 pandemic shutdowns."
+    ],
+    "sources": [
+      "https://icoholder.com/en/events/unconfiscatable-26425"
+    ]
+  },
+  {
+    "id": "mit-bitcoin-expo-2020",
+    "slug": "mit-bitcoin-expo-2020",
+    "path": "/conferences/mit-bitcoin-expo-2020.html",
+    "name": "MIT Bitcoin Expo 2020",
+    "dateLabel": "March 7-8, 2020",
+    "startDate": "2020-03-07",
+    "endDate": "2020-03-08",
+    "datePrecision": "day",
+    "city": "Cambridge",
+    "state": "Massachusetts",
+    "country": "United States",
+    "venue": "MIT Stata Center (32 Vassar St)",
+    "discount": null,
+    "ticketUrl": "https://www.thebostoncalendar.com/events/mit-bitcoin-expo-free-for-students",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/mit-bitcoin-expo-2020.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Seventh annual MIT Bitcoin Expo ('Building the Stack') at MIT's Stata Center, co-located with the MIT Bitcoin Hackathon.",
+    "faqs": [
+      {
+        "question": "When did MIT Bitcoin Expo 2020 take place?",
+        "answer": "MIT Bitcoin Expo 2020 took place March 7-8, 2020."
+      },
+      {
+        "question": "Where was MIT Bitcoin Expo 2020 held?",
+        "answer": "MIT Bitcoin Expo 2020 was held in Cambridge, Massachusetts, United States at MIT Stata Center (32 Vassar St)."
+      }
+    ],
+    "description": "Seventh annual MIT Bitcoin Expo ('Building the Stack') at MIT's Stata Center, co-located with the MIT Bitcoin Hackathon.",
+    "seoTitle": "MIT Bitcoin Expo 2020 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Focused on 'Building the Stack' — protocol layers and infrastructure — on the final weekend before U.S. universities transitioned online in March 2020."
+    ],
+    "sources": [
+      "https://www.thebostoncalendar.com/events/mit-bitcoin-expo-free-for-students",
+      "https://medium.com/mitbitcoinclub/mit-bitcoin-expo-2020-building-the-stack-42336d329760"
+    ]
+  },
+  {
+    "id": "bitblockboom-2020",
+    "slug": "bitblockboom-2020",
+    "path": "/conferences/bitblockboom-2020.html",
+    "name": "BitBlockBoom 2020",
+    "dateLabel": "August 29-30, 2020",
+    "startDate": "2020-08-29",
+    "endDate": "2020-08-30",
+    "datePrecision": "day",
+    "city": "Dallas",
+    "state": "Texas",
+    "country": "United States",
+    "venue": "Dallas",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bit-block-boom-2020/",
+    "speakers": [
+      "Parker Lewis",
+      "Preston Pysh",
+      "Rodolfo Novak",
+      "Stephan Livera",
+      "Nik Bhatia",
+      "Michael Goldstein",
+      "Marty Bent",
+      "Matt Odell",
+      "Francis Pouliot",
+      "Jimmy Song",
+      "Pierre Rochard",
+      "Trace Mayer"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitblockboom-2020.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Third annual BitBlockBoom in Dallas — one of the very few in-person Bitcoin conferences held anywhere in the world during the 2020 pandemic.",
+    "faqs": [
+      {
+        "question": "When did BitBlockBoom 2020 take place?",
+        "answer": "BitBlockBoom 2020 took place August 29-30, 2020."
+      },
+      {
+        "question": "Where was BitBlockBoom 2020 held?",
+        "answer": "BitBlockBoom 2020 was held in Dallas, Texas, United States."
+      }
+    ],
+    "description": "Third annual BitBlockBoom in Dallas — one of the very few in-person Bitcoin conferences held anywhere in the world during the 2020 pandemic.",
+    "seoTitle": "BitBlockBoom 2020 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Defied the 2020 conference cancellation wave as one of the only in-person Bitcoin conferences held in the U.S. in 2020, reuniting the Bitcoin community in Dallas."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bit-block-boom-2020/",
+      "https://bitcoinmagazine.com/industry-events/bitblockboom-is-bringing-bitcoiners-back-together"
+    ]
+  },
+  {
+    "id": "mit-bitcoin-expo-2021",
+    "slug": "mit-bitcoin-expo-2021",
+    "path": "/conferences/mit-bitcoin-expo-2021.html",
+    "name": "MIT Bitcoin Expo 2021",
+    "dateLabel": "April 3-4, 2021",
+    "startDate": "2021-04-03",
+    "endDate": "2021-04-04",
+    "datePrecision": "day",
+    "city": "Cambridge",
+    "state": "Massachusetts",
+    "country": "United States",
+    "venue": "Online (MIT Bitcoin Club)",
+    "discount": null,
+    "ticketUrl": "https://cryptoevents.global/mit-bitcoin-expo-2021/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "Online",
+    "image": "/images/conferences/mit-bitcoin-expo-2021.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Eighth annual MIT Bitcoin Expo ('The New Normal'), held fully online and free to the global public amid the 2021 wave of corporate Bitcoin treasury adoption.",
+    "faqs": [
+      {
+        "question": "When did MIT Bitcoin Expo 2021 take place?",
+        "answer": "MIT Bitcoin Expo 2021 took place April 3-4, 2021."
+      },
+      {
+        "question": "Where was MIT Bitcoin Expo 2021 held?",
+        "answer": "MIT Bitcoin Expo 2021 was held in Cambridge, Massachusetts, United States at Online (MIT Bitcoin Club)."
+      }
+    ],
+    "description": "Eighth annual MIT Bitcoin Expo ('The New Normal'), held fully online and free to the global public amid the 2021 wave of corporate Bitcoin treasury adoption.",
+    "seoTitle": "MIT Bitcoin Expo 2021 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Centered on 'The New Normal' following MicroStrategy, Tesla, and MassMutual's landmark corporate Bitcoin treasury allocations."
+    ],
+    "sources": [
+      "https://cryptoevents.global/mit-bitcoin-expo-2021/"
+    ]
+  },
+  {
+    "id": "bitcoin-2021-miami",
+    "slug": "bitcoin-2021-miami",
+    "path": "/conferences/bitcoin-2021-miami.html",
+    "name": "Bitcoin 2021",
+    "dateLabel": "June 4-5, 2021",
+    "startDate": "2021-06-04",
+    "endDate": "2021-06-05",
+    "datePrecision": "day",
+    "city": "Miami",
+    "state": "Florida",
+    "country": "United States",
+    "venue": "Mana Wynwood Convention Center",
+    "discount": null,
+    "ticketUrl": "https://refreshmiami.com/news/bitcoin-2021-miami-ends-with-big-news-el-salvador-moves-to-adopt-bitcoin-as-legal-tender/",
+    "speakers": [
+      "Nayib Bukele",
+      "Jack Dorsey",
+      "Michael Saylor",
+      "Jack Mallers",
+      "Cynthia Lummis",
+      "Francis Suarez",
+      "Tony Hawk",
+      "Nick Szabo",
+      "Ron Paul"
+    ],
+    "attendance": 12000,
+    "attendanceLabel": "12,000+",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-2021-miami.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The watershed Bitcoin 2021 conference at Mana Wynwood in Miami, drawing 12,000+ ticketed attendees (and tens of thousands across Miami Bitcoin Week) and witnessing history's first nation-state Bitcoin legal tender announcement.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin 2021 take place?",
+        "answer": "Bitcoin 2021 took place June 4-5, 2021."
+      },
+      {
+        "question": "Where was Bitcoin 2021 held?",
+        "answer": "Bitcoin 2021 was held in Miami, Florida, United States at Mana Wynwood Convention Center."
+      }
+    ],
+    "description": "The watershed Bitcoin 2021 conference at Mana Wynwood in Miami, drawing 12,000+ ticketed attendees (and tens of thousands across Miami Bitcoin Week) and witnessing history's first nation-state Bitcoin legal tender announcement.",
+    "seoTitle": "Bitcoin 2021 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "El Salvador President Nayib Bukele appeared via video alongside Strike CEO Jack Mallers to announce he would submit a bill making Bitcoin legal tender in El Salvador — the first country in history to do so.",
+      "Became the largest Bitcoin conference ever held up to that point (12,000+ inside Mana Wynwood), cementing Miami's rise as a global Bitcoin hub.",
+      "Jack Dorsey and Michael Saylor delivered defining bull-market keynotes."
+    ],
+    "sources": [
+      "https://refreshmiami.com/news/bitcoin-2021-miami-ends-with-big-news-el-salvador-moves-to-adopt-bitcoin-as-legal-tender/",
+      "https://www.cbsnews.com/miami/news/thousands-of-cryptocurrency-fans-gather-for-bitcoin-2021-conference-in-wynwood/"
+    ]
+  },
+  {
+    "id": "surfin-bitcoin-2021",
+    "slug": "surfin-bitcoin-2021",
+    "path": "/conferences/surfin-bitcoin-2021.html",
+    "name": "Surfin' Bitcoin 2021",
+    "dateLabel": "August 26-27, 2021",
+    "startDate": "2021-08-26",
+    "endDate": "2021-08-27",
+    "datePrecision": "day",
+    "city": "Biarritz",
+    "state": "",
+    "country": "France",
+    "venue": "Casino Municipal de Biarritz",
+    "discount": null,
+    "ticketUrl": "https://surfinbitcoin.com/en/previous-editions/2021-edition/",
+    "speakers": [
+      "Antoine Poinsot",
+      "Antoine Riard",
+      "Charles Guillemet",
+      "Adli Takkal Bataille",
+      "Claire Balva",
+      "Fanis Michalakis",
+      "Faustine Fleuret",
+      "Ferghane Azihari",
+      "Gonzague Grandval"
+    ],
+    "attendance": 700,
+    "attendanceLabel": "700+",
+    "format": "In-Person",
+    "image": "/images/conferences/surfin-bitcoin-2021.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The 2021 edition of France's premier Bitcoin conference at the Biarritz Casino facing the Grande Plage, welcoming over 700 attendees with a focus on the Lightning Network.",
+    "faqs": [
+      {
+        "question": "When did Surfin' Bitcoin 2021 take place?",
+        "answer": "Surfin' Bitcoin 2021 took place August 26-27, 2021."
+      },
+      {
+        "question": "Where was Surfin' Bitcoin 2021 held?",
+        "answer": "Surfin' Bitcoin 2021 was held in Biarritz, France at Casino Municipal de Biarritz."
+      }
+    ],
+    "description": "The 2021 edition of France's premier Bitcoin conference at the Biarritz Casino facing the Grande Plage, welcoming over 700 attendees with a focus on the Lightning Network.",
+    "seoTitle": "Surfin' Bitcoin 2021 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Welcomed 700+ attendees to the Biarritz Casino overlooking the Atlantic, uniting the French-speaking Bitcoin ecosystem around Lightning Network adoption."
+    ],
+    "sources": [
+      "https://surfinbitcoin.com/en/previous-editions/2021-edition/",
+      "https://bitcoin.fr/programme-de-la-conference-surfinbitcoin/"
+    ]
+  },
+  {
+    "id": "bitblockboom-2021",
+    "slug": "bitblockboom-2021",
+    "path": "/conferences/bitblockboom-2021.html",
+    "name": "BitBlockBoom 2021",
+    "dateLabel": "August 26-29, 2021",
+    "startDate": "2021-08-26",
+    "endDate": "2021-08-29",
+    "datePrecision": "day",
+    "city": "Dallas",
+    "state": "Texas",
+    "country": "United States",
+    "venue": "Dallas/Addison Marriott Quorum by the Galleria",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitblockboom-2021/",
+    "speakers": [
+      "Parker Lewis",
+      "Nick Neuman",
+      "Preston Pysh",
+      "Rodolfo Novak",
+      "Stephan Livera",
+      "Michael Goldstein",
+      "Marty Bent",
+      "Matt Odell",
+      "Jimmy Song",
+      "Pierre Rochard"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitblockboom-2021.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Fourth annual BitBlockBoom Bitcoin-only conference in Dallas, Texas.",
+    "faqs": [
+      {
+        "question": "When did BitBlockBoom 2021 take place?",
+        "answer": "BitBlockBoom 2021 took place August 26-29, 2021."
+      },
+      {
+        "question": "Where was BitBlockBoom 2021 held?",
+        "answer": "BitBlockBoom 2021 was held in Dallas, Texas, United States at Dallas/Addison Marriott Quorum by the Galleria."
+      }
+    ],
+    "description": "Fourth annual BitBlockBoom Bitcoin-only conference in Dallas, Texas.",
+    "seoTitle": "BitBlockBoom 2021 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Continued its streak as a strictly Bitcoin-only annual Texas institution during the 2021 bull market."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitblockboom-2021/",
+      "https://icoholder.com/en/events/bitblockboom-conference-26610"
+    ]
+  },
+  {
+    "id": "tabconf-2021",
+    "slug": "tabconf-2021",
+    "path": "/conferences/tabconf-2021.html",
+    "name": "TABConf 2021",
+    "dateLabel": "November 4-6, 2021",
+    "startDate": "2021-11-04",
+    "endDate": "2021-11-06",
+    "datePrecision": "day",
+    "city": "Atlanta",
+    "state": "Georgia",
+    "country": "United States",
+    "venue": "Atlanta",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/tabconf-2021/",
+    "speakers": [
+      "Andrew Chow",
+      "Matt Corallo",
+      "Andrew Poelstra",
+      "Mark Erhardt (Murch)",
+      "Jimmy Song",
+      "Peter Todd",
+      "Alex Bosworth",
+      "Mike Schmidt",
+      "Will Reeves",
+      "Stephan Livera",
+      "Ben Price",
+      "Stephen Pair"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/tabconf-2021.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Third edition of TABConf in Atlanta, introducing DEFCON-style community 'Villages' and donating ticket proceeds to Brink, OpenSats, and the Human Rights Foundation.",
+    "faqs": [
+      {
+        "question": "When did TABConf 2021 take place?",
+        "answer": "TABConf 2021 took place November 4-6, 2021."
+      },
+      {
+        "question": "Where was TABConf 2021 held?",
+        "answer": "TABConf 2021 was held in Atlanta, Georgia, United States."
+      }
+    ],
+    "description": "Third edition of TABConf in Atlanta, introducing DEFCON-style community 'Villages' and donating ticket proceeds to Brink, OpenSats, and the Human Rights Foundation.",
+    "seoTitle": "TABConf 2021 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Introduced DEFCON-style Bitcoin 'Villages' and pledged ticket proceeds directly to open-source Bitcoin developer nonprofits (Brink, OpenSats, HRF).",
+      "Held just days before Bitcoin's Taproot soft fork activated on mainnet (November 14, 2021)."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/tabconf-2021/",
+      "https://7.tabconf.com/history.html"
+    ]
+  },
+  {
+    "id": "adopting-bitcoin-2021",
+    "slug": "adopting-bitcoin-2021",
+    "path": "/conferences/adopting-bitcoin-2021.html",
+    "name": "Adopting Bitcoin 2021",
+    "dateLabel": "November 16-18, 2021",
+    "startDate": "2021-11-16",
+    "endDate": "2021-11-18",
+    "datePrecision": "day",
+    "city": "San Salvador",
+    "state": "",
+    "country": "El Salvador",
+    "venue": "San Salvador & El Zonte (Bitcoin Beach)",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/adopting-bitcoin-2021/",
+    "speakers": [
+      "Alex Gladstein",
+      "Alex Leishman",
+      "Bastien Teinturier",
+      "Ben Arc",
+      "Francis Pouliot",
+      "John Carvalho",
+      "Anthony Potdevin",
+      "Jehudi Castro Sierra"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/adopting-bitcoin-2021.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural Adopting Bitcoin Lightning Summit in El Salvador, held two months after Bitcoin officially became legal tender in the country.",
+    "faqs": [
+      {
+        "question": "When did Adopting Bitcoin 2021 take place?",
+        "answer": "Adopting Bitcoin 2021 took place November 16-18, 2021."
+      },
+      {
+        "question": "Where was Adopting Bitcoin 2021 held?",
+        "answer": "Adopting Bitcoin 2021 was held in San Salvador, El Salvador at San Salvador & El Zonte (Bitcoin Beach)."
+      }
+    ],
+    "description": "The inaugural Adopting Bitcoin Lightning Summit in El Salvador, held two months after Bitcoin officially became legal tender in the country.",
+    "seoTitle": "Adopting Bitcoin 2021 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First major international Bitcoin and Lightning conference hosted in El Salvador following the September 7, 2021 enactment of the Bitcoin Law.",
+      "Split programming between San Salvador and El Zonte (Bitcoin Beach), donating 100% of summit profits to Lightning Network development."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/adopting-bitcoin-2021/",
+      "https://2021.adoptingbitcoin.org/"
+    ]
+  },
+  {
+    "id": "bitcoin-2022-miami",
+    "slug": "bitcoin-2022-miami",
+    "path": "/conferences/bitcoin-2022-miami.html",
+    "name": "Bitcoin 2022",
+    "dateLabel": "April 6-9, 2022",
+    "startDate": "2022-04-06",
+    "endDate": "2022-04-09",
+    "datePrecision": "day",
+    "city": "Miami Beach",
+    "state": "Florida",
+    "country": "United States",
+    "venue": "Miami Beach Convention Center",
+    "discount": null,
+    "ticketUrl": "https://www.miaminewtimes.com/news/eight-high-profile-speakers-at-miamis-bitcoin-2022-conference-14229672/",
+    "speakers": [
+      "Michael Saylor",
+      "Peter Thiel",
+      "Jack Mallers",
+      "Cynthia Lummis",
+      "Francis Suarez",
+      "Jordan Peterson",
+      "Serena Williams",
+      "Aaron Rodgers",
+      "Andrew Yang",
+      "Cathie Wood"
+    ],
+    "attendance": 25000,
+    "attendanceLabel": "25,000+",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-2022-miami.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The massive four-day Bitcoin 2022 gathering at the Miami Beach Convention Center, billed as the world's largest Bitcoin event and accompanied by the Sound Money Fest.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin 2022 take place?",
+        "answer": "Bitcoin 2022 took place April 6-9, 2022."
+      },
+      {
+        "question": "Where was Bitcoin 2022 held?",
+        "answer": "Bitcoin 2022 was held in Miami Beach, Florida, United States at Miami Beach Convention Center."
+      }
+    ],
+    "description": "The massive four-day Bitcoin 2022 gathering at the Miami Beach Convention Center, billed as the world's largest Bitcoin event and accompanied by the Sound Money Fest.",
+    "seoTitle": "Bitcoin 2022 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Peter Thiel delivered a viral keynote blasting the 'finance gerontocracy' and projecting a 100x upside for Bitcoin against gold and equities.",
+      "Strike CEO Jack Mallers announced Lightning payment integrations with Shopify, NCR, and Blackhawk Network.",
+      "Expanded to the Miami Beach Convention Center with 25,000+ attendees."
+    ],
+    "sources": [
+      "https://www.miaminewtimes.com/news/eight-high-profile-speakers-at-miamis-bitcoin-2022-conference-14229672/",
+      "https://refreshmiami.com/news/laser-eyes-on-miami-as-worlds-largest-bitcoin-gathering-goes-down/"
+    ]
+  },
+  {
+    "id": "bitcoin-plus-plus-austin-2022",
+    "slug": "bitcoin-plus-plus-austin-2022",
+    "path": "/conferences/bitcoin-plus-plus-austin-2022.html",
+    "name": "bitcoin++ Austin 2022",
+    "dateLabel": "June 2-5, 2022",
+    "startDate": "2022-06-02",
+    "endDate": "2022-06-05",
+    "datePrecision": "day",
+    "city": "Austin",
+    "state": "Texas",
+    "country": "United States",
+    "venue": "Hotel Indigo",
+    "discount": null,
+    "ticketUrl": "https://btcpp.dev/atx22",
+    "speakers": [
+      "Lisa Neigut (niftynei)",
+      "Andrew Poelstra",
+      "0xB10C",
+      "Alex Myers",
+      "Asher Pembroke"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-plus-plus-austin-2022.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural bitcoin++ developer conference ('learn me a bitcoin edition') founded by Lisa Neigut (niftynei) in Austin, Texas.",
+    "faqs": [
+      {
+        "question": "When did bitcoin++ Austin 2022 take place?",
+        "answer": "bitcoin++ Austin 2022 took place June 2-5, 2022."
+      },
+      {
+        "question": "Where was bitcoin++ Austin 2022 held?",
+        "answer": "bitcoin++ Austin 2022 was held in Austin, Texas, United States at Hotel Indigo."
+      }
+    ],
+    "description": "The inaugural bitcoin++ developer conference ('learn me a bitcoin edition') founded by Lisa Neigut (niftynei) in Austin, Texas.",
+    "seoTitle": "bitcoin++ Austin 2022 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Launched the global bitcoin++ developer conference series, known for deeply technical, hands-on protocol workshops and open-source hackathons."
+    ],
+    "sources": [
+      "https://btcpp.dev/atx22"
+    ]
+  },
+  {
+    "id": "bitblockboom-2022",
+    "slug": "bitblockboom-2022",
+    "path": "/conferences/bitblockboom-2022.html",
+    "name": "BitBlockBoom 2022",
+    "dateLabel": "August 25-28, 2022",
+    "startDate": "2022-08-25",
+    "endDate": "2022-08-28",
+    "datePrecision": "day",
+    "city": "Austin",
+    "state": "Texas",
+    "country": "United States",
+    "venue": "Sheraton Austin Hotel at the Capitol",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitblockboom-2022/",
+    "speakers": [
+      "Cynthia Lummis",
+      "Jack Mallers",
+      "Jimmy Song",
+      "Adam Curry",
+      "Stephan Livera",
+      "Will Cole",
+      "Marty Bent",
+      "Matt Odell",
+      "Nik Bhatia",
+      "Gary Leland"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitblockboom-2022.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Fifth annual BitBlockBoom Bitcoin-only conference, moving to Austin, Texas with Senator Cynthia Lummis and Jack Mallers headlining.",
+    "faqs": [
+      {
+        "question": "When did BitBlockBoom 2022 take place?",
+        "answer": "BitBlockBoom 2022 took place August 25-28, 2022."
+      },
+      {
+        "question": "Where was BitBlockBoom 2022 held?",
+        "answer": "BitBlockBoom 2022 was held in Austin, Texas, United States at Sheraton Austin Hotel at the Capitol."
+      }
+    ],
+    "description": "Fifth annual BitBlockBoom Bitcoin-only conference, moving to Austin, Texas with Senator Cynthia Lummis and Jack Mallers headlining.",
+    "seoTitle": "BitBlockBoom 2022 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First BitBlockBoom edition hosted in Austin, featuring U.S. Senator Cynthia Lummis alongside Jack Mallers and Adam Curry."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitblockboom-2022/"
+    ]
+  },
+  {
+    "id": "baltic-honeybadger-2022",
+    "slug": "baltic-honeybadger-2022",
+    "path": "/conferences/baltic-honeybadger-2022.html",
+    "name": "Baltic Honeybadger 2022",
+    "dateLabel": "September 3-4, 2022",
+    "startDate": "2022-09-03",
+    "endDate": "2022-09-04",
+    "datePrecision": "day",
+    "city": "Riga",
+    "state": "",
+    "country": "Latvia",
+    "venue": "Fantadroms",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/baltic-honeybadger-2022/",
+    "speakers": [
+      "Adam Back",
+      "Michael Saylor",
+      "Jack Mallers",
+      "Samson Mow",
+      "Giacomo Zucco",
+      "Marty Bent",
+      "Matt Odell",
+      "Peter McCormack",
+      "Peter Todd",
+      "Sergio Demian Lerner",
+      "Max Keidun",
+      "John Carvalho"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/baltic-honeybadger-2022.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Baltic Honeybadger returned in person to Riga after a two-year pandemic hiatus as the centerpiece of Riga Bitcoin Week.",
+    "faqs": [
+      {
+        "question": "When did Baltic Honeybadger 2022 take place?",
+        "answer": "Baltic Honeybadger 2022 took place September 3-4, 2022."
+      },
+      {
+        "question": "Where was Baltic Honeybadger 2022 held?",
+        "answer": "Baltic Honeybadger 2022 was held in Riga, Latvia at Fantadroms."
+      }
+    ],
+    "description": "Baltic Honeybadger returned in person to Riga after a two-year pandemic hiatus as the centerpiece of Riga Bitcoin Week.",
+    "seoTitle": "Baltic Honeybadger 2022 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Marked the post-pandemic return of Europe's OG cypherpunk Bitcoin conference at Fantadroms, headlined by Adam Back, Michael Saylor, and Jack Mallers."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/baltic-honeybadger-2022/"
+    ]
+  },
+  {
+    "id": "btc22-innsbruck",
+    "slug": "btc22-innsbruck",
+    "path": "/conferences/btc22-innsbruck.html",
+    "name": "BTC22 Innsbruck",
+    "dateLabel": "September 15-17, 2022",
+    "startDate": "2022-09-15",
+    "endDate": "2022-09-17",
+    "datePrecision": "day",
+    "city": "Innsbruck",
+    "state": "",
+    "country": "Austria",
+    "venue": "Congress Innsbruck",
+    "discount": null,
+    "ticketUrl": "https://www.blocktrainer.de/blog/rueckblick-btc22-innsbruck",
+    "speakers": [
+      "Roman Reher",
+      "Giacomo Zucco",
+      "Anita Posch"
+    ],
+    "attendance": 900,
+    "attendanceLabel": "~900",
+    "format": "In-Person",
+    "image": "/images/conferences/btc22-innsbruck.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Inaugural BTC22 in Innsbruck, Austria — at the time the largest German-speaking Bitcoin-only conference ever held, welcoming roughly 900 attendees.",
+    "faqs": [
+      {
+        "question": "When did BTC22 Innsbruck take place?",
+        "answer": "BTC22 Innsbruck took place September 15-17, 2022."
+      },
+      {
+        "question": "Where was BTC22 Innsbruck held?",
+        "answer": "BTC22 Innsbruck was held in Innsbruck, Austria at Congress Innsbruck."
+      }
+    ],
+    "description": "Inaugural BTC22 in Innsbruck, Austria — at the time the largest German-speaking Bitcoin-only conference ever held, welcoming roughly 900 attendees.",
+    "seoTitle": "BTC22 Innsbruck | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Launched the flagship DACH-region Bitcoin-only conference series in Innsbruck, setting a new attendance record (~900) for German-speaking Bitcoin events."
+    ],
+    "sources": [
+      "https://www.blocktrainer.de/blog/rueckblick-btc22-innsbruck",
+      "https://icoholder.com/zh/events/btc22-bitcoin-conference-27128"
+    ]
+  },
+  {
+    "id": "bitcoin-amsterdam-2022",
+    "slug": "bitcoin-amsterdam-2022",
+    "path": "/conferences/bitcoin-amsterdam-2022.html",
+    "name": "Bitcoin Amsterdam 2022",
+    "dateLabel": "October 12-14, 2022",
+    "startDate": "2022-10-12",
+    "endDate": "2022-10-14",
+    "datePrecision": "day",
+    "city": "Amsterdam",
+    "state": "",
+    "country": "Netherlands",
+    "venue": "Westergas",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitcoin-amsterdam-2022/",
+    "speakers": [
+      "Adam Back",
+      "Peter McCormack",
+      "Alex Gladstein",
+      "Matt Odell",
+      "Allen Farrington",
+      "Lina Seiche",
+      "Obi Nwosu",
+      "Natalie Brunell",
+      "Jeff Booth",
+      "Nigel Farage",
+      "Marc van der Chijs"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-amsterdam-2022.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Inaugural Bitcoin Amsterdam at Westergas — BTC Inc / Bitcoin Magazine's first major international Bitcoin Conference outside the United States.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin Amsterdam 2022 take place?",
+        "answer": "Bitcoin Amsterdam 2022 took place October 12-14, 2022."
+      },
+      {
+        "question": "Where was Bitcoin Amsterdam 2022 held?",
+        "answer": "Bitcoin Amsterdam 2022 was held in Amsterdam, Netherlands at Westergas."
+      }
+    ],
+    "description": "Inaugural Bitcoin Amsterdam at Westergas — BTC Inc / Bitcoin Magazine's first major international Bitcoin Conference outside the United States.",
+    "seoTitle": "Bitcoin Amsterdam 2022 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First international expansion of Bitcoin Magazine's flagship Bitcoin Conference brand outside the United States."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitcoin-amsterdam-2022/"
+    ]
+  },
+  {
+    "id": "tabconf-2022",
+    "slug": "tabconf-2022",
+    "path": "/conferences/tabconf-2022.html",
+    "name": "TABConf 2022",
+    "dateLabel": "October 13-15, 2022",
+    "startDate": "2022-10-13",
+    "endDate": "2022-10-15",
+    "datePrecision": "day",
+    "city": "Atlanta",
+    "state": "Georgia",
+    "country": "United States",
+    "venue": "Omni Hotel at CNN Center",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/tabconf-2022/",
+    "speakers": [
+      "Pieter Wuille",
+      "Andrew Chow",
+      "Matt Corallo",
+      "Andrew Poelstra",
+      "Mark Erhardt (Murch)",
+      "Lisa Neigut (niftynei)",
+      "Alex Bosworth",
+      "Jimmy Song",
+      "Peter Todd",
+      "Ben Carman",
+      "Nic Carter",
+      "Caralie Chrisco"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/tabconf-2022.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Fourth TABConf in Atlanta, expanding to a four-day format with dedicated Builder Days and featuring Bitcoin Core legends Pieter Wuille, Matt Corallo, and Andrew Chow.",
+    "faqs": [
+      {
+        "question": "When did TABConf 2022 take place?",
+        "answer": "TABConf 2022 took place October 13-15, 2022."
+      },
+      {
+        "question": "Where was TABConf 2022 held?",
+        "answer": "TABConf 2022 was held in Atlanta, Georgia, United States at Omni Hotel at CNN Center."
+      }
+    ],
+    "description": "Fourth TABConf in Atlanta, expanding to a four-day format with dedicated Builder Days and featuring Bitcoin Core legends Pieter Wuille, Matt Corallo, and Andrew Chow.",
+    "seoTitle": "TABConf 2022 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Expanded to a four-day schedule and introduced dedicated 'Builder Days' for hands-on Bitcoin open-source hacking."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/tabconf-2022/",
+      "https://7.tabconf.com/history.html"
+    ]
+  },
+  {
+    "id": "lugano-plan-b-forum-2022",
+    "slug": "lugano-plan-b-forum-2022",
+    "path": "/conferences/lugano-plan-b-forum-2022.html",
+    "name": "Lugano Plan ₿ Forum 2022",
+    "dateLabel": "October 28-29, 2022",
+    "startDate": "2022-10-28",
+    "endDate": "2022-10-29",
+    "datePrecision": "day",
+    "city": "Lugano",
+    "state": "",
+    "country": "Switzerland",
+    "venue": "Palazzo dei Congressi",
+    "discount": null,
+    "ticketUrl": "https://cryptoevents.global/plan-%e2%82%bf-forum-2022/",
+    "speakers": [
+      "Adam Back",
+      "Paolo Ardoino",
+      "Nick Szabo",
+      "Jameson Lopp",
+      "Peter McCormack",
+      "Max Keiser",
+      "Stacy Herbert",
+      "Michele Foletti",
+      "Jimmy Song",
+      "Milena Mayorga",
+      "Peter Todd",
+      "Samson Mow",
+      "Natalie Brunell"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/lugano-plan-b-forum-2022.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural Plan ₿ Forum in Lugano, Switzerland — a joint initiative of the City of Lugano and Tether celebrating municipal Bitcoin adoption.",
+    "faqs": [
+      {
+        "question": "When did Lugano Plan ₿ Forum 2022 take place?",
+        "answer": "Lugano Plan ₿ Forum 2022 took place October 28-29, 2022."
+      },
+      {
+        "question": "Where was Lugano Plan ₿ Forum 2022 held?",
+        "answer": "Lugano Plan ₿ Forum 2022 was held in Lugano, Switzerland at Palazzo dei Congressi."
+      }
+    ],
+    "description": "The inaugural Plan ₿ Forum in Lugano, Switzerland — a joint initiative of the City of Lugano and Tether celebrating municipal Bitcoin adoption.",
+    "seoTitle": "Lugano Plan ₿ Forum 2022 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Inaugural edition of Lugano's Plan ₿ Forum following Mayor Michele Foletti's announcement making Bitcoin and USDT de facto legal tender for city services and taxes.",
+      "Featured rare public appearances by cypherpunk pioneer Nick Szabo alongside Adam Back and Paolo Ardoino."
+    ],
+    "sources": [
+      "https://cryptoevents.global/plan-%e2%82%bf-forum-2022/"
+    ]
+  },
+  {
+    "id": "pacific-bitcoin-2022",
+    "slug": "pacific-bitcoin-2022",
+    "path": "/conferences/pacific-bitcoin-2022.html",
+    "name": "Pacific Bitcoin 2022",
+    "dateLabel": "November 10-11, 2022",
+    "startDate": "2022-11-10",
+    "endDate": "2022-11-11",
+    "datePrecision": "day",
+    "city": "Santa Monica",
+    "state": "California",
+    "country": "United States",
+    "venue": "The Barker Hangar",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/pacific-bitcoin-2022/",
+    "speakers": [
+      "Cory Klippsten",
+      "Lyn Alden",
+      "Jeff Booth",
+      "Pierre Rochard",
+      "Dylan LeClair",
+      "Yan Pritzker",
+      "Alex Epstein",
+      "C.J. Wilson",
+      "Isaiah Jackson",
+      "Guy Swann",
+      "Erik Cason"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/pacific-bitcoin-2022.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Inaugural Pacific Bitcoin festival produced by Swan Bitcoin at The Barker Hangar in Santa Monica, California.",
+    "faqs": [
+      {
+        "question": "When did Pacific Bitcoin 2022 take place?",
+        "answer": "Pacific Bitcoin 2022 took place November 10-11, 2022."
+      },
+      {
+        "question": "Where was Pacific Bitcoin 2022 held?",
+        "answer": "Pacific Bitcoin 2022 was held in Santa Monica, California, United States at The Barker Hangar."
+      }
+    ],
+    "description": "Inaugural Pacific Bitcoin festival produced by Swan Bitcoin at The Barker Hangar in Santa Monica, California.",
+    "seoTitle": "Pacific Bitcoin 2022 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Took place during the exact week of the FTX collapse (November 2022), turning the Santa Monica Bitcoin-only festival into a defining rallying point for self-custody and 'not your keys, not your coins.'"
+    ],
+    "sources": [
+      "https://bitcoinonly.events/pacific-bitcoin-2022/"
+    ]
+  },
+  {
+    "id": "adopting-bitcoin-2022",
+    "slug": "adopting-bitcoin-2022",
+    "path": "/conferences/adopting-bitcoin-2022.html",
+    "name": "Adopting Bitcoin 2022",
+    "dateLabel": "November 15-17, 2022",
+    "startDate": "2022-11-15",
+    "endDate": "2022-11-17",
+    "datePrecision": "day",
+    "city": "San Salvador",
+    "state": "",
+    "country": "El Salvador",
+    "venue": "Crowne Plaza San Salvador",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/adopting-bitcoin-a-lightning-summit-2022/",
+    "speakers": [
+      "Aaron van Wirdum",
+      "Adam Gibson",
+      "Allen Farrington",
+      "Ben Arc",
+      "Francis Pouliot",
+      "Federico Tenga",
+      "Desiree Dickerson",
+      "Chris Hunter",
+      "Jeff Gallas",
+      "Vlad Costea"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/adopting-bitcoin-2022.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual Adopting Bitcoin Lightning summit in San Salvador, focused on building circular Bitcoin economies and real-world Lightning commerce.",
+    "faqs": [
+      {
+        "question": "When did Adopting Bitcoin 2022 take place?",
+        "answer": "Adopting Bitcoin 2022 took place November 15-17, 2022."
+      },
+      {
+        "question": "Where was Adopting Bitcoin 2022 held?",
+        "answer": "Adopting Bitcoin 2022 was held in San Salvador, El Salvador at Crowne Plaza San Salvador."
+      }
+    ],
+    "description": "Second annual Adopting Bitcoin Lightning summit in San Salvador, focused on building circular Bitcoin economies and real-world Lightning commerce.",
+    "seoTitle": "Adopting Bitcoin 2022 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Marked one full year since El Salvador's Bitcoin Law took effect, spotlighting real-world Lightning merchant adoption and circular economies."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/adopting-bitcoin-a-lightning-summit-2022/"
+    ]
+  },
+  {
+    "id": "africa-bitcoin-conference-2022",
+    "slug": "africa-bitcoin-conference-2022",
+    "path": "/conferences/africa-bitcoin-conference-2022.html",
+    "name": "Africa Bitcoin Conference 2022",
+    "dateLabel": "December 5-7, 2022",
+    "startDate": "2022-12-05",
+    "endDate": "2022-12-07",
+    "datePrecision": "day",
+    "city": "Accra",
+    "state": "",
+    "country": "Ghana",
+    "venue": "Kempinski Hotel Gold Coast City",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/africa-bitcoin-conference-2022/",
+    "speakers": [
+      "Jack Dorsey",
+      "Jack Mallers",
+      "Elizabeth Stark",
+      "Alex Gladstein",
+      "Ray Youssef",
+      "Obi Nwosu",
+      "Bernard Parah",
+      "Abubakar Nur Khalil",
+      "Anita Posch",
+      "Mike Brock",
+      "Charlene Fadirepo",
+      "Janet Maingi"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/africa-bitcoin-conference-2022.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural Africa Bitcoin Conference in Accra, Ghana — the first pan-African Bitcoin conference uniting builders, educators, and human-rights advocates across the continent.",
+    "faqs": [
+      {
+        "question": "When did Africa Bitcoin Conference 2022 take place?",
+        "answer": "Africa Bitcoin Conference 2022 took place December 5-7, 2022."
+      },
+      {
+        "question": "Where was Africa Bitcoin Conference 2022 held?",
+        "answer": "Africa Bitcoin Conference 2022 was held in Accra, Ghana at Kempinski Hotel Gold Coast City."
+      }
+    ],
+    "description": "The inaugural Africa Bitcoin Conference in Accra, Ghana — the first pan-African Bitcoin conference uniting builders, educators, and human-rights advocates across the continent.",
+    "seoTitle": "Africa Bitcoin Conference 2022 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First pan-African Bitcoin conference, drawing Jack Dorsey, Elizabeth Stark, Jack Mallers, and builders from across Africa to Accra.",
+      "Catalyzed pan-African Bitcoin developer fellowships and circular-economy networks."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/africa-bitcoin-conference-2022/"
+    ]
+  },
+  {
+    "id": "bitcoin-policy-summit-2023",
+    "slug": "bitcoin-policy-summit-2023",
+    "path": "/conferences/bitcoin-policy-summit-2023.html",
+    "name": "Bitcoin Policy Summit 2023",
+    "dateLabel": "April 26, 2023",
+    "startDate": "2023-04-26",
+    "endDate": "2023-04-26",
+    "datePrecision": "day",
+    "city": "Washington",
+    "state": "D.C.",
+    "country": "United States",
+    "venue": "Washington, D.C.",
+    "discount": null,
+    "ticketUrl": "https://www.nobsbitcoin.com/bitcoin-policy-summit-2023/",
+    "speakers": [
+      "Cynthia Lummis",
+      "Ted Cruz",
+      "Jack Mallers",
+      "Alex Gladstein",
+      "David Zell",
+      "Grant McCarty"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-policy-summit-2023.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural Bitcoin Policy Summit hosted by the Bitcoin Policy Institute in Washington, D.C., exploring Bitcoin as a strategic opportunity for the United States.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin Policy Summit 2023 take place?",
+        "answer": "Bitcoin Policy Summit 2023 took place April 26, 2023."
+      },
+      {
+        "question": "Where was Bitcoin Policy Summit 2023 held?",
+        "answer": "Bitcoin Policy Summit 2023 was held in Washington, D.C., United States at Washington, D.C.."
+      }
+    ],
+    "description": "The inaugural Bitcoin Policy Summit hosted by the Bitcoin Policy Institute in Washington, D.C., exploring Bitcoin as a strategic opportunity for the United States.",
+    "seoTitle": "Bitcoin Policy Summit 2023 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First dedicated Bitcoin policy summit in Washington, D.C., bringing U.S. Senators Cynthia Lummis and Ted Cruz together with Bitcoin builders and human-rights leaders."
+    ],
+    "sources": [
+      "https://www.nobsbitcoin.com/bitcoin-policy-summit-2023/"
+    ]
+  },
+  {
+    "id": "bitcoin-plus-plus-austin-2023",
+    "slug": "bitcoin-plus-plus-austin-2023",
+    "path": "/conferences/bitcoin-plus-plus-austin-2023.html",
+    "name": "bitcoin++ Austin 2023",
+    "dateLabel": "April 28-30, 2023",
+    "startDate": "2023-04-28",
+    "endDate": "2023-04-30",
+    "datePrecision": "day",
+    "city": "Austin",
+    "state": "Texas",
+    "country": "United States",
+    "venue": "Palmer Events Center",
+    "discount": null,
+    "ticketUrl": "https://btcpp.dev/atx23",
+    "speakers": [
+      "Lisa Neigut (niftynei)",
+      "Asher Pembroke",
+      "Austin Kelsay"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-plus-plus-austin-2023.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual bitcoin++ Austin ('layer-2 edition') at the Palmer Events Center across four stages dedicated to Lightning, ecash, and Bitcoin scaling layers.",
+    "faqs": [
+      {
+        "question": "When did bitcoin++ Austin 2023 take place?",
+        "answer": "bitcoin++ Austin 2023 took place April 28-30, 2023."
+      },
+      {
+        "question": "Where was bitcoin++ Austin 2023 held?",
+        "answer": "bitcoin++ Austin 2023 was held in Austin, Texas, United States at Palmer Events Center."
+      }
+    ],
+    "description": "Second annual bitcoin++ Austin ('layer-2 edition') at the Palmer Events Center across four stages dedicated to Lightning, ecash, and Bitcoin scaling layers.",
+    "seoTitle": "bitcoin++ Austin 2023 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Scaled up to four stages at Austin's Palmer Events Center with a deep focus on Layer 2 protocols, Lightning liquidity, and Fedimint/Cashu ecash."
+    ],
+    "sources": [
+      "https://btcpp.dev/atx23"
+    ]
+  },
+  {
+    "id": "bitcoin-2023-miami",
+    "slug": "bitcoin-2023-miami",
+    "path": "/conferences/bitcoin-2023-miami.html",
+    "name": "Bitcoin 2023",
+    "dateLabel": "May 18-20, 2023",
+    "startDate": "2023-05-18",
+    "endDate": "2023-05-20",
+    "datePrecision": "day",
+    "city": "Miami Beach",
+    "state": "Florida",
+    "country": "United States",
+    "venue": "Miami Beach Convention Center",
+    "discount": null,
+    "ticketUrl": "https://sflinsider.com/2023/05/22/bitcoin23/",
+    "speakers": [
+      "Robert F. Kennedy Jr.",
+      "Vivek Ramaswamy",
+      "Tulsi Gabbard",
+      "Michael Saylor",
+      "Cynthia Lummis",
+      "Lyn Alden",
+      "Arthur Hayes"
+    ],
+    "attendance": 15000,
+    "attendanceLabel": "~15,000",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-2023-miami.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The third and final Miami edition of the flagship Bitcoin Conference at the Miami Beach Convention Center, drawing ~15,000 attendees amid the 2023 bear market.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin 2023 take place?",
+        "answer": "Bitcoin 2023 took place May 18-20, 2023."
+      },
+      {
+        "question": "Where was Bitcoin 2023 held?",
+        "answer": "Bitcoin 2023 was held in Miami Beach, Florida, United States at Miami Beach Convention Center."
+      }
+    ],
+    "description": "The third and final Miami edition of the flagship Bitcoin Conference at the Miami Beach Convention Center, drawing ~15,000 attendees amid the 2023 bear market.",
+    "seoTitle": "Bitcoin 2023 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Marked Bitcoin's entry into the 2024 U.S. presidential race, with Robert F. Kennedy Jr. announcing his campaign would be the first in U.S. history to accept Bitcoin donations via Lightning.",
+      "Featured heated community debates over Ordinals and inscriptions on Bitcoin.",
+      "Final Miami edition before the flagship conference moved to Nashville in 2024."
+    ],
+    "sources": [
+      "https://sflinsider.com/2023/05/22/bitcoin23/",
+      "https://www.coindesk.com/tech/2023/05/18/miami-bitcoin-conference-flags-attendance-down-by-half-as-crypto-winter-drags-on"
+    ]
+  },
+  {
+    "id": "btc-prague-2023",
+    "slug": "btc-prague-2023",
+    "path": "/conferences/btc-prague-2023.html",
+    "name": "BTC Prague 2023",
+    "dateLabel": "June 8-10, 2023",
+    "startDate": "2023-06-08",
+    "endDate": "2023-06-10",
+    "datePrecision": "day",
+    "city": "Prague",
+    "state": "",
+    "country": "Czech Republic",
+    "venue": "PVA Expo Prague",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/btc-prague-2023/",
+    "speakers": [
+      "Michael Saylor",
+      "Adam Back",
+      "Saifedean Ammous",
+      "Marek Palatinus",
+      "Stephan Livera",
+      "Obi Nwosu",
+      "Jameson Lopp",
+      "Knut Svanholm",
+      "Roman Reher",
+      "Giacomo Zucco",
+      "Anita Posch",
+      "Peter McCormack",
+      "Gleb Naumenko"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/btc-prague-2023.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural BTC Prague at PVA Expo Prague, quickly becoming Europe's largest dedicated Bitcoin-only conference and expo.",
+    "faqs": [
+      {
+        "question": "When did BTC Prague 2023 take place?",
+        "answer": "BTC Prague 2023 took place June 8-10, 2023."
+      },
+      {
+        "question": "Where was BTC Prague 2023 held?",
+        "answer": "BTC Prague 2023 was held in Prague, Czech Republic at PVA Expo Prague."
+      }
+    ],
+    "description": "The inaugural BTC Prague at PVA Expo Prague, quickly becoming Europe's largest dedicated Bitcoin-only conference and expo.",
+    "seoTitle": "BTC Prague 2023 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Inaugural edition of BTC Prague, bringing Bitcoin's biggest global voices back to the city that hosted Europe's very first Bitcoin conference in 2011.",
+      "Headlined by Michael Saylor, Adam Back, Saifedean Ammous, and Trezor/Slush Pool co-founder Marek Palatinus."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/btc-prague-2023/"
+    ]
+  },
+  {
+    "id": "surfin-bitcoin-2023",
+    "slug": "surfin-bitcoin-2023",
+    "path": "/conferences/surfin-bitcoin-2023.html",
+    "name": "Surfin' Bitcoin 2023",
+    "dateLabel": "August 24-26, 2023",
+    "startDate": "2023-08-24",
+    "endDate": "2023-08-26",
+    "datePrecision": "day",
+    "city": "Biarritz",
+    "state": "",
+    "country": "France",
+    "venue": "Casino Municipal de Biarritz",
+    "discount": null,
+    "ticketUrl": "https://surfinbitcoin.com/en/previous-editions/2023-edition/",
+    "speakers": [
+      "Christian Decker",
+      "Bastien Teinturier",
+      "Antoine Riard",
+      "Daniel Prince",
+      "Adli Takkal Bataille",
+      "Alexandre Stachtchenko",
+      "Claire Balva",
+      "Damien Theillier"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/surfin-bitcoin-2023.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Fourth annual Surfin' Bitcoin conference in Biarritz, bringing Lightning researchers Christian Decker and Bastien Teinturier to France's Atlantic coast.",
+    "faqs": [
+      {
+        "question": "When did Surfin' Bitcoin 2023 take place?",
+        "answer": "Surfin' Bitcoin 2023 took place August 24-26, 2023."
+      },
+      {
+        "question": "Where was Surfin' Bitcoin 2023 held?",
+        "answer": "Surfin' Bitcoin 2023 was held in Biarritz, France at Casino Municipal de Biarritz."
+      }
+    ],
+    "description": "Fourth annual Surfin' Bitcoin conference in Biarritz, bringing Lightning researchers Christian Decker and Bastien Teinturier to France's Atlantic coast.",
+    "seoTitle": "Surfin' Bitcoin 2023 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Brought together top Lightning protocol engineers Christian Decker (Blockstream) and Bastien Teinturier (ACINQ) alongside French Bitcoin educators and policy voices."
+    ],
+    "sources": [
+      "https://surfinbitcoin.com/en/previous-editions/2023-edition/"
+    ]
+  },
+  {
+    "id": "bitblockboom-2023",
+    "slug": "bitblockboom-2023",
+    "path": "/conferences/bitblockboom-2023.html",
+    "name": "BitBlockBoom 2023",
+    "dateLabel": "August 24-27, 2023",
+    "startDate": "2023-08-24",
+    "endDate": "2023-08-27",
+    "datePrecision": "day",
+    "city": "Austin",
+    "state": "Texas",
+    "country": "United States",
+    "venue": "Hilton Austin",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitblockboom-2023/",
+    "speakers": [
+      "Max Keiser",
+      "Stacy Herbert",
+      "Parker Lewis",
+      "Dhruv Bansal",
+      "Jameson Lopp",
+      "Preston Pysh",
+      "Tone Vays",
+      "Guy Swann",
+      "Jimmy Song",
+      "Nik Bhatia",
+      "Natalie Brunell",
+      "Pierre Rochard"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitblockboom-2023.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Sixth annual BitBlockBoom Bitcoin-only conference at Hilton Austin in Texas.",
+    "faqs": [
+      {
+        "question": "When did BitBlockBoom 2023 take place?",
+        "answer": "BitBlockBoom 2023 took place August 24-27, 2023."
+      },
+      {
+        "question": "Where was BitBlockBoom 2023 held?",
+        "answer": "BitBlockBoom 2023 was held in Austin, Texas, United States at Hilton Austin."
+      }
+    ],
+    "description": "Sixth annual BitBlockBoom Bitcoin-only conference at Hilton Austin in Texas.",
+    "seoTitle": "BitBlockBoom 2023 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Featured Max Keiser and Stacy Herbert alongside Texas Bitcoin leaders Parker Lewis, Dhruv Bansal, and Pierre Rochard."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitblockboom-2023/"
+    ]
+  },
+  {
+    "id": "baltic-honeybadger-2023",
+    "slug": "baltic-honeybadger-2023",
+    "path": "/conferences/baltic-honeybadger-2023.html",
+    "name": "Baltic Honeybadger 2023",
+    "dateLabel": "September 2-3, 2023",
+    "startDate": "2023-09-02",
+    "endDate": "2023-09-03",
+    "datePrecision": "day",
+    "city": "Riga",
+    "state": "",
+    "country": "Latvia",
+    "venue": "Fantadroms",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/baltic-honeybadger-2023/",
+    "speakers": [
+      "Tadge Dryja",
+      "Adam Back",
+      "Sergej Kotliar",
+      "Giacomo Zucco",
+      "David Bailey",
+      "Abubakar Nur Khalil",
+      "Lawrence Nahum",
+      "Rockstar Dev",
+      "Calle",
+      "Stephan Livera",
+      "Max Hillebrand"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/baltic-honeybadger-2023.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Fifth edition of Baltic Honeybadger in Riga, spotlighting Cashu ecash, Lightning, Nostr, and Bitcoin privacy.",
+    "faqs": [
+      {
+        "question": "When did Baltic Honeybadger 2023 take place?",
+        "answer": "Baltic Honeybadger 2023 took place September 2-3, 2023."
+      },
+      {
+        "question": "Where was Baltic Honeybadger 2023 held?",
+        "answer": "Baltic Honeybadger 2023 was held in Riga, Latvia at Fantadroms."
+      }
+    ],
+    "description": "Fifth edition of Baltic Honeybadger in Riga, spotlighting Cashu ecash, Lightning, Nostr, and Bitcoin privacy.",
+    "seoTitle": "Baltic Honeybadger 2023 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Featured Lightning co-author Tadge Dryja and Cashu creator Calle alongside Adam Back and Giacomo Zucco during Riga Bitcoin Week."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/baltic-honeybadger-2023/"
+    ]
+  },
+  {
+    "id": "tabconf-2023",
+    "slug": "tabconf-2023",
+    "path": "/conferences/tabconf-2023.html",
+    "name": "TABConf 2023",
+    "dateLabel": "September 6-9, 2023",
+    "startDate": "2023-09-06",
+    "endDate": "2023-09-09",
+    "datePrecision": "day",
+    "city": "Atlanta",
+    "state": "Georgia",
+    "country": "United States",
+    "venue": "Omni Hotel at CNN Center",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/tabconf-2023/",
+    "speakers": [
+      "Robin Linus",
+      "Paul Sztorc",
+      "Peter Todd",
+      "Tadge Dryja",
+      "Carla Kirk-Cohen",
+      "Lisa Neigut (niftynei)",
+      "Mark Erhardt (Murch)",
+      "Steven Roose",
+      "Super Testnet"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/tabconf-2023.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Fifth annual TABConf in Atlanta, focused on Lightning and pioneering open-source conference organization via GitHub pull requests.",
+    "faqs": [
+      {
+        "question": "When did TABConf 2023 take place?",
+        "answer": "TABConf 2023 took place September 6-9, 2023."
+      },
+      {
+        "question": "Where was TABConf 2023 held?",
+        "answer": "TABConf 2023 was held in Atlanta, Georgia, United States at Omni Hotel at CNN Center."
+      }
+    ],
+    "description": "Fifth annual TABConf in Atlanta, focused on Lightning and pioneering open-source conference organization via GitHub pull requests.",
+    "seoTitle": "TABConf 2023 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Introduced organizing the entire conference schedule transparently via GitHub.",
+      "Featured Robin Linus weeks before publishing the landmark BitVM whitepaper, alongside Tadge Dryja, Peter Todd, and Paul Sztorc."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/tabconf-2023/",
+      "https://7.tabconf.com/history.html"
+    ]
+  },
+  {
+    "id": "pacific-bitcoin-2023",
+    "slug": "pacific-bitcoin-2023",
+    "path": "/conferences/pacific-bitcoin-2023.html",
+    "name": "Pacific Bitcoin 2023",
+    "dateLabel": "October 5-6, 2023",
+    "startDate": "2023-10-05",
+    "endDate": "2023-10-06",
+    "datePrecision": "day",
+    "city": "Santa Monica",
+    "state": "California",
+    "country": "United States",
+    "venue": "The Barker Hangar",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/pacific-bitcoin-2023/",
+    "speakers": [
+      "Lyn Alden",
+      "Alex Gladstein",
+      "Preston Pysh",
+      "Jimmy Song",
+      "Greg Foss",
+      "Cory Klippsten",
+      "Mike Belshe",
+      "Max Keiser",
+      "Stacy Herbert",
+      "Natalie Smolenski",
+      "Mike Peterson",
+      "Mark Moss"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/pacific-bitcoin-2023.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual Pacific Bitcoin festival by Swan Bitcoin at The Barker Hangar in Santa Monica.",
+    "faqs": [
+      {
+        "question": "When did Pacific Bitcoin 2023 take place?",
+        "answer": "Pacific Bitcoin 2023 took place October 5-6, 2023."
+      },
+      {
+        "question": "Where was Pacific Bitcoin 2023 held?",
+        "answer": "Pacific Bitcoin 2023 was held in Santa Monica, California, United States at The Barker Hangar."
+      }
+    ],
+    "description": "Second annual Pacific Bitcoin festival by Swan Bitcoin at The Barker Hangar in Santa Monica.",
+    "seoTitle": "Pacific Bitcoin 2023 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Returned to Santa Monica's Barker Hangar ahead of the anticipated spot Bitcoin ETF approvals, featuring Lyn Alden, Alex Gladstein, and Preston Pysh."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/pacific-bitcoin-2023/"
+    ]
+  },
+  {
+    "id": "bitcoin-plus-plus-berlin-2023",
+    "slug": "bitcoin-plus-plus-berlin-2023",
+    "path": "/conferences/bitcoin-plus-plus-berlin-2023.html",
+    "name": "bitcoin++ Berlin 2023",
+    "dateLabel": "October 6-7, 2023",
+    "startDate": "2023-10-06",
+    "endDate": "2023-10-07",
+    "datePrecision": "day",
+    "city": "Berlin",
+    "state": "",
+    "country": "Germany",
+    "venue": "Säälchen",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitcoin-plus-berlin-2023/",
+    "speakers": [
+      "Lisa Neigut (niftynei)",
+      "Pavol Rusnak",
+      "Jonas Nick",
+      "0xB10C",
+      "Calle",
+      "Ben Arc",
+      "Chris Guida",
+      "Eric Sirion"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-plus-plus-berlin-2023.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "First European edition of bitcoin++ ('Nix Edition') at Säälchen in Berlin, focused on reproducible builds, Nix, and Bitcoin developer tooling.",
+    "faqs": [
+      {
+        "question": "When did bitcoin++ Berlin 2023 take place?",
+        "answer": "bitcoin++ Berlin 2023 took place October 6-7, 2023."
+      },
+      {
+        "question": "Where was bitcoin++ Berlin 2023 held?",
+        "answer": "bitcoin++ Berlin 2023 was held in Berlin, Germany at Säälchen."
+      }
+    ],
+    "description": "First European edition of bitcoin++ ('Nix Edition') at Säälchen in Berlin, focused on reproducible builds, Nix, and Bitcoin developer tooling.",
+    "seoTitle": "bitcoin++ Berlin 2023 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Marked bitcoin++'s expansion to Europe with a dedicated 'Nix Edition' on reproducible builds and open-source Bitcoin tooling."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitcoin-plus-berlin-2023/"
+    ]
+  },
+  {
+    "id": "bitcoin-amsterdam-2023",
+    "slug": "bitcoin-amsterdam-2023",
+    "path": "/conferences/bitcoin-amsterdam-2023.html",
+    "name": "Bitcoin Amsterdam 2023",
+    "dateLabel": "October 12-13, 2023",
+    "startDate": "2023-10-12",
+    "endDate": "2023-10-13",
+    "datePrecision": "day",
+    "city": "Amsterdam",
+    "state": "",
+    "country": "Netherlands",
+    "venue": "Westergas",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitcoin-amsterdam-2023/",
+    "speakers": [
+      "Adam Back",
+      "Stella Assange",
+      "Balaji Srinivasan",
+      "Jimmy Song",
+      "Peter Todd",
+      "Christian Decker",
+      "Dylan LeClair",
+      "Robert Breedlove",
+      "Will Casarin",
+      "John Carvalho",
+      "David Bailey"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-amsterdam-2023.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual Bitcoin Amsterdam at Westergas, pairing European Bitcoin builders with free-speech advocate Stella Assange and protocol developers.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin Amsterdam 2023 take place?",
+        "answer": "Bitcoin Amsterdam 2023 took place October 12-13, 2023."
+      },
+      {
+        "question": "Where was Bitcoin Amsterdam 2023 held?",
+        "answer": "Bitcoin Amsterdam 2023 was held in Amsterdam, Netherlands at Westergas."
+      }
+    ],
+    "description": "Second annual Bitcoin Amsterdam at Westergas, pairing European Bitcoin builders with free-speech advocate Stella Assange and protocol developers.",
+    "seoTitle": "Bitcoin Amsterdam 2023 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Featured Stella Assange advocating for WikiLeaks and press freedom alongside Adam Back, Peter Todd, and Christian Decker."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitcoin-amsterdam-2023/"
+    ]
+  },
+  {
+    "id": "adopting-bitcoin-2023",
+    "slug": "adopting-bitcoin-2023",
+    "path": "/conferences/adopting-bitcoin-2023.html",
+    "name": "Adopting Bitcoin 2023",
+    "dateLabel": "November 7-9, 2023",
+    "startDate": "2023-11-07",
+    "endDate": "2023-11-09",
+    "datePrecision": "day",
+    "city": "San Salvador",
+    "state": "",
+    "country": "El Salvador",
+    "venue": "Crowne Plaza San Salvador Conference Center",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/adopting-bitcoin-2023/",
+    "speakers": [
+      "Paolo Ardoino",
+      "Peter Todd",
+      "Francis Pouliot",
+      "Max Keiser",
+      "Mike Peterson",
+      "Nicolas Burtey",
+      "Federico Tenga",
+      "Chris Hunter",
+      "Jeff Gallas"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/adopting-bitcoin-2023.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Third annual Adopting Bitcoin conference in San Salvador, connecting global Lightning builders with El Salvador's growing circular economy.",
+    "faqs": [
+      {
+        "question": "When did Adopting Bitcoin 2023 take place?",
+        "answer": "Adopting Bitcoin 2023 took place November 7-9, 2023."
+      },
+      {
+        "question": "Where was Adopting Bitcoin 2023 held?",
+        "answer": "Adopting Bitcoin 2023 was held in San Salvador, El Salvador at Crowne Plaza San Salvador Conference Center."
+      }
+    ],
+    "description": "Third annual Adopting Bitcoin conference in San Salvador, connecting global Lightning builders with El Salvador's growing circular economy.",
+    "seoTitle": "Adopting Bitcoin 2023 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Drew Tether CEO Paolo Ardoino, Peter Todd, and global circular-economy leaders to San Salvador for the third annual Lightning summit."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/adopting-bitcoin-2023/"
+    ]
+  },
+  {
+    "id": "africa-bitcoin-conference-2023",
+    "slug": "africa-bitcoin-conference-2023",
+    "path": "/conferences/africa-bitcoin-conference-2023.html",
+    "name": "Africa Bitcoin Conference 2023",
+    "dateLabel": "December 1-3, 2023",
+    "startDate": "2023-12-01",
+    "endDate": "2023-12-03",
+    "datePrecision": "day",
+    "city": "Accra",
+    "state": "",
+    "country": "Ghana",
+    "venue": "Accra",
+    "discount": null,
+    "ticketUrl": "https://cryptoevents.global/africa-bitcoin-conference-2023/",
+    "speakers": [
+      "Alex Gladstein",
+      "Jack Mallers",
+      "Obi Nwosu",
+      "Anita Posch",
+      "Magatte Wade",
+      "Abubakar Nur Khalil",
+      "Lorraine Marcel",
+      "Ojoma Ochai",
+      "Charlene Fadirepo",
+      "Femi Longe",
+      "Rockstar Dev",
+      "Max Hillebrand"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/africa-bitcoin-conference-2023.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual Africa Bitcoin Conference in Accra, Ghana, expanding its pan-African developer fellowship and Bitcoin education tracks.",
+    "faqs": [
+      {
+        "question": "When did Africa Bitcoin Conference 2023 take place?",
+        "answer": "Africa Bitcoin Conference 2023 took place December 1-3, 2023."
+      },
+      {
+        "question": "Where was Africa Bitcoin Conference 2023 held?",
+        "answer": "Africa Bitcoin Conference 2023 was held in Accra, Ghana."
+      }
+    ],
+    "description": "Second annual Africa Bitcoin Conference in Accra, Ghana, expanding its pan-African developer fellowship and Bitcoin education tracks.",
+    "seoTitle": "Africa Bitcoin Conference 2023 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Expanded the pan-African Bitcoin fellowship program and showcased grassroots African Bitcoin initiatives including Bitcoin DADA, QALA/Btrust, and Bitcoin for Fairness."
+    ],
+    "sources": [
+      "https://cryptoevents.global/africa-bitcoin-conference-2023/",
+      "https://afrobitcoin.org/abc23/"
+    ]
+  },
+  {
+    "id": "adopting-bitcoin-cape-town-2024",
+    "slug": "adopting-bitcoin-cape-town-2024",
+    "path": "/conferences/adopting-bitcoin-cape-town-2024.html",
+    "name": "Adopting Bitcoin Cape Town 2024",
+    "dateLabel": "January 26-27, 2024",
+    "startDate": "2024-01-26",
+    "endDate": "2024-01-27",
+    "datePrecision": "day",
+    "city": "Cape Town",
+    "state": "",
+    "country": "South Africa",
+    "venue": "Cape Town International Convention Centre",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/adopting-bitcoin-2024/",
+    "speakers": [
+      "Anita Posch",
+      "Hermann Buhr Vivier",
+      "Kgothatso Ngako",
+      "Craig Raw",
+      "Carel van Wyk",
+      "Russell Lamberti",
+      "Bheki Mahlobo",
+      "Zakhele Mthembu"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/adopting-bitcoin-cape-town-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Inaugural Adopting Bitcoin Cape Town at the CTICC, bringing the El Salvador circular-economy conference model to Southern Africa.",
+    "faqs": [
+      {
+        "question": "When did Adopting Bitcoin Cape Town 2024 take place?",
+        "answer": "Adopting Bitcoin Cape Town 2024 took place January 26-27, 2024."
+      },
+      {
+        "question": "Where was Adopting Bitcoin Cape Town 2024 held?",
+        "answer": "Adopting Bitcoin Cape Town 2024 was held in Cape Town, South Africa at Cape Town International Convention Centre."
+      }
+    ],
+    "description": "Inaugural Adopting Bitcoin Cape Town at the CTICC, bringing the El Salvador circular-economy conference model to Southern Africa.",
+    "seoTitle": "Adopting Bitcoin Cape Town 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First Adopting Bitcoin edition outside El Salvador, spotlighting South Africa's Bitcoin Ekasi circular economy, Sparrow Wallet creator Craig Raw, and Machankura creator Kgothatso Ngako."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/adopting-bitcoin-2024/"
+    ]
+  },
+  {
+    "id": "bitcoin-plus-plus-buenos-aires-2024",
+    "slug": "bitcoin-plus-plus-buenos-aires-2024",
+    "path": "/conferences/bitcoin-plus-plus-buenos-aires-2024.html",
+    "name": "bitcoin++ Buenos Aires 2024",
+    "dateLabel": "February 22-24, 2024",
+    "startDate": "2024-02-22",
+    "endDate": "2024-02-24",
+    "datePrecision": "day",
+    "city": "Buenos Aires",
+    "state": "",
+    "country": "Argentina",
+    "venue": "Area Tres Workplace",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitcoinplus-buenos-aires-2024/",
+    "speakers": [
+      "Lisa Neigut (niftynei)",
+      "Carla Kirk-Cohen",
+      "Valentine Wallace",
+      "Josie Bake",
+      "Chris Guida",
+      "Francisco Calderon",
+      "Alex Lewin"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-plus-plus-buenos-aires-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "First Latin American edition of bitcoin++ ('Payments Edition') in Buenos Aires, focused on Lightning payments and Bitcoin UX.",
+    "faqs": [
+      {
+        "question": "When did bitcoin++ Buenos Aires 2024 take place?",
+        "answer": "bitcoin++ Buenos Aires 2024 took place February 22-24, 2024."
+      },
+      {
+        "question": "Where was bitcoin++ Buenos Aires 2024 held?",
+        "answer": "bitcoin++ Buenos Aires 2024 was held in Buenos Aires, Argentina at Area Tres Workplace."
+      }
+    ],
+    "description": "First Latin American edition of bitcoin++ ('Payments Edition') in Buenos Aires, focused on Lightning payments and Bitcoin UX.",
+    "seoTitle": "bitcoin++ Buenos Aires 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "First South American bitcoin++ developer conference, uniting Lightning and Bitcoin Core contributors in Argentina's grassroots Bitcoin hub."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitcoinplus-buenos-aires-2024/"
+    ]
+  },
+  {
+    "id": "bitcoin-atlantis-2024",
+    "slug": "bitcoin-atlantis-2024",
+    "path": "/conferences/bitcoin-atlantis-2024.html",
+    "name": "Bitcoin Atlantis 2024",
+    "dateLabel": "March 1-3, 2024",
+    "startDate": "2024-03-01",
+    "endDate": "2024-03-03",
+    "datePrecision": "day",
+    "city": "Funchal",
+    "state": "",
+    "country": "Portugal",
+    "venue": "Estádio dos Barreiros, Funchal, Madeira",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitcoin-atlantis-2024/",
+    "speakers": [
+      "Michael Saylor",
+      "Jack Dorsey",
+      "Adam Back",
+      "Jack Mallers",
+      "Jeff Booth",
+      "Preston Pysh",
+      "Lyn Alden",
+      "Rodolfo Novak (NVK)",
+      "Obi Nwosu",
+      "Max Keiser",
+      "Stacy Herbert",
+      "Lawrence Lepard"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-atlantis-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Landmark Atlantic island Bitcoin conference hosted in Funchal, Madeira, uniting Bitcoin's highest-profile global speakers in a football stadium.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin Atlantis 2024 take place?",
+        "answer": "Bitcoin Atlantis 2024 took place March 1-3, 2024."
+      },
+      {
+        "question": "Where was Bitcoin Atlantis 2024 held?",
+        "answer": "Bitcoin Atlantis 2024 was held in Funchal, Portugal at Estádio dos Barreiros, Funchal, Madeira."
+      }
+    ],
+    "description": "Landmark Atlantic island Bitcoin conference hosted in Funchal, Madeira, uniting Bitcoin's highest-profile global speakers in a football stadium.",
+    "seoTitle": "Bitcoin Atlantis 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "One of the most star-studded Bitcoin-only lineups in Europe, bringing Michael Saylor, Jack Dorsey, Adam Back, Jack Mallers, and Lyn Alden to Madeira weeks after U.S. spot Bitcoin ETFs launched."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitcoin-atlantis-2024/"
+    ]
+  },
+  {
+    "id": "bitcoin-policy-summit-2024",
+    "slug": "bitcoin-policy-summit-2024",
+    "path": "/conferences/bitcoin-policy-summit-2024.html",
+    "name": "Bitcoin Policy Summit 2024",
+    "dateLabel": "April 9, 2024",
+    "startDate": "2024-04-09",
+    "endDate": "2024-04-09",
+    "datePrecision": "day",
+    "city": "Washington",
+    "state": "D.C.",
+    "country": "United States",
+    "venue": "National Press Club",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitcoin-policy-summit-2024/",
+    "speakers": [
+      "Marsha Blackburn",
+      "Jeff Booth",
+      "Roya Mahboob",
+      "Mike Brock",
+      "Natalie Smolenski",
+      "Margot Paez",
+      "Troy Cross",
+      "Matthew Pines",
+      "Alex Thorn",
+      "Fred Thiel",
+      "Lyudmyla Kozlovska"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-policy-summit-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual Bitcoin Policy Summit at the National Press Club in Washington, D.C., focusing on Bitcoin energy policy, national security, and human rights.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin Policy Summit 2024 take place?",
+        "answer": "Bitcoin Policy Summit 2024 took place April 9, 2024."
+      },
+      {
+        "question": "Where was Bitcoin Policy Summit 2024 held?",
+        "answer": "Bitcoin Policy Summit 2024 was held in Washington, D.C., United States at National Press Club."
+      }
+    ],
+    "description": "Second annual Bitcoin Policy Summit at the National Press Club in Washington, D.C., focusing on Bitcoin energy policy, national security, and human rights.",
+    "seoTitle": "Bitcoin Policy Summit 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Hosted at the National Press Club in Washington, D.C. just days before the April 2024 Bitcoin halving, featuring U.S. Senator Marsha Blackburn and global human-rights advocates."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitcoin-policy-summit-2024/",
+      "https://www.forbes.com/sites/digital-assets/2024/04/15/takeaways-from-the-bitcoin-policy-summit-where-dc-met-bitcoin/"
+    ]
+  },
+  {
+    "id": "bitblockboom-2024",
+    "slug": "bitblockboom-2024",
+    "path": "/conferences/bitblockboom-2024.html",
+    "name": "BitBlockBoom 2024 (The Halving Edition)",
+    "dateLabel": "April 11-14, 2024",
+    "startDate": "2024-04-11",
+    "endDate": "2024-04-14",
+    "datePrecision": "day",
+    "city": "Dallas",
+    "state": "Texas",
+    "country": "United States",
+    "venue": "Dallas/Addison Marriott Quorum by the Galleria",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitblockboom-halving-edition-2024/",
+    "speakers": [
+      "Stephan Livera",
+      "Greg Foss",
+      "Parker Lewis",
+      "Bob Burnett",
+      "Rockstar Dev",
+      "Tone Vays",
+      "James Lavish",
+      "Guy Swann",
+      "C.J. Wilson",
+      "Gary Leland",
+      "Rodolfo Novak (NVK)"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitblockboom-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Seventh annual BitBlockBoom ('The Halving Edition'), returning to Dallas right before Bitcoin's fourth block-reward halving.",
+    "faqs": [
+      {
+        "question": "When did BitBlockBoom 2024 (The Halving Edition) take place?",
+        "answer": "BitBlockBoom 2024 (The Halving Edition) took place April 11-14, 2024."
+      },
+      {
+        "question": "Where was BitBlockBoom 2024 (The Halving Edition) held?",
+        "answer": "BitBlockBoom 2024 (The Halving Edition) was held in Dallas, Texas, United States at Dallas/Addison Marriott Quorum by the Galleria."
+      }
+    ],
+    "description": "Seventh annual BitBlockBoom ('The Halving Edition'), returning to Dallas right before Bitcoin's fourth block-reward halving.",
+    "seoTitle": "BitBlockBoom 2024 (The Halving Edition) | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Timed to celebrate Bitcoin's fourth halving (April 2024) as BitBlockBoom returned to its original Dallas home."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitblockboom-halving-edition-2024/"
+    ]
+  },
+  {
+    "id": "bitcoin-plus-plus-austin-2024",
+    "slug": "bitcoin-plus-plus-austin-2024",
+    "path": "/conferences/bitcoin-plus-plus-austin-2024.html",
+    "name": "bitcoin++ Austin 2024",
+    "dateLabel": "May 1-4, 2024",
+    "startDate": "2024-05-01",
+    "endDate": "2024-05-04",
+    "datePrecision": "day",
+    "city": "Austin",
+    "state": "Texas",
+    "country": "United States",
+    "venue": "Palmer Events Center",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitcoinplus-austin-2024/",
+    "speakers": [
+      "Lisa Neigut (niftynei)",
+      "Robin Linus",
+      "Super Testnet",
+      "Justin Moon",
+      "Rijndael",
+      "Jesse Posner",
+      "Sanket Kanjalkar",
+      "Johan Halseth",
+      "Rob Hamilton"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-plus-plus-austin-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Third annual bitcoin++ Austin ('Script Edition') at the Palmer Events Center, dedicated to Bitcoin Script, OP_CAT, covenants, and BitVM.",
+    "faqs": [
+      {
+        "question": "When did bitcoin++ Austin 2024 take place?",
+        "answer": "bitcoin++ Austin 2024 took place May 1-4, 2024."
+      },
+      {
+        "question": "Where was bitcoin++ Austin 2024 held?",
+        "answer": "bitcoin++ Austin 2024 was held in Austin, Texas, United States at Palmer Events Center."
+      }
+    ],
+    "description": "Third annual bitcoin++ Austin ('Script Edition') at the Palmer Events Center, dedicated to Bitcoin Script, OP_CAT, covenants, and BitVM.",
+    "seoTitle": "bitcoin++ Austin 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Centered on Bitcoin Script, covenants, and BitVM, featuring Robin Linus, Super Testnet, and Rijndael during the peak of the OP_CAT technical debate."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitcoinplus-austin-2024/"
+    ]
+  },
+  {
+    "id": "bitcoin-asia-2024",
+    "slug": "bitcoin-asia-2024",
+    "path": "/conferences/bitcoin-asia-2024.html",
+    "name": "Bitcoin Asia 2024",
+    "dateLabel": "May 9-10, 2024",
+    "startDate": "2024-05-09",
+    "endDate": "2024-05-10",
+    "datePrecision": "day",
+    "city": "Hong Kong",
+    "state": "",
+    "country": "Hong Kong",
+    "venue": "Kai Tak Cruise Terminal",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitcoin-asia-2024/",
+    "speakers": [
+      "David Bailey",
+      "Dan Held",
+      "Dylan LeClair",
+      "James Check",
+      "Amanda Fabiano",
+      "Jack Kong",
+      "Jan Smejkal"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-asia-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Inaugural Bitcoin Asia conference by BTC Inc at Hong Kong's Kai Tak Cruise Terminal, held weeks after Hong Kong launched its first spot Bitcoin ETFs.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin Asia 2024 take place?",
+        "answer": "Bitcoin Asia 2024 took place May 9-10, 2024."
+      },
+      {
+        "question": "Where was Bitcoin Asia 2024 held?",
+        "answer": "Bitcoin Asia 2024 was held in Hong Kong, Hong Kong at Kai Tak Cruise Terminal."
+      }
+    ],
+    "description": "Inaugural Bitcoin Asia conference by BTC Inc at Hong Kong's Kai Tak Cruise Terminal, held weeks after Hong Kong launched its first spot Bitcoin ETFs.",
+    "seoTitle": "Bitcoin Asia 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Inaugural Asian edition of BTC Inc's Bitcoin Conference series, coinciding with the historic launch of Hong Kong's spot Bitcoin ETFs."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitcoin-asia-2024/",
+      "https://btcmedia.prowly.com/293166-bitcoin-asia-initial-speakers-announced"
+    ]
+  },
+  {
+    "id": "btc-prague-2024",
+    "slug": "btc-prague-2024",
+    "path": "/conferences/btc-prague-2024.html",
+    "name": "BTC Prague 2024",
+    "dateLabel": "June 13-15, 2024",
+    "startDate": "2024-06-13",
+    "endDate": "2024-06-15",
+    "datePrecision": "day",
+    "city": "Prague",
+    "state": "",
+    "country": "Czech Republic",
+    "venue": "PVA Expo Prague",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/btc-prague-2024/",
+    "speakers": [
+      "Michael Saylor",
+      "Adam Back",
+      "Jack Mallers",
+      "Paolo Ardoino",
+      "Martti Malmi",
+      "Francis Pouliot",
+      "Nicolas Dorier",
+      "Charles Guillemet",
+      "Tuur Demeester",
+      "Parker Lewis",
+      "Allen Farrington",
+      "Stephan Livera",
+      "Pavol Rusnák"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/btc-prague-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual BTC Prague at PVA Expo Prague, featuring early Bitcoin collaborator Martti Malmi alongside Michael Saylor, Adam Back, and Jack Mallers.",
+    "faqs": [
+      {
+        "question": "When did BTC Prague 2024 take place?",
+        "answer": "BTC Prague 2024 took place June 13-15, 2024."
+      },
+      {
+        "question": "Where was BTC Prague 2024 held?",
+        "answer": "BTC Prague 2024 was held in Prague, Czech Republic at PVA Expo Prague."
+      }
+    ],
+    "description": "Second annual BTC Prague at PVA Expo Prague, featuring early Bitcoin collaborator Martti Malmi alongside Michael Saylor, Adam Back, and Jack Mallers.",
+    "seoTitle": "BTC Prague 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Featured a rare public appearance by Martti Malmi ('Sirius'), Bitcoin's very first contributor alongside Satoshi Nakamoto in 2009."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/btc-prague-2024/"
+    ]
+  },
+  {
+    "id": "bitcoin-2024-nashville",
+    "slug": "bitcoin-2024-nashville",
+    "path": "/conferences/bitcoin-2024-nashville.html",
+    "name": "Bitcoin 2024",
+    "dateLabel": "July 25-27, 2024",
+    "startDate": "2024-07-25",
+    "endDate": "2024-07-27",
+    "datePrecision": "day",
+    "city": "Nashville",
+    "state": "Tennessee",
+    "country": "United States",
+    "venue": "Music City Center",
+    "discount": null,
+    "ticketUrl": "https://blockworks.com/news/bitcoin-2024-nashville-recap",
+    "speakers": [
+      "Donald Trump",
+      "Cynthia Lummis",
+      "Robert F. Kennedy Jr.",
+      "Vivek Ramaswamy",
+      "Tim Scott",
+      "Wiley Nickel",
+      "Michael Saylor",
+      "Edward Snowden",
+      "Cathie Wood"
+    ],
+    "attendance": 20000,
+    "attendanceLabel": "20,000+",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-2024-nashville.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The historic Bitcoin 2024 conference at Nashville's Music City Center, drawing 20,000+ ticket holders (and ~35,000 total across Nashville) as Bitcoin took center stage in U.S. presidential politics.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin 2024 take place?",
+        "answer": "Bitcoin 2024 took place July 25-27, 2024."
+      },
+      {
+        "question": "Where was Bitcoin 2024 held?",
+        "answer": "Bitcoin 2024 was held in Nashville, Tennessee, United States at Music City Center."
+      }
+    ],
+    "description": "The historic Bitcoin 2024 conference at Nashville's Music City Center, drawing 20,000+ ticket holders (and ~35,000 total across Nashville) as Bitcoin took center stage in U.S. presidential politics.",
+    "seoTitle": "Bitcoin 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Former President Donald Trump delivered the headline keynote, pledging to establish a 'strategic national Bitcoin stockpile' and keep 100% of U.S. government-held bitcoin.",
+      "Senator Cynthia Lummis took the main stage immediately afterward to announce the BITCOIN Act, proposing the U.S. Treasury acquire 1 million BTC over five years.",
+      "Featured bipartisan political appearances alongside Edward Snowden, Michael Saylor, and Cathie Wood."
+    ],
+    "sources": [
+      "https://blockworks.com/news/bitcoin-2024-nashville-recap",
+      "https://www.wired.com/story/bitcoin-bros-go-wild-for-donald-trump/"
+    ]
+  },
+  {
+    "id": "baltic-honeybadger-2024",
+    "slug": "baltic-honeybadger-2024",
+    "path": "/conferences/baltic-honeybadger-2024.html",
+    "name": "Baltic Honeybadger 2024",
+    "dateLabel": "August 24-25, 2024",
+    "startDate": "2024-08-24",
+    "endDate": "2024-08-25",
+    "datePrecision": "day",
+    "city": "Riga",
+    "state": "",
+    "country": "Latvia",
+    "venue": "Fantadroms",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/baltic-honeybadger-2024/",
+    "speakers": [
+      "Jack Dorsey",
+      "Adam Back",
+      "Preston Pysh",
+      "Matt Odell",
+      "Roy Sheinfeld",
+      "Giacomo Zucco",
+      "Rockstar Dev",
+      "Abubakar Nur Khalil",
+      "Peter Todd",
+      "Calle",
+      "Allen Farrington",
+      "Ben Perrin"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/baltic-honeybadger-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Sixth edition of Baltic Honeybadger in Riga, Latvia, headlined by Jack Dorsey and Adam Back.",
+    "faqs": [
+      {
+        "question": "When did Baltic Honeybadger 2024 take place?",
+        "answer": "Baltic Honeybadger 2024 took place August 24-25, 2024."
+      },
+      {
+        "question": "Where was Baltic Honeybadger 2024 held?",
+        "answer": "Baltic Honeybadger 2024 was held in Riga, Latvia at Fantadroms."
+      }
+    ],
+    "description": "Sixth edition of Baltic Honeybadger in Riga, Latvia, headlined by Jack Dorsey and Adam Back.",
+    "seoTitle": "Baltic Honeybadger 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Jack Dorsey appeared in person in Riga alongside Adam Back, Giacomo Zucco, and Calle, reinforcing Baltic Honeybadger's status as Europe's cypherpunk anchor event."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/baltic-honeybadger-2024/"
+    ]
+  },
+  {
+    "id": "bitcoin-amsterdam-2024",
+    "slug": "bitcoin-amsterdam-2024",
+    "path": "/conferences/bitcoin-amsterdam-2024.html",
+    "name": "Bitcoin Amsterdam 2024",
+    "dateLabel": "October 9-10, 2024",
+    "startDate": "2024-10-09",
+    "endDate": "2024-10-10",
+    "datePrecision": "day",
+    "city": "Amsterdam",
+    "state": "",
+    "country": "Netherlands",
+    "venue": "Westergas",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitcoin-2024-amsterdam/",
+    "speakers": [
+      "Jack Mallers",
+      "Stella Assange",
+      "Martti Malmi",
+      "Pierre Rochard",
+      "Daniel Batten",
+      "Obi Nwosu",
+      "Joana Cotar",
+      "Samuel Kullmann",
+      "Amanda Fabiano"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-amsterdam-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Third annual Bitcoin Amsterdam at Westergas, featuring Jack Mallers, Stella Assange, early contributor Martti Malmi, and European lawmakers.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin Amsterdam 2024 take place?",
+        "answer": "Bitcoin Amsterdam 2024 took place October 9-10, 2024."
+      },
+      {
+        "question": "Where was Bitcoin Amsterdam 2024 held?",
+        "answer": "Bitcoin Amsterdam 2024 was held in Amsterdam, Netherlands at Westergas."
+      }
+    ],
+    "description": "Third annual Bitcoin Amsterdam at Westergas, featuring Jack Mallers, Stella Assange, early contributor Martti Malmi, and European lawmakers.",
+    "seoTitle": "Bitcoin Amsterdam 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Brought together German MP Joana Cotar, Swiss parliamentarian Samuel Kullmann, Stella Assange, and early Bitcoin developer Martti Malmi on Europe's policy and freedom stage."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitcoin-2024-amsterdam/"
+    ]
+  },
+  {
+    "id": "bitcoin-plus-plus-berlin-2024",
+    "slug": "bitcoin-plus-plus-berlin-2024",
+    "path": "/conferences/bitcoin-plus-plus-berlin-2024.html",
+    "name": "bitcoin++ Berlin 2024",
+    "dateLabel": "October 11-12, 2024",
+    "startDate": "2024-10-11",
+    "endDate": "2024-10-12",
+    "datePrecision": "day",
+    "city": "Berlin",
+    "state": "",
+    "country": "Germany",
+    "venue": "w3.hub",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitcoin-plus-berlin-2024/",
+    "speakers": [
+      "Lisa Neigut (niftynei)",
+      "Calle",
+      "Eric Sirion",
+      "Max Hillebrand",
+      "Justin Moeller"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-plus-plus-berlin-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Second annual bitcoin++ Berlin ('Ecash Edition') at w3.hub, dedicated to Chaumian ecash mints, Cashu, Fedimint, and Bitcoin privacy.",
+    "faqs": [
+      {
+        "question": "When did bitcoin++ Berlin 2024 take place?",
+        "answer": "bitcoin++ Berlin 2024 took place October 11-12, 2024."
+      },
+      {
+        "question": "Where was bitcoin++ Berlin 2024 held?",
+        "answer": "bitcoin++ Berlin 2024 was held in Berlin, Germany at w3.hub."
+      }
+    ],
+    "description": "Second annual bitcoin++ Berlin ('Ecash Edition') at w3.hub, dedicated to Chaumian ecash mints, Cashu, Fedimint, and Bitcoin privacy.",
+    "seoTitle": "bitcoin++ Berlin 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Dedicated 'Ecash Edition' uniting Cashu and Fedimint developers to advance private Chaumian ecash protocols on Bitcoin."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitcoin-plus-berlin-2024/"
+    ]
+  },
+  {
+    "id": "tabconf-2024",
+    "slug": "tabconf-2024",
+    "path": "/conferences/tabconf-2024.html",
+    "name": "TABConf 2024",
+    "dateLabel": "October 23-26, 2024",
+    "startDate": "2024-10-23",
+    "endDate": "2024-10-26",
+    "datePrecision": "day",
+    "city": "Atlanta",
+    "state": "Georgia",
+    "country": "United States",
+    "venue": "Georgia Institute of Technology",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/tabconf-2024/",
+    "speakers": [
+      "Matt Corallo",
+      "Tadge Dryja",
+      "Jonas Nick",
+      "Paul Sztorc",
+      "Adam Jonas",
+      "Mark Erhardt (Murch)",
+      "Robin Linus",
+      "John Light",
+      "Brandon Iglesias",
+      "Weikeng Chen"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/tabconf-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Sixth annual TABConf hosted on the Georgia Tech campus in Atlanta, focused on Taproot, BitVM, and open-source Bitcoin hardware.",
+    "faqs": [
+      {
+        "question": "When did TABConf 2024 take place?",
+        "answer": "TABConf 2024 took place October 23-26, 2024."
+      },
+      {
+        "question": "Where was TABConf 2024 held?",
+        "answer": "TABConf 2024 was held in Atlanta, Georgia, United States at Georgia Institute of Technology."
+      }
+    ],
+    "description": "Sixth annual TABConf hosted on the Georgia Tech campus in Atlanta, focused on Taproot, BitVM, and open-source Bitcoin hardware.",
+    "seoTitle": "TABConf 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Moved to the Georgia Tech campus and added a dedicated Bitcoin open-source hardware component alongside Taproot and BitVM developer sessions."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/tabconf-2024/",
+      "https://7.tabconf.com/history.html"
+    ]
+  },
+  {
+    "id": "lugano-plan-b-forum-2024",
+    "slug": "lugano-plan-b-forum-2024",
+    "path": "/conferences/lugano-plan-b-forum-2024.html",
+    "name": "Lugano Plan ₿ Forum 2024",
+    "dateLabel": "October 25-26, 2024",
+    "startDate": "2024-10-25",
+    "endDate": "2024-10-26",
+    "datePrecision": "day",
+    "city": "Lugano",
+    "state": "",
+    "country": "Switzerland",
+    "venue": "Palazzo dei Congressi",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/lugano-plan-%e2%82%bf-forum-2024/",
+    "speakers": [
+      "Stella Assange",
+      "Paolo Ardoino",
+      "Michele Foletti",
+      "Jameson Lopp",
+      "Samson Mow",
+      "Joana Cotar",
+      "Giacomo Zucco",
+      "Hermann Buhr Vivier",
+      "Daniel Prince",
+      "Max Keidun",
+      "John Carvalho"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/lugano-plan-b-forum-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Third annual Plan ₿ Forum in Lugano, Switzerland, featuring Stella Assange, Tether CEO Paolo Ardoino, and Lugano Mayor Michele Foletti.",
+    "faqs": [
+      {
+        "question": "When did Lugano Plan ₿ Forum 2024 take place?",
+        "answer": "Lugano Plan ₿ Forum 2024 took place October 25-26, 2024."
+      },
+      {
+        "question": "Where was Lugano Plan ₿ Forum 2024 held?",
+        "answer": "Lugano Plan ₿ Forum 2024 was held in Lugano, Switzerland at Palazzo dei Congressi."
+      }
+    ],
+    "description": "Third annual Plan ₿ Forum in Lugano, Switzerland, featuring Stella Assange, Tether CEO Paolo Ardoino, and Lugano Mayor Michele Foletti.",
+    "seoTitle": "Lugano Plan ₿ Forum 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Unveiled Valentina Picozzi's viral 'disappearing' Satoshi Nakamoto statue in Lugano's Parco Ciani during the forum."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/lugano-plan-%e2%82%bf-forum-2024/",
+      "https://atlas21.com/plan-b-forum-2024-conference-recap/"
+    ]
+  },
+  {
+    "id": "adopting-bitcoin-2024",
+    "slug": "adopting-bitcoin-2024",
+    "path": "/conferences/adopting-bitcoin-2024.html",
+    "name": "Adopting Bitcoin 2024",
+    "dateLabel": "November 15-16, 2024",
+    "startDate": "2024-11-15",
+    "endDate": "2024-11-16",
+    "datePrecision": "day",
+    "city": "San Salvador",
+    "state": "",
+    "country": "El Salvador",
+    "venue": "Crowne Plaza San Salvador Conference Center",
+    "discount": null,
+    "ticketUrl": "https://cryptoevents.global/adopting-bitcoin-2024-el-salvador/",
+    "speakers": [
+      "Max Keiser",
+      "Stacy Herbert",
+      "Pierre Rochard",
+      "Peter St Onge",
+      "Hong Fang",
+      "Hermann Buhr Vivier",
+      "Tone Vays",
+      "Conor Okus",
+      "Mike Peterson",
+      "Nicolas Burtey"
+    ],
+    "attendance": 1000,
+    "attendanceLabel": "1,000+",
+    "format": "In-Person",
+    "image": "/images/conferences/adopting-bitcoin-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Fourth annual Adopting Bitcoin conference in San Salvador, drawing 1,000+ attendees from global circular economies, El Salvador's Bitcoin Office, and Lightning builders.",
+    "faqs": [
+      {
+        "question": "When did Adopting Bitcoin 2024 take place?",
+        "answer": "Adopting Bitcoin 2024 took place November 15-16, 2024."
+      },
+      {
+        "question": "Where was Adopting Bitcoin 2024 held?",
+        "answer": "Adopting Bitcoin 2024 was held in San Salvador, El Salvador at Crowne Plaza San Salvador Conference Center."
+      }
+    ],
+    "description": "Fourth annual Adopting Bitcoin conference in San Salvador, drawing 1,000+ attendees from global circular economies, El Salvador's Bitcoin Office, and Lightning builders.",
+    "seoTitle": "Adopting Bitcoin 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Drew over 1,000 attendees to San Salvador as Bitcoin crossed $90,000 in November 2024, celebrating three years of El Salvador's Bitcoin Law."
+    ],
+    "sources": [
+      "https://cryptoevents.global/adopting-bitcoin-2024-el-salvador/",
+      "https://diarioelsalvador.com/adopting-bitcoin-2024-arranco-este-viernes-con-mas-de-1000-asistentes/592890/"
+    ]
+  },
+  {
+    "id": "bitcoin-mena-2024",
+    "slug": "bitcoin-mena-2024",
+    "path": "/conferences/bitcoin-mena-2024.html",
+    "name": "Bitcoin MENA 2024",
+    "dateLabel": "December 9-10, 2024",
+    "startDate": "2024-12-09",
+    "endDate": "2024-12-10",
+    "datePrecision": "day",
+    "city": "Abu Dhabi",
+    "state": "",
+    "country": "United Arab Emirates",
+    "venue": "ADNEC Centre",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/bitcoin-mena-2024/",
+    "speakers": [
+      "David Bailey",
+      "Anthony Scaramucci",
+      "Stephan Livera",
+      "Mark Moss",
+      "Matthew Pines",
+      "Ola Doudin",
+      "Irina Heaver",
+      "Zuby"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/bitcoin-mena-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "The inaugural Bitcoin MENA conference by BTC Inc at the ADNEC Centre in Abu Dhabi, marking the flagship conference brand's expansion into the Middle East.",
+    "faqs": [
+      {
+        "question": "When did Bitcoin MENA 2024 take place?",
+        "answer": "Bitcoin MENA 2024 took place December 9-10, 2024."
+      },
+      {
+        "question": "Where was Bitcoin MENA 2024 held?",
+        "answer": "Bitcoin MENA 2024 was held in Abu Dhabi, United Arab Emirates at ADNEC Centre."
+      }
+    ],
+    "description": "The inaugural Bitcoin MENA conference by BTC Inc at the ADNEC Centre in Abu Dhabi, marking the flagship conference brand's expansion into the Middle East.",
+    "seoTitle": "Bitcoin MENA 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Inaugural Middle East edition of BTC Inc's Bitcoin Conference series, held days after Bitcoin surpassed $100,000 for the first time in December 2024."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/bitcoin-mena-2024/"
+    ]
+  },
+  {
+    "id": "africa-bitcoin-conference-2024",
+    "slug": "africa-bitcoin-conference-2024",
+    "path": "/conferences/africa-bitcoin-conference-2024.html",
+    "name": "Africa Bitcoin Conference 2024",
+    "dateLabel": "December 9-11, 2024",
+    "startDate": "2024-12-09",
+    "endDate": "2024-12-11",
+    "datePrecision": "day",
+    "city": "Nairobi",
+    "state": "",
+    "country": "Kenya",
+    "venue": "JW Marriott Hotel Nairobi",
+    "discount": null,
+    "ticketUrl": "https://bitcoinonly.events/africa-bitcoin-conference-2024/",
+    "speakers": [
+      "Jack Dorsey",
+      "Jack Mallers",
+      "Alex Gladstein",
+      "Obi Nwosu",
+      "Abubakar Nur Khalil",
+      "Magatte Wade",
+      "Adam Jonas",
+      "Kgothatso Ngako",
+      "Bernard Parah",
+      "Janet Maingi",
+      "Lorraine Marcel",
+      "Ojoma Ochai"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/images/conferences/africa-bitcoin-conference-2024.svg",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Third annual Africa Bitcoin Conference, moving from Accra to Nairobi, Kenya, and bringing together African builders, Lightning entrepreneurs, and global supporters.",
+    "faqs": [
+      {
+        "question": "When did Africa Bitcoin Conference 2024 take place?",
+        "answer": "Africa Bitcoin Conference 2024 took place December 9-11, 2024."
+      },
+      {
+        "question": "Where was Africa Bitcoin Conference 2024 held?",
+        "answer": "Africa Bitcoin Conference 2024 was held in Nairobi, Kenya at JW Marriott Hotel Nairobi."
+      }
+    ],
+    "description": "Third annual Africa Bitcoin Conference, moving from Accra to Nairobi, Kenya, and bringing together African builders, Lightning entrepreneurs, and global supporters.",
+    "seoTitle": "Africa Bitcoin Conference 2024 | Proof of Conference",
+    "aboutHtml": "",
+    "notableMoments": [
+      "Expanded to East Africa in Nairobi with Jack Dorsey, Jack Mallers, and Alex Gladstein spotlighting Kenya's renewable-energy Bitcoin mining and mobile-money Lightning adoption."
+    ],
+    "sources": [
+      "https://bitcoinonly.events/africa-bitcoin-conference-2024/"
+    ]
+  }
+]

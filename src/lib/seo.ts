@@ -1,4 +1,4 @@
-import { listedSpeakers, locationLabel, type Conference } from "./conferences";
+import { isHistorical, listedSpeakers, locationLabel, type Conference } from "./conferences";
 
 export const SITE = "https://www.proofofconference.com";
 export const ORG_NAME = "Proof of Conference";
@@ -47,6 +47,8 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
 
 export function eventJsonLd(conf: Conference) {
   const loc = locationLabel(conf);
+  const sources = (conf.sources || []).filter(Boolean);
+  const archive = isHistorical(conf);
   return {
     "@type": "Event",
     "@id": `${SITE}${conf.path}#event`,
@@ -54,7 +56,9 @@ export function eventJsonLd(conf: Conference) {
     description: conf.description || conf.summary,
     startDate: conf.startDate || undefined,
     endDate: conf.endDate || undefined,
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventAttendanceMode: conf.format === "Online"
+      ? "https://schema.org/OnlineEventAttendanceMode"
+      : "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     image: conf.image ? [absoluteUrl(conf.image)] : undefined,
     url: `${SITE}${conf.path}`,
@@ -70,7 +74,10 @@ export function eventJsonLd(conf: Conference) {
     },
     organizer: { "@id": `${SITE}/#organization` },
     performer: listedSpeakers(conf.speakers).slice(0, 12).map((name) => ({ "@type": "Person", name })),
-    offers: conf.ticketUrl
+    ...(sources.length
+      ? { subjectOf: sources.map((url) => ({ "@type": "Article", url })) }
+      : {}),
+    offers: conf.ticketUrl && !archive
       ? {
           "@type": "Offer",
           url: conf.ticketUrl,

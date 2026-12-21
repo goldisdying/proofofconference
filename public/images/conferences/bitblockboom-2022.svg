@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+  <title>BitBlockBoom 2022</title>
+  <defs>
+    <radialGradient id="glow" cx="88%" cy="8%" r="65%">
+      <stop offset="0%" stop-color="#fd910a" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#fd910a" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#fd910a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb347"/>
+      <stop offset="100%" stop-color="#fd910a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="#090807"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <circle cx="1048" cy="168" r="168" fill="none" stroke="#fd910a" stroke-opacity="0.16" stroke-width="18"/>
+  <circle cx="1048" cy="168" r="118" fill="none" stroke="#fd910a" stroke-opacity="0.1" stroke-width="2"/>
+  <rect x="0" y="0" width="10" height="675" fill="url(#rail)"/>
+  <text x="72" y="86" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="3.4" fill="#fd910a">PROOF OF CONFERENCE</text>
+  <text x="72" y="118" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="3.2" fill="#a39b90">HISTORICAL ARCHIVE</text>
+  <rect x="72" y="142" width="148" height="3" fill="#fd910a"/>
+  <text x="1128" y="196" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-style="italic" fill="#fd910a">2022</text>
+  <text x="72" y="292" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="#f6f1e8">BitBlockBoom 2022</text>
+  <rect x="0" y="575" width="1200" height="100" fill="#120f0c"/>
+  <rect x="0" y="575" width="1200" height="2" fill="#fd910a" fill-opacity="0.85"/>
+  <text x="72" y="622" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#f6f1e8">Austin, United States</text>
+  <text x="72" y="654" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#a39b90">August 25-28, 2022</text>
+</svg>

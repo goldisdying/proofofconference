@@ -24,6 +24,10 @@ const conferences = listedConferences().sort((a, b) => {
 });
 const upcoming = conferences.filter((conf) => isUpcoming(conf));
 const countries = new Set(conferences.map((conf) => conf.country).filter(Boolean));
+const upcomingCountries = new Set(upcoming.map((conf) => conf.country).filter(Boolean));
+const pastYears = [...new Set(
+  conferences.filter((conf) => !isUpcoming(conf) && conf.startDate).map((conf) => (conf.startDate || "").slice(0, 4)),
+)].sort((a, b) => b.localeCompare(a));
 const speakerCount = new Set(conferences.flatMap((conf) => listedSpeakers(conf.speakers))).size;
 const searchIndex = {
   speakers: speakers
@@ -110,8 +114,15 @@ const faqs = [
         <button class="chip" type="button" data-chip="usa">USA</button>
         <button class="chip" type="button" data-chip="europe">Europe</button>
         <button class="chip" type="button" data-chip="2027">2027</button>
-        <button class="chip" type="button" data-chip="past">Past</button>
+        <button class="chip" type="button" data-chip="past">Past (2011–2026)</button>
         <button class="chip" type="button" data-chip="all">All</button>
+      </div>
+      <div class="chips year-chips" id="year-chips" hidden>
+        <span class="year-label">Year</span>
+        <button class="chip active" type="button" data-year="">All years</button>
+        {pastYears.map((year) => (
+          <button class="chip" type="button" data-year={year}>{year}</button>
+        ))}
       </div>
     </div>
   </section>
@@ -121,6 +132,10 @@ const faqs = [
       <div id="result-count">{upcoming.length} conferences</div>
       <button class="ghost-btn" type="button" id="reset-filters">Reset</button>
     </div>
+    <p id="archive-hint" class="archive-hint" hidden>
+      <span id="archive-hint-text"></span>
+      <button class="chip" type="button" id="show-archive">Show past archive</button>
+    </p>
     <div id="search-pages" class="fact-block" hidden></div>
 
     <div id="list-view" class="card-grid">
@@ -141,6 +156,7 @@ const faqs = [
               data-name={conf.name}
               data-start={conf.startDate || ""}
               data-end={conf.endDate || ""}
+              data-start-year={(conf.startDate || "").slice(0, 4)}
               data-country={conf.country}
               data-region={regionOf(conf)}
               data-discount={conf.discount ? "1" : "0"}
@@ -181,7 +197,7 @@ const faqs = [
   <section class="wrap upcoming-panel home-close" id="upcoming-facts">
     <div class="upcoming-copy">
       <h2>Upcoming Bitcoin conferences</h2>
-      <p>Proof of Conference currently lists <strong>{upcoming.length} upcoming Bitcoin conferences</strong> across <strong>{countries.size} countries</strong>.</p>
+      <p>Proof of Conference currently lists <strong>{upcoming.length} upcoming Bitcoin conferences</strong> across <strong>{upcomingCountries.size} countries</strong>.</p>
       <p>The next events:</p>
     </div>
     <ul class="event-sheet">
@@ -222,6 +238,12 @@ const faqs = [
           <option value="upcoming">Upcoming</option>
           <option value="past">Past</option>
           <option value="all">All dates</option>
+        </select>
+      </label>
+      <label>Archive year
+        <select class="field" id="filter-year">
+          <option value="">All years</option>
+          {pastYears.map((year) => <option value={year}>{year}</option>)}
         </select>
       </label>
       <label>Region

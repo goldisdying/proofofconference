@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Newsletter from "../../components/Newsletter.astro";
 import FactBlock from "../../components/FactBlock.astro";
 import FaqList from "../../components/FaqList.astro";
-import { conferences, listedSpeakers, locationLabel, regionOf, type Conference } from "../../lib/conferences";
+import { conferences, isHistorical, listedSpeakers, locationLabel, regionOf, type Conference } from "../../lib/conferences";
 import { breadcrumbJsonLd, conferenceDescription, conferenceTitle, eventJsonLd, faqJsonLd, graph } from "../../lib/seo";
 import blogIndex from "../../data/blog-index.json";
 
@@ -93,6 +93,9 @@ const faqs = conf.faqs?.length ? conf.faqs : [
   { question: `When is ${conf.name}?`, answer: `${conf.name} is scheduled for ${conf.dateLabel}.` },
   { question: `Where is ${conf.name}?`, answer: `${conf.name} is listed in ${loc || "a location to be announced"}${conf.venue ? ` at ${conf.venue}` : ""}.` },
 ];
+const archive = isHistorical(conf);
+const moments = (conf.notableMoments || []).map((moment) => moment.trim()).filter(Boolean);
+const sources = (conf.sources || []).map((source) => source.trim()).filter(Boolean);
 ---
 <BaseLayout
   title={title}
@@ -122,7 +125,7 @@ const faqs = conf.faqs?.length ? conf.faqs : [
         <p class="lede">{conf.dateLabel}{loc ? ` · ${loc}` : ""}</p>
         <p>{conf.summary}</p>
         <div class="card-actions">
-          {conf.ticketUrl && <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">Get tickets</a>}
+          {conf.ticketUrl && <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">{archive ? "Read source" : "Get tickets"}</a>}
           {conf.discount?.code && <button class="code-pill" type="button" data-copy={conf.discount.code}>Copy {conf.discount.code}</button>}
         </div>
       </div>
@@ -130,6 +133,16 @@ const faqs = conf.faqs?.length ? conf.faqs : [
     </div>
 
     <FactBlock conf={conf} loc={loc} />
+
+    {moments.length > 0 && (
+      <section class="notable-moments" aria-labelledby="notable-moments-title">
+        <p class="kicker">Historical highlights</p>
+        <h2 id="notable-moments-title">Notable moments</h2>
+        <ol>
+          {moments.map((moment) => <li>{moment}</li>)}
+        </ol>
+      </section>
+    )}
 
     {conf.discount && (
       <div class="newsletter" style="margin-top:18px">
@@ -174,6 +187,18 @@ const faqs = conf.faqs?.length ? conf.faqs : [
           </section>
         )}
         <FaqList items={faqs} title="FAQ" />
+        {sources.length > 0 && (
+          <section class="source-list" aria-label="Verified sources">
+            <h2>Sources</h2>
+            <ol>
+              {sources.map((source) => (
+                <li>
+                  <a href={source} target="_blank" rel="noopener noreferrer">{source.replace(/^https?:\/\//, "")}</a>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
       </div>
       <aside>
         <Newsletter compact />

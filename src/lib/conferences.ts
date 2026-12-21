@@ -1,4 +1,5 @@
 import conferencesJson from "../data/conferences.json";
+import historicalJson from "../data/historical-conferences.json";
 import adsJson from "../data/ads.json";
 import featuredJson from "../data/featured-speakers.json";
 import speakersJson from "../data/speakers.json";
@@ -41,12 +42,44 @@ export type Conference = {
   description?: string;
   aboutHtml?: string;
   hideFromDirectory?: boolean;
+  notableMoments?: string[];
+  sources?: string[];
   preview?: {
     heading: string;
     body: string;
     links: { href: string; label: string }[];
   };
 };
+
+type SpeakerRecord = { name: string; conferences: string[]; count: number };
+
+function speakerKey(name: string) {
+  return name.trim().toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, " ");
+}
+
+function mergeSpeakerIndex(base: SpeakerRecord[], extra: Conference[]) {
+  const byKey = new Map<string, SpeakerRecord>();
+  for (const speaker of base) {
+    const key = speakerKey(speaker.name);
+    if (!byKey.has(key)) {
+      byKey.set(key, { name: speaker.name, conferences: [...speaker.conferences], count: speaker.conferences.length });
+    }
+  }
+  const dated = [...extra].sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
+  for (const conf of dated) {
+    for (const name of listedSpeakers(conf.speakers)) {
+      const key = speakerKey(name);
+      const existing = byKey.get(key);
+      if (!existing) {
+        byKey.set(key, { name: name.trim(), conferences: [conf.slug], count: 1 });
+        continue;
+      }
+      if (!existing.conferences.includes(conf.slug)) existing.conferences.push(conf.slug);
+    }
+  }
+  for (const speaker of byKey.values()) speaker.count = speaker.conferences.length;
+  return [...byKey.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
 
 export type Ad = {
   name: string;
@@ -55,10 +88,17 @@ export type Ad = {
   position: number;
 };
 
-export const conferences = conferencesJson as Conference[];
+const currentConferences = conferencesJson as Conference[];
+const archiveConferences = historicalJson as Conference[];
+const currentSlugs = new Set(currentConferences.map((conf) => conf.slug));
+
+export const historicalConferences = archiveConferences.filter((conf) => !currentSlugs.has(conf.slug));
+const historicalSlugs = new Set(historicalConferences.map((conf) => conf.slug));
+
+export const conferences = [...currentConferences, ...historicalConferences];
 export const ads = adsJson as Ad[];
 export const featuredSpeakers = featuredJson as { name: string; featured: boolean }[];
-export const speakers = speakersJson as { name: string; conferences: string[]; count: number }[];
+export const speakers = mergeSpeakerIndex(speakersJson as SpeakerRecord[], historicalConferences);
 export const blogIndex = blogIndexJson as {
   slug: string;
   path: string;
@@ -80,7 +120,12 @@ export function listedConferences() {
   return activeConferences().filter((conf) => !conf.hideFromDirectory);
 }
 
+export function isHistorical(conf: Conference) {
+  return historicalSlugs.has(conf.slug);
+}
+
 export function isUpcoming(conf: Conference, today = TODAY) {
+  if (isHistorical(conf)) return false;
   if (!conf.endDate && !conf.startDate) return true;
   return (conf.endDate || conf.startDate || "") >= today;
 }
@@ -109,7 +154,7 @@ export function regionOf(conf: Conference) {
   const europe = new Set([
     "United Kingdom", "Netherlands", "Switzerland", "Spain", "Czech Republic",
     "Austria", "Italy", "Norway", "Finland", "France", "Ireland", "Poland",
-    "Germany", "Latvia",
+    "Germany", "Latvia", "Portugal",
   ]);
   if (conf.format === "Online" || conf.city === "Online") return "other";
   if (conf.country === "United States") return "usa";
@@ -118,8 +163,8 @@ export function regionOf(conf: Conference) {
   if (["Brazil", "Colombia", "El Salvador", "Honduras", "Paraguay", "Argentina"].includes(conf.country)) return "latam";
   if (["Australia", "New Zealand"].includes(conf.country)) return "oceania";
   if (["Japan", "Taiwan", "Hong Kong", "Indonesia", "India"].includes(conf.country) || conf.country === "") return "asia";
-  if (["United Arab Emirates"].includes(conf.country)) return "middle-east";
-  if (["South Africa", "Kenya"].includes(conf.country)) return "africa";
+  if (["United Arab Emirates", "Israel"].includes(conf.country)) return "middle-east";
+  if (["South Africa", "Kenya", "Ghana"].includes(conf.country)) return "africa";
   return "other";
 }
 

@@ -1,9 +1,10 @@
 ---
 import SpeakerPills from "./SpeakerPills.astro";
-import { listedSpeakers, locationLabel, type Conference } from "../lib/conferences";
+import { isHistorical, listedSpeakers, locationLabel, type Conference } from "../lib/conferences";
 const { conf } = Astro.props as { conf: Conference };
 const loc = locationLabel(conf);
 const speakers = listedSpeakers(conf.speakers);
+const archive = isHistorical(conf);
 ---
 <article
   class="card"
@@ -43,7 +44,7 @@ const speakers = listedSpeakers(conf.speakers);
         <button class="code-pill" type="button" data-copy={conf.discount.code}>Copy {conf.discount.code}</button>
       )}
       {conf.ticketUrl && (
-        <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">Tickets</a>
+        <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">{archive ? "Source" : "Tickets"}</a>
       )}
       <a class="save-btn" href={conf.path}>Details</a>
     </div>

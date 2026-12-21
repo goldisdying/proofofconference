@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { activeConferences, isUpcoming, locationLabel } from "../lib/conferences";
+import { activeConferences, historicalConferences, isUpcoming, locationLabel } from "../lib/conferences";
 
 export const GET: APIRoute = () => {
   const upcoming = activeConferences().filter((conf) => isUpcoming(conf));
@@ -20,6 +20,12 @@ export const GET: APIRoute = () => {
       const discount = conf.discount?.code ? `; discount code ${conf.discount.code}` : conf.discount?.label ? `; ${conf.discount.label}` : "";
       return `- ${conf.name}: ${conf.dateLabel}; ${locationLabel(conf) || "location TBA"}${conf.venue ? `; ${conf.venue}` : ""}${discount}. https://www.proofofconference.com${conf.path}`;
     }),
+    "",
+    "## Historical archive (2011–2024)",
+    "",
+    ...[...historicalConferences]
+      .sort((a, b) => (a.startDate || "").localeCompare(b.startDate || ""))
+      .map((conf) => `- ${conf.name}: ${conf.dateLabel}; ${locationLabel(conf) || "location TBA"}${conf.venue ? `; ${conf.venue}` : ""}. https://www.proofofconference.com${conf.path}`),
     "",
     "## Key pages",
     "",
