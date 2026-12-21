@@ -945,12 +945,22 @@ h1, h2, h3 {
   box-shadow: 0 0 0 1px rgba(127, 182, 206, 0.35);
   color: #f4ece0;
 }
-.card.sovereign-card .card-media,
-.card.sovereign-card img,
+.card.sovereign-card .card-media {
+  background: #001839;
+  padding: 10px;
+  box-sizing: border-box;
+}
+.card.sovereign-card .card-media img,
 .card.sovereign-card .ph {
   background: #001839;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
   box-shadow: none;
+  box-sizing: border-box;
+}
+.card.sovereign-card .canceled-badge {
+  top: 20px;
+  left: 20px;
 }
 .card.sovereignty-summit-card .card-media,
 .card.sovereignty-summit-card img,
