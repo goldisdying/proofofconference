@@ -1,0 +1,74 @@
+---
+interface YearCount {
+  year: string;
+  count: number;
+}
+
+interface Props {
+  counts: YearCount[];
+  variant?: "directory" | "about";
+  title?: string;
+}
+
+const {
+  counts,
+  variant = "directory",
+  title = "Bitcoin Conferences by Year · 2011–2027",
+} = Astro.props as Props;
+
+const max = Math.max(1, ...counts.map((item) => item.count));
+const isAbout = variant === "about";
+---
+<figure
+  class:list={["year-chart", isAbout ? "year-chart-about" : "year-chart-directory"]}
+  id={isAbout ? "about-year-chart" : "year-chart"}
+  hidden={!isAbout}
+  data-year-chart={variant}
+>
+  <figcaption class="year-chart-caption">
+    <span class="year-chart-kicker">{isAbout ? "Growth of Bitcoin Conferences (2011–2027)" : title}</span>
+    {!isAbout && <span class="year-chart-hint">Tap a year to filter</span>}
+  </figcaption>
+  <div class="year-chart-plot" role={isAbout ? "list" : "toolbar"} aria-label={title}>
+    {counts.map((item) => {
+      const height = Math.max(8, Math.round((item.count / max) * 100));
+      const shortYear = `'${item.year.slice(2)}`;
+      const label = `${item.year}: ${item.count} conference${item.count === 1 ? "" : "s"}`;
+      const bar = (
+        <>
+          <span class="year-chart-count">{item.count}</span>
+          <span class="year-chart-bar" style={`--bar-h:${height}%`}></span>
+          <span class="year-chart-year">
+            <span class="year-chart-year-full">{item.year}</span>
+            <span class="year-chart-year-short">{shortYear}</span>
+          </span>
+        </>
+      );
+      return isAbout ? (
+        <a
+          class="year-chart-col"
+          href={`/?filter=all&year=${item.year}`}
+          data-year-bar={item.year}
+          data-count={item.count}
+          aria-label={label}
+          title={label}
+          role="listitem"
+        >
+          {bar}
+        </a>
+      ) : (
+        <button
+          class="year-chart-col"
+          type="button"
+          data-year-bar={item.year}
+          data-count={item.count}
+          aria-label={label}
+          title={label}
+          aria-pressed="false"
+        >
+          {bar}
+        </button>
+      );
+    })}
+  </div>
+</figure>

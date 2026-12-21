@@ -45,16 +45,59 @@ function matches(el, options = {}) {
   return true;
 }
 
+function yearFilterView() {
+  return state.chip === "past" || state.chip === "all" || state.when === "past" || state.when === "all";
+}
+
 function syncYearUi() {
-  const past = state.chip === "past" || state.when === "past";
+  const yearView = yearFilterView();
+  const showAllYears = state.chip === "all" || state.when === "all";
   const bar = document.getElementById("year-chips");
-  if (bar) bar.hidden = !past;
-  if (!past) state.year = "";
+  if (bar) bar.hidden = !yearView;
+  if (!yearView) state.year = "";
   document.querySelectorAll("#year-chips [data-year]").forEach((chip) => {
+    if (chip.hasAttribute("data-year-all-only")) chip.hidden = !showAllYears;
     chip.classList.toggle("active", (chip.dataset.year || "") === state.year);
   });
   const select = document.getElementById("filter-year");
   if (select && select.value !== state.year) select.value = state.year;
+}
+
+function syncYearChart() {
+  const chart = document.getElementById("year-chart");
+  if (!chart) return;
+  const visible = state.chip === "past" || state.chip === "all";
+  const show2027 = state.chip === "all";
+  chart.hidden = !visible;
+  const plot = chart.querySelector(".year-chart-plot");
+  if (plot) plot.style.gridTemplateColumns = show2027 ? "repeat(17, minmax(0, 1fr))" : "repeat(16, minmax(0, 1fr))";
+  chart.querySelectorAll("[data-year-bar]").forEach((bar) => {
+    const year = bar.dataset.yearBar || "";
+    bar.hidden = !show2027 && year === "2027";
+    const active = Boolean(state.year) && state.year === year;
+    bar.classList.toggle("is-active", active);
+    bar.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+function applyYearFilter(year) {
+  if (state.year === year) {
+    state.year = "";
+  } else {
+    state.year = year || "";
+    if (state.year === "2027") {
+      state.chip = "all";
+      state.when = "all";
+    } else if (state.chip !== "all" && state.when !== "all") {
+      state.chip = "past";
+      state.when = "past";
+    }
+  }
+  document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === state.chip));
+  const when = document.getElementById("filter-when");
+  if (when) when.value = state.when;
+  if (state.year) state.month = new Date(Number(state.year), 0, 1);
+  else if (state.when === "past") state.month = new Date(2026, 11, 1);
 }
 
 function isDefaultDirectoryState() {
@@ -122,6 +165,7 @@ function latestVisibleMonth() {
 
 function apply() {
   syncYearUi();
+  syncYearChart();
   syncResetButton();
   reorderDirectory();
   let visible = 0;
@@ -308,16 +352,31 @@ document.querySelectorAll("#quick-chips [data-chip]").forEach((btn) => {
 });
 document.querySelectorAll("#year-chips [data-year]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    state.year = btn.dataset.year || "";
-    if (state.chip === "upcoming" || state.chip === "all" || state.chip === "2027") state.chip = "past";
-    state.when = "past";
+    const year = btn.dataset.year || "";
+    if (!year) {
+      state.year = "";
+    } else if (state.chip === "all" || state.when === "all") {
+      state.year = year;
+      state.chip = "all";
+      state.when = "all";
+    } else {
+      state.year = year;
+      state.chip = "past";
+      state.when = "past";
+    }
     document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === state.chip));
     const when = document.getElementById("filter-when");
-    if (when) when.value = "past";
+    if (when) when.value = state.when;
     if (state.year) state.month = new Date(Number(state.year), 0, 1);
-    else state.month = new Date(2026, 11, 1);
+    else if (state.when === "past") state.month = new Date(2026, 11, 1);
     apply();
     scrollToConferenceList();
+  });
+});
+document.querySelectorAll("#year-chart [data-year-bar]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    applyYearFilter(btn.dataset.yearBar || "");
+    apply();
   });
 });
 document.getElementById("show-archive")?.addEventListener("click", () => {
@@ -371,15 +430,22 @@ document.getElementById("filter-speaker")?.addEventListener("input", (event) => 
   apply();
 });
 document.getElementById("filter-year")?.addEventListener("change", (event) => {
-  state.year = event.target.value;
-  if (state.year) {
+  const year = event.target.value;
+  if (!year) {
+    state.year = "";
+  } else if (state.chip === "all" || state.when === "all" || year === "2027") {
+    state.year = year;
+    state.chip = "all";
+    state.when = "all";
+  } else {
+    state.year = year;
     state.when = "past";
-    if (state.chip === "upcoming" || state.chip === "all" || state.chip === "2027") state.chip = "past";
-    document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === state.chip));
-    const when = document.getElementById("filter-when");
-    if (when) when.value = "past";
-    state.month = new Date(Number(state.year), 0, 1);
+    state.chip = "past";
   }
+  document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === state.chip));
+  const when = document.getElementById("filter-when");
+  if (when) when.value = state.when;
+  if (state.year) state.month = new Date(Number(state.year), 0, 1);
   apply();
 });
 document.getElementById("reset-filters")?.addEventListener("click", () => {
@@ -663,5 +729,25 @@ if (requestedView === "list" || requestedView === "calendar" || requestedView ==
   setView(requestedView);
 } else {
   syncViewButtons();
+}
+const requestedFilter = params.get("filter");
+const requestedYear = params.get("year");
+if (requestedFilter === "past" || requestedFilter === "all" || requestedFilter === "upcoming") {
+  state.chip = requestedFilter;
+  state.when = requestedFilter;
+  document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === state.chip));
+  const when = document.getElementById("filter-when");
+  if (when) when.value = state.when;
+}
+if (requestedYear && /^\d{4}$/.test(requestedYear)) {
+  state.year = requestedYear;
+  if (requestedYear === "2027" || state.chip === "upcoming") {
+    state.chip = requestedYear === "2027" ? "all" : (state.chip === "all" ? "all" : "past");
+    state.when = state.chip === "all" ? "all" : "past";
+  }
+  document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === state.chip));
+  const when = document.getElementById("filter-when");
+  if (when) when.value = state.when;
+  state.month = new Date(Number(requestedYear), 0, 1);
 }
 apply();

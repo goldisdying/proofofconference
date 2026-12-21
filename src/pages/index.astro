@@ -8,6 +8,7 @@ import {
   activeConferences,
   ads,
   attendanceBucket,
+  conferenceYearCounts,
   isCanceled,
   isUpcoming,
   listedConferences,
@@ -15,6 +16,7 @@ import {
   regionOf,
   sortKey,
 } from "../lib/conferences";
+import YearBarChart from "../components/YearBarChart.astro";
 import { speakerPath, speakers } from "../lib/speakers";
 import { faqJsonLd, graph, itemListJsonLd } from "../lib/seo";
 
@@ -29,6 +31,7 @@ const upcomingCountries = new Set(upcoming.map((conf) => conf.country).filter(Bo
 const pastYears = [...new Set(
   conferences.filter((conf) => !isUpcoming(conf) && conf.startDate).map((conf) => (conf.startDate || "").slice(0, 4)),
 )].sort((a, b) => b.localeCompare(a));
+const yearCounts = conferenceYearCounts(2011, 2027);
 const speakerCount = new Set(conferences.filter((conf) => !isCanceled(conf)).flatMap((conf) => listedSpeakers(conf.speakers))).size;
 const searchIndex = {
   speakers: speakers
@@ -116,6 +119,7 @@ const faqs = [
         {pastYears.map((year) => (
           <button class="chip" type="button" data-year={year}>{year}</button>
         ))}
+        <button class="chip" type="button" data-year="2027" data-year-all-only hidden>2027</button>
       </div>
     </div>
   </section>
@@ -154,6 +158,8 @@ const faqs = [
       <button class="chip" type="button" id="show-archive">Show past archive</button>
     </p>
     <div id="search-pages" class="fact-block" hidden></div>
+
+    <YearBarChart counts={yearCounts} variant="directory" />
 
     <div id="list-view" class="card-grid">
       {conferences.map((conf) => {
@@ -265,6 +271,7 @@ const faqs = [
         <select class="field" id="filter-year">
           <option value="">All years</option>
           {pastYears.map((year) => <option value={year}>{year}</option>)}
+          <option value="2027">2027</option>
         </select>
       </label>
       <label>Region

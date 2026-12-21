@@ -55,6 +55,9 @@ for (const conf of conferences) {
       fail(`${conf.slug} image missing: ${conf.image}`);
     }
   }
+  if (conf.active && (conf.startDate || "").startsWith("2025") && !conf.image) {
+    fail(`${conf.slug} is missing a card image`);
+  }
   if (conf.status && conf.status !== "canceled") {
     fail(`${conf.slug} has unsupported status ${conf.status}`);
   }
@@ -150,8 +153,11 @@ const blogFiles = readdirSync(resolve(root, "src/data/posts")).filter((name) => 
 if (blogFiles.length < 64) fail(`Expected 64 blog JSON files, found ${blogFiles.length}`);
 
 const historical = load("src/data/historical-conferences.json");
-if (!Array.isArray(historical) || historical.length !== 83) {
-  fail(`Expected 83 historical conferences, found ${Array.isArray(historical) ? historical.length : 0}`);
+if (!Array.isArray(conferences) || conferences.length < 267) {
+  fail(`Expected the 2025 backfill to land in the live directory, found ${conferences.length} conferences`);
+}
+if (!Array.isArray(historical) || historical.length !== 189) {
+  fail(`Expected 189 historical conferences, found ${Array.isArray(historical) ? historical.length : 0}`);
 }
 const historicalYears = new Set();
 const historicalSpeakers = new Set();
@@ -189,6 +195,7 @@ for (const conf of Array.isArray(historical) ? historical : []) {
   else {
     const imagePath = resolve(root, "public", conf.image.replace(/^\//, ""));
     if (!existsSync(imagePath)) fail(`${conf.slug} image missing: ${conf.image}`);
+    if (String(conf.image).endsWith(".svg")) fail(`${conf.slug} still uses placeholder SVG artwork`);
   }
   historicalYears.add((conf.startDate || "").slice(0, 4));
   for (const name of conf.speakers || []) {

@@ -170,18 +170,28 @@ export function regionOf(conf: Conference) {
   const europe = new Set([
     "United Kingdom", "Netherlands", "Switzerland", "Spain", "Czech Republic",
     "Austria", "Italy", "Norway", "Finland", "France", "Ireland", "Poland",
-    "Germany", "Latvia", "Portugal",
+    "Germany", "Latvia", "Portugal", "Sweden", "Belgium", "Serbia", "Slovenia", "Bulgaria",
   ]);
   if (conf.format === "Online" || conf.city === "Online") return "other";
   if (conf.country === "United States") return "usa";
   if (europe.has(conf.country)) return "europe";
   if (["Canada", "Mexico"].includes(conf.country)) return "north-america";
-  if (["Brazil", "Colombia", "El Salvador", "Honduras", "Paraguay", "Argentina"].includes(conf.country)) return "latam";
+  if (["Brazil", "Colombia", "El Salvador", "Honduras", "Paraguay", "Argentina", "Costa Rica", "Suriname"].includes(conf.country)) return "latam";
   if (["Australia", "New Zealand"].includes(conf.country)) return "oceania";
-  if (["Japan", "Taiwan", "Hong Kong", "Indonesia", "India"].includes(conf.country) || conf.country === "") return "asia";
-  if (["United Arab Emirates", "Israel"].includes(conf.country)) return "middle-east";
-  if (["South Africa", "Kenya", "Ghana"].includes(conf.country)) return "africa";
+  if (["Japan", "Taiwan", "Hong Kong", "Indonesia", "India", "Singapore", "South Korea", "Thailand"].includes(conf.country) || conf.country === "") return "asia";
+  if (["United Arab Emirates", "Israel", "Turkey"].includes(conf.country)) return "middle-east";
+  if (["South Africa", "Kenya", "Ghana", "Nigeria", "Mauritius"].includes(conf.country)) return "africa";
   return "other";
+}
+
+export function conferenceYearCounts(fromYear = 2011, toYear = 2027) {
+  const counts = new Map<string, number>();
+  for (let year = fromYear; year <= toYear; year += 1) counts.set(String(year), 0);
+  for (const conf of listedConferences()) {
+    const year = (conf.startDate || "").slice(0, 4);
+    if (counts.has(year)) counts.set(year, (counts.get(year) || 0) + 1);
+  }
+  return [...counts.entries()].map(([year, count]) => ({ year, count }));
 }
 
 export function attendanceBucket(conf: Conference) {

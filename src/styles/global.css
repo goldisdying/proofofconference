@@ -394,6 +394,133 @@ h1, h2, h3 {
 }
 .year-chips { padding-top: 0; }
 .year-chips .chip { padding: 6px 11px; font-size: 0.8rem; }
+
+.year-chart {
+  margin: 0 0 16px;
+  padding: 12px 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(253, 145, 10, 0.08), transparent 42%),
+    var(--bg-card);
+}
+.year-chart-directory {
+  height: 176px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+}
+.year-chart-about {
+  margin: 22px 0 28px;
+  padding: 18px 16px 14px;
+}
+.year-chart-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.year-chart-kicker {
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.year-chart-hint {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.year-chart-plot {
+  display: grid;
+  grid-template-columns: repeat(17, minmax(0, 1fr));
+  align-items: end;
+  gap: 4px;
+  min-height: 0;
+  height: 100%;
+  padding-top: 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.year-chart-about .year-chart-plot {
+  height: 220px;
+  gap: 6px;
+  margin-top: 12px;
+}
+.year-chart-col {
+  display: grid;
+  grid-template-rows: 16px 1fr auto;
+  align-items: end;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+.year-chart-col:hover { color: inherit; }
+.year-chart-count {
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0;
+}
+.year-chart-col:hover .year-chart-count,
+.year-chart-col:focus-visible .year-chart-count,
+.year-chart-col.is-active .year-chart-count,
+.year-chart-about .year-chart-count,
+.year-chart-directory .year-chart-count {
+  opacity: 1;
+  color: var(--orange-2);
+}
+.year-chart-bar {
+  display: block;
+  width: min(100%, 18px);
+  height: var(--bar-h);
+  min-height: 6px;
+  border-radius: 7px 7px 2px 2px;
+  background: linear-gradient(180deg, #ffb347, #fd910a 58%, #c56a00);
+  box-shadow: 0 0 0 1px rgba(253, 145, 10, 0.18);
+  transition: transform 0.16s ease, filter 0.16s ease, background 0.16s ease;
+}
+.year-chart-col:hover .year-chart-bar,
+.year-chart-col:focus-visible .year-chart-bar {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+.year-chart-col.is-active .year-chart-bar {
+  background: linear-gradient(180deg, #ffd089, #ff9d1f 50%, #fd910a);
+  box-shadow: 0 0 0 1px rgba(253, 145, 10, 0.7), 0 0 18px rgba(253, 145, 10, 0.35);
+}
+.year-chart-year {
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 5px 0 2px;
+}
+.year-chart-col.is-active .year-chart-year { color: var(--orange); }
+.year-chart-year-short { display: none; }
+.year-chart-col:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+@media (max-width: 760px) {
+  .year-chart-directory { height: 168px; padding: 10px 8px 8px; }
+  .year-chart-hint { display: none; }
+  .year-chart-plot { gap: 2px; }
+  .year-chart-about .year-chart-plot { height: 188px; gap: 3px; }
+  .year-chart-bar { width: min(100%, 12px); border-radius: 5px 5px 2px 2px; }
+  .year-chart-year-full { display: none; }
+  .year-chart-year-short { display: inline; }
+  .year-chart-count { font-size: 0.55rem; }
+  .year-chart-year { font-size: 0.58rem; }
+}
 .year-label {
   align-self: center;
   color: var(--muted);
