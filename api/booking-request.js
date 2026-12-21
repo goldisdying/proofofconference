@@ -16,6 +16,10 @@ import {
   buildSpeakerEmailHtml,
   newRequestId,
 } from "./_booking-response-utils.js";
+import {
+  GET as bookingResponseGet,
+  HEAD as bookingResponseHead,
+} from "./_booking-response.js";
 
 const PILOT_SLUG = "neil-jacobs";
 const PILOT_NAME = "Neil Jacobs";
@@ -29,7 +33,22 @@ const ALLOWED_FIELDS = [
   "message",
 ];
 
-export async function GET() {
+function isBookingResponseRequest(request) {
+  try {
+    const url = new URL(request.url, "https://www.proofofconference.com");
+    return url.pathname.replace(/\/$/, "").endsWith("/booking-response") || url.searchParams.has("token");
+  } catch {
+    return false;
+  }
+}
+
+export async function GET(request) {
+  if (request && isBookingResponseRequest(request)) return bookingResponseGet(request);
+  return methodNotAllowed();
+}
+
+export async function HEAD(request) {
+  if (request && isBookingResponseRequest(request)) return bookingResponseHead(request);
   return methodNotAllowed();
 }
 
@@ -75,10 +94,12 @@ export async function POST(request) {
 export default async function handler(req, res) {
   if (typeof Request !== "undefined" && req instanceof Request) {
     if (req.method === "POST") return POST(req);
-    return GET();
+    if (req.method === "HEAD") return HEAD(req);
+    return GET(req);
   }
   const method = String(req.method || "GET").toUpperCase();
-  await runNodeHandler(req, res, method === "POST" ? POST : GET);
+  const webHandler = method === "POST" ? POST : method === "HEAD" ? HEAD : GET;
+  await runNodeHandler(req, res, webHandler);
 }
 
 function normalizeBookingFields(fields) {

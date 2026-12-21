@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { GET as bookingResponseGet, HEAD as bookingResponseHead } from "../api/booking-response.js";
+import { GET as bookingResponseGet, HEAD as bookingResponseHead } from "../api/_booking-response.js";
 import { POST as bookingRequestPost } from "../api/booking-request.js";
 import {
   BOOKING_CHOICES,
