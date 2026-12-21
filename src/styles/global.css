@@ -64,10 +64,24 @@ button, input, select, textarea { font: inherit; }
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   color: var(--text);
+  min-width: 0;
 }
 .brand:hover { color: var(--text); }
+.logo {
+  display: flex;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+.logo-mark {
+  height: 44px;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 661 / 986;
+  object-fit: contain;
+  flex: none;
+}
 .brand-word {
   display: flex;
   flex-direction: column;
@@ -502,6 +516,11 @@ h1, h2, h3 {
   color: var(--muted);
   font-size: 0.9rem;
 }
+.footer-brand {
+  width: fit-content;
+  margin: 0 0 16px;
+  color: var(--text);
+}
 .footer-links { display: flex; gap: 14px; flex-wrap: wrap; margin: 10px 0; }
 
 .detail-hero {
@@ -659,6 +678,9 @@ h1, h2, h3 {
 }
 @media (max-width: 760px) {
   .wrap { width: min(1280px, calc(100% - 20px)); }
+  .logo-mark { height: 36px; }
+  .brand-word strong { font-size: 1.02rem; }
+  .brand-word span { letter-spacing: 0.12em; }
   .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
   .nav { display: none; }
   .nav.open {

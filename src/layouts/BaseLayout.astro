@@ -26,8 +26,9 @@ const ogImage = absoluteUrl(image);
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="text/plain" href="https://www.proofofconference.com/llms.txt" title="LLM summary" />
     <link rel="alternate" type="application/json" href="https://www.proofofconference.com/conferences.json" title="Conference feed" />
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#070707" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -91,6 +92,13 @@ const ogImage = absoluteUrl(image);
     </main>
     <footer class="site-footer">
       <div class="wrap">
+        <a class="brand footer-brand" href="/">
+          <Logo />
+          <span class="brand-word">
+            <strong>Proof of Conference</strong>
+            <span>Bitcoin events worldwide</span>
+          </span>
+        </a>
         <p><strong>Disclaimer:</strong> Proof of Conference is an independent directory. Some links are affiliate or partner links. Always confirm dates and ticket details on the official event site.</p>
         <div class="footer-links">
           <a href="/">All conferences</a>
