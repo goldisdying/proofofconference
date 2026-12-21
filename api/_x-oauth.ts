@@ -8,7 +8,22 @@ export const SESSION_COOKIE = "poc_x_session";
 export const MISMATCH_COOKIE = "poc_x_mismatch";
 export const SESSION_TTL_SEC = 60 * 60 * 24;
 export const OAUTH_TTL_SEC = 60 * 10;
+export const MAGIC_EDIT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+export const MAGIC_LINK_ORIGIN = "https://www.proofofconference.com";
 export const DEFAULT_REDIRECT_URI = "https://www.proofofconference.com/api/x-oauth-callback";
+
+export const MAGIC_EDIT_PROFILES: Record<string, { username: string; name: string; path: string }> = {
+  "sharon-dow": {
+    username: "Sharon21M",
+    name: "Sharon Dow",
+    path: "/speakers/sharon-dow",
+  },
+  "neil-jacobs": {
+    username: "NeilJacobs",
+    name: "Neil Jacobs",
+    path: "/speakers/neil-jacobs",
+  },
+};
 
 type CookiePayload = Record<string, unknown>;
 
@@ -30,6 +45,25 @@ export function sessionSecret() {
     || process.env.POC_WEBHOOK_SECRET
     || "poc-x-oauth-dev-fallback"
   );
+}
+
+export function magicLinkSecret() {
+  return (process.env.X_OAUTH_SESSION_SECRET || "").trim();
+}
+
+export function magicEditProfile(slug: string) {
+  return MAGIC_EDIT_PROFILES[slug] || null;
+}
+
+export function bearerMatchesSecret(request: Request) {
+  const expected = (process.env.POC_WEBHOOK_SECRET || "").trim();
+  const header = request.headers.get("authorization") || "";
+  const match = header.match(/^Bearer\s+(\S+)\s*$/i);
+  const provided = match?.[1] || "";
+  if (!expected || !provided) return false;
+  const left = createHash("sha256").update(provided).digest();
+  const right = createHash("sha256").update(expected).digest();
+  return timingSafeEqual(left, right);
 }
 
 export function oauthConfigured() {
@@ -65,17 +99,17 @@ export function pkceChallenge(verifier: string) {
   return base64Url(createHash("sha256").update(verifier).digest());
 }
 
-export function signPayload(payload: CookiePayload) {
+export function signPayload(payload: CookiePayload, secret = sessionSecret()) {
   const body = base64Url(Buffer.from(JSON.stringify(payload), "utf8"));
-  const sig = base64Url(createHmac("sha256", sessionSecret()).update(body).digest());
+  const sig = base64Url(createHmac("sha256", secret).update(body).digest());
   return `${body}.${sig}`;
 }
 
-export function readSignedPayload(value: string | null | undefined): CookiePayload | null {
+export function readSignedPayload(value: string | null | undefined, secret = sessionSecret()): CookiePayload | null {
   if (!value || !value.includes(".")) return null;
   const [body, sig] = value.split(".");
   if (!body || !sig) return null;
-  const expected = base64Url(createHmac("sha256", sessionSecret()).update(body).digest());
+  const expected = base64Url(createHmac("sha256", secret).update(body).digest());
   const left = Buffer.from(sig);
   const right = Buffer.from(expected);
   if (left.length !== right.length || !timingSafeEqual(left, right)) return null;
@@ -87,6 +121,35 @@ export function readSignedPayload(value: string | null | undefined): CookiePaylo
   } catch {
     return null;
   }
+}
+
+export function signMagicEditToken(slug: string) {
+  const secret = magicLinkSecret();
+  const profile = magicEditProfile(slug);
+  if (!secret || !profile) return null;
+  const exp = Date.now() + MAGIC_EDIT_TTL_MS;
+  const token = signPayload({
+    type: "magic_edit",
+    slug,
+    username: profile.username,
+    exp,
+  }, secret);
+  const url = new URL("/api/oauth-callback", MAGIC_LINK_ORIGIN);
+  url.searchParams.set("magic", token);
+  return { token, url: url.toString(), expiresAt: new Date(exp).toISOString(), exp, profile };
+}
+
+export function readMagicEditToken(value: string | null | undefined) {
+  const secret = magicLinkSecret();
+  if (!secret) return null;
+  const payload = readSignedPayload(value, secret);
+  if (!payload || payload.type !== "magic_edit") return null;
+  const slug = String(payload.slug || "");
+  const profile = magicEditProfile(slug);
+  const username = String(payload.username || "");
+  if (!profile || username !== profile.username) return null;
+  if (typeof payload.exp !== "number" || payload.exp <= Date.now()) return null;
+  return { slug, username, exp: payload.exp, profile };
 }
 
 export function parseCookies(request: Request) {
@@ -165,11 +228,11 @@ export function readSession(request: Request) {
   if (!payload) return null;
   const slug = String(payload.slug || "");
   const username = sanitizeIdentity(payload.username) || sanitizeUsername(payload.username);
-  if (slug !== PILOT_SLUG || !username) return null;
+  if (!magicEditProfile(slug) || !username) return null;
   const provider = String(payload.provider || "x");
   const matched =
     payload.matched === true
-    || (provider === "x" && username.toLowerCase() === PILOT_HANDLE);
+    || (provider === "x" && slug === PILOT_SLUG && username.toLowerCase() === PILOT_HANDLE);
   return {
     slug,
     username,

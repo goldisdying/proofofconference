@@ -22,7 +22,10 @@ import {
 } from "./_booking-response.js";
 
 const PILOT_SLUG = "neil-jacobs";
-const PILOT_NAME = "Neil Jacobs";
+const PILOT_PROFILES = {
+  "neil-jacobs": "Neil Jacobs",
+  "sharon-dow": "Sharon Dow",
+};
 const ALLOWED_FIELDS = [
   "speaker_slug",
   "speaker_name",
@@ -74,13 +77,16 @@ export async function POST(request) {
     }
 
     const clean = publicFields(fields, ALLOWED_FIELDS);
-    clean.speaker_slug = PILOT_SLUG;
-    clean.speaker_name = PILOT_NAME;
+    const speakerSlug = PILOT_PROFILES[clean.speaker_slug] ? clean.speaker_slug : PILOT_SLUG;
+    clean.speaker_slug = speakerSlug;
+    clean.speaker_name = PILOT_PROFILES[speakerSlug];
     await deliverBookingRequest(clean);
 
     return json(200, {
       ok: true,
-      message: "Thanks — your booking request was sent. Neil will follow up by email.",
+      message: speakerSlug === PILOT_SLUG
+        ? "Thanks — your booking request was sent. Neil will follow up by email."
+        : "Thanks — your booking request was sent. The speaker will follow up by email.",
     });
   } catch (error) {
     const status = error.status || 500;
@@ -124,7 +130,7 @@ function validateBookingRequest(fields) {
   const eventDate = asString(fields.event_date);
   const message = asString(fields.message);
 
-  if (slug && slug !== PILOT_SLUG) {
+  if (slug && !PILOT_PROFILES[slug]) {
     errors.push("This booking pilot is limited to the Neil Jacobs profile.");
   }
   if (!organizerName) errors.push("Organizer's name is required.");

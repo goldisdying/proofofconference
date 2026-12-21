@@ -46,7 +46,8 @@ const title = `${speaker.name} | Bitcoin Conference Speaker | Proof of Conferenc
 const description = bio
   || `${speaker.name} has spoken at ${speaker.count} Bitcoin conference${speaker.count === 1 ? "" : "s"}${yearSpan ? ` from ${yearSpan}` : ""}. See upcoming appearances and past conference history.`;
 const sameAs = speakerSameAs(profile);
-const isBookingPilot = speaker.slug === "neil-jacobs";
+const isBookingPilot = speaker.slug === "neil-jacobs" || speaker.slug === "sharon-dow";
+const claimHandle = (profile?.xHandle || (speaker.slug === "neil-jacobs" ? "NeilJacobs" : "")).replace(/^@/, "");
 const socialLinks = isBookingPilot ? speakerSocialLinks(profile) : [];
 const jsonLd = {
   "@type": "Person",
@@ -120,7 +121,8 @@ const jsonLd = {
             class="speaker-profile-claim speaker-booking-claim"
             data-speaker-claim-pilot
             data-speaker-slug={speaker.slug}
-            data-x-handle={(profile?.xHandle || "NeilJacobs").replace(/^@/, "")}
+            data-speaker-name={speaker.name}
+            data-x-handle={claimHandle}
           >
             <p class="speaker-booking-banner" data-claim-banner hidden role="status"></p>
             <button class="primary-btn speaker-claim-beam" type="button" data-claim-open>
@@ -129,7 +131,7 @@ const jsonLd = {
             <p class="speaker-booking-claim-note" data-claim-note>Are you this speaker?</p>
             <div class="speaker-booking-verified" data-claim-verified hidden>
               <button class="speaker-booking-reset" type="button" data-claim-signout>
-                Sign out of @{(profile?.xHandle || "NeilJacobs").replace(/^@/, "")}
+                Sign out of @{claimHandle}
               </button>
             </div>
             <button class="ghost-btn" type="button" data-claim-retry hidden>
@@ -158,8 +160,10 @@ const jsonLd = {
       <SpeakerBookingPilot
         speakerName={speaker.name}
         speakerSlug={speaker.slug}
-        xHandle={profile?.xHandle || "NeilJacobs"}
+        xHandle={claimHandle}
         bio={bio}
+        headline={speaker.slug === "neil-jacobs" ? "" : role}
+        conferenceNames={confs.map((conf) => conf.name)}
         socialLinks={socialLinks}
       />
     )}

@@ -43,6 +43,11 @@ const DEFAULTS = {
   openToModerating: false,
   socialLinks: DEFAULT_SOCIAL_LINKS,
 };
+let activeHandle = LOCKED_X_HANDLE;
+let activeDefaults = DEFAULTS;
+let storageKey = STORAGE_KEY;
+let ownerDeviceKey = OWNER_DEVICE_KEY;
+let activeSpeakerName = "Neil Jacobs";
 
 function keepsFeeAmount(feeType) {
   return feeType === "Set fee";
@@ -62,17 +67,20 @@ function originalBio(root) {
 }
 
 function originalSocials(root) {
+  const fallback = activeDefaults === DEFAULTS
+    ? DEFAULT_SOCIAL_LINKS.map((link) => ({ ...link }))
+    : [{ platform: "X", url: lockedXUrl(activeHandle) }];
   try {
     const parsed = JSON.parse(String(root?.dataset.originalSocials || "[]"));
-    const links = normalizeSocialLinks(parsed, { requireUrls: false });
-    return links.length ? links : DEFAULT_SOCIAL_LINKS.map((link) => ({ ...link }));
+    const links = normalizeSocialLinks(parsed, { requireUrls: false, handle: activeHandle });
+    return links.length ? links : fallback.map((link) => ({ ...link }));
   } catch {
-    return DEFAULT_SOCIAL_LINKS.map((link) => ({ ...link }));
+    return fallback.map((link) => ({ ...link }));
   }
 }
 
-function lockedXUrl(handle = LOCKED_X_HANDLE) {
-  const clean = String(handle || LOCKED_X_HANDLE).replace(/^@/, "").trim() || LOCKED_X_HANDLE;
+function lockedXUrl(handle = activeHandle) {
+  const clean = String(handle || activeHandle).replace(/^@/, "").trim() || activeHandle;
   return `https://x.com/${clean}`;
 }
 
@@ -127,7 +135,7 @@ function platformFromUrl(url, fallback = "Other") {
   return fallback;
 }
 
-function normalizeSocialLinks(raw, { requireUrls = true, handle = LOCKED_X_HANDLE } = {}) {
+function normalizeSocialLinks(raw, { requireUrls = true, handle = activeHandle } = {}) {
   const locked = { platform: "X", url: lockedXUrl(handle) };
   const source = Array.isArray(raw) ? raw : [];
   const links = [locked];
@@ -194,7 +202,7 @@ function normalize(raw, fallbackBio = "", fallbackSocials = DEFAULT_SOCIAL_LINKS
     : DEFAULTS.hotelCovered;
   const canBreakDown = travelCovered === "Yes" || travelCovered === "All travel";
   return {
-    headline: String(raw?.headline || DEFAULTS.headline).trim() || DEFAULTS.headline,
+    headline: String(raw?.headline || activeDefaults.headline).trim() || activeDefaults.headline,
     formats: formats.length ? formats : [...DEFAULTS.formats],
     travelCovered,
     flightCovered,
@@ -202,13 +210,13 @@ function normalize(raw, fallbackBio = "", fallbackSocials = DEFAULT_SOCIAL_LINKS
     travelBreakdown: Boolean(raw?.travelBreakdown) && canBreakDown,
     feeType,
     feeAmount: keepsFeeAmount(feeType) ? String(raw?.feeAmount || "").trim() : "",
-    contactEmail: String(raw?.contactEmail || DEFAULTS.contactEmail).trim() || DEFAULTS.contactEmail,
+    contactEmail: String(raw?.contactEmail || activeDefaults.contactEmail).trim() || activeDefaults.contactEmail,
     bio,
     missedPastConferences: joinMissedConferences(splitMissedConferences(raw?.missedPastConferences)),
     openToModerating: asBoolean(raw?.openToModerating ?? raw?.open_to_moderating),
     socialLinks: normalizeSocialLinks(
       Array.isArray(raw?.socialLinks) ? raw.socialLinks : Array.isArray(raw?.social_links) ? raw.social_links : fallbackSocials,
-      { requireUrls: false },
+      { requireUrls: false, handle: activeHandle },
     ),
   };
 }
@@ -464,22 +472,22 @@ function renderPublicSocials(links, usePreview, originalHtml) {
 
 function loadPreview(fallbackBio, fallbackSocials = DEFAULT_SOCIAL_LINKS) {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(storageKey);
     if (!stored) {
-      return { ...DEFAULTS, formats: [...DEFAULTS.formats], bio: fallbackBio, socialLinks: fallbackSocials };
+      return { ...activeDefaults, formats: [...activeDefaults.formats], bio: fallbackBio, socialLinks: fallbackSocials };
     }
     return normalize(JSON.parse(stored), fallbackBio, fallbackSocials);
   } catch {
-    return { ...DEFAULTS, formats: [...DEFAULTS.formats], bio: fallbackBio, socialLinks: fallbackSocials };
+    return { ...activeDefaults, formats: [...activeDefaults.formats], bio: fallbackBio, socialLinks: fallbackSocials };
   }
 }
 
 function savePreview(data) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  localStorage.setItem(storageKey, JSON.stringify(data));
 }
 
 function clearPreview() {
-  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(storageKey);
 }
 
 function setStatus(node, kind, message) {
@@ -639,7 +647,7 @@ function syncFeeFields(form) {
 
 function hasOwnerDeviceFlag() {
   try {
-    return localStorage.getItem(OWNER_DEVICE_KEY) === "1";
+    return localStorage.getItem(ownerDeviceKey) === "1";
   } catch {
     return false;
   }
@@ -647,7 +655,7 @@ function hasOwnerDeviceFlag() {
 
 function setOwnerDeviceFlag() {
   try {
-    localStorage.setItem(OWNER_DEVICE_KEY, "1");
+    localStorage.setItem(ownerDeviceKey, "1");
   } catch {
     // Ignore private-mode storage failures; the live session still gates editing.
   }
@@ -655,7 +663,7 @@ function setOwnerDeviceFlag() {
 
 function clearOwnerDeviceFlag() {
   try {
-    localStorage.removeItem(OWNER_DEVICE_KEY);
+    localStorage.removeItem(ownerDeviceKey);
   } catch {
     // Ignore storage failures on sign-out.
   }
@@ -688,12 +696,10 @@ function markBookingLoaded(form) {
 
 function stripClaimQueryParams() {
   const url = new URL(window.location.href);
-  const hadClaimParams =
-    url.searchParams.has("claim") || url.searchParams.has("x_user") || url.searchParams.has("provider");
+  const claimKeys = ["claim", "x_user", "provider", "edit", "claim_error"];
+  const hadClaimParams = claimKeys.some((key) => url.searchParams.has(key));
   if (!hadClaimParams) return;
-  url.searchParams.delete("claim");
-  url.searchParams.delete("x_user");
-  url.searchParams.delete("provider");
+  for (const key of claimKeys) url.searchParams.delete(key);
   window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
 }
 
@@ -731,6 +737,21 @@ export function bindSpeakerBookingPilot() {
   if (!root || !claimRoot || !dialog || !chooser || !bookingDialog || root.dataset.bound === "true") return;
   root.dataset.bound = "true";
 
+  const pageSlug = String(root.dataset.speakerSlug || "neil-jacobs");
+  activeHandle = String(claimRoot.dataset.xHandle || root.dataset.xHandle || LOCKED_X_HANDLE).replace(/^@/, "") || LOCKED_X_HANDLE;
+  activeSpeakerName = String(root.dataset.speakerName || claimRoot.dataset.speakerName || "Neil Jacobs");
+  storageKey = `poc-speaker-booking-pilot:${pageSlug}`;
+  ownerDeviceKey = `poc-speaker-owner-device:${pageSlug}`;
+  const pageHeadline = String(root.dataset.originalHeadline || "").trim();
+  activeDefaults = pageSlug === "neil-jacobs"
+    ? DEFAULTS
+    : {
+        ...DEFAULTS,
+        headline: pageHeadline,
+        contactEmail: "",
+        socialLinks: [],
+      };
+
   const form = dialog.querySelector("[data-claim-form]");
   const bookingForm = bookingDialog.querySelector("[data-booking-form]");
   const openBtn = claimRoot.querySelector("[data-claim-open]");
@@ -741,7 +762,7 @@ export function bindSpeakerBookingPilot() {
   const signOutBtn = claimRoot.querySelector("[data-claim-signout]");
   const retryBtn = claimRoot.querySelector("[data-claim-retry]");
   const resetBtn = claimRoot.querySelector("[data-booking-reset]");
-  const expectedHandle = String(claimRoot.dataset.xHandle || root.dataset.xHandle || "NeilJacobs").replace(/^@/, "");
+  const expectedHandle = activeHandle;
   const fallbackBio = originalBio(root);
   const fallbackSocials = originalSocials(root);
   const socialRoot = document.querySelector(".speaker-profile .speaker-socials");
@@ -813,6 +834,8 @@ export function bindSpeakerBookingPilot() {
   async function loadSession() {
     const params = new URLSearchParams(window.location.search);
     const claim = params.get("claim") || "";
+    const editRequested = params.get("edit") === "1";
+    const claimError = params.get("claim_error") || "";
     const queryUser = sanitizeIdentity(params.get("x_user")) || sanitizeUsername(params.get("x_user"));
     const provider = params.get("provider") || "";
     let session = { authenticated: false, matched: false, username: "", provider: "", oauthConfigured: false };
@@ -826,7 +849,7 @@ export function bindSpeakerBookingPilot() {
       // Keep the public card usable if the session endpoint is unavailable.
     }
 
-    verified = Boolean(session.matched);
+    verified = Boolean(session.matched) && session.slug === pageSlug;
     if (verified) {
       setOwnerDeviceFlag();
       ownerDevice = true;
@@ -834,16 +857,26 @@ export function bindSpeakerBookingPilot() {
     setVerifiedUi(claimRoot, verified, ownerDevice);
     if (retryBtn) retryBtn.hidden = claim !== "mismatch";
 
+    if (claimError === "invalid_link" || (editRequested && !verified)) {
+      setBanner(
+        claimRoot,
+        "err",
+        "This edit link is invalid or has expired. Ask Proof of Conference to send a new one.",
+      );
+      stripClaimQueryParams();
+      return;
+    }
+
     if (verified || claim === "verified") {
       if (verified) {
-        const signedIn = session.provider && session.provider !== "x"
+        const signedIn = session.provider === "linkedin"
           ? session.username
-          : `@${session.username || expectedHandle}`;
+          : `@${String(session.username || expectedHandle).replace(/^@/, "")}`;
         setBanner(claimRoot, "ok", `Signed in as ${signedIn}. You can edit this profile.`);
         // Open once after a fresh OAuth redirect, then drop the query so Back/revisit cannot reopen it.
-        if (claim === "verified") openEditor();
+        if (claim === "verified" || editRequested) openEditor();
       } else {
-        setBanner(claimRoot, "err", "Sign-in finished, but this browser is not verified as Neil Jacobs yet.");
+        setBanner(claimRoot, "err", `Sign-in finished, but this browser is not verified as ${activeSpeakerName} yet.`);
       }
       stripClaimQueryParams();
       return;
@@ -856,7 +889,7 @@ export function bindSpeakerBookingPilot() {
       setBanner(
         claimRoot,
         "err",
-        `The ${providerLabel(usedProvider)} account ${accountLabel} doesn't match Neil Jacobs (@NeilJacobs).`,
+        `The ${providerLabel(usedProvider)} account ${accountLabel} doesn't match ${activeSpeakerName} (@${expectedHandle}).`,
       );
       stripClaimQueryParams();
       return;
@@ -932,7 +965,7 @@ export function bindSpeakerBookingPilot() {
       // Reload anyway so the public claim CTA returns.
     }
     clearOwnerDeviceFlag();
-    window.location.assign("/speakers/neil-jacobs");
+    window.location.assign(`/speakers/${pageSlug}`);
   });
 
   form?.querySelector("[data-claim-fee-type]")?.addEventListener("change", () => syncFeeFields(form));
@@ -975,7 +1008,7 @@ export function bindSpeakerBookingPilot() {
       return;
     }
     if (!verified) {
-      setStatus(status, "err", "Sign in as Neil Jacobs before saving.");
+      setStatus(status, "err", `Sign in as ${activeSpeakerName} before saving.`);
       return;
     }
 
@@ -1076,7 +1109,7 @@ export function bindSpeakerBookingPilot() {
     const submit = bookingForm.querySelector("[data-booking-submit]");
     const honey = bookingForm.querySelector("[name=_gotcha], [name=website_confirm]");
     if (honey?.value) {
-      setStatus(status, "ok", "Thanks — your booking request was sent. Neil will follow up by email.");
+      setStatus(status, "ok", "Thanks — your booking request was sent.");
       return;
     }
 
@@ -1147,8 +1180,8 @@ export function bindSpeakerBookingPilot() {
   resetBtn?.addEventListener("click", () => {
     clearPreview();
     preview = {
-      ...DEFAULTS,
-      formats: [...DEFAULTS.formats],
+      ...activeDefaults,
+      formats: [...activeDefaults.formats],
       bio: fallbackBio,
       missedPastConferences: "",
       openToModerating: false,

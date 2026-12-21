@@ -4,17 +4,22 @@ const {
   speakerSlug,
   xHandle,
   bio,
+  headline = "",
+  conferenceNames = [],
   socialLinks = [],
 } = Astro.props as {
   speakerName: string;
   speakerSlug: string;
   xHandle: string;
   bio: string;
+  headline?: string;
+  conferenceNames?: string[];
   socialLinks?: Array<{ kind: string; href: string; label: string }>;
 };
 
+const isNeil = speakerSlug === "neil-jacobs";
 const defaults = {
-  headline: "Bitcoin brand strategy, marketing, and conference growth",
+  headline: headline || (isNeil ? "Bitcoin brand strategy, marketing, and conference growth" : ""),
   formats: ["Keynotes", "Panels", "Workshops"],
   travelCovered: "All travel",
   flightCovered: "Yes",
@@ -22,7 +27,7 @@ const defaults = {
   travelBreakdown: false,
   feeType: "It depends",
   feeAmount: "",
-  contactEmail: "neil@proofofconference.com",
+  contactEmail: isNeil ? "neil@proofofconference.com" : "",
 };
 const handle = xHandle.replace(/^@/, "");
 const originalSocials = socialLinks.map((link) => ({
@@ -35,8 +40,10 @@ const originalSocials = socialLinks.map((link) => ({
   aria-labelledby="speaking-booking-heading"
   data-speaker-booking-pilot
   data-speaker-slug={speakerSlug}
+  data-speaker-name={speakerName}
   data-x-handle={handle}
   data-original-bio={bio}
+  data-original-headline={defaults.headline}
   data-original-socials={JSON.stringify(originalSocials)}
 >
   <div class="speaker-booking-head">
@@ -142,7 +149,7 @@ const originalSocials = socialLinks.map((link) => ({
       <div class="speaker-claim-group">
         <label>
           Message
-          <textarea name="message" maxlength="2000" rows="5" required placeholder="Share the event details, format, and anything else Neil should know."></textarea>
+          <textarea name="message" maxlength="2000" rows="5" required placeholder={`Share the event details, format, and anything else ${speakerName} should know.`}></textarea>
         </label>
       </div>
       <p class="form-status" data-booking-status hidden role="status" aria-live="polite"></p>
@@ -198,7 +205,7 @@ const originalSocials = socialLinks.map((link) => ({
   <form class="speaker-claim-form" data-claim-form method="dialog">
     <div class="speaker-claim-top">
       <div>
-        <p class="kicker">Verified with X</p>
+        <p class="kicker">Verified</p>
         <h2 id="speaker-claim-title">Edit your profile</h2>
       </div>
       <button class="speaker-claim-close" type="button" data-claim-close aria-label="Close claim dialog">
@@ -294,6 +301,16 @@ const originalSocials = socialLinks.map((link) => ({
         </label>
         <p class="speaker-claim-help">Your current public bio stays unchanged until you save a preview.</p>
       </div>
+      {conferenceNames.length > 0 && (
+        <div class="speaker-claim-group">
+          <p class="speaker-claim-socials-heading">Conferences already on your profile</p>
+          <ul class="speaker-claim-conferences">
+            {conferenceNames.map((name) => (
+              <li>{name}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div class="speaker-claim-group">
         <div class="speaker-claim-socials" data-claim-socials>
           <p class="speaker-claim-socials-heading" id="speaker-claim-socials-heading">

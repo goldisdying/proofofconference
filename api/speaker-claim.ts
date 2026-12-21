@@ -9,14 +9,15 @@ import {
 } from "./_form-utils.js";
 import { readSession } from "./_x-oauth.js";
 
-const PILOT_SLUG = "neil-jacobs";
-const PILOT_HANDLE = "neiljacobs";
+const PILOTS: Record<string, { handle: string; xUrl: string }> = {
+  "neil-jacobs": { handle: "neiljacobs", xUrl: "https://x.com/NeilJacobs" },
+  "sharon-dow": { handle: "sharon21m", xUrl: "https://x.com/Sharon21M" },
+};
 const FEE_TYPES = new Set(["Set fee", "No", "Prefer not to say", "It depends"]);
 const FORMATS = new Set(["Keynotes", "Panels", "Workshops", "Fireside chats"]);
 const TRAVEL = new Set(["Yes", "No", "It depends"]);
 const TRAVEL_MAIN = new Set(["All travel", "Yes", "No", "It depends"]);
 const SOCIAL_PLATFORMS = new Set(["X", "LinkedIn", "Instagram", "TikTok", "YouTube", "Nostr", "GitHub", "Website", "Other"]);
-const LOCKED_X_URL = "https://x.com/NeilJacobs";
 const MAX_SOCIAL_LINKS = 12;
 const MAX_SOCIAL_URL = 500;
 
@@ -33,16 +34,16 @@ export async function POST(request: Request) {
       return json(401, { ok: false, error: "Sign in to edit this speaker profile." });
     }
     if (!session.matched) {
-      return json(403, { ok: false, error: "The signed-in X account does not match this speaker." });
+      return json(403, { ok: false, error: "The signed-in account does not match this speaker." });
     }
 
     const fields = (await parseBody(request)) as ClaimFields;
-    const errors = validateClaim(fields);
+    const errors = validateClaim(fields, session.slug);
     if (errors.length) {
       return json(400, { ok: false, error: errors[0], errors });
     }
 
-    const clean = publicClaim(fields);
+    const clean = publicClaim(fields, session.slug);
     await forwardClaim(clean);
     return json(200, { ok: true });
   } catch (error) {
@@ -119,13 +120,13 @@ function asSocialLinks(value: unknown) {
   });
 }
 
-function lockedXLink() {
-  return { platform: "X", url: LOCKED_X_URL };
+function lockedXLink(xUrl: string) {
+  return { platform: "X", url: xUrl };
 }
 
-function normalizeSocialLinks(value: unknown) {
-  const links = [lockedXLink()];
-  const seenUrls = new Set([canonicalSocialUrl(LOCKED_X_URL)]);
+function normalizeSocialLinks(value: unknown, xUrl: string) {
+  const links = [lockedXLink(xUrl)];
+  const seenUrls = new Set([canonicalSocialUrl(xUrl)]);
   const seenPlatforms = new Set(["X"]);
   for (const item of asSocialLinks(value)) {
     const platform = item.platform;
@@ -144,9 +145,10 @@ function normalizeSocialLinks(value: unknown) {
   return links;
 }
 
-function validateClaim(fields: ClaimFields) {
+function validateClaim(fields: ClaimFields, sessionSlug: string) {
   const errors: string[] = [];
   const slug = asString(fields.speakerSlug);
+  const pilot = PILOTS[slug];
   const handle = asString(fields.xHandle).replace(/^@/, "").toLowerCase();
   const headline = asString(fields.headline);
   const formats = asList(fields.formats);
@@ -160,10 +162,11 @@ function validateClaim(fields: ClaimFields) {
   const missedPastConferences = asString(fields.missedPastConferences);
   const openToModerating = fields.open_to_moderating ?? fields.openToModerating;
   const socialLinks = fields.social_links ?? fields.socialLinks;
+  const lockedXUrl = pilot?.xUrl || "";
 
-  if (slug !== PILOT_SLUG) errors.push("This claim pilot is limited to the Neil Jacobs profile.");
+  if (!pilot || slug !== sessionSlug) errors.push("This claim pilot is limited to approved speaker profiles.");
   if (!handle) errors.push("X handle is required.");
-  else if (handle !== PILOT_HANDLE) errors.push("X handle must match the verified profile handle.");
+  else if (!pilot || handle !== pilot.handle) errors.push("X handle must match the verified profile handle.");
   if (!headline) errors.push("Speaking headline is required.");
   else if (headline.length > 140) errors.push("Keep the speaking headline to 140 characters or fewer.");
   if (!formats.length) errors.push("Select at least one speaking format.");
@@ -205,7 +208,7 @@ function validateClaim(fields: ClaimFields) {
         const url = asString(record.url);
         if (!platform && !url) continue;
         if (platform === "X" || isXUrl(url)) {
-          if (url && canonicalSocialUrl(url) !== canonicalSocialUrl(LOCKED_X_URL) && url.replace(/\/+$/, "") !== LOCKED_X_URL) {
+          if (lockedXUrl && url && canonicalSocialUrl(url) !== canonicalSocialUrl(lockedXUrl) && url.replace(/\/+$/, "") !== lockedXUrl) {
             errors.push("The verified X account cannot be changed.");
             break;
           }
@@ -235,11 +238,12 @@ function isOpenToModerating(fields: ClaimFields) {
   return isTruthy(value);
 }
 
-function publicClaim(fields: ClaimFields) {
+function publicClaim(fields: ClaimFields, sessionSlug: string) {
   const feeType = asString(fields.feeType);
+  const pilot = PILOTS[sessionSlug];
   return {
-    speakerSlug: PILOT_SLUG,
-    xHandle: PILOT_HANDLE,
+    speakerSlug: sessionSlug,
+    xHandle: pilot?.handle || "",
     verificationCode: asString(fields.verificationCode),
     headline: asString(fields.headline),
     formats: asList(fields.formats).filter((format: string) => FORMATS.has(format)),
@@ -254,7 +258,7 @@ function publicClaim(fields: ClaimFields) {
     missedPastConferences: asString(fields.missedPastConferences),
     missedPastConferencesStatus: asString(fields.missedPastConferences) ? "submitted_for_review" : "",
     open_to_moderating: isOpenToModerating(fields),
-    social_links: normalizeSocialLinks(fields.social_links ?? fields.socialLinks),
+    social_links: normalizeSocialLinks(fields.social_links ?? fields.socialLinks, pilot?.xUrl || ""),
   };
 }
 
