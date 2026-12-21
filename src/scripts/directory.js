@@ -56,8 +56,26 @@ function syncYearUi() {
   if (select && select.value !== state.year) select.value = state.year;
 }
 
+function isDefaultDirectoryState() {
+  return !state.query
+    && state.chip === "upcoming"
+    && state.when === "upcoming"
+    && !state.region
+    && !state.country
+    && !state.attendance
+    && !state.discount
+    && !state.speaker
+    && !state.year;
+}
+
+function syncResetButton() {
+  const reset = document.getElementById("reset-filters");
+  if (reset) reset.hidden = isDefaultDirectoryState();
+}
+
 function apply() {
   syncYearUi();
+  syncResetButton();
   let visible = 0;
   wraps.forEach((el) => {
     const show = matches(el);
