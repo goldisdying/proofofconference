@@ -1,0 +1,163 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  photoFor,
+  profileFor,
+  speakerBySlug,
+  speakerConferences,
+  speakerInitials,
+  speakers,
+  speakerYearSpan,
+  splitSpeakerConferences,
+} from "../../lib/speakers";
+import { locationLabel } from "../../lib/conferences";
+import { absoluteUrl, breadcrumbJsonLd, graph, SITE } from "../../lib/seo";
+
+export function getStaticPaths() {
+  return speakers.map((speaker) => ({
+    params: { slug: speaker.slug },
+    props: { slug: speaker.slug },
+  }));
+}
+
+const { slug } = Astro.props as { slug: string };
+const speaker = speakerBySlug(slug);
+if (!speaker) {
+  throw new Error(`Unknown speaker slug ${slug}`);
+}
+
+const profile = profileFor(speaker.slug) || profileFor(speaker.name);
+const photo = photoFor(speaker.name);
+const initials = speakerInitials(speaker.name);
+const confs = speakerConferences(speaker);
+const { upcoming, past } = splitSpeakerConferences(confs);
+const yearSpan = speakerYearSpan(confs);
+const role = profile?.role || "";
+const location = profile?.location || "";
+const bio = profile?.bio || "";
+const xUrl = profile?.xUrl || "";
+const website = profile?.website || "";
+const path = speaker.path;
+const title = `${speaker.name} | Bitcoin Conference Speaker | Proof of Conference`;
+const description = bio
+  || `${speaker.name} has spoken at ${speaker.count} Bitcoin conference${speaker.count === 1 ? "" : "s"}${yearSpan ? ` from ${yearSpan}` : ""}. See upcoming appearances and past conference history.`;
+const sameAs = [xUrl, website].filter(Boolean);
+const jsonLd = {
+  "@type": "Person",
+  "@id": `${SITE}${path}#person`,
+  name: speaker.name,
+  url: `${SITE}${path}`,
+  ...(role ? { jobTitle: role } : {}),
+  ...(bio ? { description: bio } : {}),
+  ...(location ? { homeLocation: { "@type": "Place", name: location } } : {}),
+  ...(sameAs.length ? { sameAs } : {}),
+  ...(photo ? { image: absoluteUrl(photo) } : {}),
+  performerIn: confs.map((conf) => ({
+    "@type": "Event",
+    "@id": `${SITE}${conf.path}#event`,
+    name: conf.name,
+    url: `${SITE}${conf.path}`,
+    startDate: conf.startDate || undefined,
+    endDate: conf.endDate || undefined,
+    location: {
+      "@type": "Place",
+      name: conf.venue || locationLabel(conf) || "To be announced",
+    },
+  })),
+};
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={`${SITE}${path}`}
+  image={photo ? absoluteUrl(photo) : undefined}
+  type="profile"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(graph([
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Speakers", path: "/speakers" },
+        { name: speaker.name, path },
+      ]),
+      jsonLd,
+    ]))} />
+  </Fragment>
+
+  <article class="wrap speaker-profile">
+    <p class="crumb"><a href="/">Home</a> · <a href="/speakers">Speakers</a> · {speaker.name}</p>
+    <header class="speaker-profile-hero">
+      <div class="speaker-profile-avatar" aria-hidden={photo ? undefined : "true"}>
+        {photo ? (
+          <img src={photo} alt={`${speaker.name} headshot`} width="168" height="168" />
+        ) : (
+          <span class="speaker-mono">{initials}</span>
+        )}
+      </div>
+      <div class="speaker-profile-copy">
+        <p class="kicker">Speaker profile</p>
+        <h1>{speaker.name}</h1>
+        {role && <p class="speaker-profile-role">{role}</p>}
+        {location && (
+          <p class="speaker-profile-location">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 14.2s4.4-3.5 4.4-7A4.4 4.4 0 0 0 3.6 7.2c0 3.5 4.4 7 4.4 7Z" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="8" cy="7.1" r="1.5" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            <span>From / Based in {location}</span>
+          </p>
+        )}
+        {(xUrl || website) && (
+          <p class="speaker-profile-links">
+            {xUrl && <a href={xUrl} target="_blank" rel="noopener noreferrer">X profile</a>}
+            {website && <a href={website} target="_blank" rel="noopener noreferrer">Website</a>}
+          </p>
+        )}
+        {bio && <p class="speaker-profile-bio">{bio}</p>}
+      </div>
+    </header>
+
+    <div class="speaker-stat-row" aria-label="Speaker conference stats">
+      <span class="speaker-stat">{speaker.count} conference{speaker.count === 1 ? "" : "s"}</span>
+      <span class="speaker-stat">{upcoming.length} upcoming</span>
+      <span class="speaker-stat">{past.length} past</span>
+      {yearSpan && <span class="speaker-stat">{yearSpan}</span>}
+    </div>
+
+    {upcoming.length > 0 && (
+      <section class="speaker-history" aria-labelledby="upcoming-conferences">
+        <p class="kicker">On the calendar</p>
+        <h2 id="upcoming-conferences">Upcoming Conferences</h2>
+        <ul class="speaker-conf-list">
+          {upcoming.map((conf) => (
+            <li>
+              <a class="speaker-conf-row" href={conf.path}>
+                <span class="speaker-conf-name">{conf.name}</span>
+                <span class="speaker-conf-meta">{conf.dateLabel}{conf.city ? ` · ${conf.city}` : ""}</span>
+                {conf.discount?.code && <span class="pill">{conf.discount.percent || 10}% off · {conf.discount.code}</span>}
+                {conf.discount && !conf.discount.code && conf.discount.label && <span class="pill">{conf.discount.label}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {past.length > 0 && (
+      <section class="speaker-history" aria-labelledby="past-conferences">
+        <p class="kicker">Archive</p>
+        <h2 id="past-conferences">Past Conference History</h2>
+        <ul class="speaker-conf-list">
+          {past.map((conf) => (
+            <li>
+              <a class="speaker-conf-row" href={conf.path}>
+                <span class="speaker-conf-name">{conf.name}</span>
+                <span class="speaker-conf-meta">{conf.dateLabel}{conf.city ? ` · ${conf.city}` : ""}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>

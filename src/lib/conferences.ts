@@ -2,8 +2,8 @@ import conferencesJson from "../data/conferences.json";
 import historicalJson from "../data/historical-conferences.json";
 import adsJson from "../data/ads.json";
 import featuredJson from "../data/featured-speakers.json";
-import speakersJson from "../data/speakers.json";
 import blogIndexJson from "../data/blog-index.json";
+import { canonicalSpeakerName } from "./speaker-identity";
 
 export type Discount = {
   label: string;
@@ -53,45 +53,6 @@ export type Conference = {
   };
 };
 
-type SpeakerRecord = { name: string; conferences: string[]; count: number };
-
-function speakerKey(name: string) {
-  return name.trim().toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, " ");
-}
-
-function creditedConferenceSlugs(slugs: string[], canceledSlugs: Set<string>) {
-  return slugs.filter((slug) => slug && !canceledSlugs.has(slug));
-}
-
-function mergeSpeakerIndex(base: SpeakerRecord[], extra: Conference[], canceledSlugs: Set<string>) {
-  const byKey = new Map<string, SpeakerRecord>();
-  for (const speaker of base) {
-    const key = speakerKey(speaker.name);
-    const conferences = creditedConferenceSlugs(speaker.conferences, canceledSlugs);
-    if (!conferences.length) continue;
-    if (!byKey.has(key)) {
-      byKey.set(key, { name: speaker.name, conferences, count: conferences.length });
-    }
-  }
-  const dated = [...extra].sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
-  for (const conf of dated) {
-    if (canceledSlugs.has(conf.slug) || isCanceled(conf)) continue;
-    for (const name of listedSpeakers(conf.speakers)) {
-      const key = speakerKey(name);
-      const existing = byKey.get(key);
-      if (!existing) {
-        byKey.set(key, { name: name.trim(), conferences: [conf.slug], count: 1 });
-        continue;
-      }
-      if (!existing.conferences.includes(conf.slug)) existing.conferences.push(conf.slug);
-    }
-  }
-  for (const speaker of byKey.values()) speaker.count = speaker.conferences.length;
-  return [...byKey.values()]
-    .filter((speaker) => speaker.conferences.length > 0)
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-}
-
 export type Ad = {
   name: string;
   image: string;
@@ -107,10 +68,8 @@ export const historicalConferences = archiveConferences.filter((conf) => !curren
 const historicalSlugs = new Set(historicalConferences.map((conf) => conf.slug));
 
 export const conferences = [...currentConferences, ...historicalConferences];
-const canceledSlugs = new Set(conferences.filter((conf) => isCanceled(conf)).map((conf) => conf.slug));
 export const ads = adsJson as Ad[];
 export const featuredSpeakers = featuredJson as { name: string; featured: boolean }[];
-export const speakers = mergeSpeakerIndex(speakersJson as SpeakerRecord[], historicalConferences, canceledSlugs);
 export const blogIndex = blogIndexJson as {
   slug: string;
   path: string;
@@ -175,16 +134,23 @@ export function canceledEventBanner(conf: Conference) {
 }
 
 export function isUpcoming(conf: Conference, today = TODAY) {
-  if (isHistorical(conf)) return false;
+  if (isCanceled(conf) || isHistorical(conf)) return false;
   if (!conf.endDate && !conf.startDate) return true;
   return (conf.endDate || conf.startDate || "") >= today;
 }
 
 export function listedSpeakers(speakers: string[] = []) {
-  return speakers.filter((name) => {
-    const value = name.trim();
-    return value && !/^coming soon\.?\.?\.?$/i.test(value);
-  });
+  const seen = new Set<string>();
+  const names: string[] = [];
+  for (const name of speakers) {
+    const value = canonicalSpeakerName(name);
+    if (!value || /^coming soon\.?\.?\.?$/i.test(value)) continue;
+    const key = value.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    names.push(value);
+  }
+  return names;
 }
 
 export function locationLabel(conf: Conference) {

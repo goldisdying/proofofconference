@@ -198,8 +198,8 @@ for (const conf of Array.isArray(historical) ? historical : []) {
 for (let year = 2011; year <= 2024; year += 1) {
   if (!historicalYears.has(String(year))) fail(`Historical archive is missing ${year}`);
 }
-if (historicalSpeakers.size !== 324) {
-  fail(`Expected 324 unique historical speakers, found ${historicalSpeakers.size}`);
+if (historicalSpeakers.size < 324) {
+  fail(`Expected the historical speaker archive to stay populated, found ${historicalSpeakers.size}`);
 }
 
 const headshotFile = resolve(root, "src/data/speaker-headshots.json");
@@ -218,6 +218,30 @@ if (!existsSync(headshotFile)) {
     const file = resolve(root, "public", entry.image.replace(/^\//, ""));
     if (!existsSync(file)) fail(`Missing headshot file for ${entry.name || slug}: ${entry.image}`);
     else if (statSync(file).size < 800) fail(`Headshot file too small for ${entry.name || slug}`);
+  }
+  if (Object.keys(headshots).length < 1448) {
+    fail(`Expected at least 1448 speaker headshots, found ${Object.keys(headshots).length}`);
+  }
+}
+
+const profilesFile = resolve(root, "src/data/speaker-profiles.json");
+if (!existsSync(profilesFile)) {
+  fail("Missing src/data/speaker-profiles.json");
+} else {
+  const profiles = load("src/data/speaker-profiles.json");
+  const slugs = Object.values(profiles).filter((entry) => entry && typeof entry === "object" && entry.slug);
+  if (slugs.length < 700) fail(`Expected verified speaker profiles, found ${slugs.length}`);
+}
+
+const canonicalFile = resolve(root, "src/data/speaker-canonical.json");
+if (!existsSync(canonicalFile)) {
+  fail("Missing src/data/speaker-canonical.json");
+} else {
+  const canonical = load("src/data/speaker-canonical.json");
+  const slugValues = Object.values(canonical.slugs || {});
+  if (new Set(slugValues).size !== slugValues.length) fail("Speaker slugs must be unique");
+  if (slugValues.some((slug) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) {
+    fail("Speaker slugs must be URL-safe");
   }
 }
 

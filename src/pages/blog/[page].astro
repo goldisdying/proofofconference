@@ -27,7 +27,7 @@ const faqs = Array.isArray(post.faqs) ? post.faqs : [];
 const articleNodes = [
   breadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Guides", path: "/blog/" },
+    { name: "Blog & Guides", path: "/blog/" },
     { name: post.title, path: post.path },
   ]),
   {
@@ -58,7 +58,7 @@ if (faqs.length) articleNodes.push(faqJsonLd(faqs));
     <script type="application/ld+json" set:html={JSON.stringify(graph(articleNodes))} />
   </Fragment>
   <article class="wrap blog-article prose" style="margin-top:22px">
-    <p class="crumb"><a href="/">Home</a> · <a href="/blog/">Guides</a> · {post.title}</p>
+    <p class="crumb"><a href="/">Home</a> · <a href="/blog/">Blog & Guides</a> · {post.title}</p>
     <p class="kicker">{post.datePublished}</p>
     <h1>{post.title}</h1>
     {post.image && <img src={post.image} alt={post.title} width="1200" height="630" />}
