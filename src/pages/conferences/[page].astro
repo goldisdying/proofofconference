@@ -4,7 +4,7 @@ import Newsletter from "../../components/Newsletter.astro";
 import FactBlock from "../../components/FactBlock.astro";
 import FaqList from "../../components/FaqList.astro";
 import { canceledEventBanner, conferences, isCanceled, isHistorical, listedSpeakers, locationLabel, regionOf, speakersSectionLabel, type Conference } from "../../lib/conferences";
-import { speakerPath } from "../../lib/speakers";
+import { speakerHref } from "../../lib/speakers";
 import { breadcrumbJsonLd, conferenceDescription, conferenceTitle, eventJsonLd, faqJsonLd, graph } from "../../lib/seo";
 import blogIndex from "../../data/blog-index.json";
 
@@ -185,7 +185,9 @@ const sources = (conf.sources || []).map((source) => source.trim()).filter(Boole
             <h2>{speakersSectionLabel(conf)}</h2>
             <div class="speaker-cloud">
               {speakers.slice(0, 40).map((speaker) => (
-                <a href={speakerPath(speaker)}>{speaker}</a>
+                speakerHref(speaker)
+                  ? <a href={speakerHref(speaker)}>{speaker}</a>
+                  : <span>{speaker}</span>
               ))}
             </div>
           </>
