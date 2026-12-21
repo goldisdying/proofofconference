@@ -1855,6 +1855,70 @@ h1, h2, h3 {
   text-decoration: none;
 }
 .speaker-booking-claim .primary-btn { color: #160b00; }
+.speaker-claim-beam {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: #160b00;
+  transform: translateZ(0);
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  box-shadow:
+    0 0 10px rgba(253, 145, 10, 0.2),
+    0 0 18px rgba(255, 220, 160, 0.1);
+}
+.speaker-claim-beam::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22rem;
+  height: 22rem;
+  margin: -11rem 0 0 -11rem;
+  background: conic-gradient(
+    from 0deg,
+    rgba(122, 58, 6, 0.92) 0deg,
+    rgba(122, 58, 6, 0.92) 268deg,
+    rgba(255, 214, 150, 0.45) 292deg,
+    #fff8ea 322deg,
+    rgba(255, 196, 110, 0.7) 348deg,
+    rgba(122, 58, 6, 0.92) 360deg
+  );
+  animation: speaker-claim-beam-spin 9s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.speaker-claim-beam::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 14px;
+  background: var(--orange);
+  pointer-events: none;
+  z-index: 1;
+}
+.speaker-claim-beam-label {
+  position: relative;
+  z-index: 2;
+}
+.speaker-claim-beam:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #070707,
+    0 0 0 4px var(--orange-2),
+    0 0 10px rgba(253, 145, 10, 0.2),
+    0 0 18px rgba(255, 220, 160, 0.1);
+}
+@keyframes speaker-claim-beam-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .speaker-claim-beam::before { animation: none; }
+}
 .speaker-booking-reset {
   margin-top: 4px;
   padding: 0;
