@@ -343,6 +343,12 @@ try {
     assert(calls[0].body.speaker_slug === "neil-jacobs", "webhook payload should include speaker slug");
     assert(calls[0].body.organizer_email === validBooking.organizer_email, "webhook payload should include organizer email");
     assert(calls[0].headers.Authorization === "Bearer test-secret", "webhook should send bearer secret");
+    assert(calls[0].body.requestId, "webhook payload should include a requestId");
+    assert(calls[0].body.response_links?.yes, "webhook payload should include signed reply links");
+    assert(calls[0].body.response_links?.call, "webhook payload should include the call reply link");
+    assert(calls[0].body.response_links?.more_info, "webhook payload should include the more-info reply link");
+    assert(calls[0].body.response_links?.no, "webhook payload should include the no reply link");
+    assert(calls[0].body.speaker_email_html?.includes("Let's set up a call") || calls[0].body.speaker_email_html?.includes("Let&#39;s set up a call"), "webhook payload should include speaker email HTML");
     assert(!JSON.stringify(body).includes("neil@"), "API response must not expose the speaker booking email");
     assert(!JSON.stringify(calls[0].body).includes("neil@proofofconference.com"), "webhook payload must not include the speaker booking email");
     delete process.env.POC_WEBHOOK_URL;

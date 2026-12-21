@@ -33,4 +33,6 @@ Vercel detects Astro automatically. `vercel.json` keeps the Astro framework pres
 1. POST a structured JSON payload to `POC_WEBHOOK_URL` only when both `POC_WEBHOOK_URL` and `POC_WEBHOOK_SECRET` are set. The request uses `Content-Type: application/json` and `Authorization: Bearer …`.
 2. If either environment variable is missing, forward the validated submission to the existing Formspree endpoints so the live forms keep working and never return 401 before the secret is added.
 
+Speaker booking requests also attach four signed one-click reply links and a ready-to-send HTML email. Speakers can tap Yes, Let's set up a call, I need more information, or No, not available. Those links open `/api/booking-response?token=...`, which verifies a 30-day HMAC token and forwards a `booking_response` webhook.
+
 No webhook secrets belong in this repository.

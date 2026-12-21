@@ -10,6 +10,12 @@ import {
   runNodeHandler,
   submittedTooFast,
 } from "./_form-utils.js";
+import {
+  bookingSecret,
+  buildResponseLinks,
+  buildSpeakerEmailHtml,
+  newRequestId,
+} from "./_booking-response-utils.js";
 
 const PILOT_SLUG = "neil-jacobs";
 const PILOT_NAME = "Neil Jacobs";
@@ -128,7 +134,29 @@ async function deliverBookingRequest(fields) {
     throw error;
   }
 
+  if (!bookingSecret()) {
+    const error = new Error("The booking request could not be delivered. Please try again.");
+    error.status = 502;
+    throw error;
+  }
+
   const submittedAt = new Date().toISOString();
+  const requestId = newRequestId();
+  const tokenFields = {
+    requestId,
+    speakerSlug: fields.speaker_slug,
+    speakerName: fields.speaker_name,
+    organizerName: fields.organizer_name,
+    organizerEmail: fields.organizer_email,
+    eventName: fields.event_name,
+  };
+  const responseLinks = buildResponseLinks(tokenFields);
+  const speakerEmailHtml = buildSpeakerEmailHtml({
+    ...tokenFields,
+    eventDate: fields.event_date,
+    message: fields.message,
+    responseLinks,
+  });
   const response = await fetch(webhookUrl, {
     method: "POST",
     headers: {
@@ -139,7 +167,10 @@ async function deliverBookingRequest(fields) {
       type: "booking_request",
       form_type: "booking_request",
       submittedAt,
+      requestId,
       ...fields,
+      response_links: responseLinks,
+      speaker_email_html: speakerEmailHtml,
     }),
   });
   if (!response.ok) {
