@@ -9,6 +9,7 @@
     "build": "node scripts/validate-data.mjs && astro build && node scripts/emit-html-aliases.mjs",
     "preview": "astro preview",
     "check:links": "node scripts/check-links.mjs",
+    "og": "node scripts/generate-og-card.mjs",
     "fetch:headshots": "node scripts/fetch-speaker-headshots.mjs",
     "fetch:headshots:browser": "node scripts/fetch-speaker-headshots-browser.mjs"
   },

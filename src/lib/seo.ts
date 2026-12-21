@@ -4,7 +4,7 @@ export const SITE = "https://www.proofofconference.com";
 export const ORG_NAME = "Proof of Conference";
 
 export function absoluteUrl(pathOrUrl: string | null | undefined) {
-  if (!pathOrUrl) return `${SITE}/og-proof-of-conference.jpg`;
+  if (!pathOrUrl) return `${SITE}/og-proof-of-conference-v2.jpg`;
   if (pathOrUrl.startsWith("http")) return pathOrUrl;
   return `${SITE}${pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`}`;
 }
