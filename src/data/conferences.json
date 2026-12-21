@@ -10463,13 +10463,13 @@
     "attendance": null,
     "attendanceLabel": "",
     "format": "In-Person",
-    "image": "/conference-images/bitcoin-mena-2026-card.webp",
-    "imageJpg": "/conference-images/bitcoin-mena-2026-card.jpg",
+    "image": "/conference-images/bitcoin-mena-2027-card.webp",
+    "imageJpg": "/conference-images/bitcoin-mena-2027-card.jpg",
     "recentlyAdded": "January 20, 2026",
     "active": true,
     "pinned": false,
     "blogSlug": null,
-    "summary": "Bitcoin MENA 2027 takes place Winter 2027 · dates TBA in Abu Dhabi, United Arab Emirates.",
+    "summary": "Bitcoin MENA 2027 takes place Winter 2027 · dates TBA in Abu Dhabi, United Arab Emirates. The 2026 Bitcoin MENA event was postponed to 2027.",
     "faqs": [
       {
         "question": "When is Bitcoin MENA 2027?",
@@ -10482,11 +10482,15 @@
       {
         "question": "How do I get a discount on Bitcoin MENA 2027 tickets?",
         "answer": "Use promo code FOMO at checkout for 10% off."
+      },
+      {
+        "question": "Was Bitcoin MENA 2026 postponed?",
+        "answer": "Yes. The 2026 Bitcoin MENA event was postponed to 2027. Bitcoin MENA 2027 is planned for Winter 2027 in Abu Dhabi; exact dates are TBA."
       }
     ],
-    "seoTitle": "Bitcoin MENA 2026 Abu Dhabi | Tickets & 10% Discount Code",
-    "description": "Get tickets to Bitcoin MENA 2026 in Abu Dhabi (December 2026) at ADNEC Centre. Use code FOMO for 10% off. The Middle East",
-    "aboutHtml": ""
+    "seoTitle": "Bitcoin MENA 2027 Abu Dhabi | Tickets & 10% Discount Code",
+    "description": "Bitcoin MENA 2027 is planned for Winter 2027 in Abu Dhabi at ADNEC Centre. The 2026 Bitcoin MENA event was postponed to 2027. Use code FOMO for 10% off.",
+    "aboutHtml": "<p>The 2026 Bitcoin MENA event was postponed to 2027. Bitcoin MENA 2027 is planned for Winter 2027 at ADNEC Centre in Abu Dhabi; exact dates are still to be announced.</p>"
   },
   {
     "id": "bitcoin-2028",
