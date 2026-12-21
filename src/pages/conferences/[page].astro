@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Newsletter from "../../components/Newsletter.astro";
 import FactBlock from "../../components/FactBlock.astro";
 import FaqList from "../../components/FaqList.astro";
-import { conferences, isHistorical, listedSpeakers, locationLabel, regionOf, type Conference } from "../../lib/conferences";
+import { canceledEventBanner, conferences, isCanceled, isHistorical, listedSpeakers, locationLabel, regionOf, speakersSectionLabel, type Conference } from "../../lib/conferences";
 import { breadcrumbJsonLd, conferenceDescription, conferenceTitle, eventJsonLd, faqJsonLd, graph } from "../../lib/seo";
 import blogIndex from "../../data/blog-index.json";
 
@@ -94,6 +94,7 @@ const faqs = conf.faqs?.length ? conf.faqs : [
   { question: `Where is ${conf.name}?`, answer: `${conf.name} is listed in ${loc || "a location to be announced"}${conf.venue ? ` at ${conf.venue}` : ""}.` },
 ];
 const archive = isHistorical(conf);
+const canceled = isCanceled(conf);
 const moments = (conf.notableMoments || []).map((moment) => moment.trim()).filter(Boolean);
 const sources = (conf.sources || []).map((source) => source.trim()).filter(Boolean);
 ---
@@ -118,18 +119,34 @@ const sources = (conf.sources || []).map((source) => source.trim()).filter(Boole
 
   <article class="wrap detail" style="margin-top:22px">
     <p class="crumb"><a href="/">Home</a> · <a href={regionPath}>{regionName}</a> · {conf.name}</p>
+    {canceled && (
+      <div class="event-canceled-banner" role="status">
+        <p class="event-canceled-kicker">CANCELED</p>
+        <p>{canceledEventBanner(conf)}</p>
+      </div>
+    )}
     <div class="detail-hero">
       <div>
-        {conf.pinned && <div class="card-pills"><span class="pill">Featured partner</span></div>}
+        <div class="card-pills">
+          {canceled && <span class="pill canceled-pill">CANCELED</span>}
+          {conf.pinned && <span class="pill">Featured partner</span>}
+        </div>
         <h1>{conf.name}</h1>
         <p class="lede">{conf.dateLabel}{loc ? ` · ${loc}` : ""}</p>
         <p>{conf.summary}</p>
-        <div class="card-actions">
-          {conf.ticketUrl && <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">{archive ? "Read source" : "Get tickets"}</a>}
-          {conf.discount?.code && <button class="code-pill" type="button" data-copy={conf.discount.code}>Copy {conf.discount.code}</button>}
-        </div>
+        {!canceled && (
+          <div class="card-actions">
+            {conf.ticketUrl && <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">{archive ? "Read source" : "Get tickets"}</a>}
+            {conf.discount?.code && <button class="code-pill" type="button" data-copy={conf.discount.code}>Copy {conf.discount.code}</button>}
+          </div>
+        )}
       </div>
-      {conf.image && <img src={conf.image} alt={`${conf.name} conference artwork`} width="960" height="600" />}
+      {conf.image && (
+        <div class="detail-hero-media">
+          <img src={conf.image} alt={`${conf.name} conference artwork`} width="960" height="600" />
+          {canceled && <span class="canceled-badge">CANCELED</span>}
+        </div>
+      )}
     </div>
 
     <FactBlock conf={conf} loc={loc} />
@@ -144,7 +161,7 @@ const sources = (conf.sources || []).map((source) => source.trim()).filter(Boole
       </section>
     )}
 
-    {conf.discount && (
+    {!canceled && conf.discount && (
       <div class="newsletter" style="margin-top:18px">
         <p class="kicker">Ticket offer</p>
         <h2>{conf.discount.code ? `Use code ${conf.discount.code}` : "Discount available"}</h2>
@@ -164,7 +181,7 @@ const sources = (conf.sources || []).map((source) => source.trim()).filter(Boole
         {aboutHtml && <div class="prose" set:html={aboutHtml} />}
         {speakers.length > 0 && (
           <>
-            <h2>Speakers and notable attendees</h2>
+            <h2>{speakersSectionLabel(conf)}</h2>
             <div class="speaker-cloud">
               {speakers.slice(0, 40).map((speaker) => (
                 <a href={`/speakers?q=${encodeURIComponent(speaker)}`}>{speaker}</a>

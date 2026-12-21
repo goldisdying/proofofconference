@@ -8965,60 +8965,22 @@
     "active": true,
     "pinned": false,
     "blogSlug": null,
-    "summary": "Golden Gate Bitcoin Conference takes place November 6-7, 2026 in Kentfield, California, United States.",
+    "summary": "Golden Gate Bitcoin Conference was scheduled for November 6-7, 2026 in Kentfield, California, United States, and was canceled prior to the event due to insufficient ticket demand.",
     "faqs": [
       {
         "question": "When is Golden Gate Bitcoin Conference?",
-        "answer": "Golden Gate Bitcoin Conference is scheduled for November 6-7, 2026."
+        "answer": "Golden Gate Bitcoin Conference was scheduled for November 6-7, 2026 and was canceled prior to the event due to insufficient ticket demand."
       },
       {
         "question": "Where is Golden Gate Bitcoin Conference?",
-        "answer": "Golden Gate Bitcoin Conference is listed in Kentfield, California, United States at College of Marin."
+        "answer": "Golden Gate Bitcoin Conference was listed in Kentfield, California, United States at College of Marin. The event was canceled and did not take place."
       }
     ],
-    "description": "Golden Gate Bitcoin Conference takes place November 6-7, 2026 in Kentfield, California, United States.",
-    "seoTitle": "Golden Gate Bitcoin Conference | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
-    "id": "golden-gate-bitcoin-conference-2027-2026",
-    "slug": "golden-gate-bitcoin-conference-2027-2026",
-    "path": "/conferences/golden-gate-bitcoin-conference-2027-2026.html",
-    "name": "Golden Gate Bitcoin Conference 2027",
-    "dateLabel": "November 6-7, 2026",
-    "startDate": "2026-11-06",
-    "endDate": "2026-11-07",
-    "datePrecision": "day",
-    "city": "Kentfield",
-    "state": "California",
-    "country": "United States",
-    "venue": "College of Marin",
-    "discount": null,
-    "ticketUrl": "https://conf.bayareabitcoiners.com/",
-    "speakers": [],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/golden-gate-bitcoin-conference-card.webp",
-    "imageJpg": null,
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Golden Gate Bitcoin Conference 2027 takes place November 6-7, 2026 in Kentfield, California, United States.",
-    "faqs": [
-      {
-        "question": "When is Golden Gate Bitcoin Conference 2027?",
-        "answer": "Golden Gate Bitcoin Conference 2027 is scheduled for November 6-7, 2026."
-      },
-      {
-        "question": "Where is Golden Gate Bitcoin Conference 2027?",
-        "answer": "Golden Gate Bitcoin Conference 2027 is listed in Kentfield, California, United States at College of Marin."
-      }
-    ],
-    "description": "Golden Gate Bitcoin Conference 2027 takes place November 6-7, 2026 in Kentfield, California, United States.",
-    "seoTitle": "Golden Gate Bitcoin Conference 2027 | Proof of Conference",
-    "aboutHtml": ""
+    "description": "Golden Gate Bitcoin Conference was scheduled for November 6-7, 2026 in Kentfield, California, and was canceled prior to the event due to insufficient ticket demand.",
+    "seoTitle": "Golden Gate Bitcoin Conference Canceled | Proof of Conference",
+    "aboutHtml": "",
+    "status": "canceled",
+    "cancellationNote": "Canceled prior to the event due to insufficient ticket demand."
   },
   {
     "id": "bitcoin-historico-2026",

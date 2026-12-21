@@ -4,6 +4,7 @@ import {
   speakers,
   featuredSpeakers,
   conferenceBySlug,
+  isCanceled,
   isUpcoming,
   regionOf,
   type Conference,
@@ -89,7 +90,7 @@ const rows = speakers
   .map((speaker) => {
     const confs = speaker.conferences
       .map((slug) => conferenceBySlug(slug))
-      .filter((conf): conf is Conference => Boolean(conf));
+      .filter((conf): conf is Conference => Boolean(conf) && !isCanceled(conf));
     const upcoming = confs.filter((conf) => isUpcoming(conf));
     const nextDated = upcoming
       .map((conf) => conf.startDate)
@@ -105,7 +106,7 @@ const rows = speakers
     });
     return {
       name: speaker.name,
-      count: speaker.count,
+      count: ordered.length,
       confs: ordered,
       upcomingCount: upcoming.length,
       next: nextDated || (upcoming.length ? "9998-01-01" : ""),
@@ -115,6 +116,7 @@ const rows = speakers
       sort: sortKey(speaker.name),
     };
   })
+  .filter((speaker) => speaker.confs.length > 0)
   .sort((a, b) => a.sort.localeCompare(b.sort) || a.name.localeCompare(b.name));
 
 const regionOptions = REGION_ORDER.filter((region) => rows.some((row) => row.regions.includes(region)));

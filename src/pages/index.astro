@@ -8,6 +8,7 @@ import {
   activeConferences,
   ads,
   attendanceBucket,
+  isCanceled,
   isUpcoming,
   listedConferences,
   listedSpeakers,
@@ -28,7 +29,7 @@ const upcomingCountries = new Set(upcoming.map((conf) => conf.country).filter(Bo
 const pastYears = [...new Set(
   conferences.filter((conf) => !isUpcoming(conf) && conf.startDate).map((conf) => (conf.startDate || "").slice(0, 4)),
 )].sort((a, b) => b.localeCompare(a));
-const speakerCount = new Set(conferences.flatMap((conf) => listedSpeakers(conf.speakers))).size;
+const speakerCount = new Set(conferences.filter((conf) => !isCanceled(conf)).flatMap((conf) => listedSpeakers(conf.speakers))).size;
 const searchIndex = {
   speakers: speakers
     .filter((speaker) => speaker.name && speaker.name !== "Coming Soon...")
@@ -179,6 +180,7 @@ const faqs = [
               data-attendance={attendanceBucket(conf)}
               data-speakers={listedSpeakers(conf.speakers).join("|")}
               data-format={conf.format}
+              data-status={isCanceled(conf) ? "canceled" : ""}
               data-upcoming={upcoming ? "1" : "0"}
               hidden={!upcoming}
             >
@@ -312,6 +314,8 @@ const faqs = [
     endDate: conf.endDate,
     datePrecision: conf.datePrecision,
     upcoming: isUpcoming(conf),
+    status: conf.status || "",
+    cancellationNote: conf.cancellationNote || "",
   })))} />
   <script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex)} />
   <script>

@@ -44,6 +44,8 @@ export type Conference = {
   hideFromDirectory?: boolean;
   notableMoments?: string[];
   sources?: string[];
+  status?: "canceled" | string;
+  cancellationNote?: string;
   preview?: {
     heading: string;
     body: string;
@@ -57,16 +59,23 @@ function speakerKey(name: string) {
   return name.trim().toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, " ");
 }
 
-function mergeSpeakerIndex(base: SpeakerRecord[], extra: Conference[]) {
+function creditedConferenceSlugs(slugs: string[], canceledSlugs: Set<string>) {
+  return slugs.filter((slug) => slug && !canceledSlugs.has(slug));
+}
+
+function mergeSpeakerIndex(base: SpeakerRecord[], extra: Conference[], canceledSlugs: Set<string>) {
   const byKey = new Map<string, SpeakerRecord>();
   for (const speaker of base) {
     const key = speakerKey(speaker.name);
+    const conferences = creditedConferenceSlugs(speaker.conferences, canceledSlugs);
+    if (!conferences.length) continue;
     if (!byKey.has(key)) {
-      byKey.set(key, { name: speaker.name, conferences: [...speaker.conferences], count: speaker.conferences.length });
+      byKey.set(key, { name: speaker.name, conferences, count: conferences.length });
     }
   }
   const dated = [...extra].sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
   for (const conf of dated) {
+    if (canceledSlugs.has(conf.slug) || isCanceled(conf)) continue;
     for (const name of listedSpeakers(conf.speakers)) {
       const key = speakerKey(name);
       const existing = byKey.get(key);
@@ -78,7 +87,9 @@ function mergeSpeakerIndex(base: SpeakerRecord[], extra: Conference[]) {
     }
   }
   for (const speaker of byKey.values()) speaker.count = speaker.conferences.length;
-  return [...byKey.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  return [...byKey.values()]
+    .filter((speaker) => speaker.conferences.length > 0)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
 export type Ad = {
@@ -96,9 +107,10 @@ export const historicalConferences = archiveConferences.filter((conf) => !curren
 const historicalSlugs = new Set(historicalConferences.map((conf) => conf.slug));
 
 export const conferences = [...currentConferences, ...historicalConferences];
+const canceledSlugs = new Set(conferences.filter((conf) => isCanceled(conf)).map((conf) => conf.slug));
 export const ads = adsJson as Ad[];
 export const featuredSpeakers = featuredJson as { name: string; featured: boolean }[];
-export const speakers = mergeSpeakerIndex(speakersJson as SpeakerRecord[], historicalConferences);
+export const speakers = mergeSpeakerIndex(speakersJson as SpeakerRecord[], historicalConferences, canceledSlugs);
 export const blogIndex = blogIndexJson as {
   slug: string;
   path: string;
@@ -122,6 +134,44 @@ export function listedConferences() {
 
 export function isHistorical(conf: Conference) {
   return historicalSlugs.has(conf.slug);
+}
+
+export function isCanceled(conf: Conference) {
+  return conf.status === "canceled";
+}
+
+export function cancellationNote(conf: Conference) {
+  return (conf.cancellationNote || "").trim();
+}
+
+export function speakersSectionLabel(conf: Conference) {
+  return isCanceled(conf) ? "Announced Speakers (Event Canceled)" : "Speakers and notable attendees";
+}
+
+function formatLongDate(isoDate: string) {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  if (!year || !month || !day) return isoDate;
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function canceledEventBanner(conf: Conference) {
+  const scheduled = conf.startDate ? formatLongDate(conf.startDate) : conf.dateLabel;
+  const note = cancellationNote(conf);
+  const reason = note
+    ? note.replace(/^Canceled prior to the event due to /i, "").replace(/\.$/, "")
+    : "";
+  if (reason && /^insufficient ticket demand$/i.test(reason)) {
+    return `Event Canceled — The ${conf.name} (scheduled for ${scheduled}) was canceled prior to the event due to insufficient ticket demand.`;
+  }
+  if (note) {
+    return `Event Canceled — The ${conf.name} (scheduled for ${scheduled}) was canceled. ${note}`;
+  }
+  return `Event Canceled — The ${conf.name} (scheduled for ${scheduled}) was canceled prior to the event.`;
 }
 
 export function isUpcoming(conf: Conference, today = TODAY) {

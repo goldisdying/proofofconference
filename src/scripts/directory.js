@@ -209,8 +209,14 @@ function renderCalendar() {
     const conflict = dayEvents.length > 1;
     const bars = dayEvents.slice(0, 3).map((event, index) => {
       const start = event.startDate === key || cell.date.getDay() === 0 || cell.date.getDate() === 1;
-      const labelText = start ? event.name : "";
-      return `<a class="cal-bar ${index % 2 ? "alt" : ""} ${conflict ? "conflict" : ""}" href="${event.path}" title="${event.name}">${labelText}</a>`;
+      const canceled = event.status === "canceled";
+      const labelText = canceled
+        ? (start ? `CANCELED · ${event.name}` : "CANCELED")
+        : (start ? event.name : "");
+      const title = canceled
+        ? `CANCELED: ${event.name}${event.cancellationNote ? ` — ${event.cancellationNote}` : ""}`
+        : event.name;
+      return `<a class="cal-bar ${index % 2 ? "alt" : ""} ${conflict ? "conflict" : ""} ${canceled ? "canceled" : ""}" href="${event.path}" title="${title}">${labelText}</a>`;
     }).join("");
     return `<div class="cal-day"><div class="num">${cell.date.getDate()}</div><div class="cal-bars">${bars}</div></div>`;
   }).join("");

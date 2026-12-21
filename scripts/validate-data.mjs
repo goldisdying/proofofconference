@@ -55,6 +55,24 @@ for (const conf of conferences) {
       fail(`${conf.slug} image missing: ${conf.image}`);
     }
   }
+  if (conf.status && conf.status !== "canceled") {
+    fail(`${conf.slug} has unsupported status ${conf.status}`);
+  }
+  if (conf.status === "canceled" && !String(conf.cancellationNote || "").trim()) {
+    fail(`${conf.slug} is canceled but missing cancellationNote`);
+  }
+}
+
+if (conferences.some((item) => item.slug === "golden-gate-bitcoin-conference-2027-2026")) {
+  fail("Duplicate golden-gate-bitcoin-conference-2027-2026 should be removed");
+}
+const goldenGate = conferences.find((item) => item.slug === "golden-gate-bitcoin-conference-2026");
+if (!goldenGate) fail("Missing golden-gate-bitcoin-conference-2026");
+else {
+  if (goldenGate.status !== "canceled") fail("golden-gate-bitcoin-conference-2026 should be marked canceled");
+  if (goldenGate.cancellationNote !== "Canceled prior to the event due to insufficient ticket demand.") {
+    fail("golden-gate-bitcoin-conference-2026 is missing the cancellation note");
+  }
 }
 
 const requiredActive = [

@@ -477,9 +477,102 @@ h1, h2, h3 {
 .card:hover { border-color: rgba(253, 145, 10, 0.55); color: inherit; }
 .card-grid .card { grid-template-rows: 168px 1fr; }
 .card-list .card { grid-template-columns: 220px 1fr; }
+.card-media {
+  position: relative;
+  display: block;
+  height: 100%;
+  min-height: 168px;
+  background: #0b0b0b;
+}
 .card img, .card .ph {
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  background: #0b0b0b;
+}
+.canceled-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #d90429;
+  color: #fff;
+  border: 3px solid #ffb703;
+  box-shadow: 0 0 0 2px #7a0014, 0 10px 22px rgba(0, 0, 0, 0.45);
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.card.canceled {
+  border-color: #d90429;
+  box-shadow: 0 0 0 1px rgba(255, 183, 3, 0.55);
+}
+.pill.canceled-pill {
+  background: #d90429;
+  color: #fff;
+  border: 2px solid #ffb703;
+  letter-spacing: 0.08em;
+}
+.cancel-note {
+  margin: 0;
+  padding: 9px 11px;
+  background: #4a0610;
+  color: #ffe8a3;
+  border: 2px solid #ffb703;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.card-speakers-label {
+  margin: 2px 0 0;
+  color: #ffb703;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.event-canceled-banner {
+  margin: 0 0 18px;
+  padding: 18px 20px;
+  background: #9b0d1f;
+  color: #fff;
+  border: 4px solid #ffb703;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(217, 4, 41, 0.28);
+}
+.detail .event-canceled-banner p,
+.event-canceled-banner p {
+  margin: 0;
+  max-width: none;
+  color: #fff;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.event-canceled-kicker {
+  display: inline-block;
+  margin: 0 0 8px !important;
+  padding: 4px 10px;
+  background: #ffb703;
+  color: #3b0d00 !important;
+  border-radius: 999px;
+  font-size: 0.82rem !important;
+  letter-spacing: 0.12em;
+}
+.detail-hero-media {
+  position: relative;
+}
+.detail-hero-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
   object-fit: contain;
   background: #0b0b0b;
 }
@@ -582,6 +675,11 @@ h1, h2, h3 {
 }
 .cal-bar.alt { background: #f6f1e8; }
 .cal-bar.conflict { outline: 2px solid #ff6b6b; }
+.cal-bar.canceled {
+  background: #d90429;
+  color: #fff;
+  outline: 2px solid #ffb703;
+}
 
 .drawer-backdrop, .sheet-backdrop {
   position: fixed;

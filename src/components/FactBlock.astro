@@ -1,21 +1,27 @@
 ---
-import { isHistorical, isUpcoming, listedSpeakers } from "../lib/conferences";
+import { isCanceled, isHistorical, isUpcoming, listedSpeakers, speakersSectionLabel } from "../lib/conferences";
 const { conf, loc } = Astro.props;
 const speakers = listedSpeakers(conf.speakers || []).slice(0, 8);
 const past = !isUpcoming(conf);
 const archive = isHistorical(conf);
+const canceled = isCanceled(conf);
+const timing = canceled ? "was scheduled for" : past ? "took place" : "is scheduled for";
 ---
 <section class="fact-block" aria-label={`${conf.name} key facts`}>
   <h2>Key facts</h2>
-  <p><strong>{conf.name}</strong> {past ? "took place" : "is scheduled for"} <strong>{conf.dateLabel}</strong>{loc ? <> in <strong>{loc}</strong></> : null}{conf.venue ? <>, at <strong>{conf.venue}</strong></> : null}.</p>
+  <p><strong>{conf.name}</strong> {timing} <strong>{conf.dateLabel}</strong>{loc ? <> in <strong>{loc}</strong></> : null}{conf.venue ? <>, at <strong>{conf.venue}</strong></> : null}.{canceled ? " The event was canceled prior to taking place." : ""}</p>
   <dl>
     <div><dt>Dates</dt><dd>{conf.dateLabel}</dd></div>
     <div><dt>Location</dt><dd>{loc || "To be announced"}</dd></div>
     <div><dt>Venue</dt><dd>{conf.venue || "To be announced"}</dd></div>
     <div><dt>Format</dt><dd>{conf.format}</dd></div>
     {conf.attendanceLabel && <div><dt>Attendance</dt><dd>{conf.attendanceLabel}</dd></div>}
-    <div><dt>{archive ? "Source" : "Tickets"}</dt><dd>{conf.ticketUrl ? <a href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">{archive ? "Verified source" : "Official ticket page"}</a> : (archive ? "See the conference sources" : "See the official event site")}</dd></div>
-    <div><dt>Discount</dt><dd>{conf.discount?.code ? `Code ${conf.discount.code}${conf.discount.percent ? ` for ${conf.discount.percent}% off` : ""}` : (conf.discount?.label || "No verified Proof of Conference discount listed")}</dd></div>
-    {speakers.length > 0 && <div><dt>Featured speakers</dt><dd>{speakers.join(", ")}</dd></div>}
+    {canceled ? (
+      <div><dt>Status</dt><dd>Canceled</dd></div>
+    ) : (
+      <div><dt>{archive ? "Source" : "Tickets"}</dt><dd>{conf.ticketUrl ? <a href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">{archive ? "Verified source" : "Official ticket page"}</a> : (archive ? "See the conference sources" : "See the official event site")}</dd></div>
+    )}
+    {!canceled && <div><dt>Discount</dt><dd>{conf.discount?.code ? `Code ${conf.discount.code}${conf.discount.percent ? ` for ${conf.discount.percent}% off` : ""}` : (conf.discount?.label || "No verified Proof of Conference discount listed")}</dd></div>}
+    {speakers.length > 0 && <div><dt>{canceled ? speakersSectionLabel(conf) : "Featured speakers"}</dt><dd>{speakers.join(", ")}</dd></div>}
   </dl>
 </section>

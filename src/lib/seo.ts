@@ -1,4 +1,4 @@
-import { isHistorical, listedSpeakers, locationLabel, type Conference } from "./conferences";
+import { cancellationNote, isCanceled, isHistorical, listedSpeakers, locationLabel, type Conference } from "./conferences";
 
 export const SITE = "https://www.proofofconference.com";
 export const ORG_NAME = "Proof of Conference";
@@ -59,7 +59,7 @@ export function eventJsonLd(conf: Conference) {
     eventAttendanceMode: conf.format === "Online"
       ? "https://schema.org/OnlineEventAttendanceMode"
       : "https://schema.org/OfflineEventAttendanceMode",
-    eventStatus: "https://schema.org/EventScheduled",
+    eventStatus: isCanceled(conf) ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
     image: conf.image ? [absoluteUrl(conf.image)] : undefined,
     url: `${SITE}${conf.path}`,
     location: {
@@ -77,7 +77,7 @@ export function eventJsonLd(conf: Conference) {
     ...(sources.length
       ? { subjectOf: sources.map((url) => ({ "@type": "Article", url })) }
       : {}),
-    offers: conf.ticketUrl && !archive
+    offers: conf.ticketUrl && !archive && !isCanceled(conf)
       ? {
           "@type": "Offer",
           url: conf.ticketUrl,
@@ -114,6 +114,7 @@ export function itemListJsonLd(name: string, items: { name: string; path: string
 }
 
 export function conferenceTitle(conf: Conference) {
+  if (isCanceled(conf)) return `${conf.name} Canceled | Proof of Conference`;
   if (conf.seoTitle && !conf.seoTitle.endsWith("| Proof of Conference")) return conf.seoTitle;
   const loc = [conf.city, conf.country].filter(Boolean).join(", ");
   const discount = conf.discount?.code ? ` | ${conf.discount.percent || 10}% Off with Code ${conf.discount.code}` : "";
@@ -121,6 +122,11 @@ export function conferenceTitle(conf: Conference) {
 }
 
 export function conferenceDescription(conf: Conference) {
+  if (isCanceled(conf)) {
+    if (conf.description && conf.description.length > 70) return conf.description;
+    const note = cancellationNote(conf);
+    return `${conf.name} was scheduled for ${conf.dateLabel} and was canceled prior to the event.${note ? ` ${note}` : ""}`.replace(/\s+/g, " ").trim();
+  }
   if (conf.description && conf.description.length > 70 && !conf.description.startsWith(`${conf.name} takes place`)) {
     return conf.description;
   }
