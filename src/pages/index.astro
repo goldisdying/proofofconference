@@ -13,6 +13,7 @@ import {
   listedConferences,
   listedSpeakers,
   regionOf,
+  sortKey,
   speakers,
 } from "../lib/conferences";
 import { faqJsonLd, graph, itemListJsonLd } from "../lib/seo";
@@ -20,7 +21,7 @@ import { faqJsonLd, graph, itemListJsonLd } from "../lib/seo";
 const directoryHidden = activeConferences().filter((conf) => conf.hideFromDirectory);
 const conferences = listedConferences().sort((a, b) => {
   if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-  return (a.startDate || "9999").localeCompare(b.startDate || "9999");
+  return sortKey(a).localeCompare(sortKey(b));
 });
 const upcoming = conferences.filter((conf) => isUpcoming(conf));
 const featured = conferences.find((conf) => conf.pinned) || upcoming[0];
