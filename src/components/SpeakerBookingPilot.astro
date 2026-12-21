@@ -14,7 +14,10 @@ const {
 const defaults = {
   headline: "Bitcoin brand strategy, marketing, and conference growth",
   formats: ["Keynotes", "Panels", "Workshops"],
-  travelCovered: "Yes",
+  travelCovered: "All travel",
+  flightCovered: "Yes",
+  hotelCovered: "Yes",
+  travelBreakdown: false,
   feeType: "It depends",
   feeAmount: "",
   contactEmail: "neil@proofofconference.com",
@@ -32,7 +35,7 @@ const handle = xHandle.replace(/^@/, "");
   <div class="speaker-booking-head">
     <div>
       <p class="kicker">Pilot listing</p>
-      <h2 id="speaking-booking-heading">Wanna book this speaker?</h2>
+      <h2 id="speaking-booking-heading">Do you want to book this speaker?</h2>
     </div>
     <p class="speaker-booking-free">Claiming and listing a speaker profile is 100% free.</p>
   </div>
@@ -55,9 +58,10 @@ const handle = xHandle.replace(/^@/, "");
       </dd>
     </div>
     <div class="speaker-booking-field">
-      <dt>Will you cover their travel, flight and hotel accommodations? Or just flight, just hotel?</dt>
+      <dt>Does {speakerName} require travel to be covered?</dt>
       <dd>
         <span class="speaker-booking-yesno" data-booking-travel>{defaults.travelCovered}</span>
+        <p class="speaker-booking-travel-detail" data-booking-travel-detail hidden></p>
       </dd>
     </div>
     <div class="speaker-booking-field">
@@ -71,10 +75,20 @@ const handle = xHandle.replace(/^@/, "");
   </dl>
 
   <div class="speaker-booking-claim">
+    <p class="speaker-booking-banner" data-claim-banner hidden role="status"></p>
     <button class="primary-btn" type="button" data-claim-open>
       Claim this profile
     </button>
-    <p class="speaker-booking-claim-note">Are you this speaker?</p>
+    <p class="speaker-booking-claim-note" data-claim-note>Are you this speaker?</p>
+    <div class="speaker-booking-verified" data-claim-verified hidden>
+      <button class="primary-btn" type="button" data-claim-edit>Edit your profile</button>
+      <button class="speaker-booking-reset" type="button" data-claim-signout>
+        Sign out of @{handle}
+      </button>
+    </div>
+    <button class="ghost-btn" type="button" data-claim-retry hidden>
+      Try another sign-in
+    </button>
     <p class="speaker-booking-review" data-booking-review hidden>
       Past conferences we missed: Submitted for review. These stay off the public conference list until approved.
     </p>
@@ -86,6 +100,37 @@ const handle = xHandle.replace(/^@/, "");
 
 <dialog
   class="speaker-claim-dialog"
+  data-claim-chooser
+  aria-labelledby="speaker-claim-chooser-title"
+  aria-describedby="speaker-claim-chooser-copy"
+>
+  <div class="speaker-claim-form">
+    <div class="speaker-claim-top">
+      <div>
+        <p class="kicker">Free claim</p>
+        <h2 id="speaker-claim-chooser-title">Claim this profile</h2>
+      </div>
+      <button class="speaker-claim-close" type="button" data-chooser-close aria-label="Close claim dialog">
+        Close
+      </button>
+    </div>
+    <p id="speaker-claim-chooser-copy" class="speaker-claim-copy">
+      Claiming is free. Sign in to verify you are {speakerName}.
+    </p>
+    <a class="primary-btn speaker-claim-oauth-primary" href={`/api/x-oauth-start?slug=${speakerSlug}`}>
+      Continue with 𝕏
+    </a>
+    <p class="speaker-claim-alt-note">Don't have an X account?</p>
+    <div class="speaker-claim-oauth-secondary">
+      <a class="ghost-btn" href={`/api/oauth-start?provider=linkedin&slug=${speakerSlug}`}>LinkedIn</a>
+      <a class="ghost-btn" href={`/api/oauth-start?provider=google&slug=${speakerSlug}`}>Google</a>
+      <a class="ghost-btn" href={`/api/oauth-start?provider=github&slug=${speakerSlug}`}>GitHub</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog
+  class="speaker-claim-dialog"
   data-claim-dialog
   aria-labelledby="speaker-claim-title"
   aria-describedby="speaker-claim-copy"
@@ -93,43 +138,17 @@ const handle = xHandle.replace(/^@/, "");
   <form class="speaker-claim-form" data-claim-form method="dialog">
     <div class="speaker-claim-top">
       <div>
-        <p class="kicker">Free claim</p>
-        <h2 id="speaker-claim-title">Claim this profile</h2>
+        <p class="kicker">Verified with X</p>
+        <h2 id="speaker-claim-title">Edit your profile</h2>
       </div>
       <button class="speaker-claim-close" type="button" data-claim-close aria-label="Close claim dialog">
         Close
       </button>
     </div>
 
-    <div data-claim-step="1">
+    <div data-claim-step="2">
       <p id="speaker-claim-copy" class="speaker-claim-copy">
-        Claiming is free. Verify ownership through this speaker’s X account,
-        <strong>@{handle}</strong>, which is already matched to {speakerName}’s profile.
-      </p>
-      <label>
-        Speaker X handle
-        <input type="text" name="xHandle" value={`@${handle}`} autocomplete="username" data-claim-handle />
-      </label>
-      <div class="speaker-claim-codebox">
-        <p class="speaker-claim-code-label">One-time verification code</p>
-        <div class="speaker-claim-code-row">
-          <code data-claim-code>POC-XXXX</code>
-          <button class="ghost-btn" type="button" data-claim-copy>Copy</button>
-        </div>
-        <p class="speaker-claim-help">
-          Post this code from @{handle}, add it to the X bio, or send it in a DM from @{handle}.
-          Then continue to speaker details to preview the public booking card.
-        </p>
-      </div>
-      <p class="form-status" data-claim-step1-status hidden role="status" aria-live="polite"></p>
-      <button class="primary-btn" type="button" data-claim-continue>
-        Continue to Speaker Details
-      </button>
-    </div>
-
-    <div data-claim-step="2" hidden>
-      <p class="speaker-claim-copy">
-        Update your public profile and booking details. Saving is free. Bio edits preview on this page; missed past conferences are saved for review before going live.
+        Signed in as @{handle}. Update your public profile and booking details. Saving is free. Bio edits preview on this page; missed past conferences are saved for review before going live.
       </p>
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
       <label>
@@ -142,13 +161,34 @@ const handle = xHandle.replace(/^@/, "");
         <label class="check-label"><input type="checkbox" name="formats" value="Panels" checked /> Panels</label>
         <label class="check-label"><input type="checkbox" name="formats" value="Workshops" checked /> Workshops</label>
       </fieldset>
-      <fieldset class="speaker-claim-fieldset">
-        <legend>Will you cover their travel, flight and hotel accommodations? Or just flight, just hotel?</legend>
-        <div class="speaker-claim-toggle" role="radiogroup" aria-label="Will you cover their travel, flight and hotel accommodations? Or just flight, just hotel?">
-          <label><input type="radio" name="travelCovered" value="Yes" checked /> Yes</label>
-          <label><input type="radio" name="travelCovered" value="No" /> No</label>
-        </div>
-      </fieldset>
+      <label>
+        Do you require travel to be covered?
+        <select name="travelCovered" data-claim-travel>
+          <option value="All travel" selected>All travel</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+          <option value="It depends">It depends</option>
+        </select>
+      </label>
+      <details class="speaker-claim-travel-breakdown" data-claim-travel-breakdown>
+        <summary>Specify flight &amp; hotel separately</summary>
+        <label>
+          Do you require flight to be covered?
+          <select name="flightCovered" data-claim-flight>
+            <option value="Yes" selected>Yes</option>
+            <option value="No">No</option>
+            <option value="It depends">It depends</option>
+          </select>
+        </label>
+        <label>
+          Do you require hotel accommodations to be covered?
+          <select name="hotelCovered" data-claim-hotel>
+            <option value="Yes" selected>Yes</option>
+            <option value="No">No</option>
+            <option value="It depends">It depends</option>
+          </select>
+        </label>
+      </details>
       <label>
         Do you have a speaking fee?
         <select name="feeType" data-claim-fee-type>
@@ -192,7 +232,6 @@ const handle = xHandle.replace(/^@/, "");
       </p>
       <p class="form-status" data-claim-status hidden role="status" aria-live="polite"></p>
       <div class="speaker-claim-actions">
-        <button class="ghost-btn" type="button" data-claim-back>Back</button>
         <button class="primary-btn" type="submit" data-claim-submit>Save booking details</button>
       </div>
     </div>

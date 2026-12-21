@@ -27,6 +27,7 @@ for (const href of hrefs) {
   if (!href.startsWith("/") || href.startsWith("//")) continue;
   const clean = href.split("#")[0].split("?")[0];
   if (!clean || clean === "/") continue;
+  if (clean === "/api" || clean.startsWith("/api/")) continue;
   const candidates = [
     join(dist, clean),
     join(dist, clean, "index.html"),

@@ -6,12 +6,14 @@ import {
   parseBody,
   runNodeHandler,
 } from "./_form-utils.js";
+import { readSession } from "./_x-oauth.js";
 
 const PILOT_SLUG = "neil-jacobs";
 const PILOT_HANDLE = "neiljacobs";
 const FEE_TYPES = new Set(["Set fee", "Prefer not to say", "It depends"]);
 const FORMATS = new Set(["Keynotes", "Panels", "Workshops"]);
-const TRAVEL = new Set(["Yes", "No"]);
+const TRAVEL = new Set(["Yes", "No", "It depends"]);
+const TRAVEL_MAIN = new Set(["All travel", "Yes", "No", "It depends"]);
 
 type ClaimFields = Record<string, unknown>;
 
@@ -21,6 +23,14 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const session = readSession(request);
+    if (!session) {
+      return json(401, { ok: false, error: "Sign in to edit this speaker profile." });
+    }
+    if (!session.matched) {
+      return json(403, { ok: false, error: "The signed-in X account does not match this speaker." });
+    }
+
     const fields = (await parseBody(request)) as ClaimFields;
     const errors = validateClaim(fields);
     if (errors.length) {
@@ -53,7 +63,7 @@ function asList(value: unknown) {
   if (Array.isArray(value)) return value.map(asString).filter(Boolean);
   return asString(value)
     .split(",")
-    .map((item) => item.trim())
+    .map((item: string) => item.trim())
     .filter(Boolean);
 }
 
@@ -64,6 +74,9 @@ function validateClaim(fields: ClaimFields) {
   const headline = asString(fields.headline);
   const formats = asList(fields.formats);
   const travelCovered = asString(fields.travelCovered);
+  const flightCovered = asString(fields.flightCovered);
+  const hotelCovered = asString(fields.hotelCovered);
+  const travelBreakdown = asString(fields.travelBreakdown);
   const feeType = asString(fields.feeType);
   const contactEmail = asString(fields.contactEmail);
   const bio = asString(fields.bio);
@@ -75,8 +88,12 @@ function validateClaim(fields: ClaimFields) {
   if (!headline) errors.push("Speaking headline is required.");
   else if (headline.length > 140) errors.push("Keep the speaking headline to 140 characters or fewer.");
   if (!formats.length) errors.push("Select at least one speaking format.");
-  else if (formats.some((format) => !FORMATS.has(format))) errors.push("Select valid speaking formats.");
-  if (!TRAVEL.has(travelCovered)) errors.push("Travel covered must be Yes or No.");
+  else if (formats.some((format: string) => !FORMATS.has(format))) errors.push("Select valid speaking formats.");
+  if (!TRAVEL_MAIN.has(travelCovered)) errors.push("Travel coverage must be All travel, Yes, No, or It depends.");
+  if (travelBreakdown === "true" || travelBreakdown === "yes") {
+    if (!TRAVEL.has(flightCovered)) errors.push("Flight coverage must be Yes, No, or It depends.");
+    if (!TRAVEL.has(hotelCovered)) errors.push("Hotel coverage must be Yes, No, or It depends.");
+  }
   if (!FEE_TYPES.has(feeType)) errors.push("Select a valid speaking fee option.");
   if (!contactEmail) errors.push("Booking contact email is required.");
   else if (!isValidEmail(contactEmail)) errors.push("Enter a valid booking contact email.");
@@ -92,11 +109,14 @@ function publicClaim(fields: ClaimFields) {
   const feeType = asString(fields.feeType);
   return {
     speakerSlug: PILOT_SLUG,
-    xHandle: asString(fields.xHandle).replace(/^@/, ""),
+    xHandle: PILOT_HANDLE,
     verificationCode: asString(fields.verificationCode),
     headline: asString(fields.headline),
-    formats: asList(fields.formats).filter((format) => FORMATS.has(format)),
+    formats: asList(fields.formats).filter((format: string) => FORMATS.has(format)),
     travelCovered: asString(fields.travelCovered),
+    flightCovered: asString(fields.flightCovered),
+    hotelCovered: asString(fields.hotelCovered),
+    travelBreakdown: asString(fields.travelBreakdown) === "true" || fields.travelBreakdown === true ? "true" : "",
     feeType,
     feeAmount: feeType === "Prefer not to say" ? "" : asString(fields.feeAmount),
     contactEmail: asString(fields.contactEmail),

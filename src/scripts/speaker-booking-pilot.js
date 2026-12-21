@@ -1,10 +1,15 @@
 const STORAGE_KEY = "poc-speaker-booking-pilot:neil-jacobs";
 const FEE_TYPES = new Set(["Set fee", "Prefer not to say", "It depends"]);
 const FORMAT_ORDER = ["Keynotes", "Panels", "Workshops"];
+const TRAVEL_OPTIONS = ["Yes", "No", "It depends"];
+const TRAVEL_MAIN_OPTIONS = ["All travel", "Yes", "No", "It depends"];
 const DEFAULTS = {
   headline: "Bitcoin brand strategy, marketing, and conference growth",
   formats: ["Keynotes", "Panels", "Workshops"],
-  travelCovered: "Yes",
+  travelCovered: "All travel",
+  flightCovered: "Yes",
+  hotelCovered: "Yes",
+  travelBreakdown: false,
   feeType: "It depends",
   feeAmount: "",
   contactEmail: "neil@proofofconference.com",
@@ -30,10 +35,27 @@ function normalize(raw, fallbackBio = "") {
     : [...DEFAULTS.formats];
   const feeType = FEE_TYPES.has(raw?.feeType) ? raw.feeType : DEFAULTS.feeType;
   const bio = String(raw?.bio || fallbackBio || DEFAULTS.bio).trim() || fallbackBio;
+  const travelCovered = TRAVEL_MAIN_OPTIONS.includes(raw?.travelCovered)
+    ? raw.travelCovered
+    : raw?.travelCovered === "Flight and hotel"
+      ? "All travel"
+      : TRAVEL_OPTIONS.includes(raw?.travelCovered)
+        ? raw.travelCovered
+        : DEFAULTS.travelCovered;
+  const flightCovered = TRAVEL_OPTIONS.includes(raw?.flightCovered)
+    ? raw.flightCovered
+    : DEFAULTS.flightCovered;
+  const hotelCovered = TRAVEL_OPTIONS.includes(raw?.hotelCovered)
+    ? raw.hotelCovered
+    : DEFAULTS.hotelCovered;
+  const canBreakDown = travelCovered === "Yes" || travelCovered === "All travel";
   return {
     headline: String(raw?.headline || DEFAULTS.headline).trim() || DEFAULTS.headline,
     formats: formats.length ? formats : [...DEFAULTS.formats],
-    travelCovered: raw?.travelCovered === "No" ? "No" : "Yes",
+    travelCovered,
+    flightCovered,
+    hotelCovered,
+    travelBreakdown: Boolean(raw?.travelBreakdown) && canBreakDown,
     feeType,
     feeAmount: feeType === "Prefer not to say" ? "" : String(raw?.feeAmount || "").trim(),
     contactEmail: String(raw?.contactEmail || DEFAULTS.contactEmail).trim() || DEFAULTS.contactEmail,
@@ -60,15 +82,6 @@ function clearPreview() {
   localStorage.removeItem(STORAGE_KEY);
 }
 
-function makeCode() {
-  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let suffix = "";
-  const bytes = new Uint8Array(4);
-  crypto.getRandomValues(bytes);
-  for (const byte of bytes) suffix += alphabet[byte % alphabet.length];
-  return `POC-${suffix}`;
-}
-
 function setStatus(node, kind, message) {
   if (!node) return;
   node.hidden = !message;
@@ -77,11 +90,41 @@ function setStatus(node, kind, message) {
   node.textContent = message || "";
 }
 
+function setBanner(root, kind, message) {
+  const banner = root.querySelector("[data-claim-banner]");
+  if (!banner) return;
+  banner.hidden = !message;
+  banner.classList.toggle("ok", kind === "ok");
+  banner.classList.toggle("err", kind === "err");
+  banner.textContent = message || "";
+}
+
+function sanitizeUsername(value) {
+  const username = String(value || "").replace(/^@/, "").trim();
+  return /^[A-Za-z0-9_]{1,15}$/.test(username) ? username : "";
+}
+
+function sanitizeIdentity(value) {
+  const identity = String(value || "").replace(/^@/, "").trim();
+  if (!identity || identity.length > 80) return "";
+  if (/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(identity)) return identity;
+  if (/^[A-Za-z0-9_. -]{1,80}$/.test(identity)) return identity;
+  return "";
+}
+
+function providerLabel(provider) {
+  if (provider === "linkedin") return "LinkedIn";
+  if (provider === "google") return "Google";
+  if (provider === "github") return "GitHub";
+  return "X";
+}
+
 function renderCard(root, data, isPreview, fallbackBio) {
   const headline = root.querySelector("[data-booking-headline]");
   const headlineField = root.querySelector("[data-booking-headline-field]");
   const formats = root.querySelector("[data-booking-formats]");
   const travel = root.querySelector("[data-booking-travel]");
+  const travelDetail = root.querySelector("[data-booking-travel-detail]");
   const fee = root.querySelector("[data-booking-fee]");
   const reset = root.querySelector("[data-booking-reset]");
   const review = root.querySelector("[data-booking-review]");
@@ -103,6 +146,13 @@ function renderCard(root, data, isPreview, fallbackBio) {
     travel.textContent = data.travelCovered;
     travel.dataset.value = data.travelCovered;
   }
+  if (travelDetail) {
+    const showDetail = Boolean(data.travelBreakdown);
+    travelDetail.hidden = !showDetail;
+    travelDetail.textContent = showDetail
+      ? `Flight: ${data.flightCovered} · Hotel: ${data.hotelCovered}`
+      : "";
+  }
   if (fee) fee.textContent = feeDisplay(data);
   if (bioNode) bioNode.textContent = isPreview ? data.bio : fallbackBio;
   if (review) review.hidden = !(isPreview && data.missedPastConferences);
@@ -113,6 +163,10 @@ function fillForm(form, data) {
   const headline = form.querySelector("[data-claim-headline]");
   const email = form.querySelector("[data-claim-email]");
   const feeType = form.querySelector("[data-claim-fee-type]");
+  const travel = form.querySelector("[data-claim-travel]");
+  const flight = form.querySelector("[data-claim-flight]");
+  const hotel = form.querySelector("[data-claim-hotel]");
+  const breakdown = form.querySelector("[data-claim-travel-breakdown]");
   const feeAmount = form.querySelector("[data-claim-fee-amount]");
   const bio = form.querySelector("[data-claim-bio]");
   const missed = form.querySelector("[data-claim-missed]");
@@ -120,15 +174,17 @@ function fillForm(form, data) {
   if (headline) headline.value = data.headline;
   if (email) email.value = data.contactEmail;
   if (feeType) feeType.value = data.feeType;
+  if (travel) travel.value = data.travelCovered;
+  if (flight) flight.value = data.flightCovered;
+  if (hotel) hotel.value = data.hotelCovered;
+  if (breakdown) breakdown.open = Boolean(data.travelBreakdown);
+  syncTravelBreakdown(form);
   if (feeAmount) feeAmount.value = data.feeAmount || "";
   if (bio) bio.value = data.bio || "";
   if (missed) missed.value = data.missedPastConferences || "";
   if (review) review.hidden = !data.missedPastConferences;
   for (const box of form.querySelectorAll('input[name="formats"]')) {
     box.checked = data.formats.includes(box.value);
-  }
-  for (const radio of form.querySelectorAll('input[name="travelCovered"]')) {
-    radio.checked = radio.value === data.travelCovered;
   }
   syncFeeFields(form);
 }
@@ -138,13 +194,25 @@ function readForm(form, fallbackBio) {
   return normalize({
     headline: form.querySelector("[data-claim-headline]")?.value,
     formats,
-    travelCovered: form.querySelector('input[name="travelCovered"]:checked')?.value,
+    travelCovered: form.querySelector("[data-claim-travel]")?.value,
+    flightCovered: form.querySelector("[data-claim-flight]")?.value,
+    hotelCovered: form.querySelector("[data-claim-hotel]")?.value,
+    travelBreakdown: Boolean(form.querySelector("[data-claim-travel-breakdown]")?.open),
     feeType: form.querySelector("[data-claim-fee-type]")?.value,
     feeAmount: form.querySelector("[data-claim-fee-amount]")?.value,
     contactEmail: form.querySelector("[data-claim-email]")?.value,
     bio: form.querySelector("[data-claim-bio]")?.value,
     missedPastConferences: form.querySelector("[data-claim-missed]")?.value,
   }, fallbackBio);
+}
+
+function syncTravelBreakdown(form) {
+  const travel = form.querySelector("[data-claim-travel]")?.value;
+  const breakdown = form.querySelector("[data-claim-travel-breakdown]");
+  if (!breakdown) return;
+  const show = travel === "Yes" || travel === "All travel";
+  breakdown.hidden = !show;
+  if (!show) breakdown.open = false;
 }
 
 function syncFeeFields(form) {
@@ -156,58 +224,159 @@ function syncFeeFields(form) {
   if (note) note.hidden = !hidden;
 }
 
-function showStep(dialog, step) {
-  const first = dialog.querySelector('[data-claim-step="1"]');
-  const second = dialog.querySelector('[data-claim-step="2"]');
-  if (first) first.hidden = step !== 1;
-  if (second) second.hidden = step !== 2;
+function setVerifiedUi(root, verified) {
+  const claimBtn = root.querySelector("[data-claim-open]");
+  const note = root.querySelector("[data-claim-note]");
+  const verifiedBox = root.querySelector("[data-claim-verified]");
+  if (claimBtn) claimBtn.hidden = verified;
+  if (note) note.hidden = verified;
+  if (verifiedBox) verifiedBox.hidden = !verified;
 }
 
 export function bindSpeakerBookingPilot() {
   const root = document.querySelector("[data-speaker-booking-pilot]");
   const dialog = document.querySelector("[data-claim-dialog]");
-  if (!root || !dialog || root.dataset.bound === "true") return;
+  const chooser = document.querySelector("[data-claim-chooser]");
+  if (!root || !dialog || !chooser || root.dataset.bound === "true") return;
   root.dataset.bound = "true";
 
   const form = dialog.querySelector("[data-claim-form]");
   const openBtn = root.querySelector("[data-claim-open]");
+  const editBtn = root.querySelector("[data-claim-edit]");
   const closeBtn = dialog.querySelector("[data-claim-close]");
-  const continueBtn = dialog.querySelector("[data-claim-continue]");
-  const backBtn = dialog.querySelector("[data-claim-back]");
-  const copyBtn = dialog.querySelector("[data-claim-copy]");
+  const chooserCloseBtn = chooser.querySelector("[data-chooser-close]");
+  const signOutBtn = root.querySelector("[data-claim-signout]");
+  const retryBtn = root.querySelector("[data-claim-retry]");
   const resetBtn = root.querySelector("[data-booking-reset]");
-  const codeNode = dialog.querySelector("[data-claim-code]");
-  const handleInput = dialog.querySelector("[data-claim-handle]");
   const expectedHandle = String(root.dataset.xHandle || "NeilJacobs").replace(/^@/, "");
   const fallbackBio = originalBio(root);
   let preview = loadPreview(fallbackBio);
   let usingPreview = Boolean(localStorage.getItem(STORAGE_KEY));
-  let verificationCode = makeCode();
+  let verified = false;
 
   renderCard(root, preview, usingPreview, fallbackBio);
   if (form) fillForm(form, preview);
 
-  function openDialog() {
-    verificationCode = makeCode();
-    if (codeNode) codeNode.textContent = verificationCode;
-    if (handleInput) handleInput.value = `@${expectedHandle}`;
-    showStep(dialog, 1);
-    setStatus(dialog.querySelector("[data-claim-step1-status]"), "", "");
+  function openEditor() {
+    if (!verified) return;
     setStatus(dialog.querySelector("[data-claim-status]"), "", "");
     if (form) fillForm(form, preview);
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
-    handleInput?.focus();
+    form?.querySelector("[data-claim-headline]")?.focus();
   }
 
   function closeDialog() {
     if (typeof dialog.close === "function") dialog.close();
     else dialog.removeAttribute("open");
+    (verified ? editBtn : openBtn)?.focus();
+  }
+
+  function openChooser() {
+    if (verified) {
+      openEditor();
+      return;
+    }
+    if (typeof chooser.showModal === "function") chooser.showModal();
+    else chooser.setAttribute("open", "");
+    chooser.querySelector(".speaker-claim-oauth-primary")?.focus();
+  }
+
+  function closeChooser() {
+    if (typeof chooser.close === "function") chooser.close();
+    else chooser.removeAttribute("open");
     openBtn?.focus();
   }
 
-  openBtn?.addEventListener("click", openDialog);
+  async function loadSession() {
+    const params = new URLSearchParams(window.location.search);
+    const claim = params.get("claim") || "";
+    const queryUser = sanitizeIdentity(params.get("x_user")) || sanitizeUsername(params.get("x_user"));
+    const provider = params.get("provider") || "";
+    let session = { authenticated: false, matched: false, username: "", provider: "", oauthConfigured: false };
+    try {
+      const response = await fetch("/api/x-oauth-session", {
+        headers: { Accept: "application/json" },
+        credentials: "same-origin",
+      });
+      session = await response.json().catch(() => session);
+    } catch {
+      // Keep the public card usable if the session endpoint is unavailable.
+    }
+
+    verified = Boolean(session.matched);
+    setVerifiedUi(root, verified);
+    if (retryBtn) retryBtn.hidden = claim !== "mismatch";
+
+    if (verified || claim === "verified") {
+      if (verified) {
+        const signedIn = session.provider && session.provider !== "x"
+          ? session.username
+          : `@${session.username || expectedHandle}`;
+        setBanner(root, "ok", `Signed in as ${signedIn}. You can edit this profile.`);
+        openEditor();
+      } else {
+        setBanner(root, "err", "Sign-in finished, but this browser is not verified as Neil Jacobs yet.");
+      }
+      return;
+    }
+
+    if (claim === "mismatch") {
+      const other = queryUser || sanitizeIdentity(session.username) || "another account";
+      const usedProvider = provider || session.provider || "x";
+      const accountLabel = usedProvider === "x" ? `@${other.replace(/^@/, "")}` : other;
+      setBanner(
+        root,
+        "err",
+        `The ${providerLabel(usedProvider)} account ${accountLabel} doesn't match Neil Jacobs (@NeilJacobs).`,
+      );
+      return;
+    }
+
+    if (claim === "setup-needed") {
+      const usedProvider = provider || "x";
+      const envName =
+        usedProvider === "linkedin"
+          ? "LINKEDIN_OAUTH_CLIENT_ID"
+          : usedProvider === "google"
+            ? "GOOGLE_OAUTH_CLIENT_ID"
+            : usedProvider === "github"
+              ? "GITHUB_OAUTH_CLIENT_ID"
+              : "X_OAUTH_CLIENT_ID";
+      const callback =
+        usedProvider === "x"
+          ? "https://www.proofofconference.com/api/x-oauth-callback"
+          : "https://www.proofofconference.com/api/oauth-callback";
+      setBanner(
+        root,
+        "err",
+        `${providerLabel(usedProvider)} OAuth sign-in is wired up and waiting for the OAuth app credentials (${envName}) in Vercel. Callback URL: ${callback}`,
+      );
+      return;
+    }
+
+    if (claim === "cancelled") {
+      setBanner(root, "err", "Sign-in was cancelled. Claim this profile again when you are ready.");
+      return;
+    }
+
+    if (claim === "error") {
+      setBanner(root, "err", "Sign-in could not be completed. Please try again.");
+    }
+  }
+
+  openBtn?.addEventListener("click", openChooser);
+  retryBtn?.addEventListener("click", openChooser);
+  editBtn?.addEventListener("click", openEditor);
   closeBtn?.addEventListener("click", closeDialog);
+  chooserCloseBtn?.addEventListener("click", closeChooser);
+  chooser.addEventListener("click", (event) => {
+    if (event.target === chooser) closeChooser();
+  });
+  chooser.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeChooser();
+  });
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) closeDialog();
   });
@@ -216,38 +385,21 @@ export function bindSpeakerBookingPilot() {
     closeDialog();
   });
 
-  copyBtn?.addEventListener("click", async () => {
-    const code = codeNode?.textContent || verificationCode;
+  signOutBtn?.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(code);
-      copyBtn.textContent = "Copied";
-      setTimeout(() => {
-        copyBtn.textContent = "Copy";
-      }, 1600);
+      await fetch("/api/x-oauth-logout", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        credentials: "same-origin",
+      });
     } catch {
-      copyBtn.textContent = "Copy failed";
+      // Reload anyway so the public claim CTA returns.
     }
-  });
-
-  continueBtn?.addEventListener("click", () => {
-    const typed = String(handleInput?.value || "").replace(/^@/, "").trim();
-    const status = dialog.querySelector("[data-claim-step1-status]");
-    if (typed.toLowerCase() !== expectedHandle.toLowerCase()) {
-      setStatus(status, "err", `Use the matched X handle @${expectedHandle} to continue.`);
-      handleInput?.focus();
-      return;
-    }
-    setStatus(status, "", "");
-    showStep(dialog, 2);
-    form?.querySelector("[data-claim-headline]")?.focus();
-  });
-
-  backBtn?.addEventListener("click", () => {
-    showStep(dialog, 1);
-    handleInput?.focus();
+    window.location.assign("/speakers/neil-jacobs.html");
   });
 
   form?.querySelector("[data-claim-fee-type]")?.addEventListener("change", () => syncFeeFields(form));
+  form?.querySelector("[data-claim-travel]")?.addEventListener("change", () => syncTravelBreakdown(form));
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -256,6 +408,10 @@ export function bindSpeakerBookingPilot() {
     const honey = form.querySelector("[name=_gotcha]");
     if (honey?.value) {
       closeDialog();
+      return;
+    }
+    if (!verified) {
+      setStatus(status, "err", "Sign in as Neil Jacobs before saving.");
       return;
     }
 
@@ -286,10 +442,12 @@ export function bindSpeakerBookingPilot() {
     const payload = {
       speakerSlug: root.dataset.speakerSlug || "neil-jacobs",
       xHandle: expectedHandle,
-      verificationCode,
       headline: data.headline,
       formats: data.formats,
       travelCovered: data.travelCovered,
+      flightCovered: data.flightCovered,
+      hotelCovered: data.hotelCovered,
+      travelBreakdown: data.travelBreakdown,
       feeType: data.feeType,
       feeAmount: data.feeAmount,
       contactEmail: data.contactEmail,
@@ -304,6 +462,7 @@ export function bindSpeakerBookingPilot() {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
+        credentials: "same-origin",
         body: JSON.stringify(payload),
       });
       const result = await response.json().catch(() => ({}));
@@ -311,15 +470,12 @@ export function bindSpeakerBookingPilot() {
         throw new Error(result.error || "Please check the form and try again.");
       }
     } catch (error) {
-      const localPreview = location.hostname === "localhost" || location.hostname === "127.0.0.1";
-      if (!localPreview) {
-        setStatus(status, "err", error.message || "Something went wrong. Please try again.");
-        if (submit) {
-          submit.disabled = false;
-          submit.textContent = "Save booking details";
-        }
-        return;
+      setStatus(status, "err", error.message || "Something went wrong. Please try again.");
+      if (submit) {
+        submit.disabled = false;
+        submit.textContent = "Save booking details";
       }
+      return;
     }
 
     preview = data;
@@ -346,6 +502,8 @@ export function bindSpeakerBookingPilot() {
     renderCard(root, preview, false, fallbackBio);
     if (form) fillForm(form, preview);
   });
+
+  loadSession();
 }
 
 if (document.readyState === "loading") {
