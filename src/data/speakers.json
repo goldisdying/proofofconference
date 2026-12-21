@@ -831,9 +831,10 @@
       "bitcoin-2025",
       "the-canadian-bitcoin-conference-2025",
       "bitcoin-day-naples-2026",
-      "bitcoin-day-naples-2027"
+      "bitcoin-day-naples-2027",
+      "camp-nakamoto-2027"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Chris Seedor",
@@ -1211,9 +1212,10 @@
       "bitcoin-treasuries-emerging-markets-investor-day-2026",
       "bitcoin-treasuries-unconference-uk-2026",
       "bitcoin-treasuries-unconference",
-      "mita-techtalks-2026"
+      "mita-techtalks-2026",
+      "camp-nakamoto-2027"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Tracy Hoyos-Lopez",
@@ -1322,9 +1324,10 @@
     "conferences": [
       "bitcoin-2026",
       "bitcoin-burgenland-2026",
-      "btc-prague"
+      "btc-prague",
+      "bitcoin-oesterreich-2027"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "American HODL",
@@ -1340,9 +1343,10 @@
     "conferences": [
       "mad-bitcoin-summit-2026",
       "btc-prague",
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam",
+      "bitcoin-oesterreich-2027"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "Antoine Poinsot",
@@ -3454,9 +3458,10 @@
     "name": "Florian Bruce-Boye",
     "conferences": [
       "swiss-bitcoin-conference-2026",
-      "bitcoin-burgenland-2026"
+      "bitcoin-burgenland-2026",
+      "bitcoin-oesterreich-2027"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Francesca Failoni",
@@ -6039,9 +6044,10 @@
   {
     "name": "Anders Jensen",
     "conferences": [
-      "freedom-tech-summit-2026"
+      "freedom-tech-summit-2026",
+      "camp-nakamoto-2027"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Andreas Ruby",
@@ -9168,9 +9174,10 @@
   {
     "name": "Florian Wimmer",
     "conferences": [
-      "bitcoin-burgenland-2026"
+      "bitcoin-burgenland-2026",
+      "bitcoin-oesterreich-2027"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "FractalEncrypt",
@@ -11744,9 +11751,10 @@
   {
     "name": "Kyle Huber",
     "conferences": [
-      "bitcoin-medellin-2026"
+      "bitcoin-medellin-2026",
+      "camp-nakamoto-2027"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Kyle Knight",
@@ -13802,9 +13810,10 @@
   {
     "name": "Patrick Stich",
     "conferences": [
-      "bitcoin-burgenland-2026"
+      "bitcoin-burgenland-2026",
+      "bitcoin-oesterreich-2027"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Paul",
@@ -14166,9 +14175,10 @@
   {
     "name": "Prof. Peter Kotauczek",
     "conferences": [
-      "bitcoin-burgenland-2026"
+      "bitcoin-burgenland-2026",
+      "bitcoin-oesterreich-2027"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Professor Edward Stringham",
@@ -14656,9 +14666,10 @@
   {
     "name": "Roman Reher",
     "conferences": [
-      "btc-prague"
+      "btc-prague",
+      "bitcoin-oesterreich-2027"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Roman Zeyde",
@@ -16883,6 +16894,48 @@
     "name": "Štěpán Kouba",
     "conferences": [
       "btc-prague"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Ivo Kultermann",
+    "conferences": [
+      "bitcoin-oesterreich-2027"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Daniel Winklhammer",
+    "conferences": [
+      "bitcoin-oesterreich-2027"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Rob Wallace",
+    "conferences": [
+      "camp-nakamoto-2027"
+    ],
+    "count": 1
+  },
+  {
+    "name": "John Scavone",
+    "conferences": [
+      "camp-nakamoto-2027"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Nadja Scavone",
+    "conferences": [
+      "camp-nakamoto-2027"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Pete Winn",
+    "conferences": [
+      "bitcoin-bush-bash-mandurah-2027"
     ],
     "count": 1
   }

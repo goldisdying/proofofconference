@@ -1653,46 +1653,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "bitchill-island-retreat-2027-2026",
-    "slug": "bitchill-island-retreat-2027-2026",
-    "path": "/conferences/bitchill-island-retreat-2027-2026.html",
-    "name": "Bitchill Island Retreat 2027",
-    "dateLabel": "January 18-28, 2026",
-    "startDate": "2026-01-18",
-    "endDate": "2026-01-28",
-    "datePrecision": "day",
-    "city": "Próspera",
-    "state": "",
-    "country": "Honduras",
-    "venue": "",
-    "discount": null,
-    "ticketUrl": "https://thebitcoindistrict.com/bitchill/",
-    "speakers": [],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/bitchill-island-retreat-2026-card.webp",
-    "imageJpg": "/conference-images/bitchill-island-retreat-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitchill Island Retreat 2027 takes place January 18-28, 2026 in Próspera, Honduras.",
-    "faqs": [
-      {
-        "question": "When is Bitchill Island Retreat 2027?",
-        "answer": "Bitchill Island Retreat 2027 is scheduled for January 18-28, 2026."
-      },
-      {
-        "question": "Where is Bitchill Island Retreat 2027?",
-        "answer": "Bitchill Island Retreat 2027 is listed in Próspera, Honduras."
-      }
-    ],
-    "description": "Bitchill Island Retreat 2027 takes place January 18-28, 2026 in Próspera, Honduras.",
-    "seoTitle": "Bitchill Island Retreat 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "adopting-bitcoin-2026",
     "slug": "adopting-bitcoin-2026",
     "path": "/conferences/adopting-bitcoin-2026.html",
@@ -1763,79 +1723,6 @@
     ],
     "description": "Adopting Bitcoin takes place January 30–31, 2026 in Cape Town, South Africa.",
     "seoTitle": "Adopting Bitcoin | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
-    "id": "adopting-bitcoin-2027-2026",
-    "slug": "adopting-bitcoin-2027-2026",
-    "path": "/conferences/adopting-bitcoin-2027-2026.html",
-    "name": "Adopting Bitcoin 2027",
-    "dateLabel": "January 30–31, 2026",
-    "startDate": "2026-01-30",
-    "endDate": "2026-01-31",
-    "datePrecision": "day",
-    "city": "Cape Town",
-    "state": "",
-    "country": "South Africa",
-    "venue": "Workshop17 Watershed",
-    "discount": null,
-    "ticketUrl": "https://za26.adoptingbitcoin.org/",
-    "speakers": [
-      "Hermann Vivier",
-      "Stafford Masie",
-      "Satoshee",
-      "Robert Allen",
-      "Ricki Allardice",
-      "Nikolai \"OKIN\" Tjongarero",
-      "Modibe Matsepane",
-      "Martijn van Rooijen",
-      "Linda Wambui",
-      "Kemal Yaşar",
-      "Emily Hughes",
-      "Deven Moodley",
-      "Destiny Smart",
-      "Craig Raw",
-      "Cole Tuckett",
-      "Carel de Jager",
-      "Beverley Ann Schafer",
-      "Advaxe Ndayisenga",
-      "Ry Sterling",
-      "Noelyne Sumba",
-      "Ernst Roets",
-      "Josef Tětek",
-      "John Endres",
-      "Fidel Otieno",
-      "David Ansara",
-      "CryptoSquid",
-      "Corlia Nolte",
-      "Anita Posch",
-      "Kgothatso Ngako",
-      "Samantha de Waal",
-      "Carel van Wyk",
-      "Benjamin de Waal"
-    ],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/adopting-bitcoin-cape-town-2026-card.webp",
-    "imageJpg": null,
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Adopting Bitcoin 2027 takes place January 30–31, 2026 in Cape Town, South Africa.",
-    "faqs": [
-      {
-        "question": "When is Adopting Bitcoin 2027?",
-        "answer": "Adopting Bitcoin 2027 is scheduled for January 30–31, 2026."
-      },
-      {
-        "question": "Where is Adopting Bitcoin 2027?",
-        "answer": "Adopting Bitcoin 2027 is listed in Cape Town, South Africa at Workshop17 Watershed."
-      }
-    ],
-    "description": "Adopting Bitcoin 2027 takes place January 30–31, 2026 in Cape Town, South Africa.",
-    "seoTitle": "Adopting Bitcoin 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -2195,94 +2082,6 @@
     ],
     "description": "Bitcoin Investor Week takes place February 9–13, 2026 in New York City, New York, United States.",
     "seoTitle": "Bitcoin Investor Week | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
-    "id": "bitcoin-investor-week-2027-2026",
-    "slug": "bitcoin-investor-week-2027-2026",
-    "path": "/conferences/bitcoin-investor-week-2027-2026.html",
-    "name": "Bitcoin Investor Week 2027",
-    "dateLabel": "February 9–13, 2026",
-    "startDate": "2026-02-09",
-    "endDate": "2026-02-13",
-    "datePrecision": "day",
-    "city": "New York City",
-    "state": "New York",
-    "country": "United States",
-    "venue": "Chelsea Piers",
-    "discount": null,
-    "ticketUrl": "https://www.bitcoininvestorweek.com/",
-    "speakers": [
-      "Anthony Pompliano",
-      "Mike Novogratz",
-      "Cathie Wood",
-      "Anthony Scaramucci",
-      "Grant Cardone",
-      "Lyn Alden",
-      "Brandon Lutnick",
-      "Jeff Park",
-      "Fred Thiel",
-      "Dan Ives",
-      "Caitlin Long",
-      "Bo Hines",
-      "Barry Silbert",
-      "Dan Tapiero",
-      "Russell Okung",
-      "Mark Yusko",
-      "Chris Giancarlo",
-      "Matt Cole",
-      "Ivan Soto-Wright",
-      "Bill Miller IV",
-      "David Bailey",
-      "Robert Mitchnick",
-      "Matt Hougan",
-      "Mike Belshe",
-      "Phong Le",
-      "Yoni Assia",
-      "Natalie Brunell",
-      "Sam Callahan",
-      "Evgeny Gaevoy",
-      "Jordi Visser",
-      "Andrew Parish",
-      "Brett Tejpaul",
-      "Alexander Leishman",
-      "Peter Smith",
-      "Brendon Sedo",
-      "Christian Lopez",
-      "Constantine Karides",
-      "Charlie Hu",
-      "Shan Aggarwal",
-      "Bill Barheydt",
-      "Stefan Rust",
-      "Rory Murray",
-      "David Lawant",
-      "Jeb Hensarling",
-      "John D'Agostini",
-      "Tillman Holloway",
-      "Shehzan Maredia"
-    ],
-    "attendance": 2000,
-    "attendanceLabel": "2,000",
-    "format": "In-Person",
-    "image": "/conference-images/bitcoin-investor-week-2026-card.webp",
-    "imageJpg": "/conference-images/bitcoin-investor-week-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcoin Investor Week 2027 takes place February 9–13, 2026 in New York City, New York, United States.",
-    "faqs": [
-      {
-        "question": "When is Bitcoin Investor Week 2027?",
-        "answer": "Bitcoin Investor Week 2027 is scheduled for February 9–13, 2026."
-      },
-      {
-        "question": "Where is Bitcoin Investor Week 2027?",
-        "answer": "Bitcoin Investor Week 2027 is listed in New York City, New York, United States at Chelsea Piers."
-      }
-    ],
-    "description": "Bitcoin Investor Week 2027 takes place February 9–13, 2026 in New York City, New York, United States.",
-    "seoTitle": "Bitcoin Investor Week 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -2663,73 +2462,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "bitcoin-plus-plus-brazil-2027-2026",
-    "slug": "bitcoin-plus-plus-brazil-2027-2026",
-    "path": "/conferences/bitcoin-plus-plus-brazil-2027-2026.html",
-    "name": "bitcoin++ - Brazil 2027",
-    "dateLabel": "February 26-28, 2026",
-    "startDate": "2026-02-26",
-    "endDate": "2026-02-28",
-    "datePrecision": "day",
-    "city": "Florianópolis",
-    "state": "",
-    "country": "Brazil",
-    "venue": "ACATE Centro de Inovacao (Saco Grande)",
-    "discount": {
-      "label": "Use code FOMO for 10% OFF",
-      "code": "FOMO",
-      "percent": 10
-    },
-    "ticketUrl": "https://www.btcplusplus.dev/conf/floripa26",
-    "speakers": [
-      "Niftynei",
-      "B10C",
-      "Bruno Garcia",
-      "ek",
-      "Erick Cestari",
-      "Francisco Calderón",
-      "jaonoctus",
-      "Jeff Gardner",
-      "Jose Storopoli",
-      "Justin Moon",
-      "Lucas",
-      "Matthew Vuk",
-      "Matthew Zipkin",
-      "Nickolas Goline",
-      "Oscar Lafarga",
-      "Sjors Provoost",
-      "stutxo",
-      "Niklas Gögge"
-    ],
-    "attendance": 499,
-    "attendanceLabel": "499",
-    "format": "In-Person",
-    "image": "/conference-images/bitcoinplusplus-brazil-2026-card.webp",
-    "imageJpg": "/conference-images/bitcoinplusplus-brazil-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "bitcoin++ - Brazil 2027 takes place February 26-28, 2026 in Florianópolis, Brazil.",
-    "faqs": [
-      {
-        "question": "When is bitcoin++ - Brazil 2027?",
-        "answer": "bitcoin++ - Brazil 2027 is scheduled for February 26-28, 2026."
-      },
-      {
-        "question": "Where is bitcoin++ - Brazil 2027?",
-        "answer": "bitcoin++ - Brazil 2027 is listed in Florianópolis, Brazil at ACATE Centro de Inovacao (Saco Grande)."
-      },
-      {
-        "question": "How do I get a discount on bitcoin++ - Brazil 2027 tickets?",
-        "answer": "Use promo code FOMO at checkout for 10% off."
-      }
-    ],
-    "description": "bitcoin++ - Brazil 2027 takes place February 26-28, 2026 in Florianópolis, Brazil.",
-    "seoTitle": "bitcoin++ - Brazil 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "heatpunk-summit-2026",
     "slug": "heatpunk-summit-2026",
     "path": "/conferences/heatpunk-summit-2026.html",
@@ -2931,87 +2663,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "bitcoin-ski-summit-2027-2026",
-    "slug": "bitcoin-ski-summit-2027-2026",
-    "path": "/conferences/bitcoin-ski-summit-2027-2026.html",
-    "name": "Bitcoin Ski Summit 2027",
-    "dateLabel": "March 4-8, 2026",
-    "startDate": "2026-03-04",
-    "endDate": "2026-03-08",
-    "datePrecision": "day",
-    "city": "Teton Village",
-    "state": "Wyoming",
-    "country": "United States",
-    "venue": "Four Seasons Resort & Spa",
-    "discount": null,
-    "ticketUrl": "https://www.monolithic.tech/v5-bitcoin-ski-summit-2026",
-    "speakers": [
-      "Andrew Burchwell",
-      "Kaitlin Savage",
-      "Mario Gutierrez",
-      "Stephen Barbour",
-      "Trent Stout",
-      "Rory Murray",
-      "Matt Williams",
-      "Michael Kaine",
-      "Rob Hamilton",
-      "Alex Gladstein",
-      "Leopoldo Lopez",
-      "Paul Itoi",
-      "Will J",
-      "Elliott Campbell",
-      "Jessy Gilger",
-      "Mostafa Al-Mashita",
-      "Robert Harrington",
-      "Frank Caligiuri",
-      "Blaine McCollum",
-      "Zac Townsend",
-      "Lisa Hough",
-      "Brent Whitehead",
-      "Dan Lawrence",
-      "Erik Ellingson",
-      "Russell Cann",
-      "William Foxley",
-      "Irene Gao",
-      "Manash Goswami",
-      "Will Baxter",
-      "Mechanic",
-      "Mike Colyer",
-      "Nick Hansen",
-      "Justin Dorey",
-      "MADEX",
-      "Matt Margetts",
-      "Oskar Rozenberg",
-      "Amanda Cavaleri",
-      "Alex Dischinger",
-      "Jon Keen",
-      "Seb Bunney"
-    ],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/bitcoin-ski-summit-2026-card.webp",
-    "imageJpg": "/conference-images/bitcoin-ski-summit-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcoin Ski Summit 2027 takes place March 4-8, 2026 in Teton Village, Wyoming, United States.",
-    "faqs": [
-      {
-        "question": "When is Bitcoin Ski Summit 2027?",
-        "answer": "Bitcoin Ski Summit 2027 is scheduled for March 4-8, 2026."
-      },
-      {
-        "question": "Where is Bitcoin Ski Summit 2027?",
-        "answer": "Bitcoin Ski Summit 2027 is listed in Teton Village, Wyoming, United States at Four Seasons Resort & Spa."
-      }
-    ],
-    "description": "Bitcoin Ski Summit 2027 takes place March 4-8, 2026 in Teton Village, Wyoming, United States.",
-    "seoTitle": "Bitcoin Ski Summit 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "bitcoins-infinite-games-2026",
     "slug": "bitcoins-infinite-games-2026",
     "path": "/conferences/bitcoins-infinite-games-2026.html",
@@ -3160,74 +2811,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "women-of-bitcoin-summit-2027-2026",
-    "slug": "women-of-bitcoin-summit-2027-2026",
-    "path": "/conferences/women-of-bitcoin-summit-2027-2026.html",
-    "name": "Women of Bitcoin Summit 2027",
-    "dateLabel": "March 4-5, 2026",
-    "startDate": "2026-03-04",
-    "endDate": "2026-03-05",
-    "datePrecision": "day",
-    "city": "",
-    "state": "",
-    "country": "",
-    "venue": "",
-    "discount": null,
-    "ticketUrl": "https://womenofbitcoin.io",
-    "speakers": [
-      "Natalie Brunell",
-      "Efrat Fenigson",
-      "Cynthia Lummis",
-      "Lyn Alden",
-      "Caitlin Long",
-      "Isabella Santos",
-      "Carla Bitcoin",
-      "Mir Liponi",
-      "Susie Violet Ward",
-      "D++",
-      "Hailey Lennon",
-      "Janet Maingi",
-      "Lauren Sieckmann",
-      "Lauren Rodriguez",
-      "Lorraine Marcel",
-      "Joana Cotar",
-      "Carol Souza",
-      "Ella Hough",
-      "Lynne Bairstow",
-      "Laura Brady",
-      "Aubrey Strobel",
-      "Norma Chu",
-      "Lisa Hough",
-      "Paula Pendley",
-      "Christine Marie Turner",
-      "Halston Valencia",
-      "El the Freedom Fairy"
-    ],
-    "attendance": 550,
-    "attendanceLabel": "550",
-    "format": "Online",
-    "image": "/conference-images/women-of-bitcoin-summit-2026-card.webp",
-    "imageJpg": "/conference-images/women-of-bitcoin-summit-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Women of Bitcoin Summit 2027 takes place March 4-5, 2026.",
-    "faqs": [
-      {
-        "question": "When is Women of Bitcoin Summit 2027?",
-        "answer": "Women of Bitcoin Summit 2027 is scheduled for March 4-5, 2026."
-      },
-      {
-        "question": "Where is Women of Bitcoin Summit 2027?",
-        "answer": "Women of Bitcoin Summit 2027 is listed in the announced location."
-      }
-    ],
-    "description": "Women of Bitcoin Summit 2027 takes place March 4-5, 2026.",
-    "seoTitle": "Women of Bitcoin Summit 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "bitkiwi-xv-2026",
     "slug": "bitkiwi-xv-2026",
     "path": "/conferences/bitkiwi-xv-2026.html",
@@ -3348,46 +2931,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "bitcoin-bush-bash-beechworth-2027-2026",
-    "slug": "bitcoin-bush-bash-beechworth-2027-2026",
-    "path": "/conferences/bitcoin-bush-bash-beechworth-2027-2026.html",
-    "name": "Bitcoin Bush Bash - Beechworth 2027",
-    "dateLabel": "March 13–15, 2026",
-    "startDate": "2026-03-13",
-    "endDate": "2026-03-15",
-    "datePrecision": "day",
-    "city": "Beechworth",
-    "state": "",
-    "country": "Australia",
-    "venue": "",
-    "discount": null,
-    "ticketUrl": "https://bitcoinbushbash.info/beechworth/",
-    "speakers": [],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/bitcoin-bush-bash-2026-card.webp",
-    "imageJpg": "/conference-images/bitcoin-bush-bash-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcoin Bush Bash - Beechworth 2027 takes place March 13–15, 2026 in Beechworth, Australia.",
-    "faqs": [
-      {
-        "question": "When is Bitcoin Bush Bash - Beechworth 2027?",
-        "answer": "Bitcoin Bush Bash - Beechworth 2027 is scheduled for March 13–15, 2026."
-      },
-      {
-        "question": "Where is Bitcoin Bush Bash - Beechworth 2027?",
-        "answer": "Bitcoin Bush Bash - Beechworth 2027 is listed in Beechworth, Australia."
-      }
-    ],
-    "description": "Bitcoin Bush Bash - Beechworth 2027 takes place March 13–15, 2026 in Beechworth, Australia.",
-    "seoTitle": "Bitcoin Bush Bash - Beechworth 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "satoship-2026",
     "slug": "satoship-2026",
     "path": "/conferences/satoship-2026.html",
@@ -3441,62 +2984,6 @@
     ],
     "description": "Satoship 2026 takes place March 20-22, 2026 in Rapperswil-Jona, Switzerland.",
     "seoTitle": "Satoship 2026 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
-    "id": "satoship-2027-2026",
-    "slug": "satoship-2027-2026",
-    "path": "/conferences/satoship-2027-2026.html",
-    "name": "Satoship 2027",
-    "dateLabel": "March 20-22, 2026",
-    "startDate": "2026-03-20",
-    "endDate": "2026-03-22",
-    "datePrecision": "day",
-    "city": "Rapperswil-Jona",
-    "state": "",
-    "country": "Switzerland",
-    "venue": "Hensa Schiffahrt",
-    "discount": null,
-    "ticketUrl": "https://bitcoinblock.study/satoship/",
-    "speakers": [
-      "Andreas Ruby",
-      "Laura Nori",
-      "Dennis Beck",
-      "The Wise Rabbit",
-      "Jan Wanderlust",
-      "Rikki Frega",
-      "Tobias Grünenfelder",
-      "Bri",
-      "Lady Block Jane",
-      "Lea Kelwin",
-      "Patrick Schätz",
-      "Patrick Linus",
-      "Evi Wimmer",
-      "Korina Karl",
-      "Peter Montgelas"
-    ],
-    "attendance": 100,
-    "attendanceLabel": "100",
-    "format": "In-Person",
-    "image": "/conference-images/satoship-2026-card.webp",
-    "imageJpg": "/conference-images/satoship-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Satoship 2027 takes place March 20-22, 2026 in Rapperswil-Jona, Switzerland.",
-    "faqs": [
-      {
-        "question": "When is Satoship 2027?",
-        "answer": "Satoship 2027 is scheduled for March 20-22, 2026."
-      },
-      {
-        "question": "Where is Satoship 2027?",
-        "answer": "Satoship 2027 is listed in Rapperswil-Jona, Switzerland at Hensa Schiffahrt."
-      }
-    ],
-    "description": "Satoship 2027 takes place March 20-22, 2026 in Rapperswil-Jona, Switzerland.",
-    "seoTitle": "Satoship 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -3913,46 +3400,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "bitchill-s03-2027-2026",
-    "slug": "bitchill-s03-2027-2026",
-    "path": "/conferences/bitchill-s03-2027-2026.html",
-    "name": "Bitchill s03 2027",
-    "dateLabel": "April 16-25, 2026",
-    "startDate": "2026-04-16",
-    "endDate": "2026-04-25",
-    "datePrecision": "day",
-    "city": "Roatán",
-    "state": "",
-    "country": "Honduras",
-    "venue": "Prospera",
-    "discount": null,
-    "ticketUrl": "https://luma.com/wkoxeb9m",
-    "speakers": [],
-    "attendance": 31,
-    "attendanceLabel": "31",
-    "format": "In-Person",
-    "image": "/conference-images/bitchill-s03-2026-card.webp",
-    "imageJpg": "/conference-images/bitchill-s03-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitchill s03 2027 takes place April 16-25, 2026 in Roatán, Honduras.",
-    "faqs": [
-      {
-        "question": "When is Bitchill s03 2027?",
-        "answer": "Bitchill s03 2027 is scheduled for April 16-25, 2026."
-      },
-      {
-        "question": "Where is Bitchill s03 2027?",
-        "answer": "Bitchill s03 2027 is listed in Roatán, Honduras at Prospera."
-      }
-    ],
-    "description": "Bitchill s03 2027 takes place April 16-25, 2026 in Roatán, Honduras.",
-    "seoTitle": "Bitchill s03 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "opnext-2026",
     "slug": "opnext-2026",
     "path": "/conferences/opnext-2026.html",
@@ -4182,90 +3629,6 @@
     ],
     "seoTitle": "Swiss Bitcoin Conference 2026 | Kreuzlingen, Switzerland | April 23-26",
     "description": "Swiss Bitcoin Conference 2026 — April 23-26 in Kreuzlingen, Switzerland on the shores of Lake Constance. A multi-day Bitcoin conference in one of Switzerland",
-    "aboutHtml": ""
-  },
-  {
-    "id": "swiss-bitcoin-conference-2027-2026",
-    "slug": "swiss-bitcoin-conference-2027-2026",
-    "path": "/conferences/swiss-bitcoin-conference-2027-2026.html",
-    "name": "Swiss Bitcoin Conference 2027",
-    "dateLabel": "April 23–26, 2026",
-    "startDate": "2026-04-23",
-    "endDate": "2026-04-26",
-    "datePrecision": "day",
-    "city": "Kreuzlingen",
-    "state": "",
-    "country": "Switzerland",
-    "venue": "",
-    "discount": null,
-    "ticketUrl": "https://swiss-bitcoin-conference.com/",
-    "speakers": [
-      "Marc Friedrich",
-      "Marco Bühler",
-      "Florian Bruce-Boye",
-      "Niko Jilch",
-      "Dr. Pius Sprenger",
-      "Serge Kaulitz",
-      "Mark Valek",
-      "Rino Borini",
-      "Dr. Ayhan Celebi",
-      "Julian Liniger",
-      "Joe Martin",
-      "Robin Seyr",
-      "Robert Vitye",
-      "Rahim Taghizadegan",
-      "Sascha Grumbach",
-      "Ronnie Grob",
-      "Alex Saile",
-      "Dominik Galić",
-      "David Knezić",
-      "Sibylle Eberle",
-      "Nathaly Lenz",
-      "Lisa Tscherry",
-      "Cédric Schmid",
-      "Moritz Kaminski",
-      "Felix Frei",
-      "Thomas Lohbeck",
-      "Peter Rochel",
-      "Christian Naef",
-      "Fab",
-      "Ernst Heller",
-      "Alexander Arisi",
-      "Daniel Tröster",
-      "Jens Leinert",
-      "Beat Gubser",
-      "Renato Schaer",
-      "Alexandre Flory Samartino",
-      "Ralf Metz",
-      "Werner Liechti",
-      "Sebastian Markowsky",
-      "Filip Balonis",
-      "Markus Turm",
-      "Dominik Nordkurve",
-      "Timo Volkov"
-    ],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/swiss-bitcoin-conference-2026-card.webp",
-    "imageJpg": "/conference-images/swiss-bitcoin-conference-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Swiss Bitcoin Conference 2027 takes place April 23–26, 2026 in Kreuzlingen, Switzerland.",
-    "faqs": [
-      {
-        "question": "When is Swiss Bitcoin Conference 2027?",
-        "answer": "Swiss Bitcoin Conference 2027 is scheduled for April 23–26, 2026."
-      },
-      {
-        "question": "Where is Swiss Bitcoin Conference 2027?",
-        "answer": "Swiss Bitcoin Conference 2027 is listed in Kreuzlingen, Switzerland."
-      }
-    ],
-    "description": "Swiss Bitcoin Conference 2027 takes place April 23–26, 2026 in Kreuzlingen, Switzerland.",
-    "seoTitle": "Swiss Bitcoin Conference 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -5021,61 +4384,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "bitcoin-burgenland-2027-2026",
-    "slug": "bitcoin-burgenland-2027-2026",
-    "path": "/conferences/bitcoin-burgenland-2027-2026.html",
-    "name": "Bitcoin Burgenland 2027",
-    "dateLabel": "May 8, 2026",
-    "startDate": "2026-05-08",
-    "endDate": "2026-05-08",
-    "datePrecision": "day",
-    "city": "",
-    "state": "",
-    "country": "Austria",
-    "venue": "",
-    "discount": null,
-    "ticketUrl": "https://www.rettedeingeld.at/bitcoin-burgenland-2025/",
-    "speakers": [
-      "Niko Jilch",
-      "Florian Bruce-Boye",
-      "Stefan Willau",
-      "Prof. Peter Kotauczek",
-      "Larissa Kravitz",
-      "Florian Lentsch",
-      "Mark Valek",
-      "Dr. Ayhan Celebi",
-      "Thomas Ebner",
-      "Patrick Stich",
-      "Alex von Frankenberg",
-      "Florian Wimmer",
-      "Lars Eichhorst",
-      "Matthias Reder"
-    ],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/bitcoin-burgenland-2026-card.webp",
-    "imageJpg": "/conference-images/bitcoin-burgenland-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcoin Burgenland 2027 takes place May 8, 2026 in Austria.",
-    "faqs": [
-      {
-        "question": "When is Bitcoin Burgenland 2027?",
-        "answer": "Bitcoin Burgenland 2027 is scheduled for May 8, 2026."
-      },
-      {
-        "question": "Where is Bitcoin Burgenland 2027?",
-        "answer": "Bitcoin Burgenland 2027 is listed in Austria."
-      }
-    ],
-    "description": "Bitcoin Burgenland 2027 takes place May 8, 2026 in Austria.",
-    "seoTitle": "Bitcoin Burgenland 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "mad-bitcoin-summit-2026",
     "slug": "mad-bitcoin-summit-2026",
     "path": "/conferences/mad-bitcoin-summit-2026.html",
@@ -5163,96 +4471,6 @@
     ],
     "seoTitle": "MAD Bitcoin Summit 2026 | Madrid | 10% Off with Code FOMO",
     "description": "MAD Bitcoin Summit 2026 — May 9-12 at IFEMA, Madrid, Spain. 1,500 attendees. Use code FOMO for 10% off tickets. Corporate treasury focus meets broader Bitcoin content.",
-    "aboutHtml": ""
-  },
-  {
-    "id": "mad-bitcoin-summit-2027-2026",
-    "slug": "mad-bitcoin-summit-2027-2026",
-    "path": "/conferences/mad-bitcoin-summit-2027-2026.html",
-    "name": "MAD Bitcoin Summit 2027",
-    "dateLabel": "May 9-12, 2026",
-    "startDate": "2026-05-09",
-    "endDate": "2026-05-12",
-    "datePrecision": "day",
-    "city": "Madrid",
-    "state": "",
-    "country": "Spain",
-    "venue": "",
-    "discount": {
-      "label": "Use code FOMO for 10% OFF",
-      "code": "FOMO",
-      "percent": 10
-    },
-    "ticketUrl": "https://madbitcoinsummit.com/",
-    "speakers": [
-      "Bradley Duke",
-      "Alexandre Laizet",
-      "Richard Byworth",
-      "Efrat Fenigson",
-      "Carlos Salinas",
-      "Ruben Ayuso",
-      "Román Gonzalez",
-      "Jesus Perez Sanchez",
-      "Jose Antonio Bravo",
-      "Eneko Knörr",
-      "Ed Juline",
-      "Timothy J. Kotzman",
-      "Javier Pineda",
-      "André Dragosch",
-      "Yves Choueifaty",
-      "Norma Chu",
-      "Andrew Webley",
-      "Sam Roberts",
-      "Javier Pastor Moreno",
-      "Álvaro D.María",
-      "Cristina Carrascosa",
-      "Esaú Rojo",
-      "Daniel Batten",
-      "Charlene Hill Fadirepo",
-      "Joe Bryan",
-      "Alejandra Guajardo",
-      "Max Kei",
-      "Knut Svanholm",
-      "Alberto Mera",
-      "Juan Pablo Moraga",
-      "Ariel Aguilar",
-      "Clara García Prieto",
-      "Iñaki Zubeldia",
-      "Jordi Llonch Esteve",
-      "Adrián Bernabéu",
-      "Guillaume Bajczman",
-      "Omar Lopez",
-      "Dr. Khushboo Khullar",
-      "Arash Nasri",
-      "Lyudmyla Kozlovska",
-      "Jordy Den Toom"
-    ],
-    "attendance": 1500,
-    "attendanceLabel": "1,500",
-    "format": "In-Person",
-    "image": "/conference-images/mad-bitcoin-2026-card.webp",
-    "imageJpg": "/conference-images/mad-bitcoin-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "MAD Bitcoin Summit 2027 takes place May 9-12, 2026 in Madrid, Spain.",
-    "faqs": [
-      {
-        "question": "When is MAD Bitcoin Summit 2027?",
-        "answer": "MAD Bitcoin Summit 2027 is scheduled for May 9-12, 2026."
-      },
-      {
-        "question": "Where is MAD Bitcoin Summit 2027?",
-        "answer": "MAD Bitcoin Summit 2027 is listed in Madrid, Spain."
-      },
-      {
-        "question": "How do I get a discount on MAD Bitcoin Summit 2027 tickets?",
-        "answer": "Use promo code FOMO at checkout for 10% off."
-      }
-    ],
-    "description": "MAD Bitcoin Summit 2027 takes place May 9-12, 2026 in Madrid, Spain.",
-    "seoTitle": "MAD Bitcoin Summit 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -5373,46 +4591,6 @@
     ],
     "seoTitle": "Bitcoin Bush Bash Byron Bay 2026 | Byron Bay, Australia | May 15-17",
     "description": "Bitcoin Bush Bash Byron Bay 2026 — May 15-17 in Byron Bay, New South Wales, Australia. A beloved community Bitcoin gathering at Australia",
-    "aboutHtml": ""
-  },
-  {
-    "id": "bitcoin-bush-bash-byron-bay-2027-2026",
-    "slug": "bitcoin-bush-bash-byron-bay-2027-2026",
-    "path": "/conferences/bitcoin-bush-bash-byron-bay-2027-2026.html",
-    "name": "Bitcoin Bush Bash - Byron Bay 2027",
-    "dateLabel": "May 15-17, 2026",
-    "startDate": "2026-05-15",
-    "endDate": "2026-05-17",
-    "datePrecision": "day",
-    "city": "Byron Bay",
-    "state": "",
-    "country": "Australia",
-    "venue": "",
-    "discount": null,
-    "ticketUrl": "https://bitcoinbushbash.info/byron-bay/",
-    "speakers": [],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/byron-bay-bitcoin-bush-bash-2026-card.webp",
-    "imageJpg": "/conference-images/byron-bay-bitcoin-bush-bash-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcoin Bush Bash - Byron Bay 2027 takes place May 15-17, 2026 in Byron Bay, Australia.",
-    "faqs": [
-      {
-        "question": "When is Bitcoin Bush Bash - Byron Bay 2027?",
-        "answer": "Bitcoin Bush Bash - Byron Bay 2027 is scheduled for May 15-17, 2026."
-      },
-      {
-        "question": "Where is Bitcoin Bush Bash - Byron Bay 2027?",
-        "answer": "Bitcoin Bush Bash - Byron Bay 2027 is listed in Byron Bay, Australia."
-      }
-    ],
-    "description": "Bitcoin Bush Bash - Byron Bay 2027 takes place May 15-17, 2026 in Byron Bay, Australia.",
-    "seoTitle": "Bitcoin Bush Bash - Byron Bay 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -5700,51 +4878,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "bitcare-forum-2027-2026",
-    "slug": "bitcare-forum-2027-2026",
-    "path": "/conferences/bitcare-forum-2027-2026.html",
-    "name": "Bitcare Forum 2027",
-    "dateLabel": "May 23, 2026",
-    "startDate": "2026-05-23",
-    "endDate": "2026-05-23",
-    "datePrecision": "day",
-    "city": "Brescia",
-    "state": "",
-    "country": "Italy",
-    "venue": "Clerici Theater",
-    "discount": null,
-    "ticketUrl": "https://bitcareforum.it/",
-    "speakers": [
-      "Rikki",
-      "Gigi Turla",
-      "Guybrush",
-      "Federico Rivi"
-    ],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/bitcare-forum-2026-card.webp",
-    "imageJpg": "/conference-images/bitcare-forum-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcare Forum 2027 takes place May 23, 2026 in Brescia, Italy.",
-    "faqs": [
-      {
-        "question": "When is Bitcare Forum 2027?",
-        "answer": "Bitcare Forum 2027 is scheduled for May 23, 2026."
-      },
-      {
-        "question": "Where is Bitcare Forum 2027?",
-        "answer": "Bitcare Forum 2027 is listed in Brescia, Italy at Clerici Theater."
-      }
-    ],
-    "description": "Bitcare Forum 2027 takes place May 23, 2026 in Brescia, Italy.",
-    "seoTitle": "Bitcare Forum 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "bitcoin-plus-plus-austria-2026",
     "slug": "bitcoin-plus-plus-austria-2026",
     "path": "/conferences/bitcoin-plus-plus-austria-2026.html",
@@ -5902,67 +5035,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "barcelona-cyphers-conference-2027-2026",
-    "slug": "barcelona-cyphers-conference-2027-2026",
-    "path": "/conferences/barcelona-cyphers-conference-2027-2026.html",
-    "name": "Barcelona Cyphers Conference 2027",
-    "dateLabel": "May 29-30, 2026",
-    "startDate": "2026-05-29",
-    "endDate": "2026-05-30",
-    "datePrecision": "day",
-    "city": "Barcelona",
-    "state": "",
-    "country": "Spain",
-    "venue": "La Salle Campus Barcelona",
-    "discount": null,
-    "ticketUrl": "https://www.bcc8333.xyz/",
-    "speakers": [
-      "General Kenobi",
-      "Bebop",
-      "CryptoSquid",
-      "Bitmaker",
-      "Alberto Mera",
-      "Efrat Fenigson",
-      "El Gorila",
-      "Alfre Mancera",
-      "Entropy",
-      "Unhosted Marcellus",
-      "ButtercupRoberts",
-      "Stoa Otter",
-      "Soy Tierra Fértil",
-      "Chavo The Druid",
-      "Landabaso",
-      "Jordi Llonch",
-      "Kilian Rausch",
-      "Dr. Khushboo Khullar",
-      "Verbiricha",
-      "LN Losku"
-    ],
-    "attendance": 300,
-    "attendanceLabel": "300",
-    "format": "In-Person",
-    "image": "/conference-images/barcelona-cyphers-conference-2026.webp",
-    "imageJpg": null,
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Barcelona Cyphers Conference 2027 takes place May 29-30, 2026 in Barcelona, Spain.",
-    "faqs": [
-      {
-        "question": "When is Barcelona Cyphers Conference 2027?",
-        "answer": "Barcelona Cyphers Conference 2027 is scheduled for May 29-30, 2026."
-      },
-      {
-        "question": "Where is Barcelona Cyphers Conference 2027?",
-        "answer": "Barcelona Cyphers Conference 2027 is listed in Barcelona, Spain at La Salle Campus Barcelona."
-      }
-    ],
-    "description": "Barcelona Cyphers Conference 2027 takes place May 29-30, 2026 in Barcelona, Spain.",
-    "seoTitle": "Barcelona Cyphers Conference 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "bitcoin-treasuries-unconference-uk-2026",
     "slug": "bitcoin-treasuries-unconference-uk-2026",
     "path": "/conferences/bitcoin-treasuries-unconference-uk-2026.html",
@@ -6011,57 +5083,6 @@
     ],
     "description": "Bitcoin Treasuries Unconference UK 2026 takes place May 29, 2026 in Bristol, United Kingdom.",
     "seoTitle": "Bitcoin Treasuries Unconference UK 2026 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
-    "id": "bitcoin-treasuries-unconference-uk-2027-2026",
-    "slug": "bitcoin-treasuries-unconference-uk-2027-2026",
-    "path": "/conferences/bitcoin-treasuries-unconference-uk-2027-2026.html",
-    "name": "Bitcoin Treasuries Unconference UK 2027",
-    "dateLabel": "May 29, 2026",
-    "startDate": "2026-05-29",
-    "endDate": "2026-05-29",
-    "datePrecision": "day",
-    "city": "Bristol",
-    "state": "",
-    "country": "United Kingdom",
-    "venue": "Bristol Beacon",
-    "discount": {
-      "label": "Use code FOMO for 10% OFF",
-      "code": "FOMO",
-      "percent": 10
-    },
-    "ticketUrl": "https://www.smarterwebcompany.co.uk/bitcoin-treasuries-unconference-uk/fomo/",
-    "speakers": [
-      "Ed Juline",
-      "Tim Kotzman"
-    ],
-    "attendance": 500,
-    "attendanceLabel": "500",
-    "format": "In-Person",
-    "image": "/conference-images/bitcoin-treasuries-unconference-uk-2026-card.webp",
-    "imageJpg": "/conference-images/bitcoin-treasuries-unconference-uk-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcoin Treasuries Unconference UK 2027 takes place May 29, 2026 in Bristol, United Kingdom.",
-    "faqs": [
-      {
-        "question": "When is Bitcoin Treasuries Unconference UK 2027?",
-        "answer": "Bitcoin Treasuries Unconference UK 2027 is scheduled for May 29, 2026."
-      },
-      {
-        "question": "Where is Bitcoin Treasuries Unconference UK 2027?",
-        "answer": "Bitcoin Treasuries Unconference UK 2027 is listed in Bristol, United Kingdom at Bristol Beacon."
-      },
-      {
-        "question": "How do I get a discount on Bitcoin Treasuries Unconference UK 2027 tickets?",
-        "answer": "Use promo code FOMO at checkout for 10% off."
-      }
-    ],
-    "description": "Bitcoin Treasuries Unconference UK 2027 takes place May 29, 2026 in Bristol, United Kingdom.",
-    "seoTitle": "Bitcoin Treasuries Unconference UK 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -6182,46 +5203,6 @@
     ],
     "seoTitle": "Bitcoin Corporate Day 2026 | Prague | June 10 | Bitwise",
     "description": "Bitcoin Corporate Day 2026 by Bitwise — June 10 in Prague, Czech Republic. A focused corporate treasury event running the day before BTC Prague, organized by Bitwise Asset Management.",
-    "aboutHtml": ""
-  },
-  {
-    "id": "bitcoin-corporate-day-2027-by-bitwise-2026",
-    "slug": "bitcoin-corporate-day-2027-by-bitwise-2026",
-    "path": "/conferences/bitcoin-corporate-day-2027-by-bitwise-2026.html",
-    "name": "Bitcoin Corporate Day 2027 by Bitwise",
-    "dateLabel": "June 10, 2026",
-    "startDate": "2026-06-10",
-    "endDate": "2026-06-10",
-    "datePrecision": "day",
-    "city": "Prague",
-    "state": "",
-    "country": "Czech Republic",
-    "venue": "",
-    "discount": null,
-    "ticketUrl": "https://www.bitcoincorporateday.com/",
-    "speakers": [],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/bitcoin-corporate-day-2026-card.webp",
-    "imageJpg": "/conference-images/bitcoin-corporate-day-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcoin Corporate Day 2027 by Bitwise takes place June 10, 2026 in Prague, Czech Republic.",
-    "faqs": [
-      {
-        "question": "When is Bitcoin Corporate Day 2027 by Bitwise?",
-        "answer": "Bitcoin Corporate Day 2027 by Bitwise is scheduled for June 10, 2026."
-      },
-      {
-        "question": "Where is Bitcoin Corporate Day 2027 by Bitwise?",
-        "answer": "Bitcoin Corporate Day 2027 by Bitwise is listed in Prague, Czech Republic."
-      }
-    ],
-    "description": "Bitcoin Corporate Day 2027 by Bitwise takes place June 10, 2026 in Prague, Czech Republic.",
-    "seoTitle": "Bitcoin Corporate Day 2027 by Bitwise | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -6864,54 +5845,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "bitcoin-plus-plus-kenya-2027-2026",
-    "slug": "bitcoin-plus-plus-kenya-2027-2026",
-    "path": "/conferences/bitcoin-plus-plus-kenya-2027-2026.html",
-    "name": "bitcoin++ - Kenya 2027",
-    "dateLabel": "June 17-20, 2026",
-    "startDate": "2026-06-17",
-    "endDate": "2026-06-20",
-    "datePrecision": "day",
-    "city": "Nairobi",
-    "state": "",
-    "country": "Kenya",
-    "venue": "Pride Inn Azure",
-    "discount": {
-      "label": "Use code FOMO for 10% OFF",
-      "code": "FOMO",
-      "percent": 10
-    },
-    "ticketUrl": "https://www.btcplusplus.dev/conf/nairobi",
-    "speakers": [],
-    "attendance": 100,
-    "attendanceLabel": "100",
-    "format": "In-Person",
-    "image": "/conference-images/bitcoinplusplus-kenya-2026-card.webp",
-    "imageJpg": "/conference-images/bitcoinplusplus-kenya-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "bitcoin++ - Kenya 2027 takes place June 17-20, 2026 in Nairobi, Kenya.",
-    "faqs": [
-      {
-        "question": "When is bitcoin++ - Kenya 2027?",
-        "answer": "bitcoin++ - Kenya 2027 is scheduled for June 17-20, 2026."
-      },
-      {
-        "question": "Where is bitcoin++ - Kenya 2027?",
-        "answer": "bitcoin++ - Kenya 2027 is listed in Nairobi, Kenya at Pride Inn Azure."
-      },
-      {
-        "question": "How do I get a discount on bitcoin++ - Kenya 2027 tickets?",
-        "answer": "Use promo code FOMO at checkout for 10% off."
-      }
-    ],
-    "description": "bitcoin++ - Kenya 2027 takes place June 17-20, 2026 in Nairobi, Kenya.",
-    "seoTitle": "bitcoin++ - Kenya 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "camp-nakamoto-2026",
     "slug": "camp-nakamoto-2026",
     "path": "/conferences/camp-nakamoto-2026.html",
@@ -6949,46 +5882,6 @@
     ],
     "seoTitle": "Camp Nakamoto 2026 | Mirror Lake, New Hampshire | June 18-21",
     "description": "Camp Nakamoto 2026 — June 18-21 at Sandy Island, Mirror Lake, New Hampshire. 100 attendees. A unique Bitcoin retreat combining community, education, and the great outdoors.",
-    "aboutHtml": ""
-  },
-  {
-    "id": "camp-nakamoto-2027-2026",
-    "slug": "camp-nakamoto-2027-2026",
-    "path": "/conferences/camp-nakamoto-2027-2026.html",
-    "name": "Camp Nakamoto 2027",
-    "dateLabel": "June 18-21, 2026",
-    "startDate": "2026-06-18",
-    "endDate": "2026-06-21",
-    "datePrecision": "day",
-    "city": "Mirror Lake",
-    "state": "New Hampshire",
-    "country": "United States",
-    "venue": "Sandy Island",
-    "discount": null,
-    "ticketUrl": "https://www.campnakamoto.com/",
-    "speakers": [],
-    "attendance": 100,
-    "attendanceLabel": "100",
-    "format": "In-Person",
-    "image": "/conference-images/camp-nakamoto-2026-card.webp",
-    "imageJpg": "/conference-images/camp-nakamoto-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Camp Nakamoto 2027 takes place June 18-21, 2026 in Mirror Lake, New Hampshire, United States.",
-    "faqs": [
-      {
-        "question": "When is Camp Nakamoto 2027?",
-        "answer": "Camp Nakamoto 2027 is scheduled for June 18-21, 2026."
-      },
-      {
-        "question": "Where is Camp Nakamoto 2027?",
-        "answer": "Camp Nakamoto 2027 is listed in Mirror Lake, New Hampshire, United States at Sandy Island."
-      }
-    ],
-    "description": "Camp Nakamoto 2027 takes place June 18-21, 2026 in Mirror Lake, New Hampshire, United States.",
-    "seoTitle": "Camp Nakamoto 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -7141,46 +6034,6 @@
     ],
     "seoTitle": "The Bitcoin Paradigm 2026 | Neuchâtel, Switzerland | June 26-27",
     "description": "The Bitcoin Paradigm 2026 — June 26-27 in Neuchâtel, Switzerland. A boutique Bitcoin conference on the shores of Lake Neuchâtel with the Swiss Alps as a backdrop.",
-    "aboutHtml": ""
-  },
-  {
-    "id": "the-bitcoin-paradigm-2027-2026",
-    "slug": "the-bitcoin-paradigm-2027-2026",
-    "path": "/conferences/the-bitcoin-paradigm-2027-2026.html",
-    "name": "The Bitcoin Paradigm 2027",
-    "dateLabel": "June 26-27, 2026",
-    "startDate": "2026-06-26",
-    "endDate": "2026-06-27",
-    "datePrecision": "day",
-    "city": "Neuchâtel",
-    "state": "",
-    "country": "Switzerland",
-    "venue": "Coworking Blockchain Neuchâtel",
-    "discount": null,
-    "ticketUrl": "https://leparadigmebitcoin.ch/home",
-    "speakers": [],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/le-paradigme-bitcoin-2026-card.webp",
-    "imageJpg": "/conference-images/le-paradigme-bitcoin-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "The Bitcoin Paradigm 2027 takes place June 26-27, 2026 in Neuchâtel, Switzerland.",
-    "faqs": [
-      {
-        "question": "When is The Bitcoin Paradigm 2027?",
-        "answer": "The Bitcoin Paradigm 2027 is scheduled for June 26-27, 2026."
-      },
-      {
-        "question": "Where is The Bitcoin Paradigm 2027?",
-        "answer": "The Bitcoin Paradigm 2027 is listed in Neuchâtel, Switzerland at Coworking Blockchain Neuchâtel."
-      }
-    ],
-    "description": "The Bitcoin Paradigm 2027 takes place June 26-27, 2026 in Neuchâtel, Switzerland.",
-    "seoTitle": "The Bitcoin Paradigm 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -7524,160 +6377,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "mining-disrupt-2027-2026",
-    "slug": "mining-disrupt-2027-2026",
-    "path": "/conferences/mining-disrupt-2027-2026.html",
-    "name": "Mining Disrupt 2027",
-    "dateLabel": "July 21-23, 2026",
-    "startDate": "2026-07-21",
-    "endDate": "2026-07-23",
-    "datePrecision": "day",
-    "city": "Miami",
-    "state": "Florida",
-    "country": "United States",
-    "venue": "Miami Convention Center",
-    "discount": null,
-    "ticketUrl": "https://miningdisrupt.com/",
-    "speakers": [
-      "Delio Pera",
-      "Doug Wilson",
-      "Frank Holmes",
-      "Luke Rossy",
-      "Michael Jerlis",
-      "Ally Quan",
-      "Dan Koehler",
-      "Juergen Waithera",
-      "General Kenobi",
-      "Luke Dashjr",
-      "Optimist Fields",
-      "Rustin Watt",
-      "Nico Moran",
-      "Rice Lummis",
-      "Ethan Ellenberg",
-      "Amanda Chang",
-      "Paul Li",
-      "Ian A. Northon",
-      "Bitcoin Mechanic",
-      "Mark Artymko",
-      "Nacho Pauls",
-      "Joseph Chu",
-      "Adam Wiggins",
-      "Ronald Bynoe",
-      "Andy “PizzAndy” Prokopyk",
-      "Dane Sjoden",
-      "Trevor Bello",
-      "Cade Peterson",
-      "David Kennedy",
-      "Sydney Bright",
-      "Timo Steipe",
-      "Shirley Segal",
-      "Rick Margerison",
-      "Kapeikin Andrei",
-      "Emma Todd",
-      "Javier Hermosa",
-      "Jill Ford",
-      "Michelle Zhang",
-      "Alex Dischinger",
-      "Scott Offord",
-      "Ryan Lackey",
-      "Bryan Hurwitz",
-      "Denny Xing",
-      "Matt Quinn",
-      "Hobbyist Miner",
-      "Nick Burley",
-      "Sean McDonough",
-      "Justin McAfee",
-      "Dan Lawrence",
-      "Dan Liu",
-      "Tony Peng",
-      "Ankit Joshi",
-      "Dennis Porter",
-      "Eryka Gemma",
-      "Yifan HU",
-      "Scot Johnson",
-      "Ben Weng",
-      "Payne Gong",
-      "Chuch L'Ecuyer",
-      "Wright Wang",
-      "Barun Kar",
-      "Skot",
-      "Peng Li",
-      "Samson Mow",
-      "Ben Perrin",
-      "Matthew Sigel",
-      "Bryce McNallie",
-      "Anthony Power",
-      "Asher Genoot",
-      "Ann Willmott",
-      "Alan Gallo",
-      "Wendy Huang",
-      "CJ Burnett",
-      "Shannon Squires",
-      "Curtis Harris",
-      "Lawrence Lepard",
-      "Ziling Yu",
-      "Paphy Cai",
-      "Steve Gao",
-      "Grace Huang Chivers",
-      "Andrii Garanin",
-      "Rex Liu",
-      "Summer Meng",
-      "Sidonia Wang",
-      "Edward Guo",
-      "Tina Zhao",
-      "Reza Azizian",
-      "Vincen Zhang",
-      "Charles Lin",
-      "Ben Johnson",
-      "Gary Berwick",
-      "Kaiping Wang",
-      "Andy Wang",
-      "Bryan Posthumus",
-      "Danny James",
-      "Mia Xu",
-      "Carmen Li",
-      "Ben Thomison",
-      "Jolie Kahn",
-      "Perry Hothi",
-      "Joshua Bell",
-      "Matt Prusak",
-      "Mike Hamilton",
-      "Evan Talbot",
-      "Jim Moran",
-      "Steven Eliscu",
-      "David Chernis",
-      "Max Matrenitski",
-      "Alexander Lozben",
-      "Gabriel Lamas",
-      "Tech Hustler",
-      "Rapha Zagury",
-      "Ryan Miller"
-    ],
-    "attendance": 4000,
-    "attendanceLabel": "4,000",
-    "format": "In-Person",
-    "image": "/conference-images/mining-disrupt-florida-2026-card.webp",
-    "imageJpg": "/conference-images/mining-disrupt-florida-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Mining Disrupt 2027 takes place July 21-23, 2026 in Miami, Florida, United States.",
-    "faqs": [
-      {
-        "question": "When is Mining Disrupt 2027?",
-        "answer": "Mining Disrupt 2027 is scheduled for July 21-23, 2026."
-      },
-      {
-        "question": "Where is Mining Disrupt 2027?",
-        "answer": "Mining Disrupt 2027 is listed in Miami, Florida, United States at Miami Convention Center."
-      }
-    ],
-    "description": "Mining Disrupt 2027 takes place July 21-23, 2026 in Miami, Florida, United States.",
-    "seoTitle": "Mining Disrupt 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "bitcoin-plus-plus-canada-2026",
     "slug": "bitcoin-plus-plus-canada-2026",
     "path": "/conferences/bitcoin-plus-plus-canada-2026.html",
@@ -7843,46 +6542,6 @@
     ],
     "seoTitle": "Bitcoin Bush Bash Palm Cove 2026 | Palm Cove, Queensland | July 24-26",
     "description": "Bitcoin Bush Bash Palm Cove 2026 — July 24-26 in Palm Cove, Queensland, Australia. A community Bitcoin gathering at one of tropical North Queensland",
-    "aboutHtml": ""
-  },
-  {
-    "id": "bitcoin-bush-bash-palm-cove-2027-2026",
-    "slug": "bitcoin-bush-bash-palm-cove-2027-2026",
-    "path": "/conferences/bitcoin-bush-bash-palm-cove-2027-2026.html",
-    "name": "Bitcoin Bush Bash - Palm Cove 2027",
-    "dateLabel": "July 24-26, 2026",
-    "startDate": "2026-07-24",
-    "endDate": "2026-07-26",
-    "datePrecision": "day",
-    "city": "Palm Cove",
-    "state": "",
-    "country": "Australia",
-    "venue": "",
-    "discount": null,
-    "ticketUrl": "https://bitcoinbushbash.info/palm-cove/",
-    "speakers": [],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/palm-cove-bitcoin-bush-bash-2026-card.webp",
-    "imageJpg": "/conference-images/palm-cove-bitcoin-bush-bash-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcoin Bush Bash - Palm Cove 2027 takes place July 24-26, 2026 in Palm Cove, Australia.",
-    "faqs": [
-      {
-        "question": "When is Bitcoin Bush Bash - Palm Cove 2027?",
-        "answer": "Bitcoin Bush Bash - Palm Cove 2027 is scheduled for July 24-26, 2026."
-      },
-      {
-        "question": "Where is Bitcoin Bush Bash - Palm Cove 2027?",
-        "answer": "Bitcoin Bush Bash - Palm Cove 2027 is listed in Palm Cove, Australia."
-      }
-    ],
-    "description": "Bitcoin Bush Bash - Palm Cove 2027 takes place July 24-26, 2026 in Palm Cove, Australia.",
-    "seoTitle": "Bitcoin Bush Bash - Palm Cove 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -8195,46 +6854,6 @@
     ],
     "seoTitle": "Bitcoin Beyond 66 2026 | Bodø, Norway | August 14 | 10% Off with FOMO",
     "description": "Bitcoin Beyond 66 2026 — August 14 at Stormen Concert Hall, Bodø, Norway. Above the Arctic Circle. Use code FOMO for 10% off. 90 attendees in one of the world",
-    "aboutHtml": ""
-  },
-  {
-    "id": "bitcoin-beyond-66-2027-2026",
-    "slug": "bitcoin-beyond-66-2027-2026",
-    "path": "/conferences/bitcoin-beyond-66-2027-2026.html",
-    "name": "Bitcoin Beyond 66 2027",
-    "dateLabel": "August 14, 2026",
-    "startDate": "2026-08-14",
-    "endDate": "2026-08-14",
-    "datePrecision": "day",
-    "city": "Bodø",
-    "state": "",
-    "country": "Norway",
-    "venue": "Stormen Concert Hall",
-    "discount": null,
-    "ticketUrl": "https://www.satlantis.io/events/1583/Bitcoin-Beyond-66",
-    "speakers": [],
-    "attendance": 90,
-    "attendanceLabel": "90",
-    "format": "In-Person",
-    "image": "/conference-images/bitcoin-beyond-66-2026.webp",
-    "imageJpg": "/conference-images/bitcoin-beyond-66-2026.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcoin Beyond 66 2027 takes place August 14, 2026 in Bodø, Norway.",
-    "faqs": [
-      {
-        "question": "When is Bitcoin Beyond 66 2027?",
-        "answer": "Bitcoin Beyond 66 2027 is scheduled for August 14, 2026."
-      },
-      {
-        "question": "Where is Bitcoin Beyond 66 2027?",
-        "answer": "Bitcoin Beyond 66 2027 is listed in Bodø, Norway at Stormen Concert Hall."
-      }
-    ],
-    "description": "Bitcoin Beyond 66 2027 takes place August 14, 2026 in Bodø, Norway.",
-    "seoTitle": "Bitcoin Beyond 66 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -8553,161 +7172,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "bitcoin-asia-2027-2026",
-    "slug": "bitcoin-asia-2027-2026",
-    "path": "/conferences/bitcoin-asia-2027-2026.html",
-    "name": "Bitcoin Asia 2027",
-    "dateLabel": "August 27–28, 2026",
-    "startDate": "2026-08-27",
-    "endDate": "2026-08-28",
-    "datePrecision": "day",
-    "city": "",
-    "state": "",
-    "country": "Hong Kong",
-    "venue": "Hong Kong Convention and Exhibition Centre",
-    "discount": {
-      "label": "Use code FOMO for 10% OFF",
-      "code": "FOMO",
-      "percent": 10
-    },
-    "ticketUrl": "https://tickets.b.tc/affiliate/fomo/event/bitcoin-asia-2026?promoCodeTask=apply&promoCodeInput=FOMO",
-    "speakers": [
-      "Balaji Srinivasan",
-      "Dr. Hon Johnny Ng",
-      "David Bailey",
-      "Simon Gerovich",
-      "Justin Sun",
-      "Jack Kong",
-      "Bilal Bin Saqib",
-      "Gracy Chen",
-      "Irene Gao",
-      "Hugh Hendry",
-      "Caspar Wong",
-      "Mark Yusko",
-      "Adam Poulton",
-      "Aditya Ranjan",
-      "Alex Bergeron",
-      "Alexandre Laizet",
-      "Anja Dragovic",
-      "Anndy Lian",
-      "Anthony Power",
-      "Anuja Chokshi",
-      "Ariel Deschapell",
-      "Avik Roy",
-      "Balaji Chandra",
-      "Benjamin Quinlan",
-      "Birkan Kayadibi",
-      "Brian Hoonjong Lee",
-      "Brian Roberts",
-      "Calvin Tsai",
-      "Chris Seedor",
-      "Christoph Ono",
-      "Christopher Smith",
-      "Damian Chen",
-      "Dawn Musil",
-      "Digvijay Chand",
-      "Dominik Weil",
-      "Dr. Qiwei Chen",
-      "Dusty Daemon",
-      "Dylan LeClair",
-      "Electra Frost",
-      "Francisco",
-      "Gaëlle Wizenberg",
-      "Gareth",
-      "Giovanni",
-      "Harish BV",
-      "Harpreet Singh",
-      "Hodl Tarantula",
-      "Hunter Albright",
-      "Jack Lee",
-      "Jackson Steger",
-      "Jake Explains",
-      "James Pierog",
-      "James of Ârc",
-      "Janusz",
-      "Jeff Walton",
-      "Jeremy Chiang",
-      "Jimmy Kostro",
-      "John Riggins",
-      "John Pratt",
-      "Jonathan C",
-      "Joseph Wang",
-      "Ju Chun Ko",
-      "Keith Gardner",
-      "Kevin Follonier",
-      "Keypleb",
-      "Khatia",
-      "Kin Fung",
-      "Kishin Kato",
-      "Koji Higashi",
-      "Lea Thompson",
-      "Leo",
-      "Liam Eagen",
-      "Lincoln Tan",
-      "Livio Weng",
-      "Lukas Duczko",
-      "Luli Bonifetto",
-      "Marius Off-Chain",
-      "Martina Golob",
-      "Matt Cole",
-      "Matt Crosby",
-      "Maurizio",
-      "Neil Woodfine",
-      "Pavlenex",
-      "Pedro 🧨",
-      "Peng Li",
-      "Phyrex Ni",
-      "Piers Macrae",
-      "Piriya",
-      "Prakhar Gupta",
-      "Randi Hipper",
-      "Rapha Zagury",
-      "Roland Bewick",
-      "Russ Jacobson",
-      "Santosh Vadivelu",
-      "Scott Lai",
-      "Sean Hagan",
-      "Shambavi Soni",
-      "Shaun Gao",
-      "Shawn Owen",
-      "Specter",
-      "Spencer Nichols",
-      "Stephan Livera",
-      "Stephen Perrenod",
-      "Sunny Ng",
-      "Tattapong (Farm)",
-      "Ying Tong Lai",
-      "Yushan Zheng."
-    ],
-    "attendance": 6000,
-    "attendanceLabel": "6,000",
-    "format": "In-Person",
-    "image": "/conference-images/bitcoin-asia-2026-card.webp",
-    "imageJpg": "/conference-images/bitcoin-asia-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcoin Asia 2027 takes place August 27–28, 2026 in Hong Kong.",
-    "faqs": [
-      {
-        "question": "When is Bitcoin Asia 2027?",
-        "answer": "Bitcoin Asia 2027 is scheduled for August 27–28, 2026."
-      },
-      {
-        "question": "Where is Bitcoin Asia 2027?",
-        "answer": "Bitcoin Asia 2027 is listed in Hong Kong at Hong Kong Convention and Exhibition Centre."
-      },
-      {
-        "question": "How do I get a discount on Bitcoin Asia 2027 tickets?",
-        "answer": "Use promo code FOMO at checkout for 10% off."
-      }
-    ],
-    "description": "Bitcoin Asia 2027 takes place August 27–28, 2026 in Hong Kong.",
-    "seoTitle": "Bitcoin Asia 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "btc-in-dc-2027-2026",
     "slug": "btc-in-dc-2027-2026",
     "path": "/conferences/btc-in-dc-2027-2026.html",
@@ -8917,58 +7381,6 @@
     ],
     "seoTitle": "The Bitcoin Treasuries Unconference NYC 2026 | Tickets & Info",
     "description": "Get tickets to The Bitcoin Treasuries Unconference in New York City (September 17, 2026). An intimate gathering focused on corporate Bitcoin treasury strategy.",
-    "aboutHtml": ""
-  },
-  {
-    "id": "the-bitcoin-treasuries-unconference-2027-2026",
-    "slug": "the-bitcoin-treasuries-unconference-2027-2026",
-    "path": "/conferences/the-bitcoin-treasuries-unconference-2027-2026.html",
-    "name": "The Bitcoin Treasuries Unconference 2027",
-    "dateLabel": "September 17, 2026",
-    "startDate": "2026-09-17",
-    "endDate": "2026-09-17",
-    "datePrecision": "day",
-    "city": "New York City",
-    "state": "New York",
-    "country": "United States",
-    "venue": "",
-    "discount": {
-      "label": "Use code FOMO for 10% OFF",
-      "code": "FOMO",
-      "percent": 10
-    },
-    "ticketUrl": "https://luma.com/btunyc?coupon=FOMO",
-    "speakers": [
-      "Ed Juline",
-      "Tim Kotzman",
-      "Pete Rizzo"
-    ],
-    "attendance": 499,
-    "attendanceLabel": "499",
-    "format": "In-Person",
-    "image": "/conference-images/bitcoin-treasuries-unconference-2026-card.webp",
-    "imageJpg": "/conference-images/bitcoin-treasuries-unconference-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "The Bitcoin Treasuries Unconference 2027 takes place September 17, 2026 in New York City, New York, United States.",
-    "faqs": [
-      {
-        "question": "When is The Bitcoin Treasuries Unconference 2027?",
-        "answer": "The Bitcoin Treasuries Unconference 2027 is scheduled for September 17, 2026."
-      },
-      {
-        "question": "Where is The Bitcoin Treasuries Unconference 2027?",
-        "answer": "The Bitcoin Treasuries Unconference 2027 is listed in New York City, New York, United States."
-      },
-      {
-        "question": "How do I get a discount on The Bitcoin Treasuries Unconference 2027 tickets?",
-        "answer": "Use promo code FOMO at checkout for 10% off."
-      }
-    ],
-    "description": "The Bitcoin Treasuries Unconference 2027 takes place September 17, 2026 in New York City, New York, United States.",
-    "seoTitle": "The Bitcoin Treasuries Unconference 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -9590,74 +8002,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "bitcoin-helsinki-the-nordic-bitcoin-conference-2027-2026",
-    "slug": "bitcoin-helsinki-the-nordic-bitcoin-conference-2027-2026",
-    "path": "/conferences/bitcoin-helsinki-the-nordic-bitcoin-conference-2027-2026.html",
-    "name": "Bitcoin Helsinki - The Nordic Bitcoin Conference 2027",
-    "dateLabel": "September 25–26, 2026",
-    "startDate": "2026-09-25",
-    "endDate": "2026-09-26",
-    "datePrecision": "day",
-    "city": "Helsinki",
-    "state": "",
-    "country": "Finland",
-    "venue": "Cable Factory",
-    "discount": null,
-    "ticketUrl": "https://btchel.com/",
-    "speakers": [
-      "Francis Pouliot",
-      "Martti Malmi",
-      "Adam Back",
-      "Martin Paasi",
-      "Giacomo Zucco",
-      "Filip Karadgeorgevic",
-      "MADEX",
-      "Joe Nakamoto",
-      "Siim Land",
-      "Lyudmyla Kozlovska",
-      "Rick Messitt",
-      "Nathan Day",
-      "Jukka Lepikkö",
-      "Tuomas Tuominen",
-      "Robert Schulmann",
-      "Daniel Prince",
-      "Thomas Brand",
-      "Knut Svanholm",
-      "Sander Andersen",
-      "Chris Seedor",
-      "Grafton Clark",
-      "Efrat Fenigson",
-      "Sondre Rydningen Torberntsson",
-      "Ioni Appleberg",
-      "Toni Heiskanen",
-      "General Kenobi",
-      "Christos Granqvist"
-    ],
-    "attendance": 2000,
-    "attendanceLabel": "2,000",
-    "format": "In-Person",
-    "image": "/conference-images/bitcoin-helsinki-2026-card.webp",
-    "imageJpg": "/conference-images/bitcoin-helsinki-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcoin Helsinki - The Nordic Bitcoin Conference 2027 takes place September 25–26, 2026 in Helsinki, Finland.",
-    "faqs": [
-      {
-        "question": "When is Bitcoin Helsinki - The Nordic Bitcoin Conference 2027?",
-        "answer": "Bitcoin Helsinki - The Nordic Bitcoin Conference 2027 is scheduled for September 25–26, 2026."
-      },
-      {
-        "question": "Where is Bitcoin Helsinki - The Nordic Bitcoin Conference 2027?",
-        "answer": "Bitcoin Helsinki - The Nordic Bitcoin Conference 2027 is listed in Helsinki, Finland at Cable Factory."
-      }
-    ],
-    "description": "Bitcoin Helsinki - The Nordic Bitcoin Conference 2027 takes place September 25–26, 2026 in Helsinki, Finland.",
-    "seoTitle": "Bitcoin Helsinki - The Nordic Bitcoin Conference 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "bitcoin-plus-plus-germany-2026",
     "slug": "bitcoin-plus-plus-germany-2026",
     "path": "/conferences/bitcoin-plus-plus-germany-2026.html",
@@ -9794,46 +8138,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "watch-out-bitcoin-2027-2026",
-    "slug": "watch-out-bitcoin-2027-2026",
-    "path": "/conferences/watch-out-bitcoin-2027-2026.html",
-    "name": "Watch Out, Bitcoin! 2027",
-    "dateLabel": "October 2-4, 2026",
-    "startDate": "2026-10-02",
-    "endDate": "2026-10-04",
-    "datePrecision": "day",
-    "city": "Madrid",
-    "state": "",
-    "country": "Spain",
-    "venue": "",
-    "discount": null,
-    "ticketUrl": "https://wobitcoin.org/#brxe-78d8c4",
-    "speakers": [],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/watch-out-bitcoin-2026-card.webp",
-    "imageJpg": "/conference-images/watch-out-bitcoin-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Watch Out, Bitcoin! 2027 takes place October 2-4, 2026 in Madrid, Spain.",
-    "faqs": [
-      {
-        "question": "When is Watch Out, Bitcoin! 2027?",
-        "answer": "Watch Out, Bitcoin! 2027 is scheduled for October 2-4, 2026."
-      },
-      {
-        "question": "Where is Watch Out, Bitcoin! 2027?",
-        "answer": "Watch Out, Bitcoin! 2027 is listed in Madrid, Spain."
-      }
-    ],
-    "description": "Watch Out, Bitcoin! 2027 takes place October 2-4, 2026 in Madrid, Spain.",
-    "seoTitle": "Watch Out, Bitcoin! 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "imagine-if-2026",
     "slug": "imagine-if-2026",
     "path": "/conferences/imagine-if-2026.html",
@@ -9887,62 +8191,6 @@
     ],
     "description": "Imagine IF takes place October 5-6, 2026 in Nashville, Tennessee, United States.",
     "seoTitle": "Imagine IF | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
-    "id": "imagine-if-2027-2026",
-    "slug": "imagine-if-2027-2026",
-    "path": "/conferences/imagine-if-2027-2026.html",
-    "name": "Imagine IF 2027",
-    "dateLabel": "October 5-6, 2026",
-    "startDate": "2026-10-05",
-    "endDate": "2026-10-06",
-    "datePrecision": "day",
-    "city": "Nashville",
-    "state": "Tennessee",
-    "country": "United States",
-    "venue": "",
-    "discount": null,
-    "ticketUrl": "https://www.imagineifnashville.com/",
-    "speakers": [
-      "Cathie Wood",
-      "Dr. Art Laffer",
-      "Scott Harrison",
-      "Hash Hashemian",
-      "Jeff Booth",
-      "Alex Gladstein",
-      "Gideon Powell",
-      "Obi Nwosu",
-      "Joe Liemandt",
-      "Harry Sudock",
-      "Parker Lewis",
-      "Andre Neves",
-      "Stephanie Coleman",
-      "Alex Brammer",
-      "Rapha Zagury"
-    ],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/imagine-if-2026-card.webp",
-    "imageJpg": null,
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Imagine IF 2027 takes place October 5-6, 2026 in Nashville, Tennessee, United States.",
-    "faqs": [
-      {
-        "question": "When is Imagine IF 2027?",
-        "answer": "Imagine IF 2027 is scheduled for October 5-6, 2026."
-      },
-      {
-        "question": "Where is Imagine IF 2027?",
-        "answer": "Imagine IF 2027 is listed in Nashville, Tennessee, United States."
-      }
-    ],
-    "description": "Imagine IF 2027 takes place October 5-6, 2026 in Nashville, Tennessee, United States.",
-    "seoTitle": "Imagine IF 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -10128,46 +8376,6 @@
     "aboutHtml": ""
   },
   {
-    "id": "bitcoin-bush-bash-busselton-2027-2026",
-    "slug": "bitcoin-bush-bash-busselton-2027-2026",
-    "path": "/conferences/bitcoin-bush-bash-busselton-2027-2026.html",
-    "name": "Bitcoin Bush Bash - Busselton 2027",
-    "dateLabel": "October 16-18, 2026",
-    "startDate": "2026-10-16",
-    "endDate": "2026-10-18",
-    "datePrecision": "day",
-    "city": "Busselton",
-    "state": "",
-    "country": "Australia",
-    "venue": "",
-    "discount": null,
-    "ticketUrl": "https://bitcoinbushbash.info/busselton/",
-    "speakers": [],
-    "attendance": null,
-    "attendanceLabel": "",
-    "format": "In-Person",
-    "image": "/conference-images/busselton-bitcoin-bush-bash-2026-card.webp",
-    "imageJpg": "/conference-images/busselton-bitcoin-bush-bash-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcoin Bush Bash - Busselton 2027 takes place October 16-18, 2026 in Busselton, Australia.",
-    "faqs": [
-      {
-        "question": "When is Bitcoin Bush Bash - Busselton 2027?",
-        "answer": "Bitcoin Bush Bash - Busselton 2027 is scheduled for October 16-18, 2026."
-      },
-      {
-        "question": "Where is Bitcoin Bush Bash - Busselton 2027?",
-        "answer": "Bitcoin Bush Bash - Busselton 2027 is listed in Busselton, Australia."
-      }
-    ],
-    "description": "Bitcoin Bush Bash - Busselton 2027 takes place October 16-18, 2026 in Busselton, Australia.",
-    "seoTitle": "Bitcoin Bush Bash - Busselton 2027 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
     "id": "lugano-plan-b-forum-2026",
     "slug": "lugano-plan-b-forum-2026",
     "path": "/conferences/lugano-plan-b-forum-2026.html",
@@ -10315,76 +8523,6 @@
     ],
     "description": "MITA TechTalks 2026 takes place October 25–27, 2026 in Punta Mita, Mexico.",
     "seoTitle": "MITA TechTalks 2026 | Proof of Conference",
-    "aboutHtml": ""
-  },
-  {
-    "id": "mita-techtalks-2027-2026",
-    "slug": "mita-techtalks-2027-2026",
-    "path": "/conferences/mita-techtalks-2027-2026.html",
-    "name": "MITA TechTalks 2027",
-    "dateLabel": "October 25–27, 2026",
-    "startDate": "2026-10-25",
-    "endDate": "2026-10-27",
-    "datePrecision": "day",
-    "city": "Punta Mita",
-    "state": "",
-    "country": "Mexico",
-    "venue": "",
-    "discount": {
-      "label": "Use code FOMO for 10% OFF",
-      "code": "FOMO",
-      "percent": 10
-    },
-    "ticketUrl": "https://2026.mitatechtalks.com/#",
-    "speakers": [
-      "Jeff Booth",
-      "Lynne Bairstow",
-      "JCB",
-      "Sam Callahan",
-      "Ali Chehrehsaz",
-      "Boyd Cohen",
-      "Jose Carlos Flores",
-      "Brianna Honkawa d'Estries",
-      "Lisa Hough",
-      "Ed Juline",
-      "Joseph Kelly",
-      "Tim Kotzman",
-      "Sergio Legorreta",
-      "Chris McDonagh",
-      "Israel Munoz",
-      "Andre Neves",
-      "Roderic Picard Rossbach",
-      "Josu San Martin",
-      "Carlos Seldon",
-      "Santiago Varela",
-      "Eric Yakes"
-    ],
-    "attendance": 125,
-    "attendanceLabel": "125",
-    "format": "In-Person",
-    "image": "/conference-images/mita-techtalks-2026.webp",
-    "imageJpg": null,
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "MITA TechTalks 2027 takes place October 25–27, 2026 in Punta Mita, Mexico.",
-    "faqs": [
-      {
-        "question": "When is MITA TechTalks 2027?",
-        "answer": "MITA TechTalks 2027 is scheduled for October 25–27, 2026."
-      },
-      {
-        "question": "Where is MITA TechTalks 2027?",
-        "answer": "MITA TechTalks 2027 is listed in Punta Mita, Mexico."
-      },
-      {
-        "question": "How do I get a discount on MITA TechTalks 2027 tickets?",
-        "answer": "Use promo code FOMO at checkout for 10% off."
-      }
-    ],
-    "description": "MITA TechTalks 2027 takes place October 25–27, 2026 in Punta Mita, Mexico.",
-    "seoTitle": "MITA TechTalks 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -10589,210 +8727,6 @@
     ],
     "seoTitle": "Bitcoin Amsterdam 2026 | Tickets & 10% Discount Code",
     "description": "Get tickets to Bitcoin Amsterdam 2026 (November 5-6) at Sugar Factory. Use code FOMO for 10% off. Join 6,000+ Bitcoiners in the Netherlands.",
-    "aboutHtml": ""
-  },
-  {
-    "id": "bitcoin-amsterdam-2027-2026",
-    "slug": "bitcoin-amsterdam-2027-2026",
-    "path": "/conferences/bitcoin-amsterdam-2027-2026.html",
-    "name": "Bitcoin Amsterdam 2027",
-    "dateLabel": "November 5-6, 2026",
-    "startDate": "2026-11-05",
-    "endDate": "2026-11-06",
-    "datePrecision": "day",
-    "city": "Amsterdam",
-    "state": "",
-    "country": "Netherlands",
-    "venue": "Sugar Factory",
-    "discount": {
-      "label": "Use Code FOMO for 10% OFF",
-      "code": "FOMO",
-      "percent": 10
-    },
-    "ticketUrl": "https://shop.paylogic.com/788714c2f5664932b9af7c044a6542e3/?discount_code=FOMO",
-    "speakers": [
-      "Cameron & Tyler Winklevoss",
-      "Saifedean Ammous",
-      "Gilles Roth",
-      "Adam Back",
-      "Jack Mallers",
-      "David Bailey",
-      "Khing Oei",
-      "Peter McCormack",
-      "Adam Krellenstein",
-      "Alexandre Laizet",
-      "Alex Pilař",
-      "Allen Helm",
-      "Amanda Fabiano",
-      "André Dragosch",
-      "Arjen",
-      "Arno",
-      "Bam Alasi",
-      "Bart Mol",
-      "Bas Lemmens",
-      "Bastien Taquet",
-      "Bastien Teinturier",
-      "Ben Cowen",
-      "Bert de Groot",
-      "Bert Slagter",
-      "Bob Davidoff",
-      "Brady Swenson",
-      "Bram Kanstein",
-      "Brandon Bailey",
-      "Brandon Keys",
-      "Brett Reeves",
-      "Brian Dixon",
-      "Brinkie Noderunner",
-      "Calle",
-      "Chris Kiew-Smith",
-      "Chris Seedor",
-      "Christian Angermayer",
-      "Claire Chisholm",
-      "Craig Deutsch",
-      "Dan Held",
-      "Daniel Jonsson",
-      "Daniël Mol",
-      "David Johansson",
-      "Decentralized Mind",
-      "Denis van Beetz",
-      "Derar Islim",
-      "Douglas Bakkum",
-      "Duncan Coombe aka “I Am GPIO”",
-      "Dusty Daemon",
-      "Edward Hill",
-      "Elvin Folkebrant Sababi",
-      "Erik De Smedt",
-      "Filip Baturan",
-      "Frank Corva",
-      "Frederick Coleman",
-      "Gareth Jenkinson",
-      "Garry Krugljakow",
-      "George Mekhail",
-      "Giovanni Santostasi",
-      "Grafton Clark",
-      "Harald Rauter",
-      "Henry Elder",
-      "Hero van Kampen",
-      "Hervé Larren",
-      "Hunter Albright",
-      "InvertedX",
-      "Jaap Barneveld",
-      "James Maxfield",
-      "James Van Straten",
-      "Jan Scheele",
-      "Jason Sosa",
-      "Jeff Walton",
-      "Jesse Shrader",
-      "Jim Crider",
-      "Johan Bergman",
-      "Jonathan",
-      "Jordy Den Toom",
-      "Jos Lazet",
-      "Jurjen Meijer",
-      "Kevin Ravensberg",
-      "Keypleb",
-      "Kingsley Advani",
-      "Kristyna Mazankova",
-      "Kwon Park",
-      "Leon S Foong",
-      "Lindey Magee",
-      "Lukáš Kovanda",
-      "Luke Broyles",
-      "Lyudmyla Kozlovska",
-      "Madeline Morning",
-      "Marco Argentieri",
-      "Marek Szabelski",
-      "Mark Jennings",
-      "Mars",
-      "Matt Crosby",
-      "Matthew Mežinskis",
-      "Matt Williams",
-      "Michael Bloch",
-      "Michael S",
-      "Michael Theo Dülk",
-      "Michaël van de Poppe",
-      "Mick Morucci",
-      "Mike Jarmuz",
-      "Mike Lelieveld",
-      "Mogashni Naidoo",
-      "Mohammed Bakhashwain",
-      "Nico Smid",
-      "Niko Jilch",
-      "Pascal Hügli",
-      "Patrick Liou",
-      "Pat Riley",
-      "Paul",
-      "Paul Buitink",
-      "Pedro",
-      "Peng Li",
-      "Peter Slagter",
-      "Pieter",
-      "Rational Root",
-      "René Pickhardt",
-      "Robert Harrison",
-      "Robin Linus",
-      "Robin Seyr",
-      "Roy Sheinfeld",
-      "Russel Coultart",
-      "Sadiq Jaffer",
-      "Sadri Sali",
-      "Samuel Kullmann",
-      "Sam Wouters",
-      "Sander Andersen",
-      "Sebastian Hagens",
-      "Sebastien Hess",
-      "Sergi Delgado",
-      "Shinobi",
-      "Simon Lelieveldt",
-      "Sjors Provoost",
-      "Stafford Masie",
-      "Steef",
-      "Stefania Barbaglio",
-      "Stephan Lutz",
-      "Steven Reiss",
-      "Steven Wisbrun",
-      "Susie Violet Ward",
-      "Temo Bezhiashvili",
-      "Thijs van Boven",
-      "Thunder",
-      "Tom van Lamoen",
-      "Tracy Hoyos-Lopez",
-      "Tycho Onnasch",
-      "Tyler Evans",
-      "Veronika Kuett",
-      "Vijay Selvam",
-      "Vik Sharma",
-      "Vince van Hoesel",
-      "Vladislav Dramaliev",
-      "WantClue",
-      "Willem Middelkoop."
-    ],
-    "attendance": 6000,
-    "attendanceLabel": "6,000",
-    "format": "In-Person",
-    "image": "/conference-images/bitcoin-amsterdam-2026-card.webp",
-    "imageJpg": "/conference-images/bitcoin-amsterdam-2026-card.jpg",
-    "recentlyAdded": "",
-    "active": false,
-    "pinned": false,
-    "blogSlug": null,
-    "summary": "Bitcoin Amsterdam 2027 takes place November 5-6, 2026 in Amsterdam, Netherlands.",
-    "faqs": [
-      {
-        "question": "When is Bitcoin Amsterdam 2027?",
-        "answer": "Bitcoin Amsterdam 2027 is scheduled for November 5-6, 2026."
-      },
-      {
-        "question": "Where is Bitcoin Amsterdam 2027?",
-        "answer": "Bitcoin Amsterdam 2027 is listed in Amsterdam, Netherlands at Sugar Factory."
-      },
-      {
-        "question": "How do I get a discount on Bitcoin Amsterdam 2027 tickets?",
-        "answer": "Use promo code FOMO at checkout for 10% off."
-      }
-    ],
-    "description": "Bitcoin Amsterdam 2027 takes place November 5-6, 2026 in Amsterdam, Netherlands.",
-    "seoTitle": "Bitcoin Amsterdam 2027 | Proof of Conference",
     "aboutHtml": ""
   },
   {
@@ -12163,5 +10097,1465 @@
     "description": "Bitcoin for Corporations Symposium 2027 takes place Dates TBA in Amsterdam, Netherlands.",
     "seoTitle": "Bitcoin for Corporations Symposium 2027 | Proof of Conference",
     "aboutHtml": ""
+  },
+  {
+    "id": "bitchill-s04-2027",
+    "slug": "bitchill-s04-2027",
+    "path": "/conferences/bitchill-s04-2027.html",
+    "name": "Bitchill s04 (Bitchill Island Retreat)",
+    "dateLabel": "January 16-27, 2027",
+    "startDate": "2027-01-16",
+    "endDate": "2027-01-27",
+    "datePrecision": "day",
+    "city": "Prospera / Roatan",
+    "state": "",
+    "country": "Honduras",
+    "venue": "St. John's Bay, Prospera ZEDE",
+    "discount": null,
+    "ticketUrl": "https://thebitcoindistrict.com/bitchill/",
+    "speakers": [],
+    "attendance": 21,
+    "attendanceLabel": "21",
+    "format": "In-Person",
+    "image": "/conference-images/bitchill-s04-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitchill-s04-2027-guide",
+    "summary": "Bitchill s04 is an island retreat and coliving stay in Prospera, limited to 21 spots, with an entry commitment of 500,000 sats.",
+    "faqs": [
+      {
+        "question": "When is Bitchill s04?",
+        "answer": "Bitchill s04 runs January 16-27, 2027."
+      },
+      {
+        "question": "Where is Bitchill s04?",
+        "answer": "St. John's Bay, Prospera ZEDE, on Roatan, Honduras."
+      },
+      {
+        "question": "How many people can attend?",
+        "answer": "The retreat is limited to 21 spots. The published entry commitment is 500,000 sats."
+      },
+      {
+        "question": "Is this the same series as Bitchill s03?",
+        "answer": "Yes. Bitchill s04 is the next edition of the same island retreat series."
+      }
+    ],
+    "description": "Bitchill s04 runs January 16-27, 2027 at St. John's Bay in Prospera, Roatan, Honduras. The island retreat is limited to 21 spots with an entry commitment of 500,000 sats.",
+    "seoTitle": "Bitchill s04 2027 | Jan 16-27, Prospera, Roatan",
+    "aboutHtml": "<p>Bitchill s04 is the next edition of the Bitchill Island Retreat series, following Bitchill s03. It is an island retreat and coliving stay with fellow Bitcoiners in Prospera: activities, workshops, networking, and a community stage.</p>\n<p>The retreat is limited to 21 spots. The published entry commitment is 500,000 sats. Dates are January 16-27, 2027 at St. John's Bay, Prospera ZEDE, on Roatan, Honduras.</p>"
+  },
+  {
+    "id": "adopting-bitcoin-cape-town-2027",
+    "slug": "adopting-bitcoin-cape-town-2027",
+    "path": "/conferences/adopting-bitcoin-cape-town-2027.html",
+    "name": "Adopting Bitcoin Cape Town 2027",
+    "dateLabel": "February 26-27, 2027",
+    "startDate": "2027-02-26",
+    "endDate": "2027-02-27",
+    "datePrecision": "day",
+    "city": "Cape Town",
+    "state": "",
+    "country": "South Africa",
+    "venue": "Workshop17 Watershed, V&A Waterfront",
+    "discount": null,
+    "ticketUrl": "https://pretix.twentyone.ist/abct/2027/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/adopting-bitcoin-cape-town-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "adopting-bitcoin-cape-town-2027-guide",
+    "summary": "Adopting Bitcoin Cape Town 2027 is the boots-on-the-ground Bitcoin conference for real-world adoption in Southern Africa.",
+    "faqs": [
+      {
+        "question": "When is Adopting Bitcoin Cape Town 2027?",
+        "answer": "February 26-27, 2027."
+      },
+      {
+        "question": "Where is Adopting Bitcoin Cape Town 2027?",
+        "answer": "Workshop17 Watershed, V&A Waterfront, Cape Town, South Africa."
+      },
+      {
+        "question": "Is this the same event as Adopting Bitcoin Arnhem?",
+        "answer": "No. Cape Town and Arnhem are separate Adopting Bitcoin editions."
+      },
+      {
+        "question": "Are the speakers on the site confirmed for 2027?",
+        "answer": "The site places them under a Speakers 2026 heading, so they are not listed here as 2027 speakers."
+      }
+    ],
+    "description": "Adopting Bitcoin Cape Town 2027 is February 26-27, 2027 at Workshop17 Watershed, V&A Waterfront. It is the Southern Africa adoption conference, separate from Adopting Bitcoin Arnhem.",
+    "seoTitle": "Adopting Bitcoin Cape Town 2027 | Feb 26-27",
+    "aboutHtml": "<p>Adopting Bitcoin Cape Town 2027 is the boots-on-the-ground Bitcoin conference for real-world adoption in Southern Africa. It runs February 26-27, 2027 at Workshop17 Watershed on the V&amp;A Waterfront in Cape Town.</p>\n<p>This Cape Town edition is separate from Adopting Bitcoin Arnhem 2027. Speakers shown on the 2027 Cape Town site are under a Speakers 2026 heading, so they are not listed here as 2027 speakers.</p>"
+  },
+  {
+    "id": "ai-bitcoin-investor-week-2027",
+    "slug": "ai-bitcoin-investor-week-2027",
+    "path": "/conferences/ai-bitcoin-investor-week-2027.html",
+    "name": "AI x Bitcoin Investor Week 2027",
+    "dateLabel": "February 22-26, 2027",
+    "startDate": "2027-02-22",
+    "endDate": "2027-02-26",
+    "datePrecision": "day",
+    "city": "New York City",
+    "state": "New York",
+    "country": "United States",
+    "venue": "Pier Sixty, Chelsea Piers",
+    "discount": null,
+    "ticketUrl": "https://aibitcoinweek.com/",
+    "speakers": [],
+    "attendance": 3000,
+    "attendanceLabel": "About 3,000",
+    "format": "In-Person",
+    "image": "/conference-images/ai-bitcoin-investor-week-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "ai-bitcoin-investor-week-2027-guide",
+    "summary": "AI x Bitcoin Investor Week 2027 is the rebranded Bitcoin Investor Week, hosted by Anthony Pompliano, a five-day gathering of AI and Bitcoin investors in New York.",
+    "faqs": [
+      {
+        "question": "When is AI x Bitcoin Investor Week 2027?",
+        "answer": "February 22-26, 2027."
+      },
+      {
+        "question": "Where is AI x Bitcoin Investor Week 2027?",
+        "answer": "Pier Sixty, Chelsea Piers, New York City."
+      },
+      {
+        "question": "What happened to Bitcoin Investor Week?",
+        "answer": "The event was rebranded as AI x Bitcoin Investor Week. bitcoininvestorweek.com redirects to aibitcoinweek.com."
+      },
+      {
+        "question": "Who is hosting it?",
+        "answer": "Anthony Pompliano. The site describes about 3,000 attendees over five days. The 2027 lineup has not been announced."
+      }
+    ],
+    "description": "AI x Bitcoin Investor Week 2027 runs February 22-26 at Pier Sixty, Chelsea Piers in New York City. The rebranded Bitcoin Investor Week is hosted by Anthony Pompliano and expects about 3,000 attendees.",
+    "seoTitle": "AI x Bitcoin Investor Week 2027 | New York, Feb 22-26",
+    "aboutHtml": "<p>AI x Bitcoin Investor Week 2027 is the rebranded edition of Bitcoin Investor Week. It is hosted by Anthony Pompliano and is described as the largest gathering of AI and Bitcoin investors: about 3,000 attendees across five days.</p>\n<p>The 2027 dates are February 22-26 at Pier Sixty, Chelsea Piers, in New York City. The official site says the 2027 lineup will be announced soon. bitcoininvestorweek.com redirects to aibitcoinweek.com.</p>"
+  },
+  {
+    "id": "monolithic-tech-summit-2027",
+    "slug": "monolithic-tech-summit-2027",
+    "path": "/conferences/monolithic-tech-summit-2027.html",
+    "name": "Monolithic Tech Summit 2027 (v6.0; formerly Bitcoin Ski Summit)",
+    "dateLabel": "March 3-7, 2027",
+    "startDate": "2027-03-03",
+    "endDate": "2027-03-07",
+    "datePrecision": "day",
+    "city": "Jackson Hole",
+    "state": "Wyoming",
+    "country": "United States",
+    "venue": "Four Seasons Resort & Residences Jackson Hole",
+    "discount": null,
+    "ticketUrl": "https://www.monolithic.tech/request-invite",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/monolithic-tech-summit-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "monolithic-tech-summit-2027-guide",
+    "summary": "Monolithic Tech Summit 2027 is the invite-only sixth edition of the gathering formerly called Bitcoin Ski Summit, where Bitcoin, AI, and energy converge.",
+    "faqs": [
+      {
+        "question": "When is Monolithic Tech Summit 2027?",
+        "answer": "March 3-7, 2027."
+      },
+      {
+        "question": "Where is Monolithic Tech Summit 2027?",
+        "answer": "Four Seasons Resort & Residences Jackson Hole, Jackson Hole, Wyoming."
+      },
+      {
+        "question": "Is this Bitcoin Ski Summit?",
+        "answer": "It is the renamed sixth edition. The location moved from Teton Village to Jackson Hole."
+      },
+      {
+        "question": "Can I buy a ticket?",
+        "answer": "No. The summit is invite-only. Request an invitation on monolithic.tech."
+      }
+    ],
+    "description": "Monolithic Tech Summit 2027, formerly Bitcoin Ski Summit, runs March 3-7, 2027 at the Four Seasons Resort & Residences Jackson Hole. It is invite-only.",
+    "seoTitle": "Monolithic Tech Summit 2027 | Jackson Hole, March 3-7",
+    "aboutHtml": "<p>Monolithic Tech Summit 2027 is the sixth edition of the invite-only gathering formerly known as Bitcoin Ski Summit. The event is where Bitcoin, AI, and energy converge.</p>\n<p>Dates are March 3-7, 2027 at the Four Seasons Resort &amp; Residences Jackson Hole, in Jackson Hole, Wyoming. The location moved from Teton Village. Attendance is by requested invitation.</p>"
+  },
+  {
+    "id": "women-of-bitcoin-summit-2027",
+    "slug": "women-of-bitcoin-summit-2027",
+    "path": "/conferences/women-of-bitcoin-summit-2027.html",
+    "name": "Women of Bitcoin Summit 2027",
+    "dateLabel": "March 10-11, 2027",
+    "startDate": "2027-03-10",
+    "endDate": "2027-03-11",
+    "datePrecision": "day",
+    "city": "Online",
+    "state": "",
+    "country": "",
+    "venue": "Live online (free)",
+    "discount": null,
+    "ticketUrl": "https://womenofbitcoin.io/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "Online",
+    "image": "/conference-images/women-of-bitcoin-summit-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "women-of-bitcoin-summit-2027-guide",
+    "summary": "Women of Bitcoin Summit 2027 is a free two-day virtual summit of Bitcoin education for women. Registration for 2027 opens soon.",
+    "faqs": [
+      {
+        "question": "When is Women of Bitcoin Summit 2027?",
+        "answer": "March 10-11, 2027."
+      },
+      {
+        "question": "Where is Women of Bitcoin Summit 2027?",
+        "answer": "Live online. It is a free virtual summit."
+      },
+      {
+        "question": "Is there a ticket price?",
+        "answer": "No. The summit is free. Registration for 2027 opens soon."
+      },
+      {
+        "question": "Are the speakers on the site confirmed for 2027?",
+        "answer": "No. The site lists past speakers."
+      }
+    ],
+    "description": "Women of Bitcoin Summit 2027 is a free live online summit on March 10-11, 2027. Registration opens soon. Speakers shown on the site are past speakers.",
+    "seoTitle": "Women of Bitcoin Summit 2027 | Free online, March 10-11",
+    "aboutHtml": "<p>Women of Bitcoin Summit 2027 is a free two-day virtual summit of Bitcoin education for women. It runs live online on March 10-11, 2027.</p>\n<p>Registration for 2027 opens soon. Speakers listed on the site are past speakers, so they are not shown here as the 2027 lineup.</p>"
+  },
+  {
+    "id": "bitcoin-bush-bash-beechworth-2027",
+    "slug": "bitcoin-bush-bash-beechworth-2027",
+    "path": "/conferences/bitcoin-bush-bash-beechworth-2027.html",
+    "name": "Bitcoin Bush Bash - Beechworth 2027",
+    "dateLabel": "March 2027 · dates TBA",
+    "startDate": "2027-03-01",
+    "endDate": "2027-03-31",
+    "datePrecision": "month",
+    "city": "Beechworth",
+    "state": "Victoria",
+    "country": "Australia",
+    "venue": "Beechworth Memorial Hall",
+    "discount": null,
+    "ticketUrl": "https://bitcoinbushbash.info/beechworth/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-bush-bash-beechworth-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-bush-bash-beechworth-2027-guide",
+    "summary": "Bitcoin Bush Bash Beechworth 2027 is a free, no-ticket, KYC-free Bitcoin gathering in the Victorian High Country. The official site conflicts on the exact March dates.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Bush Bash Beechworth 2027?",
+        "answer": "March 2027. The circuit list says save the date for March 12-14, 2027, and the Beechworth page also says dates are TBA, so the exact days are not confirmed here."
+      },
+      {
+        "question": "Where is Bitcoin Bush Bash Beechworth 2027?",
+        "answer": "Beechworth Memorial Hall, Beechworth, Victoria, Australia."
+      },
+      {
+        "question": "Do I need a ticket?",
+        "answer": "No. It is a free, no-ticket, KYC-free gathering."
+      },
+      {
+        "question": "Why isn't a specific weekend on the calendar?",
+        "answer": "The official site publishes two signals. Until they match, the directory keeps the event at month level so the calendar does not show an unconfirmed weekend."
+      }
+    ],
+    "description": "Bitcoin Bush Bash Beechworth 2027 is a free gathering at Beechworth Memorial Hall in Victoria, Australia. March 2027 is announced, but the official site also says dates are TBA, so no exact days are listed.",
+    "seoTitle": "Bitcoin Bush Bash Beechworth 2027 | March, dates TBA",
+    "aboutHtml": "<p>Bitcoin Bush Bash Beechworth is a free, no-ticket, KYC-free Bitcoin gathering in the Victorian High Country. The 2027 edition is at Beechworth Memorial Hall.</p>\n<p>The official site does not agree on a single date. The circuit list says save the date for March 12-14, 2027, and the Beechworth page also says dates are TBA. This listing stays at March 2027 until one date is confirmed.</p>"
+  },
+  {
+    "id": "satoship-2027",
+    "slug": "satoship-2027",
+    "path": "/conferences/satoship-2027.html",
+    "name": "Satoship 2027",
+    "dateLabel": "March 19-21, 2027",
+    "startDate": "2027-03-19",
+    "endDate": "2027-03-21",
+    "datePrecision": "day",
+    "city": "Rapperswil-Jona",
+    "state": "",
+    "country": "Switzerland",
+    "venue": "Obersee II (Hensa-Schifffahrt), Rapperswil-Jona harbour",
+    "discount": null,
+    "ticketUrl": "https://www.satoship.ch/event",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/satoship-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "satoship-2027-guide",
+    "summary": "Satoship 2027 is three days of Bitcoin on Lake Zurich with free entry. Speakers are not yet defined.",
+    "faqs": [
+      {
+        "question": "When is Satoship 2027?",
+        "answer": "March 19-21, 2027."
+      },
+      {
+        "question": "Where is Satoship 2027?",
+        "answer": "Obersee II at the Rapperswil-Jona harbour, on Lake Zurich, Switzerland."
+      },
+      {
+        "question": "Is Satoship free?",
+        "answer": "Yes. Entry is free."
+      },
+      {
+        "question": "Who is speaking?",
+        "answer": "Speakers are not yet defined."
+      }
+    ],
+    "description": "Satoship 2027 is March 19-21, 2027 aboard Obersee II at Rapperswil-Jona harbour on Lake Zurich. Entry is free and speakers are not yet defined.",
+    "seoTitle": "Satoship 2027 | March 19-21, Lake Zurich",
+    "aboutHtml": "<p>Satoship 2027 is three days of Bitcoin on Lake Zurich. It runs March 19-21, 2027 on Obersee II, operated by Hensa-Schifffahrt, at the Rapperswil-Jona harbour.</p>\n<p>Entry is free. Speakers are not yet defined.</p>"
+  },
+  {
+    "id": "mining-disrupt-2027",
+    "slug": "mining-disrupt-2027",
+    "path": "/conferences/mining-disrupt-2027.html",
+    "name": "Mining Disrupt 2027",
+    "dateLabel": "March 22-24, 2027",
+    "startDate": "2027-03-22",
+    "endDate": "2027-03-24",
+    "datePrecision": "day",
+    "city": "Irving",
+    "state": "Texas",
+    "country": "United States",
+    "venue": "Irving Convention Center",
+    "discount": null,
+    "ticketUrl": "https://miningdisrupt.com/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/mining-disrupt-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "mining-disrupt-2027-guide",
+    "summary": "Mining Disrupt 2027 is a Bitcoin mining, AI, and HPC expo at the Irving Convention Center, combined with Intelligence Disrupt.",
+    "faqs": [
+      {
+        "question": "When is Mining Disrupt 2027?",
+        "answer": "March 22-24, 2027."
+      },
+      {
+        "question": "Where is Mining Disrupt 2027?",
+        "answer": "Irving Convention Center, Irving, Texas."
+      },
+      {
+        "question": "What is Intelligence Disrupt?",
+        "answer": "Mining Disrupt 2027 is combined with Intelligence Disrupt. The expo covers Bitcoin mining, AI, and HPC."
+      },
+      {
+        "question": "Are the speakers on the site confirmed for 2027?",
+        "answer": "The speakers page lists past speakers, so they are not listed here as 2027 speakers."
+      }
+    ],
+    "description": "Mining Disrupt 2027 runs March 22-24, 2027 at the Irving Convention Center in Irving, Texas. The expo covers Bitcoin mining, AI, and HPC and is combined with Intelligence Disrupt.",
+    "seoTitle": "Mining Disrupt 2027 | Irving, Texas, March 22-24",
+    "aboutHtml": "<p>Mining Disrupt 2027 is a Bitcoin mining, AI, and HPC expo. For 2027 it is combined with Intelligence Disrupt.</p>\n<p>Dates are March 22-24, 2027 at the Irving Convention Center in Irving, in the Dallas area of Texas. The speakers page lists past speakers, so those names are not shown here as the 2027 lineup.</p>"
+  },
+  {
+    "id": "bitcoin-oesterreich-2027",
+    "slug": "bitcoin-oesterreich-2027",
+    "path": "/conferences/bitcoin-oesterreich-2027.html",
+    "name": "Bitcoin Osterreich 2027 (formerly Bitcoin Burgenland)",
+    "dateLabel": "April 16-17, 2027",
+    "startDate": "2027-04-16",
+    "endDate": "2027-04-17",
+    "datePrecision": "day",
+    "city": "Neufeldersee",
+    "state": "Burgenland",
+    "country": "Austria",
+    "venue": "Neufeldersee-Restaurant, Neufeldersee",
+    "discount": null,
+    "ticketUrl": "https://pretix.eu/rdg/bitcoinAUT/",
+    "speakers": [
+      "Roman Reher",
+      "André Dragosch",
+      "Florian Bruce-Boye",
+      "Prof. Peter Kotauczek",
+      "Alex von Frankenberg",
+      "Florian Wimmer",
+      "Ivo Kultermann",
+      "Patrick Stich",
+      "Daniel Winklhammer"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-oesterreich-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-oesterreich-2027-guide",
+    "summary": "Bitcoin Osterreich 2027 is the renamed Bitcoin Burgenland conference, held for the first time as a two-day event at Neufeldersee.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Osterreich 2027?",
+        "answer": "April 16-17, 2027."
+      },
+      {
+        "question": "Where is Bitcoin Osterreich 2027?",
+        "answer": "Neufeldersee-Restaurant, Neufeldersee, Burgenland, Austria."
+      },
+      {
+        "question": "Is this Bitcoin Burgenland?",
+        "answer": "Yes. The conference was renamed Bitcoin Osterreich and runs as a two-day event for the first time."
+      },
+      {
+        "question": "When does the presale start?",
+        "answer": "December 21, 2026."
+      }
+    ],
+    "description": "Bitcoin Osterreich 2027, formerly Bitcoin Burgenland, runs April 16-17, 2027 at Neufeldersee-Restaurant in Burgenland. Nine speakers were confirmed as of December 17, 2026. Presale starts December 21, 2026.",
+    "seoTitle": "Bitcoin Osterreich 2027 | April 16-17, Burgenland",
+    "aboutHtml": "<p>Bitcoin Osterreich 2027 is the renamed Bitcoin Burgenland conference. It is a two-day event for the first time, on April 16-17, 2027 at Neufeldersee-Restaurant, Neufeldersee, Burgenland.</p>\n<p>Presale starts December 21, 2026. Speakers confirmed as of December 17, 2026 are Roman Reher (Blocktrainer), Dr. Andre Dragosch (Bitwise), Florian Bruce-Boye (Der Bitcoin Podcast), Prof. Peter Kotauczek (Bullybursti), Alex von Frankenberg, Florian Wimmer (Blockpit), Ivo Kultermann (Der Freiheitsmillionaer), Patrick Stich (Bitkern Group), and Daniel Winklhammer (21bitcoin). A special guest is still TBA.</p>"
+  },
+  {
+    "id": "barcelona-cyphers-conference-2027",
+    "slug": "barcelona-cyphers-conference-2027",
+    "path": "/conferences/barcelona-cyphers-conference-2027.html",
+    "name": "Barcelona Cyphers Conference 2027",
+    "dateLabel": "April 2027 · dates to be confirmed",
+    "startDate": "2027-04-01",
+    "endDate": "2027-04-30",
+    "datePrecision": "month",
+    "city": "Barcelona",
+    "state": "",
+    "country": "Spain",
+    "venue": "",
+    "discount": null,
+    "ticketUrl": "https://www.bcc8333.xyz/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/barcelona-cyphers-conference-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "barcelona-cyphers-conference-2027-guide",
+    "summary": "Barcelona Cyphers Conference 2027 is an unconference for sovereignty, Bitcoin, and freedom. The site lists April 17-18 and marks those dates to be confirmed.",
+    "faqs": [
+      {
+        "question": "When is Barcelona Cyphers Conference 2027?",
+        "answer": "The site lists April 17-18, 2027 and marks those dates to be confirmed. This directory shows April 2027 until the dates are confirmed."
+      },
+      {
+        "question": "Where is Barcelona Cyphers Conference 2027?",
+        "answer": "Barcelona, Spain. A venue has not been published."
+      },
+      {
+        "question": "Are tickets on sale?",
+        "answer": "No. A waitlist is open, and the call for speakers is open."
+      },
+      {
+        "question": "What is the conference about?",
+        "answer": "It is an unconference for sovereignty, Bitcoin, and freedom."
+      }
+    ],
+    "description": "Barcelona Cyphers Conference 2027 is an unconference in Barcelona for sovereignty, Bitcoin, and freedom. The site lists April 17-18, 2027 as dates to be confirmed. Tickets are not on sale; a waitlist and call for speakers are open.",
+    "seoTitle": "Barcelona Cyphers Conference 2027 | April, dates to be confirmed",
+    "aboutHtml": "<p>Barcelona Cyphers Conference 2027 is an unconference for sovereignty, Bitcoin, and freedom.</p>\n<p>The official site lists April 17-18, 2027 and marks those dates to be confirmed. Tickets are not on sale yet. A waitlist is open, and so is the call for speakers. No venue has been published. This listing stays at April 2027 so the calendar does not treat the unconfirmed days as locked.</p>"
+  },
+  {
+    "id": "swiss-bitcoin-conference-2027",
+    "slug": "swiss-bitcoin-conference-2027",
+    "path": "/conferences/swiss-bitcoin-conference-2027.html",
+    "name": "Swiss Bitcoin Conference 2027 (5th edition)",
+    "dateLabel": "April 23-25, 2027",
+    "startDate": "2027-04-23",
+    "endDate": "2027-04-25",
+    "datePrecision": "day",
+    "city": "Kreuzlingen",
+    "state": "",
+    "country": "Switzerland",
+    "venue": "",
+    "discount": null,
+    "ticketUrl": "https://swiss-bitcoin-conference.com/#ticket_section",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/swiss-bitcoin-conference-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "swiss-bitcoin-conference-2027-guide",
+    "summary": "Swiss Bitcoin Conference 2027 is the fifth edition of the Bitcoin-only conference on Lake Constance, with side events on April 22 and April 23.",
+    "faqs": [
+      {
+        "question": "When is Swiss Bitcoin Conference 2027?",
+        "answer": "April 23-25, 2027. The Bitcoin Golf Cup is April 22, 2027, and Bitcoin-Schloss is April 23, 2027."
+      },
+      {
+        "question": "Where is Swiss Bitcoin Conference 2027?",
+        "answer": "Kreuzlingen, Switzerland, on Lake Constance. A specific venue name has not been published."
+      },
+      {
+        "question": "Which edition is this?",
+        "answer": "The fifth edition."
+      },
+      {
+        "question": "Who is speaking?",
+        "answer": "The site says the 2027 speakers are coming soon."
+      }
+    ],
+    "description": "Swiss Bitcoin Conference 2027, the fifth edition, runs April 23-25, 2027 in Kreuzlingen on Lake Constance. Side events are the Bitcoin Golf Cup on April 22 and Bitcoin-Schloss on April 23. Speakers are coming soon.",
+    "seoTitle": "Swiss Bitcoin Conference 2027 | Kreuzlingen, April 23-25",
+    "aboutHtml": "<p>Swiss Bitcoin Conference 2027 is the fifth edition of the Bitcoin-only conference on Lake Constance. The conference runs April 23-25, 2027 in Kreuzlingen, Switzerland.</p>\n<p>Side events are the Bitcoin Golf Cup on April 22, 2027 and Bitcoin-Schloss on April 23, 2027. The site says speakers for 2027 are coming soon. A specific venue name has not been published.</p>"
+  },
+  {
+    "id": "bitcoin-plus-plus-latin-america-2027",
+    "slug": "bitcoin-plus-plus-latin-america-2027",
+    "path": "/conferences/bitcoin-plus-plus-latin-america-2027.html",
+    "name": "bitcoin++ Latin America 2027",
+    "dateLabel": "April 29 - May 1, 2027",
+    "startDate": "2027-04-29",
+    "endDate": "2027-05-01",
+    "datePrecision": "day",
+    "city": "Florianopolis",
+    "state": "",
+    "country": "Brazil",
+    "venue": "",
+    "discount": null,
+    "ticketUrl": "https://btcpp.dev/latam27",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-plus-plus-latin-america-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-plus-plus-latin-america-2027-guide",
+    "summary": "bitcoin++ Latin America 2027 is the developer expo in Florianopolis, with talks, workshops, and a hackathon. It is the regional rename of the Brazil edition.",
+    "faqs": [
+      {
+        "question": "When is bitcoin++ Latin America 2027?",
+        "answer": "April 29 - May 1, 2027."
+      },
+      {
+        "question": "Where is bitcoin++ Latin America 2027?",
+        "answer": "Florianopolis, Brazil. A venue has not been published."
+      },
+      {
+        "question": "Is this bitcoin++ Brazil?",
+        "answer": "It is the regional rename of the Floripa / Brazil edition."
+      },
+      {
+        "question": "What is the format?",
+        "answer": "A developer expo with talks, workshops, and a hackathon."
+      }
+    ],
+    "description": "bitcoin++ Latin America 2027 runs April 29 - May 1, 2027 in Florianopolis, Brazil. The developer expo has talks, workshops, and a hackathon. No 2027 discount code is listed.",
+    "seoTitle": "bitcoin++ Latin America 2027 | Florianopolis, April 29 - May 1",
+    "aboutHtml": "<p>bitcoin++ Latin America 2027 is a developer expo: talks, workshops, and a hackathon. It runs April 29 - May 1, 2027 in Florianopolis, Brazil.</p>\n<p>It is the regional rename of the Floripa / Brazil edition. A venue has not been published. No 2027 speakers have been announced.</p>"
+  },
+  {
+    "id": "bitcoin-corporate-day-2027",
+    "slug": "bitcoin-corporate-day-2027",
+    "path": "/conferences/bitcoin-corporate-day-2027.html",
+    "name": "Bitcoin Corporate Day 2027 by Bitwise",
+    "dateLabel": "May 5, 2027",
+    "startDate": "2027-05-05",
+    "endDate": "2027-05-05",
+    "datePrecision": "day",
+    "city": "Prague",
+    "state": "",
+    "country": "Czech Republic",
+    "venue": "Lobkowicz Palace, Prague Castle",
+    "discount": null,
+    "ticketUrl": "https://www.bitcoincorporateday.com/#invite",
+    "speakers": [],
+    "attendance": 210,
+    "attendanceLabel": "210",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-corporate-day-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-corporate-day-2027-guide",
+    "summary": "Bitcoin Corporate Day 2027 by Bitwise is a closed-door forum for senior decision-makers on how Bitcoin is used inside institutions, under the Chatham House Rule.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Corporate Day 2027?",
+        "answer": "May 5, 2027. Applications close May 4, 2027."
+      },
+      {
+        "question": "Where is Bitcoin Corporate Day 2027?",
+        "answer": "Lobkowicz Palace, Prague Castle, Prague, Czech Republic."
+      },
+      {
+        "question": "Who is it for?",
+        "answer": "Senior decision-makers. It is a closed-door forum under the Chatham House Rule, with 210 seats."
+      },
+      {
+        "question": "Are Michael Saylor and Adam Back confirmed 2027 speakers?",
+        "answer": "The page lists speakers and institutions represented, but it does not label those names as the 2027 lineup, so they are not listed here."
+      }
+    ],
+    "description": "Bitcoin Corporate Day 2027 by Bitwise is May 5, 2027 at Lobkowicz Palace, Prague Castle. The closed-door forum has 210 seats under the Chatham House Rule. Applications close May 4, 2027.",
+    "seoTitle": "Bitcoin Corporate Day 2027 by Bitwise | Prague, May 5",
+    "aboutHtml": "<p>Bitcoin Corporate Day 2027 by Bitwise is a closed-door forum for senior decision-makers on how Bitcoin is used inside institutions. It is held under the Chatham House Rule.</p>\n<p>The date is May 5, 2027 at Lobkowicz Palace, Prague Castle. There are 210 seats. Applications close May 4, 2027. The page lists speakers and institutions represented, including names such as Michael Saylor and Adam Back, but it does not label them as the 2027 speakers, so they are not listed here.</p>"
+  },
+  {
+    "id": "mad-bitcoin-summit-2027",
+    "slug": "mad-bitcoin-summit-2027",
+    "path": "/conferences/mad-bitcoin-summit-2027.html",
+    "name": "MadBitcoin Summit 2027",
+    "dateLabel": "Spring 2027 · dates TBA",
+    "startDate": "2027-03-01",
+    "endDate": "2027-05-31",
+    "datePrecision": "season",
+    "city": "Madrid",
+    "state": "",
+    "country": "Spain",
+    "venue": "Circulo de Bellas Artes",
+    "discount": null,
+    "ticketUrl": "https://madbitcoinsummit.com/tickets",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/mad-bitcoin-summit-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "mad-bitcoin-summit-2027-guide",
+    "summary": "MadBitcoin Summit 2027 is a Madrid Bitcoin summit for corporate leaders and treasury, banking, and energy executives. Exact spring dates have not been announced.",
+    "faqs": [
+      {
+        "question": "When is MadBitcoin Summit 2027?",
+        "answer": "Spring 2027. Exact dates have not been announced."
+      },
+      {
+        "question": "Where is MadBitcoin Summit 2027?",
+        "answer": "Circulo de Bellas Artes, Madrid, Spain."
+      },
+      {
+        "question": "Who is it for?",
+        "answer": "Corporate leaders and treasury, banking, and energy executives."
+      },
+      {
+        "question": "Why isn't it on a specific weekend in the calendar?",
+        "answer": "Only the season has been announced. Month and day bars are reserved for confirmed dates."
+      }
+    ],
+    "description": "MadBitcoin Summit 2027 is set for spring 2027 at Circulo de Bellas Artes in Madrid. Exact dates have not been announced. It is aimed at corporate leaders and treasury, banking, and energy executives.",
+    "seoTitle": "MadBitcoin Summit 2027 | Madrid, spring dates TBA",
+    "aboutHtml": "<p>MadBitcoin Summit 2027 is a Bitcoin summit for corporate leaders and for treasury, banking, and energy executives. It is at Circulo de Bellas Artes in Madrid.</p>\n<p>The official site says spring 2027. Exact dates have not been announced, so this listing does not put the summit on specific calendar days.</p>"
+  },
+  {
+    "id": "bitcare-forum-2027",
+    "slug": "bitcare-forum-2027",
+    "path": "/conferences/bitcare-forum-2027.html",
+    "name": "Bitcare Forum 2027",
+    "dateLabel": "May 14-15, 2027",
+    "startDate": "2027-05-14",
+    "endDate": "2027-05-15",
+    "datePrecision": "day",
+    "city": "Brescia",
+    "state": "",
+    "country": "Italy",
+    "venue": "Camera di Commercio di Brescia, Via Luigi Einaudi 23",
+    "discount": null,
+    "ticketUrl": "https://bitcareforum.it/biglietti/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcare-forum-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcare-forum-2027-guide",
+    "summary": "Bitcare Forum 2027 is an Italian-language live show dedicated entirely to Bitcoin. The forum is May 15, 2027, with an academy afternoon on May 14.",
+    "faqs": [
+      {
+        "question": "When is Bitcare Forum 2027?",
+        "answer": "The forum is May 15, 2027. The academy afternoon is May 14, 2027."
+      },
+      {
+        "question": "Where is Bitcare Forum 2027?",
+        "answer": "Camera di Commercio di Brescia, Via Luigi Einaudi 23, Brescia, Italy."
+      },
+      {
+        "question": "What language is the event?",
+        "answer": "Italian."
+      },
+      {
+        "question": "Until when is early bird pricing?",
+        "answer": "March 31, 2027."
+      }
+    ],
+    "description": "Bitcare Forum 2027 is May 15, 2027 at the Camera di Commercio di Brescia, with an academy afternoon on May 14. It is an Italian-language Bitcoin show. Early bird runs until March 31, 2027.",
+    "seoTitle": "Bitcare Forum 2027 | Brescia, May 15",
+    "aboutHtml": "<p>Bitcare Forum 2027 is an Italian-language live show dedicated entirely to Bitcoin. The forum date is May 15, 2027. An academy afternoon is on May 14, 2027.</p>\n<p>The venue is the Camera di Commercio di Brescia, Via Luigi Einaudi 23, Brescia, Italy. Early bird pricing runs until March 31, 2027. Speakers shown on the site are past-edition speakers.</p>"
+  },
+  {
+    "id": "bitcoin-bush-bash-byron-bay-2027",
+    "slug": "bitcoin-bush-bash-byron-bay-2027",
+    "path": "/conferences/bitcoin-bush-bash-byron-bay-2027.html",
+    "name": "Bitcoin Bush Bash - Byron Bay 2027",
+    "dateLabel": "May 21-23, 2027",
+    "startDate": "2027-05-21",
+    "endDate": "2027-05-23",
+    "datePrecision": "day",
+    "city": "Byron Bay",
+    "state": "NSW",
+    "country": "Australia",
+    "venue": "Venue details coming soon",
+    "discount": null,
+    "ticketUrl": "https://bitcoinbushbash.info/byron-bay/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-bush-bash-byron-bay-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-bush-bash-byron-bay-2027-guide",
+    "summary": "Bitcoin Bush Bash Byron Bay 2027 is a free three-day Bitcoin gathering. The official site lists May 21-23, 2027 as a save-the-date.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Bush Bash Byron Bay 2027?",
+        "answer": "May 21-23, 2027, listed by the organizers as a save-the-date."
+      },
+      {
+        "question": "Where is Bitcoin Bush Bash Byron Bay 2027?",
+        "answer": "Byron Bay, NSW, Australia. Venue details are coming soon."
+      },
+      {
+        "question": "Do I need a ticket?",
+        "answer": "No. It is a free gathering and there is no ticket page."
+      },
+      {
+        "question": "Is the date final?",
+        "answer": "The official page publishes May 21-23, 2027 as a save-the-date."
+      }
+    ],
+    "description": "Bitcoin Bush Bash Byron Bay 2027 is a free three-day gathering on May 21-23, 2027 in Byron Bay, NSW. The site lists those dates as a save-the-date. Venue details are coming soon.",
+    "seoTitle": "Bitcoin Bush Bash Byron Bay 2027 | May 21-23",
+    "aboutHtml": "<p>Bitcoin Bush Bash Byron Bay 2027 is a free three-day Bitcoin gathering in Byron Bay, New South Wales.</p>\n<p>The official site lists May 21-23, 2027 as a save-the-date. Venue details are coming soon. There is no ticket page.</p>"
+  },
+  {
+    "id": "bitcoin-treasuries-conference-uk-2027",
+    "slug": "bitcoin-treasuries-conference-uk-2027",
+    "path": "/conferences/bitcoin-treasuries-conference-uk-2027.html",
+    "name": "Bitcoin Treasuries Conference UK 2027",
+    "dateLabel": "May 28, 2027",
+    "startDate": "2027-05-28",
+    "endDate": "2027-05-28",
+    "datePrecision": "day",
+    "city": "Bristol",
+    "state": "",
+    "country": "United Kingdom",
+    "venue": "",
+    "discount": null,
+    "ticketUrl": "https://www.smarterwebcompany.co.uk/bitcoin-treasuries-conference-uk/ticket/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-treasuries-conference-uk-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-treasuries-conference-uk-2027-guide",
+    "summary": "Bitcoin Treasuries Conference UK 2027 is the renamed UK treasury event from The Smarter Web Company and Bitcoin Treasuries Media. It is Friday, May 28, 2027 in Bristol.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Treasuries Conference UK 2027?",
+        "answer": "Friday, May 28, 2027."
+      },
+      {
+        "question": "Where is Bitcoin Treasuries Conference UK 2027?",
+        "answer": "Bristol, United Kingdom. The 2027 venue is not stated on the official page."
+      },
+      {
+        "question": "Is this the Unconference?",
+        "answer": "It was renamed from Unconference to Conference."
+      },
+      {
+        "question": "Who organizes it?",
+        "answer": "The Smarter Web Company and Bitcoin Treasuries Media."
+      }
+    ],
+    "description": "Bitcoin Treasuries Conference UK 2027 is Friday, May 28, 2027 in Bristol. Renamed from the Unconference, it is run by The Smarter Web Company and Bitcoin Treasuries Media. Speakers are due early 2027. The 2027 venue is not stated.",
+    "seoTitle": "Bitcoin Treasuries Conference UK 2027 | Bristol, May 28",
+    "aboutHtml": "<p>Bitcoin Treasuries Conference UK 2027 was renamed from the Bitcoin Treasuries Unconference. It is the UK Bitcoin treasury event by The Smarter Web Company and Bitcoin Treasuries Media.</p>\n<p>The date is Friday, May 28, 2027 in Bristol. The 2027 venue is not stated on the page. Speakers are to be announced in early 2027.</p>"
+  },
+  {
+    "id": "camp-nakamoto-2027",
+    "slug": "camp-nakamoto-2027",
+    "path": "/conferences/camp-nakamoto-2027.html",
+    "name": "Camp Nakamoto 2027 (Sandy Island)",
+    "dateLabel": "June 17-20, 2027",
+    "startDate": "2027-06-17",
+    "endDate": "2027-06-20",
+    "datePrecision": "day",
+    "city": "Lake Winnipesaukee",
+    "state": "New Hampshire",
+    "country": "United States",
+    "venue": "Sandy Island",
+    "discount": null,
+    "ticketUrl": "https://hub.campnakamoto.com/tickets/sandy-island-2027",
+    "speakers": [
+      "Rob Wallace",
+      "Tim Kotzman",
+      "Cedric Youngelman",
+      "John Scavone",
+      "Nadja Scavone",
+      "Anders Jensen",
+      "Kyle Huber"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/camp-nakamoto-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "camp-nakamoto-2027-guide",
+    "summary": "Camp Nakamoto 2027 is the flagship Sandy Island retreat: four days of Bitcoin, freedom, and wellness on Lake Winnipesaukee.",
+    "faqs": [
+      {
+        "question": "When is Camp Nakamoto 2027?",
+        "answer": "June 17-20, 2027."
+      },
+      {
+        "question": "Where is Camp Nakamoto 2027?",
+        "answer": "Sandy Island, Lake Winnipesaukee, New Hampshire."
+      },
+      {
+        "question": "Who is speaking?",
+        "answer": "Rob Wallace, Tim Kotzman, Cedric Youngelman, John Scavone, Nadja Scavone, Anders Jensen, and Kyle Huber are listed. More are to be revealed."
+      },
+      {
+        "question": "Is this the same place as Camp Nakamoto 2026?",
+        "answer": "2027 is on Sandy Island at Lake Winnipesaukee. The 2026 edition was at Mirror Lake."
+      }
+    ],
+    "description": "Camp Nakamoto 2027 runs June 17-20, 2027 on Sandy Island, Lake Winnipesaukee, New Hampshire. Seven event speakers are listed, with more to be revealed.",
+    "seoTitle": "Camp Nakamoto 2027 | Sandy Island, June 17-20",
+    "aboutHtml": "<p>Camp Nakamoto 2027 is the flagship island retreat: four days of Bitcoin, freedom, and wellness. It runs June 17-20, 2027 on Sandy Island, Lake Winnipesaukee, New Hampshire.</p>\n<p>Event speakers listed on the 2027 page are Rob Wallace, Tim Kotzman, Cedric Youngelman, John Scavone, Nadja Scavone, Anders Jensen, and Kyle Huber. The page says more will be revealed.</p>"
+  },
+  {
+    "id": "le-paradigme-bitcoin-2027",
+    "slug": "le-paradigme-bitcoin-2027",
+    "path": "/conferences/le-paradigme-bitcoin-2027.html",
+    "name": "Le Paradigme Bitcoin 2027",
+    "dateLabel": "June 25-26, 2027",
+    "startDate": "2027-06-25",
+    "endDate": "2027-06-26",
+    "datePrecision": "day",
+    "city": "Neuchatel",
+    "state": "",
+    "country": "Switzerland",
+    "venue": "Coworking Blockchain Neuchatel, rue St-Maurice 9",
+    "discount": null,
+    "ticketUrl": "https://leparadigmebitcoin.ch/billets",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/le-paradigme-bitcoin-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "le-paradigme-bitcoin-2027-guide",
+    "summary": "Le Paradigme Bitcoin 2027 is the French-speaking Swiss Bitcoin event in Neuchatel. Early-bird presale is open.",
+    "faqs": [
+      {
+        "question": "When is Le Paradigme Bitcoin 2027?",
+        "answer": "June 25-26, 2027."
+      },
+      {
+        "question": "Where is Le Paradigme Bitcoin 2027?",
+        "answer": "Coworking Blockchain Neuchatel, rue St-Maurice 9, Neuchatel, Switzerland."
+      },
+      {
+        "question": "What language is the event?",
+        "answer": "French."
+      },
+      {
+        "question": "Are tickets on sale?",
+        "answer": "Early-bird presale is open."
+      }
+    ],
+    "description": "Le Paradigme Bitcoin 2027 runs June 25-26, 2027 at Coworking Blockchain Neuchatel, rue St-Maurice 9. It is a French-speaking Swiss Bitcoin event and early-bird presale is open.",
+    "seoTitle": "Le Paradigme Bitcoin 2027 | Neuchatel, June 25-26",
+    "aboutHtml": "<p>Le Paradigme Bitcoin 2027 is a French-speaking Swiss Bitcoin event. It runs June 25-26, 2027 at Coworking Blockchain Neuchatel, rue St-Maurice 9, in Neuchatel.</p>\n<p>Early-bird presale is open. No 2027 speaker list was published in the verified announcement.</p>"
+  },
+  {
+    "id": "bitcoin-bush-bash-palm-cove-2027",
+    "slug": "bitcoin-bush-bash-palm-cove-2027",
+    "path": "/conferences/bitcoin-bush-bash-palm-cove-2027.html",
+    "name": "Bitcoin Bush Bash - Palm Cove 2027",
+    "dateLabel": "July 23-25, 2027",
+    "startDate": "2027-07-23",
+    "endDate": "2027-07-25",
+    "datePrecision": "day",
+    "city": "Palm Cove",
+    "state": "QLD",
+    "country": "Australia",
+    "venue": "Palm Cove Surf Club, 135 Williams Esplanade",
+    "discount": null,
+    "ticketUrl": "https://bitcoinbushbash.info/palm-cove/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-bush-bash-palm-cove-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-bush-bash-palm-cove-2027-guide",
+    "summary": "Bitcoin Bush Bash Palm Cove 2027 is a free Bitcoin gathering in Far North Queensland. The site lists July 23-25, 2027 as a save-the-date.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Bush Bash Palm Cove 2027?",
+        "answer": "July 23-25, 2027, listed as a save-the-date."
+      },
+      {
+        "question": "Where is Bitcoin Bush Bash Palm Cove 2027?",
+        "answer": "Palm Cove Surf Club, 135 Williams Esplanade, Palm Cove, Queensland, Australia."
+      },
+      {
+        "question": "Do I need a ticket?",
+        "answer": "No. It is a free gathering."
+      },
+      {
+        "question": "Is the date final?",
+        "answer": "The official page publishes July 23-25, 2027 as a save-the-date."
+      }
+    ],
+    "description": "Bitcoin Bush Bash Palm Cove 2027 is a free gathering on July 23-25, 2027 at Palm Cove Surf Club, 135 Williams Esplanade, Palm Cove, Queensland.",
+    "seoTitle": "Bitcoin Bush Bash Palm Cove 2027 | July 23-25",
+    "aboutHtml": "<p>Bitcoin Bush Bash Palm Cove 2027 is a free Bitcoin gathering in Far North Queensland.</p>\n<p>The official site lists July 23-25, 2027 as a save-the-date. The venue is Palm Cove Surf Club, 135 Williams Esplanade, Palm Cove, QLD.</p>"
+  },
+  {
+    "id": "bitcoin-beyond-66-2027",
+    "slug": "bitcoin-beyond-66-2027",
+    "path": "/conferences/bitcoin-beyond-66-2027.html",
+    "name": "Bitcoin Beyond 66 2027",
+    "dateLabel": "August 2027",
+    "startDate": "2027-08-01",
+    "endDate": "2027-08-31",
+    "datePrecision": "month",
+    "city": "Bodo",
+    "state": "",
+    "country": "Norway",
+    "venue": "Stormen Konserthus",
+    "discount": null,
+    "ticketUrl": "https://www.satlantis.io/events/1945/Bitcoin-Beyond-66",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-beyond-66-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-beyond-66-2027-guide",
+    "summary": "Bitcoin Beyond 66 2027 is Norway's one-day Bitcoin conference above the Arctic Circle. The official site says August 2027 and does not publish a confirmed day.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Beyond 66 2027?",
+        "answer": "August 2027. The official site does not publish a specific day. Third-party listings have said August 14, which is not confirmed here."
+      },
+      {
+        "question": "Where is Bitcoin Beyond 66 2027?",
+        "answer": "Stormen Konserthus, Bodo, Norway."
+      },
+      {
+        "question": "How long is the conference?",
+        "answer": "It is a one-day conference. The day inside August has not been confirmed on the official site."
+      },
+      {
+        "question": "Who is speaking?",
+        "answer": "Names on the site are not explicitly tagged as 2027 speakers, so they are not listed on this page."
+      }
+    ],
+    "description": "Bitcoin Beyond 66 2027 is Norway's one-day Bitcoin conference at Stormen Konserthus in Bodo. The official site says August 2027. Speakers on the site are not explicitly tagged as the 2027 lineup, so they are not listed.",
+    "seoTitle": "Bitcoin Beyond 66 2027 | Bodo, August 2027",
+    "aboutHtml": "<p>Bitcoin Beyond 66 2027 is Norway's Bitcoin conference above the Arctic Circle. It is a one-day conference at Stormen Konserthus in Bodo.</p>\n<p>The official site says August 2027. Third-party listings have said August 14, 2027, but that day is not what the official site states, so this directory does not lock a day. The site lists speakers, and those names are not explicitly tagged as the 2027 lineup, so they are omitted.</p>"
+  },
+  {
+    "id": "bitcoin-hong-kong-2027",
+    "slug": "bitcoin-hong-kong-2027",
+    "path": "/conferences/bitcoin-hong-kong-2027.html",
+    "name": "Bitcoin Hong Kong 2027 (formerly Bitcoin Asia)",
+    "dateLabel": "August 26-27, 2027",
+    "startDate": "2027-08-26",
+    "endDate": "2027-08-27",
+    "datePrecision": "day",
+    "city": "Hong Kong",
+    "state": "",
+    "country": "Hong Kong",
+    "venue": "Hong Kong Convention and Exhibition Centre",
+    "discount": null,
+    "ticketUrl": "https://tickets.b.tc/event/bitcoin-hong-kong-2027",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-hong-kong-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-hong-kong-2027-guide",
+    "summary": "Bitcoin Hong Kong 2027 is the BTC Inc Asia conference, renamed from Bitcoin Asia. The official site lists August 26-27, 2027.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Hong Kong 2027?",
+        "answer": "August 26-27, 2027, according to the official site. Some earlier announcements said August 27-28."
+      },
+      {
+        "question": "Where is Bitcoin Hong Kong 2027?",
+        "answer": "Hong Kong Convention and Exhibition Centre, Hong Kong."
+      },
+      {
+        "question": "Is this Bitcoin Asia?",
+        "answer": "Yes. The BTC Inc Asia conference is renamed Bitcoin Hong Kong for 2027."
+      },
+      {
+        "question": "Is there a discount code?",
+        "answer": "The site lists a holiday sale of 10% off through January 4. No promo code was verified for this directory, so none is shown."
+      }
+    ],
+    "description": "Bitcoin Hong Kong 2027, formerly Bitcoin Asia, runs August 26-27, 2027 at the Hong Kong Convention and Exhibition Centre. The official site lists a holiday sale of 10% off through January 4. No promo code is listed.",
+    "seoTitle": "Bitcoin Hong Kong 2027 | August 26-27, HKCEC",
+    "aboutHtml": "<p>Bitcoin Hong Kong 2027 is the BTC Inc Asia conference, renamed from Bitcoin Asia for 2027. The official site lists August 26-27, 2027 at the Hong Kong Convention and Exhibition Centre.</p>\n<p>Some earlier announcements said August 27-28, 2027. This listing follows the official site: August 26-27, 2027. The site also lists a holiday sale of 10% off through January 4. No promo code for that sale was verified, so none is shown.</p>"
+  },
+  {
+    "id": "bitcoin-helsinki-2027",
+    "slug": "bitcoin-helsinki-2027",
+    "path": "/conferences/bitcoin-helsinki-2027.html",
+    "name": "BTCHEL 2027 - Bitcoin Helsinki, The Nordic Bitcoin Conference",
+    "dateLabel": "September 10-11, 2027",
+    "startDate": "2027-09-10",
+    "endDate": "2027-09-11",
+    "datePrecision": "day",
+    "city": "Helsinki",
+    "state": "",
+    "country": "Finland",
+    "venue": "Cable Factory (Kaapelitehdas)",
+    "discount": null,
+    "ticketUrl": "https://btchel.com/event/btchel-2027/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-helsinki-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-helsinki-2027-guide",
+    "summary": "BTCHEL 2027 is Bitcoin Helsinki, the Nordic Bitcoin Conference, on September 10-11, 2027 at Cable Factory in Helsinki.",
+    "faqs": [
+      {
+        "question": "When is BTCHEL 2027?",
+        "answer": "September 10-11, 2027."
+      },
+      {
+        "question": "Where is BTCHEL 2027?",
+        "answer": "Cable Factory (Kaapelitehdas), Helsinki, Finland."
+      },
+      {
+        "question": "What is BTCHEL?",
+        "answer": "Bitcoin Helsinki, the Nordic Bitcoin Conference."
+      },
+      {
+        "question": "Who is speaking?",
+        "answer": "A 2027 speaker list has not been published."
+      }
+    ],
+    "description": "BTCHEL 2027, Bitcoin Helsinki, the Nordic Bitcoin Conference, runs September 10-11, 2027 at Cable Factory (Kaapelitehdas) in Helsinki, Finland.",
+    "seoTitle": "BTCHEL 2027 Bitcoin Helsinki | September 10-11",
+    "aboutHtml": "<p>BTCHEL 2027 is Bitcoin Helsinki, the Nordic Bitcoin Conference. It runs September 10-11, 2027 at Cable Factory (Kaapelitehdas) in Helsinki, Finland.</p>\n<p>No 2027 speaker list was published in the verified announcement.</p>"
+  },
+  {
+    "id": "bitcoin-treasuries-conference-nyc-2027",
+    "slug": "bitcoin-treasuries-conference-nyc-2027",
+    "path": "/conferences/bitcoin-treasuries-conference-nyc-2027.html",
+    "name": "Bitcoin Treasuries Conference 2027 (NYC)",
+    "dateLabel": "September 28, 2027",
+    "startDate": "2027-09-28",
+    "endDate": "2027-09-28",
+    "datePrecision": "day",
+    "city": "New York City",
+    "state": "New York",
+    "country": "United States",
+    "venue": "",
+    "discount": null,
+    "ticketUrl": "https://luma.com/btcnyc27",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-treasuries-conference-nyc-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-treasuries-conference-nyc-2027-guide",
+    "summary": "Bitcoin Treasuries Conference 2027 is the New York financial conference that succeeds The Bitcoin Treasuries Unconference. It is September 28, 2027.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Treasuries Conference 2027 in New York?",
+        "answer": "September 28, 2027."
+      },
+      {
+        "question": "Where is it?",
+        "answer": "New York City. A venue is not listed on the event page."
+      },
+      {
+        "question": "Is this the Unconference?",
+        "answer": "It is the successor to The Bitcoin Treasuries Unconference."
+      },
+      {
+        "question": "Where are tickets?",
+        "answer": "On the official Luma page, luma.com/btcnyc27."
+      }
+    ],
+    "description": "Bitcoin Treasuries Conference 2027 in New York City is September 28, 2027. It succeeds The Bitcoin Treasuries Unconference. A 2027 venue and speaker list have not been published. No discount code is listed.",
+    "seoTitle": "Bitcoin Treasuries Conference 2027 NYC | September 28",
+    "aboutHtml": "<p>Bitcoin Treasuries Conference 2027 is a Bitcoin treasuries financial conference in New York City. It is the successor to The Bitcoin Treasuries Unconference.</p>\n<p>The date is September 28, 2027. A venue is not listed on the event page. No 2027 speakers have been announced.</p>"
+  },
+  {
+    "id": "watch-out-bitcoin-2027",
+    "slug": "watch-out-bitcoin-2027",
+    "path": "/conferences/watch-out-bitcoin-2027.html",
+    "name": "Watch Out, Bitcoin! 2027 (WOB '27, 6th edition)",
+    "dateLabel": "October 1-3, 2027",
+    "startDate": "2027-10-01",
+    "endDate": "2027-10-03",
+    "datePrecision": "day",
+    "city": "Madrid",
+    "state": "",
+    "country": "Spain",
+    "venue": "Espacio Pablo VI, Paseo Juan XXIII 3",
+    "discount": null,
+    "ticketUrl": "https://wobitcoin.org/entradas",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/watch-out-bitcoin-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "watch-out-bitcoin-2027-guide",
+    "summary": "Watch Out, Bitcoin! 2027 is the sixth edition of Spain's largest Bitcoin-only event: three days of panels, workshops, and networking in Madrid.",
+    "faqs": [
+      {
+        "question": "When is Watch Out, Bitcoin! 2027?",
+        "answer": "October 1-3, 2027."
+      },
+      {
+        "question": "Where is Watch Out, Bitcoin! 2027?",
+        "answer": "Espacio Pablo VI, Paseo Juan XXIII 3, Madrid, Spain."
+      },
+      {
+        "question": "Which edition is this?",
+        "answer": "The sixth edition, WOB '27."
+      },
+      {
+        "question": "Is it Bitcoin-only?",
+        "answer": "Yes. It is described as Spain's largest Bitcoin-only event."
+      }
+    ],
+    "description": "Watch Out, Bitcoin! 2027, the sixth edition, runs October 1-3, 2027 at Espacio Pablo VI, Paseo Juan XXIII 3, Madrid. It is Spain's largest Bitcoin-only event.",
+    "seoTitle": "Watch Out, Bitcoin! 2027 | Madrid, October 1-3",
+    "aboutHtml": "<p>Watch Out, Bitcoin! 2027 is the sixth edition of Spain's largest Bitcoin-only event. It is three days of panels, workshops, and networking.</p>\n<p>Dates are October 1-3, 2027 at Espacio Pablo VI, Paseo Juan XXIII 3, Madrid. No 2027 speaker list was published in the verified announcement.</p>"
+  },
+  {
+    "id": "bitcoin-bush-bash-mandurah-2027",
+    "slug": "bitcoin-bush-bash-mandurah-2027",
+    "path": "/conferences/bitcoin-bush-bash-mandurah-2027.html",
+    "name": "Bitcoin Bush Bash - Mandurah 2027 (successor to Busselton)",
+    "dateLabel": "October 8-10, 2027",
+    "startDate": "2027-10-08",
+    "endDate": "2027-10-10",
+    "datePrecision": "day",
+    "city": "Mandurah",
+    "state": "Western Australia",
+    "country": "Australia",
+    "venue": "Little Stiller Distillery, 7 Mandurah Terrace",
+    "discount": null,
+    "ticketUrl": "https://bitcoinbushbash.info/western-australia",
+    "speakers": [
+      "Pete Winn"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-bush-bash-mandurah-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-bush-bash-mandurah-2027-guide",
+    "summary": "The Western Australian Bush Bash moves from Busselton to Mandurah for October 8-10, 2027. The dates are confirmed.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Bush Bash Mandurah 2027?",
+        "answer": "October 8-10, 2027. The organizers list the dates as confirmed."
+      },
+      {
+        "question": "Where is Bitcoin Bush Bash Mandurah 2027?",
+        "answer": "Little Stiller Distillery, 7 Mandurah Terrace, Mandurah, Western Australia."
+      },
+      {
+        "question": "What happened to Busselton?",
+        "answer": "The Western Australian bash moved from Busselton to Mandurah."
+      },
+      {
+        "question": "Who is speaking?",
+        "answer": "Pete Winn is announced."
+      }
+    ],
+    "description": "Bitcoin Bush Bash Mandurah 2027, the successor to the Busselton bash, is confirmed for October 8-10, 2027 at Little Stiller Distillery, 7 Mandurah Terrace. Pete Winn is announced.",
+    "seoTitle": "Bitcoin Bush Bash Mandurah 2027 | October 8-10",
+    "aboutHtml": "<p>The Western Australian Bush Bash moves from Busselton to Mandurah in 2027. The dates are confirmed: October 8-10, 2027.</p>\n<p>The venue is Little Stiller Distillery, 7 Mandurah Terrace, Mandurah, Western Australia. Pete Winn is the announced speaker.</p>"
+  },
+  {
+    "id": "frontier-days-2027",
+    "slug": "frontier-days-2027",
+    "path": "/conferences/frontier-days-2027.html",
+    "name": "Frontier Days 2027 - Imagine IF",
+    "dateLabel": "October 19-22, 2027",
+    "startDate": "2027-10-19",
+    "endDate": "2027-10-22",
+    "datePrecision": "day",
+    "city": "Nashville",
+    "state": "Tennessee",
+    "country": "United States",
+    "venue": "",
+    "discount": null,
+    "ticketUrl": "https://www.imagineifnashville.com/if27/apply/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/frontier-days-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "frontier-days-2027-guide",
+    "summary": "Frontier Days 2027 is a four-day Nashville gathering anchored by Imagine IF on October 20-21, with Open Source Day on October 19 and Summit Day on October 22.",
+    "faqs": [
+      {
+        "question": "When is Frontier Days 2027?",
+        "answer": "October 19-22, 2027. Open Source Day is October 19, Imagine IF is October 20-21, and Summit Day is October 22."
+      },
+      {
+        "question": "Where is Frontier Days 2027?",
+        "answer": "Nashville, Tennessee. A venue has not been published."
+      },
+      {
+        "question": "How do I attend?",
+        "answer": "Apply on the official site. It is not an open ticket checkout."
+      },
+      {
+        "question": "Are the speakers on the site confirmed for 2027?",
+        "answer": "No. The site shows past speakers."
+      }
+    ],
+    "description": "Frontier Days 2027 - Imagine IF runs October 19-22, 2027 in Nashville. Imagine IF itself is October 20-21, with Open Source Day on October 19 and Summit Day on October 22. Attendance is by application.",
+    "seoTitle": "Frontier Days 2027 - Imagine IF | Nashville, October 19-22",
+    "aboutHtml": "<p>Frontier Days 2027 is a four-day gathering in Nashville, Tennessee, anchored by Imagine IF. The full dates are October 19-22, 2027.</p>\n<p>Open Source Day is October 19. Imagine IF itself is October 20-21. Summit Day is October 22. Attendance is by application. Speakers shown on the site are past speakers.</p>"
+  },
+  {
+    "id": "mita-techtalks-2027",
+    "slug": "mita-techtalks-2027",
+    "path": "/conferences/mita-techtalks-2027.html",
+    "name": "MITA TechTalks 2027",
+    "dateLabel": "October 24-26, 2027",
+    "startDate": "2027-10-24",
+    "endDate": "2027-10-26",
+    "datePrecision": "day",
+    "city": "Punta Mita",
+    "state": "",
+    "country": "Mexico",
+    "venue": "",
+    "discount": null,
+    "ticketUrl": "https://2026.mitatechtalks.com/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/mita-techtalks-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "mita-techtalks-2027-guide",
+    "summary": "MITA TechTalks 2027 is an invitation-based event on capital markets, Bitcoin, AI, and energy in Punta Mita, on October 24-26, 2027.",
+    "faqs": [
+      {
+        "question": "When is MITA TechTalks 2027?",
+        "answer": "October 24-26, 2027."
+      },
+      {
+        "question": "Where is MITA TechTalks 2027?",
+        "answer": "Punta Mita, Mexico. A venue has not been published."
+      },
+      {
+        "question": "Is it open registration?",
+        "answer": "No. It is invitation-based. The 2027 site is coming soon, and the current site has a Get Notified signup."
+      },
+      {
+        "question": "What is it about?",
+        "answer": "Capital markets, Bitcoin, AI, and energy."
+      }
+    ],
+    "description": "MITA TechTalks 2027 is October 24-26, 2027 in Punta Mita, Mexico. It is invitation-based, covering capital markets, Bitcoin, AI, and energy. The 2027 site is not live yet; the 2026 site has a Get Notified signup.",
+    "seoTitle": "MITA TechTalks 2027 | Punta Mita, October 24-26",
+    "aboutHtml": "<p>MITA TechTalks 2027 is an invitation-based event on capital markets, Bitcoin, AI, and energy. The dates are October 24-26, 2027 in Punta Mita, Mexico.</p>\n<p>The 2027 site, 2027.mitatechtalks.com, is described as coming soon. The current site has a Get Notified signup. A venue has not been published. No 2027 speakers have been announced.</p>"
+  },
+  {
+    "id": "bitcoin-plus-plus-africa-2027",
+    "slug": "bitcoin-plus-plus-africa-2027",
+    "path": "/conferences/bitcoin-plus-plus-africa-2027.html",
+    "name": "bitcoin++ Africa 2027",
+    "dateLabel": "October 28-30, 2027",
+    "startDate": "2027-10-28",
+    "endDate": "2027-10-30",
+    "datePrecision": "day",
+    "city": "Nairobi",
+    "state": "",
+    "country": "Kenya",
+    "venue": "",
+    "discount": null,
+    "ticketUrl": "https://btcpp.dev/africa27",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-plus-plus-africa-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-plus-plus-africa-2027-guide",
+    "summary": "bitcoin++ Africa 2027 is a developer expo in Nairobi with talks, workshops, and a hackathon, on October 28-30, 2027.",
+    "faqs": [
+      {
+        "question": "When is bitcoin++ Africa 2027?",
+        "answer": "October 28-30, 2027."
+      },
+      {
+        "question": "Where is bitcoin++ Africa 2027?",
+        "answer": "Nairobi, Kenya. A venue has not been published."
+      },
+      {
+        "question": "What is the format?",
+        "answer": "A developer expo with talks, workshops, and a hackathon."
+      },
+      {
+        "question": "Is this the Kenya edition?",
+        "answer": "It is the Africa edition, in Nairobi, following the Kenya edition of the series."
+      }
+    ],
+    "description": "bitcoin++ Africa 2027 runs October 28-30, 2027 in Nairobi, Kenya. The developer expo includes talks, workshops, and a hackathon. No venue or 2027 discount code is listed.",
+    "seoTitle": "bitcoin++ Africa 2027 | Nairobi, October 28-30",
+    "aboutHtml": "<p>bitcoin++ Africa 2027 is a developer expo with talks, workshops, and a hackathon. It runs October 28-30, 2027 in Nairobi, Kenya.</p>\n<p>A venue has not been published. No 2027 speaker list has been announced.</p>"
+  },
+  {
+    "id": "bitcoin-amsterdam-2027",
+    "slug": "bitcoin-amsterdam-2027",
+    "path": "/conferences/bitcoin-amsterdam-2027.html",
+    "name": "Bitcoin Amsterdam 2027",
+    "dateLabel": "2027 · dates TBA",
+    "startDate": "2027-01-01",
+    "endDate": "2027-12-31",
+    "datePrecision": "year",
+    "city": "Amsterdam",
+    "state": "",
+    "country": "Netherlands",
+    "venue": "",
+    "discount": null,
+    "ticketUrl": "https://ba-tickets.b.tc/696f6ceba7a54d32a3fb09fee76c3c38",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-amsterdam-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": "bitcoin-amsterdam-2027-guide",
+    "summary": "Bitcoin Amsterdam 2027 returns in 2027. The official site says dates and venue are on the way. Early bird general admission is EUR 113.50.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Amsterdam 2027?",
+        "answer": "2027. The official site says dates and the venue are on the way."
+      },
+      {
+        "question": "Where is Bitcoin Amsterdam 2027?",
+        "answer": "Amsterdam, Netherlands. The venue has not been announced."
+      },
+      {
+        "question": "Are tickets on sale?",
+        "answer": "Yes. Early bird passes are on sale. General admission is listed at EUR 113.50."
+      },
+      {
+        "question": "Why is there no calendar bar?",
+        "answer": "A full-year placeholder would hide other conferences. The event stays off the day calendar until dates are announced."
+      }
+    ],
+    "description": "Bitcoin Amsterdam 2027 is confirmed for 2027, with dates and venue still TBA. Early bird passes are on sale, including general admission at EUR 113.50. No promo code is listed.",
+    "seoTitle": "Bitcoin Amsterdam 2027 | Dates TBA, early bird on sale",
+    "aboutHtml": "<p>Bitcoin Amsterdam 2027 is the return of Europe's Bitcoin conference. The official site says dates and the venue for 2027 are on the way.</p>\n<p>Early bird passes are on sale. General admission is listed at EUR 113.50. Because no dates are confirmed, this listing does not occupy days on the calendar.</p>"
   }
 ]

@@ -90,12 +90,22 @@ export function locationLabel(conf: Conference) {
   return [conf.city, conf.state, conf.country].filter(Boolean).join(", ");
 }
 
+/** Sort dated events by start, and keep year-wide or unscheduled dates after the dated events in that year. */
+export function sortKey(conf: Conference) {
+  if (!conf.startDate) return "9999-99-99";
+  if (conf.datePrecision === "year" || conf.datePrecision === "tba") {
+    return `${conf.startDate.slice(0, 4)}-99-99`;
+  }
+  return conf.startDate;
+}
+
 export function regionOf(conf: Conference) {
   const europe = new Set([
     "United Kingdom", "Netherlands", "Switzerland", "Spain", "Czech Republic",
     "Austria", "Italy", "Norway", "Finland", "France", "Ireland", "Poland",
     "Germany", "Latvia",
   ]);
+  if (conf.format === "Online" || conf.city === "Online") return "other";
   if (conf.country === "United States") return "usa";
   if (europe.has(conf.country)) return "europe";
   if (["Canada", "Mexico"].includes(conf.country)) return "north-america";
