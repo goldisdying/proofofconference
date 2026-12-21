@@ -2,15 +2,15 @@
 const { ad } = Astro.props as { ad: { name: string; image: string; url: string } };
 ---
 <article class="card partner-card" data-ad>
-  <a href={ad.url} target="_blank" rel="noopener noreferrer sponsored" aria-label={`${ad.name} partner offer`}>
-    <img src={ad.image} alt={`${ad.name} partner offer`} width="640" height="360" loading="lazy" decoding="async" />
+  <a href={ad.url} target="_blank" rel="noopener noreferrer sponsored" aria-label={`${ad.name} special offer`}>
+    <img src={ad.image} alt={`${ad.name} special offer`} width="640" height="360" loading="lazy" decoding="async" />
   </a>
   <div class="card-body">
     <div>
-      <span class="pill">Sponsored</span>
+      <span class="pill">Special Offer</span>
     </div>
     <h3><a href={ad.url} target="_blank" rel="noopener noreferrer sponsored" style="color:inherit">{ad.name}</a></h3>
-    <div class="meta">Partner offer</div>
+    <div class="meta">Affiliate link</div>
     <div class="card-actions">
       <a class="ticket-btn" href={ad.url} target="_blank" rel="noopener noreferrer sponsored">View offer</a>
     </div>
