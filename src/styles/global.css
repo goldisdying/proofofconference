@@ -186,6 +186,7 @@ button, input, select, textarea { font: inherit; }
   flex: 0 0 auto;
   padding: 0;
   cursor: pointer;
+  position: relative;
 }
 .menu-icon {
   display: block;
@@ -1176,6 +1177,11 @@ h1, h2, h3 {
 }
 @media (max-width: 760px) {
   .wrap { width: min(1280px, calc(100% - 40px)); }
+  .site-header .wrap {
+    width: auto;
+    margin-left: 20px;
+    margin-right: 11px;
+  }
   .logo-mark { height: 36px; }
   .brand { gap: 8px; }
   .brand-word strong { font-size: 1.02rem; }
@@ -1225,13 +1231,25 @@ h1, h2, h3 {
   .site-footer p { margin: 0 0 16px; }
   .footer-links { gap: 8px 18px; margin: 4px 0 18px; }
   .footer-links a { padding: 6px 0; }
-  .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+  .menu-btn::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
   .nav { display: none; }
   .nav.open {
     display: flex;
     position: absolute;
     top: var(--header);
-    left: 20px; right: 20px;
+    left: 20px; right: 11px;
     background: #111;
     border: 1px solid var(--line);
     border-radius: 16px;
