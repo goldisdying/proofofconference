@@ -54,9 +54,23 @@ function apply() {
   if (state.view === "calendar") renderCalendar();
 }
 
+const singleColumnQuery = window.matchMedia("(max-width: 760px)");
+
+function highlightedView(view) {
+  if (view !== "calendar" && singleColumnQuery.matches) return "list";
+  return view;
+}
+
+function syncViewButtons() {
+  const activeView = highlightedView(state.view);
+  document.querySelectorAll("[data-view]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.view === activeView);
+  });
+}
+
 function setView(view) {
   state.view = view;
-  document.querySelectorAll("[data-view]").forEach((btn) => btn.classList.toggle("active", btn.dataset.view === view));
+  syncViewButtons();
   if (listView) {
     listView.hidden = view === "calendar";
     listView.classList.toggle("card-grid", view === "grid");
@@ -131,6 +145,7 @@ function renderCalendar() {
 document.querySelectorAll("[data-view]").forEach((btn) => {
   btn.addEventListener("click", () => setView(btn.dataset.view));
 });
+singleColumnQuery.addEventListener("change", syncViewButtons);
 document.querySelectorAll("[data-chip]").forEach((btn) => {
   btn.addEventListener("click", () => {
     state.chip = btn.dataset.chip;
@@ -408,5 +423,7 @@ if (params.get("search") && search) {
 const requestedView = params.get("view");
 if (requestedView === "list" || requestedView === "calendar" || requestedView === "grid") {
   setView(requestedView);
+} else {
+  syncViewButtons();
 }
 apply();

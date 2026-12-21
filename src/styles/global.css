@@ -277,6 +277,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; }
   border-color: transparent;
 }
 .view-toggle { display: flex; gap: 6px; }
+.view-label-narrow { display: none; }
 .results-meta {
   display: flex;
   justify-content: space-between;
@@ -562,6 +563,14 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; }
   }
   .search-row { grid-template-columns: 1fr auto; }
   .view-toggle { grid-column: 1 / -1; }
+  .view-toggle [data-view="grid"] { display: none; }
+  .view-label-wide { display: none; }
+  .view-label-narrow { display: inline; }
+  .view-toggle:has([data-view="grid"].active) [data-view="list"] {
+    background: var(--orange);
+    color: #160b00;
+    border-color: transparent;
+  }
   .card-grid .card, .card-list .card { grid-template-rows: 180px 1fr; grid-template-columns: 1fr; }
   .cal-day { min-height: 64px; padding: 4px; }
   .cal-bar { font-size: 0.58rem; padding: 1px 3px; }
