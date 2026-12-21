@@ -9,7 +9,6 @@ export const GET: APIRoute = () => {
     { loc: "/about", lastmod: today, priority: "0.7" },
     { loc: "/contact", lastmod: today, priority: "0.5" },
     { loc: "/submit-event/", lastmod: today, priority: "0.6" },
-    { loc: "/subscribe/", lastmod: today, priority: "0.4" },
     { loc: "/blog/", lastmod: today, priority: "0.9" },
     { loc: "/speakers", lastmod: today, priority: "0.7" },
     ...speakers.map((speaker) => ({
@@ -22,9 +21,6 @@ export const GET: APIRoute = () => {
     { loc: "/conferences/europe.html", lastmod: today, priority: "0.8" },
     { loc: "/conferences/united-states.html", lastmod: today, priority: "0.8" },
     { loc: "/conferences/midwest-bitcoin-summit-2026-guide.html", lastmod: today, priority: "0.6" },
-    { loc: "/llms.txt", lastmod: today, priority: "0.4" },
-    { loc: "/llms-full.txt", lastmod: today, priority: "0.4" },
-    { loc: "/conferences.json", lastmod: today, priority: "0.5" },
     ...conferences.filter((conf) => conf.active).map((conf) => ({
       loc: conf.path,
       lastmod: conf.startDate || today,

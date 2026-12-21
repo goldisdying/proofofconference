@@ -5,7 +5,8 @@
   "redirects": [
     { "source": "/about/", "destination": "/about", "permanent": true },
     { "source": "/contact/", "destination": "/contact", "permanent": true },
-    { "source": "/subscribe", "destination": "/subscribe/", "permanent": true },
+    { "source": "/subscribe", "destination": "/#subscribe", "permanent": true },
+    { "source": "/subscribe/", "destination": "/#subscribe", "permanent": true },
     { "source": "/about.html", "destination": "/about", "permanent": true },
     { "source": "/contact.html", "destination": "/contact", "permanent": true },
     { "source": "/speakers.html", "destination": "/speakers", "permanent": true }

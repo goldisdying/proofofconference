@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Logo from "../components/Logo.astro";
 import ads from "../data/ads.json";
-import { absoluteUrl, graph } from "../lib/seo";
+import { absoluteUrl, organizationJsonLd } from "../lib/seo";
 
 const {
   title = "Proof of Conference | Bitcoin Conferences & Event Discounts Worldwide",
@@ -13,6 +13,7 @@ const {
   lang = "en",
   robots = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
 } = Astro.props;
+const pageCanonical = typeof canonical === "string" && canonical ? canonical : null;
 const ogImage = absoluteUrl(image);
 const riverAd = ads.find((ad) => ad?.name === "River" && typeof ad?.url === "string" && ad.url);
 const btcPriceTitle = riverAd
@@ -28,7 +29,7 @@ const btcPriceTitle = riverAd
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <meta name="googlebot" content={robots} />
-    <link rel="canonical" href={canonical} />
+    {pageCanonical && <link rel="canonical" href={pageCanonical} />}
     <link rel="alternate" type="text/plain" href="https://www.proofofconference.com/llms.txt" title="LLM summary" />
     <link rel="alternate" type="application/json" href="https://www.proofofconference.com/conferences.json" title="Conference feed" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -43,7 +44,7 @@ const btcPriceTitle = riverAd
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {pageCanonical && <meta property="og:url" content={pageCanonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={title} />
     <meta property="og:image:width" content="1200" />
@@ -65,7 +66,7 @@ const btcPriceTitle = riverAd
       gtag('js', new Date());
       gtag('config', 'G-JS07Z38EX9');
     </script>
-    <script type="application/ld+json" set:html={JSON.stringify(graph([]))} />
+    <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", ...organizationJsonLd() })} />
     <slot name="head" />
   </head>
   <body>

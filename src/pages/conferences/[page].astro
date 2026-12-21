@@ -87,6 +87,9 @@ const related = conferences.filter((item) => item.active && !item.hideFromDirect
 const guide = (blogIndex as { slug: string; path: string; title: string }[]).find((post) => post.slug === conf.blogSlug);
 const regionPath = regionOf(conf) === "europe" ? "/conferences/europe.html" : regionOf(conf) === "usa" ? "/conferences/united-states.html" : "/";
 const regionName = regionOf(conf) === "europe" ? "Europe" : regionOf(conf) === "usa" ? "United States" : "All conferences";
+const breadcrumbItems = regionPath === "/"
+  ? [{ name: "Home", path: "/" }, { name: conf.name, path: conf.path }]
+  : [{ name: "Home", path: "/" }, { name: regionName, path: regionPath }, { name: conf.name, path: conf.path }];
 const title = conferenceTitle(conf);
 const description = conferenceDescription(conf);
 const aboutHtml = (conf.aboutHtml || "").replace(/(<\/div>\s*)+$/i, "");
@@ -108,11 +111,7 @@ const sources = (conf.sources || []).map((source) => source.trim()).filter(Boole
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(graph([
-      breadcrumbJsonLd([
-        { name: "Home", path: "/" },
-        { name: regionName, path: regionPath },
-        { name: conf.name, path: conf.path },
-      ]),
+      breadcrumbJsonLd(breadcrumbItems),
       eventJsonLd(conf),
       faqJsonLd(faqs),
     ]))} />

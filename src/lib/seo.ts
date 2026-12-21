@@ -1,4 +1,4 @@
-import { cancellationNote, isCanceled, isHistorical, listedSpeakers, locationLabel, type Conference } from "./conferences";
+import { cancellationNote, isCanceled, isUpcoming, listedSpeakers, locationLabel, type Conference } from "./conferences";
 
 export const SITE = "https://www.proofofconference.com";
 export const ORG_NAME = "Proof of Conference";
@@ -45,46 +45,118 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
+function httpsUrl(url: string | null | undefined) {
+  if (!url) return "";
+  return url.replace(/^http:\/\//i, "https://");
+}
+
+function eventPageUrl(conf: Conference) {
+  return `${SITE}${conf.path}`;
+}
+
+function isOnlineEvent(conf: Conference) {
+  return conf.format === "Online" || conf.city === "Online";
+}
+
+function eventOfferUrl(conf: Conference) {
+  if (isCanceled(conf)) return eventPageUrl(conf);
+  return httpsUrl(conf.ticketUrl) || eventPageUrl(conf);
+}
+
+function eventTextBlob(conf: Conference) {
+  return [
+    conf.summary,
+    conf.description,
+    conf.venue,
+    conf.aboutHtml,
+    ...(conf.faqs || []).flatMap((faq) => [faq.question, faq.answer]),
+  ].filter(Boolean).join("\n");
+}
+
+function knownOfferPrice(conf: Conference) {
+  const text = eventTextBlob(conf);
+  const ticketPrices: number[] = [];
+  const ticketPricePatterns = [
+    /(?:starts at|pass is|tickets?(?:\s+\w+){0,4}\s+(?:are|is|cost)|admission(?:\s+\w+){0,3}\s+(?:is|costs?))\s*\$([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]+)?)/gi,
+    /\$([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]+)?)-ticket\b/gi,
+    /\$([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]+)?)\s+(?:ticket|pass|admission)\b/gi,
+  ];
+  for (const pattern of ticketPricePatterns) {
+    for (const match of text.matchAll(pattern)) {
+      const value = Number(match[1].replace(/,/g, ""));
+      if (Number.isFinite(value)) ticketPrices.push(value);
+    }
+  }
+  if (ticketPrices.length) {
+    return { price: String(Math.min(...ticketPrices)), priceCurrency: "USD" };
+  }
+  if (/(?:is a free\b|entry is free|it is a free|free-to-attend|free weekend|FREE event|fully online and free|summit is free|free gathering|free, no-ticket|free two-day|free live online|free three-day|free Bitcoin gathering|Yes\. Entry is free)/i.test(text)) {
+    return { price: "0", priceCurrency: "USD" };
+  }
+  return null;
+}
+
+function eventOffers(conf: Conference) {
+  const canceled = isCanceled(conf);
+  const upcoming = isUpcoming(conf);
+  const price = knownOfferPrice(conf);
+  return {
+    "@type": "Offer",
+    url: eventOfferUrl(conf),
+    availability: canceled
+      ? "https://schema.org/Discontinued"
+      : upcoming
+        ? "https://schema.org/InStock"
+        : "https://schema.org/SoldOut",
+    description: canceled
+      ? "This event was canceled"
+      : upcoming
+        ? (conf.discount?.label || "Tickets available from the official event site")
+        : "Tickets are no longer available",
+    ...(price ? { price: price.price, priceCurrency: price.priceCurrency } : {}),
+  };
+}
+
 export function eventJsonLd(conf: Conference) {
   const loc = locationLabel(conf);
   const sources = (conf.sources || []).filter(Boolean);
-  const archive = isHistorical(conf);
+  const performers = listedSpeakers(conf.speakers).slice(0, 12).map((name) => ({ "@type": "Person", name }));
+  const online = isOnlineEvent(conf);
+  const pageUrl = eventPageUrl(conf);
   return {
     "@type": "Event",
-    "@id": `${SITE}${conf.path}#event`,
+    "@id": `${pageUrl}#event`,
     name: conf.name,
     description: conf.description || conf.summary,
     startDate: conf.startDate || undefined,
     endDate: conf.endDate || undefined,
-    eventAttendanceMode: conf.format === "Online"
+    eventAttendanceMode: online
       ? "https://schema.org/OnlineEventAttendanceMode"
       : "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: isCanceled(conf) ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
     image: conf.image ? [absoluteUrl(conf.image)] : undefined,
-    url: `${SITE}${conf.path}`,
-    location: {
-      "@type": "Place",
-      name: conf.venue || loc || "To be announced",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: conf.city || undefined,
-        addressRegion: conf.state || undefined,
-        addressCountry: conf.country || undefined,
-      },
-    },
+    url: pageUrl,
+    location: online
+      ? {
+          "@type": "VirtualLocation",
+          url: httpsUrl(conf.ticketUrl) || pageUrl,
+        }
+      : {
+          "@type": "Place",
+          name: conf.venue || loc || "To be announced",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: conf.city || undefined,
+            addressRegion: conf.state || undefined,
+            addressCountry: conf.country || undefined,
+          },
+        },
     organizer: { "@id": `${SITE}/#organization` },
-    performer: listedSpeakers(conf.speakers).slice(0, 12).map((name) => ({ "@type": "Person", name })),
+    ...(performers.length ? { performer: performers } : {}),
     ...(sources.length
       ? { subjectOf: sources.map((url) => ({ "@type": "Article", url })) }
       : {}),
-    offers: conf.ticketUrl && !archive && !isCanceled(conf)
-      ? {
-          "@type": "Offer",
-          url: conf.ticketUrl,
-          availability: "https://schema.org/InStock",
-          description: conf.discount?.label || "Tickets available from the official event site",
-        }
-      : undefined,
+    offers: eventOffers(conf),
   };
 }
 
@@ -143,6 +215,6 @@ export function conferenceDescription(conf: Conference) {
 export function graph(nodes: Record<string, unknown>[]) {
   return {
     "@context": "https://schema.org",
-    "@graph": [organizationJsonLd(), ...nodes],
+    "@graph": nodes,
   };
 }
