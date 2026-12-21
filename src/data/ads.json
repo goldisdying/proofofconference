@@ -6,21 +6,15 @@
     "position": 7
   },
   {
-    "name": "BTC Prague 2026",
-    "image": "/ad-poc-btc-prague-2026.jpg",
-    "url": "https://btcprague.com/?promo_id=35835&promo_key=eb83bf115bc6bae5aaad1bc19a4962e9",
-    "position": 11
-  },
-  {
     "name": "River",
     "image": "/ad-poc-river.jpg",
     "url": "https://river.com/invite?r=QDNSENKB",
-    "position": 15
+    "position": 11
   },
   {
     "name": "FOMO21",
     "image": "/ad-poc-fomo21.jpg",
     "url": "https://fomo21.com/discount/POC15AD",
-    "position": 19
+    "position": 15
   }
 ]

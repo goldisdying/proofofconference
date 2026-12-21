@@ -84,7 +84,27 @@ if (naples && /naples27/.test(naples.ticketUrl || "")) {
   fail("Bitcoin Day Naples 2027 still points at the 404 naples27 URL");
 }
 
-if (!Array.isArray(ads) || ads.length < 4) fail("Expected the active partner ad list");
+const expectedAds = [
+  { name: "Bitcoin 2027", position: 7 },
+  { name: "River", position: 11 },
+  { name: "FOMO21", position: 15 },
+];
+if (!Array.isArray(ads) || ads.length !== expectedAds.length) {
+  fail(`Expected ${expectedAds.length} affiliate offer cards, found ${Array.isArray(ads) ? ads.length : 0}`);
+} else {
+  expectedAds.forEach((expected, index) => {
+    const ad = ads[index];
+    if (!ad || ad.name !== expected.name || ad.position !== expected.position) {
+      fail(`Offer card ${index + 1} should be ${expected.name} at slot ${expected.position}`);
+    }
+  });
+}
+if (Array.isArray(ads) && ads.some((ad) => /prague/i.test(ad.name || ""))) {
+  fail("BTC Prague should stay a conference listing, not an offer card");
+}
+if (!conferences.some((item) => item.slug === "btc-prague")) {
+  fail("BTC Prague conference listing is missing");
+}
 if (posts.length < 64) fail(`Expected 64 blog posts, found ${posts.length}`);
 
 for (const post of posts) {

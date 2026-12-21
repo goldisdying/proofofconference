@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ConferenceCard from "../components/ConferenceCard.astro";
+import SpeakerPills from "../components/SpeakerPills.astro";
 import PartnerCard from "../components/PartnerCard.astro";
 import Newsletter from "../components/Newsletter.astro";
 import FaqList from "../components/FaqList.astro";
@@ -39,7 +40,7 @@ const upcomingCount = upcoming.length;
 let upcomingSlot = 0;
 const faqs = [
   { question: "What is Proof of Conference?", answer: "Proof of Conference is a free directory of Bitcoin conferences worldwide, with dates, venues, speakers, ticket links, and verified discount codes." },
-  { question: "How do I save money on Bitcoin conference tickets?", answer: "Use code FOMO at checkout for 10% off at participating events, including Bitcoin 2027 and BTC Prague. Each conference page shows whether a code applies." },
+  { question: "How do I save money on Bitcoin conference tickets?", answer: "Use code FOMO at checkout for 10% off at participating events, including Bitcoin 2027. Each conference page shows whether a code applies." },
   { question: "Where is Bitcoin 2027?", answer: "Bitcoin 2027 is confirmed for July 15-17, 2027 at the Music City Center in Nashville, Tennessee." },
   { question: "What Bitcoin conferences are coming up next?", answer: upcoming.slice(0, 4).map((conf) => `${conf.name} — ${conf.dateLabel}${conf.city ? `, ${conf.city}` : ""}.`).join("\n") },
   { question: "How do I spot date clashes between Bitcoin conferences?", answer: "Switch to Calendar view. Multi-day conferences render as spanning bars, so overlapping events are visible before you book travel." },
@@ -82,14 +83,19 @@ const faqs = [
         </div>
       </div>
       {featured && (
-        <a class="featured" href={featured.path}>
-          {featured.image && <img src={featured.image} alt={featured.name} width="900" height="500" />}
+        <article class="featured">
+          <a class="featured-media" href={featured.path}>
+            {featured.image && <img src={featured.image} alt={featured.name} width="900" height="500" />}
+          </a>
           <div class="featured-body">
-            <span class="pill">Pinned partner · {featured.dateLabel}</span>
-            <h2>{featured.name}</h2>
-            <p>{featured.city}{featured.state ? `, ${featured.state}` : ""} · {featured.venue}</p>
+            <a class="featured-copy" href={featured.path}>
+              <span class="pill">Pinned partner · {featured.dateLabel}</span>
+              <h2>{featured.name}</h2>
+              <p>{featured.city}{featured.state ? `, ${featured.state}` : ""} · {featured.venue}</p>
+            </a>
+            <SpeakerPills speakers={listedSpeakers(featured.speakers)} preview={4} />
           </div>
-        </a>
+        </article>
       )}
     </div>
   </section>
@@ -103,7 +109,10 @@ const faqs = [
         </div>
         <button class="icon-btn" type="button" id="open-filters">Filters</button>
         <div class="view-toggle" role="tablist" aria-label="Directory view">
-          <button class="view-btn" type="button" data-view="list">List</button>
+          <button class="view-btn" type="button" data-view="list">
+            <span class="view-label-wide">List</span>
+            <span class="view-label-narrow">Cards</span>
+          </button>
           <button class="view-btn active" type="button" data-view="grid">Grid</button>
           <button class="view-btn" type="button" data-view="calendar">Calendar</button>
         </div>
