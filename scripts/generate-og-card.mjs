@@ -17,7 +17,7 @@ const outDir = resolve(root, "public");
 const workDir = resolve(root, ".og-card-build");
 const htmlOut = resolve(workDir, "og-card.html");
 const png2x = resolve(workDir, "og-card-2x.png");
-const jpgV3 = resolve(outDir, "og-proof-of-conference-v3.jpg");
+const jpgV4 = resolve(outDir, "og-proof-of-conference-v4.jpg");
 const jpgLegacy = resolve(outDir, "og-proof-of-conference.jpg");
 const ticketPath = resolve(root, "public/poc-logo-option2-transparent.png");
 
@@ -63,14 +63,14 @@ function downsampleToJpeg() {
       "scale=1200:630:flags=lanczos+accurate_rnd+full_chroma_int",
       "-q:v",
       "2",
-      jpgV3,
+      jpgV4,
     ],
     { encoding: "utf8" },
   );
   if (result.status !== 0) {
     throw new Error(`ffmpeg failed:\n${result.stderr || result.stdout}`);
   }
-  copyFileSync(jpgV3, jpgLegacy);
+  copyFileSync(jpgV4, jpgLegacy);
 }
 
 async function render() {
@@ -105,7 +105,7 @@ downsampleToJpeg();
 console.log(
   JSON.stringify(
     {
-      wrote: [jpgV3, jpgLegacy],
+      wrote: [jpgV4, jpgLegacy],
       size: "1200x630",
     },
     null,
