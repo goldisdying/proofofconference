@@ -10,7 +10,7 @@ import { readSession } from "./_x-oauth.js";
 
 const PILOT_SLUG = "neil-jacobs";
 const PILOT_HANDLE = "neiljacobs";
-const FEE_TYPES = new Set(["Set fee", "Prefer not to say", "It depends"]);
+const FEE_TYPES = new Set(["Set fee", "No", "Prefer not to say", "It depends"]);
 const FORMATS = new Set(["Keynotes", "Panels", "Workshops"]);
 const TRAVEL = new Set(["Yes", "No", "It depends"]);
 const TRAVEL_MAIN = new Set(["All travel", "Yes", "No", "It depends"]);
@@ -118,7 +118,7 @@ function publicClaim(fields: ClaimFields) {
     hotelCovered: asString(fields.hotelCovered),
     travelBreakdown: asString(fields.travelBreakdown) === "true" || fields.travelBreakdown === true ? "true" : "",
     feeType,
-    feeAmount: feeType === "Prefer not to say" ? "" : asString(fields.feeAmount),
+    feeAmount: feeType === "Set fee" ? asString(fields.feeAmount) : "",
     contactEmail: asString(fields.contactEmail),
     bio: asString(fields.bio),
     missedPastConferences: asString(fields.missedPastConferences),

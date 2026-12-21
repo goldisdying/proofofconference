@@ -2004,6 +2004,18 @@ h1, h2, h3 {
   font-size: 0.86rem;
   font-weight: 600;
 }
+.speaker-claim-email-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.speaker-claim-email-privacy {
+  color: #ff8c1a;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
 .speaker-claim-actions {
   display: flex;
   gap: 8px;

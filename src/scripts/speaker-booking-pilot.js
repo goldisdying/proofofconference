@@ -1,5 +1,5 @@
 const STORAGE_KEY = "poc-speaker-booking-pilot:neil-jacobs";
-const FEE_TYPES = new Set(["Set fee", "Prefer not to say", "It depends"]);
+const FEE_TYPES = new Set(["Set fee", "No", "Prefer not to say", "It depends"]);
 const FORMAT_ORDER = ["Keynotes", "Panels", "Workshops"];
 const TRAVEL_OPTIONS = ["Yes", "No", "It depends"];
 const TRAVEL_MAIN_OPTIONS = ["All travel", "Yes", "No", "It depends"];
@@ -17,11 +17,16 @@ const DEFAULTS = {
   missedPastConferences: "",
 };
 
+function keepsFeeAmount(feeType) {
+  return feeType === "Set fee";
+}
+
 function feeDisplay(data) {
+  if (data.feeType === "No") return "No speaking fee";
   if (data.feeType === "Prefer not to say") return "This information is not available";
   const amount = String(data.feeAmount || "").trim();
   if (data.feeType === "Set fee") return amount ? `Set fee · ${amount}` : "Set fee";
-  if (data.feeType === "It depends") return amount ? `It depends · ${amount}` : "It depends";
+  if (data.feeType === "It depends") return "It depends";
   return data.feeType || "It depends";
 }
 
@@ -57,7 +62,7 @@ function normalize(raw, fallbackBio = "") {
     hotelCovered,
     travelBreakdown: Boolean(raw?.travelBreakdown) && canBreakDown,
     feeType,
-    feeAmount: feeType === "Prefer not to say" ? "" : String(raw?.feeAmount || "").trim(),
+    feeAmount: keepsFeeAmount(feeType) ? String(raw?.feeAmount || "").trim() : "",
     contactEmail: String(raw?.contactEmail || DEFAULTS.contactEmail).trim() || DEFAULTS.contactEmail,
     bio,
     missedPastConferences: String(raw?.missedPastConferences || "").trim(),
@@ -218,10 +223,15 @@ function syncTravelBreakdown(form) {
 function syncFeeFields(form) {
   const feeType = form.querySelector("[data-claim-fee-type]")?.value;
   const wrap = form.querySelector("[data-claim-fee-amount-wrap]");
+  const amount = form.querySelector("[data-claim-fee-amount]");
   const note = form.querySelector("[data-claim-fee-note]");
-  const hidden = feeType === "Prefer not to say";
-  if (wrap) wrap.hidden = hidden;
-  if (note) note.hidden = !hidden;
+  const showAmount = keepsFeeAmount(feeType);
+  if (wrap) wrap.hidden = !showAmount;
+  if (amount) {
+    amount.disabled = !showAmount;
+    if (!showAmount) amount.value = "";
+  }
+  if (note) note.hidden = feeType !== "Prefer not to say";
 }
 
 function setVerifiedUi(root, verified) {

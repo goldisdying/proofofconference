@@ -193,22 +193,25 @@ const handle = xHandle.replace(/^@/, "");
         Do you have a speaking fee?
         <select name="feeType" data-claim-fee-type>
           <option value="Set fee">Set fee</option>
+          <option value="No">No</option>
           <option value="Prefer not to say">Prefer not to say</option>
           <option value="It depends" selected>It depends</option>
         </select>
       </label>
-      <label data-claim-fee-amount-wrap>
+      <label data-claim-fee-amount-wrap hidden>
         Optional amount
-        <input type="text" name="feeAmount" maxlength="40" inputmode="decimal" placeholder="e.g. 5000" data-claim-fee-amount />
+        <input type="text" name="feeAmount" maxlength="40" inputmode="decimal" placeholder="e.g. 5000" data-claim-fee-amount disabled />
       </label>
       <p class="speaker-claim-help" data-claim-fee-note hidden>
         Shows “This information is not available” on your public profile
       </p>
-      <label>
-        Where should booking requests go?
+      <label class="speaker-claim-email-label">
+        <span class="speaker-claim-email-heading">
+          <span>Where should booking requests go?</span>
+          <span class="speaker-claim-email-privacy">Your email will not be shared publicly. It is only used to forward you booking requests.</span>
+        </span>
         <input type="email" name="contactEmail" required value={defaults.contactEmail} data-claim-email />
       </label>
-      <p class="speaker-claim-help">This will not be shared publicly.</p>
       <label>
         Want to update your bio?
         <textarea name="bio" maxlength="2000" rows="5" required data-claim-bio>{bio}</textarea>
