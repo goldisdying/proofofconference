@@ -66,6 +66,8 @@ function validateClaim(fields: ClaimFields) {
   const travelCovered = asString(fields.travelCovered);
   const feeType = asString(fields.feeType);
   const contactEmail = asString(fields.contactEmail);
+  const bio = asString(fields.bio);
+  const missedPastConferences = asString(fields.missedPastConferences);
 
   if (slug !== PILOT_SLUG) errors.push("This claim pilot is limited to the Neil Jacobs profile.");
   if (!handle) errors.push("X handle is required.");
@@ -78,6 +80,11 @@ function validateClaim(fields: ClaimFields) {
   if (!FEE_TYPES.has(feeType)) errors.push("Select a valid speaking fee option.");
   if (!contactEmail) errors.push("Booking contact email is required.");
   else if (!isValidEmail(contactEmail)) errors.push("Enter a valid booking contact email.");
+  if (!bio) errors.push("Bio is required.");
+  else if (bio.length > 2000) errors.push("Keep the bio to 2000 characters or fewer.");
+  if (missedPastConferences.length > 2000) {
+    errors.push("Keep missed past conferences to 2000 characters or fewer.");
+  }
   return errors;
 }
 
@@ -93,6 +100,9 @@ function publicClaim(fields: ClaimFields) {
     feeType,
     feeAmount: feeType === "Prefer not to say" ? "" : asString(fields.feeAmount),
     contactEmail: asString(fields.contactEmail),
+    bio: asString(fields.bio),
+    missedPastConferences: asString(fields.missedPastConferences),
+    missedPastConferencesStatus: asString(fields.missedPastConferences) ? "submitted_for_review" : "",
   };
 }
 

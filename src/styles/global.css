@@ -1801,16 +1801,6 @@ h1, h2, h3 {
   color: var(--orange-2);
   font-weight: 800;
 }
-.speaker-booking-mailto {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 8px 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(253, 145, 10, 0.4);
-  background: rgba(253, 145, 10, 0.1);
-  font-weight: 800;
-}
 .speaker-booking-claim { display: grid; gap: 6px; justify-items: start; }
 .speaker-booking-claim-note {
   margin: 0;
@@ -1830,9 +1820,16 @@ h1, h2, h3 {
 }
 .speaker-booking-reset:hover { color: var(--orange-2); }
 
+.speaker-booking-review {
+  margin: 8px 0 0;
+  color: var(--orange-2);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
 .speaker-claim-dialog {
   width: min(560px, calc(100% - 24px));
   max-height: calc(100vh - 32px);
+  overflow: auto;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -1875,7 +1872,8 @@ h1, h2, h3 {
 }
 .speaker-claim-form input[type="text"],
 .speaker-claim-form input[type="email"],
-.speaker-claim-form select {
+.speaker-claim-form select,
+.speaker-claim-form textarea {
   width: 100%;
   min-width: 0;
   background: #161616;
@@ -1883,6 +1881,11 @@ h1, h2, h3 {
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 13px 14px;
+}
+.speaker-claim-form textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.5;
 }
 .speaker-claim-fieldset {
   margin: 0;

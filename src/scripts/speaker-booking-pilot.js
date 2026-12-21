@@ -8,6 +8,8 @@ const DEFAULTS = {
   feeType: "It depends",
   feeAmount: "",
   contactEmail: "neil@proofofconference.com",
+  bio: "",
+  missedPastConferences: "",
 };
 
 function feeDisplay(data) {
@@ -18,11 +20,16 @@ function feeDisplay(data) {
   return data.feeType || "It depends";
 }
 
-function normalize(raw) {
+function originalBio(root) {
+  return String(root?.dataset.originalBio || "").trim();
+}
+
+function normalize(raw, fallbackBio = "") {
   const formats = Array.isArray(raw?.formats)
     ? FORMAT_ORDER.filter((format) => raw.formats.includes(format))
     : [...DEFAULTS.formats];
   const feeType = FEE_TYPES.has(raw?.feeType) ? raw.feeType : DEFAULTS.feeType;
+  const bio = String(raw?.bio || fallbackBio || DEFAULTS.bio).trim() || fallbackBio;
   return {
     headline: String(raw?.headline || DEFAULTS.headline).trim() || DEFAULTS.headline,
     formats: formats.length ? formats : [...DEFAULTS.formats],
@@ -30,16 +37,18 @@ function normalize(raw) {
     feeType,
     feeAmount: feeType === "Prefer not to say" ? "" : String(raw?.feeAmount || "").trim(),
     contactEmail: String(raw?.contactEmail || DEFAULTS.contactEmail).trim() || DEFAULTS.contactEmail,
+    bio,
+    missedPastConferences: String(raw?.missedPastConferences || "").trim(),
   };
 }
 
-function loadPreview() {
+function loadPreview(fallbackBio) {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (!stored) return { ...DEFAULTS, formats: [...DEFAULTS.formats] };
-    return normalize(JSON.parse(stored));
+    if (!stored) return { ...DEFAULTS, formats: [...DEFAULTS.formats], bio: fallbackBio };
+    return normalize(JSON.parse(stored), fallbackBio);
   } catch {
-    return { ...DEFAULTS, formats: [...DEFAULTS.formats] };
+    return { ...DEFAULTS, formats: [...DEFAULTS.formats], bio: fallbackBio };
   }
 }
 
@@ -68,14 +77,15 @@ function setStatus(node, kind, message) {
   node.textContent = message || "";
 }
 
-function renderCard(root, data, isPreview) {
+function renderCard(root, data, isPreview, fallbackBio) {
   const headline = root.querySelector("[data-booking-headline]");
   const headlineField = root.querySelector("[data-booking-headline-field]");
   const formats = root.querySelector("[data-booking-formats]");
   const travel = root.querySelector("[data-booking-travel]");
   const fee = root.querySelector("[data-booking-fee]");
-  const email = root.querySelector("[data-booking-email]");
   const reset = root.querySelector("[data-booking-reset]");
+  const review = root.querySelector("[data-booking-review]");
+  const bioNode = document.querySelector(".speaker-profile-bio");
 
   if (headline) headline.textContent = data.headline;
   if (headlineField) headlineField.textContent = data.headline;
@@ -94,10 +104,8 @@ function renderCard(root, data, isPreview) {
     travel.dataset.value = data.travelCovered;
   }
   if (fee) fee.textContent = feeDisplay(data);
-  if (email) {
-    email.textContent = data.contactEmail;
-    email.setAttribute("href", `mailto:${data.contactEmail}`);
-  }
+  if (bioNode) bioNode.textContent = isPreview ? data.bio : fallbackBio;
+  if (review) review.hidden = !(isPreview && data.missedPastConferences);
   if (reset) reset.hidden = !isPreview;
 }
 
@@ -106,10 +114,16 @@ function fillForm(form, data) {
   const email = form.querySelector("[data-claim-email]");
   const feeType = form.querySelector("[data-claim-fee-type]");
   const feeAmount = form.querySelector("[data-claim-fee-amount]");
+  const bio = form.querySelector("[data-claim-bio]");
+  const missed = form.querySelector("[data-claim-missed]");
+  const review = form.querySelector("[data-claim-review]");
   if (headline) headline.value = data.headline;
   if (email) email.value = data.contactEmail;
   if (feeType) feeType.value = data.feeType;
   if (feeAmount) feeAmount.value = data.feeAmount || "";
+  if (bio) bio.value = data.bio || "";
+  if (missed) missed.value = data.missedPastConferences || "";
+  if (review) review.hidden = !data.missedPastConferences;
   for (const box of form.querySelectorAll('input[name="formats"]')) {
     box.checked = data.formats.includes(box.value);
   }
@@ -119,7 +133,7 @@ function fillForm(form, data) {
   syncFeeFields(form);
 }
 
-function readForm(form) {
+function readForm(form, fallbackBio) {
   const formats = [...form.querySelectorAll('input[name="formats"]:checked')].map((input) => input.value);
   return normalize({
     headline: form.querySelector("[data-claim-headline]")?.value,
@@ -128,7 +142,9 @@ function readForm(form) {
     feeType: form.querySelector("[data-claim-fee-type]")?.value,
     feeAmount: form.querySelector("[data-claim-fee-amount]")?.value,
     contactEmail: form.querySelector("[data-claim-email]")?.value,
-  });
+    bio: form.querySelector("[data-claim-bio]")?.value,
+    missedPastConferences: form.querySelector("[data-claim-missed]")?.value,
+  }, fallbackBio);
 }
 
 function syncFeeFields(form) {
@@ -163,11 +179,12 @@ export function bindSpeakerBookingPilot() {
   const codeNode = dialog.querySelector("[data-claim-code]");
   const handleInput = dialog.querySelector("[data-claim-handle]");
   const expectedHandle = String(root.dataset.xHandle || "NeilJacobs").replace(/^@/, "");
-  let preview = loadPreview();
+  const fallbackBio = originalBio(root);
+  let preview = loadPreview(fallbackBio);
   let usingPreview = Boolean(localStorage.getItem(STORAGE_KEY));
   let verificationCode = makeCode();
 
-  renderCard(root, preview, usingPreview);
+  renderCard(root, preview, usingPreview, fallbackBio);
   if (form) fillForm(form, preview);
 
   function openDialog() {
@@ -242,7 +259,7 @@ export function bindSpeakerBookingPilot() {
       return;
     }
 
-    const data = readForm(form);
+    const data = readForm(form, fallbackBio);
     if (!data.headline) {
       setStatus(status, "err", "Add a short speaking headline.");
       return;
@@ -253,6 +270,10 @@ export function bindSpeakerBookingPilot() {
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.contactEmail)) {
       setStatus(status, "err", "Enter a valid booking contact email.");
+      return;
+    }
+    if (!data.bio) {
+      setStatus(status, "err", "Add a short bio.");
       return;
     }
 
@@ -272,6 +293,8 @@ export function bindSpeakerBookingPilot() {
       feeType: data.feeType,
       feeAmount: data.feeAmount,
       contactEmail: data.contactEmail,
+      bio: data.bio,
+      missedPastConferences: data.missedPastConferences,
     };
 
     try {
@@ -302,8 +325,13 @@ export function bindSpeakerBookingPilot() {
     preview = data;
     usingPreview = true;
     savePreview(preview);
-    renderCard(root, preview, true);
-    setStatus(status, "ok", "Booking details saved. Your public card is updated.");
+    renderCard(root, preview, true, fallbackBio);
+    const review = form.querySelector("[data-claim-review]");
+    if (review) review.hidden = !data.missedPastConferences;
+    const confirmation = data.missedPastConferences
+      ? "Saved. Bio preview updated. Past conferences we missed: Submitted for review."
+      : "Booking details saved. Your public card is updated.";
+    setStatus(status, "ok", confirmation);
     if (submit) {
       submit.disabled = false;
       submit.textContent = "Save booking details";
@@ -313,9 +341,9 @@ export function bindSpeakerBookingPilot() {
 
   resetBtn?.addEventListener("click", () => {
     clearPreview();
-    preview = { ...DEFAULTS, formats: [...DEFAULTS.formats] };
+    preview = { ...DEFAULTS, formats: [...DEFAULTS.formats], bio: fallbackBio, missedPastConferences: "" };
     usingPreview = false;
-    renderCard(root, preview, false);
+    renderCard(root, preview, false, fallbackBio);
     if (form) fillForm(form, preview);
   });
 }

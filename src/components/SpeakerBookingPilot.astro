@@ -3,10 +3,12 @@ const {
   speakerName,
   speakerSlug,
   xHandle,
+  bio,
 } = Astro.props as {
   speakerName: string;
   speakerSlug: string;
   xHandle: string;
+  bio: string;
 };
 
 const defaults = {
@@ -25,6 +27,7 @@ const handle = xHandle.replace(/^@/, "");
   data-speaker-booking-pilot
   data-speaker-slug={speakerSlug}
   data-x-handle={handle}
+  data-original-bio={bio}
 >
   <div class="speaker-booking-head">
     <div>
@@ -63,11 +66,7 @@ const handle = xHandle.replace(/^@/, "");
     </div>
     <div class="speaker-booking-field speaker-booking-field-wide">
       <dt>Booking Contact</dt>
-      <dd>
-        <a class="speaker-booking-mailto" data-booking-email href={`mailto:${defaults.contactEmail}`}>
-          {defaults.contactEmail}
-        </a>
-      </dd>
+      <dd data-booking-contact>Private for booking requests</dd>
     </div>
   </dl>
 
@@ -76,6 +75,9 @@ const handle = xHandle.replace(/^@/, "");
       Claim this profile
     </button>
     <p class="speaker-booking-claim-note">Are you this speaker?</p>
+    <p class="speaker-booking-review" data-booking-review hidden>
+      Past conferences we missed: Submitted for review. These stay off the public conference list until approved.
+    </p>
     <button class="speaker-booking-reset" type="button" data-booking-reset hidden>
       Reset preview
     </button>
@@ -127,7 +129,7 @@ const handle = xHandle.replace(/^@/, "");
 
     <div data-claim-step="2" hidden>
       <p class="speaker-claim-copy">
-        Update the five public booking fields. Saving is free and refreshes the Speaking &amp; Booking card on this page.
+        Update your public profile and booking details. Saving is free. Bio edits preview on this page; missed past conferences are saved for review before going live.
       </p>
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
       <label>
@@ -166,6 +168,28 @@ const handle = xHandle.replace(/^@/, "");
         Contact email for booking requests
         <input type="email" name="contactEmail" required value={defaults.contactEmail} data-claim-email />
       </label>
+      <p class="speaker-claim-help">This will not be shared publicly.</p>
+      <label>
+        Bio
+        <textarea name="bio" maxlength="2000" rows="5" required data-claim-bio>{bio}</textarea>
+      </label>
+      <p class="speaker-claim-help">Your current public bio stays unchanged until you save a preview.</p>
+      <label>
+        Past conferences we missed
+        <textarea
+          name="missedPastConferences"
+          maxlength="2000"
+          rows="4"
+          placeholder="One conference per line"
+          data-claim-missed
+        ></textarea>
+      </label>
+      <p class="speaker-claim-help">
+        These entries are saved for review before going live. They will not appear on your public conference list yet.
+      </p>
+      <p class="speaker-booking-review" data-claim-review hidden>
+        Past conferences we missed: Submitted for review.
+      </p>
       <p class="form-status" data-claim-status hidden role="status" aria-live="polite"></p>
       <div class="speaker-claim-actions">
         <button class="ghost-btn" type="button" data-claim-back>Back</button>
