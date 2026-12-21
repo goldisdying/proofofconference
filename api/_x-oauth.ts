@@ -56,14 +56,17 @@ export function magicEditProfile(slug: string) {
 }
 
 export function bearerMatchesSecret(request: Request) {
-  const expected = (process.env.POC_WEBHOOK_SECRET || "").trim();
   const header = request.headers.get("authorization") || "";
-  const match = header.match(/^Bearer\s+(\S+)\s*$/i);
-  const provided = match?.[1] || "";
-  if (!expected || !provided) return false;
+  const provided = header.match(/^Bearer\s+(\S+)\s*$/i)?.[1] || "";
+  if (!provided) return false;
   const left = createHash("sha256").update(provided).digest();
-  const right = createHash("sha256").update(expected).digest();
-  return timingSafeEqual(left, right);
+  let ok = false;
+  for (const secret of [process.env.MAGIC_LINK_MINT_SECRET, process.env.POC_WEBHOOK_SECRET]) {
+    const expected = (secret || "").trim();
+    if (!expected) continue;
+    ok = timingSafeEqual(left, createHash("sha256").update(expected).digest()) || ok;
+  }
+  return ok;
 }
 
 export function oauthConfigured() {
