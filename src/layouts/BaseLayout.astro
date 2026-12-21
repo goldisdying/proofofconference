@@ -24,6 +24,11 @@ const oauthSpeakerSlugs = Object.entries(SPEAKER_BOOKING_PILOTS)
   .filter(([, pilot]) => pilot.oauth)
   .map(([slug]) => slug)
   .join(" ");
+const signInRoles = [
+  { id: "speaker", label: "Sign in as speaker", enabled: true },
+  { id: "organizer", label: "Sign in as organizer", enabled: false },
+  { id: "sponsor", label: "Sign in as sponsor", enabled: false },
+];
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -124,15 +129,33 @@ const oauthSpeakerSlugs = Object.entries(SPEAKER_BOOKING_PILOTS)
           <a href="/about">About</a>
           <a href="/submit-event/">Submit an event</a>
           <a href="/submit-speaker/">Submit a speaker</a>
-          <button
-            class="nav-link"
-            type="button"
-            data-speaker-signin
-            data-oauth-slugs={oauthSpeakerSlugs}
-          >
-            Speaker sign in
-          </button>
-          <a class="nav-cta" href="/#subscribe">Alerts</a>
+          <div class="nav-signin" data-nav-signin data-oauth-slugs={oauthSpeakerSlugs}>
+            <button
+              class="nav-signin-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-controls="nav-signin-menu"
+              data-nav-signin-toggle
+            >
+              Sign in
+              <svg class="nav-signin-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                <path d="M2 3.75 5 6.75 8 3.75" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="nav-signin-menu" id="nav-signin-menu" role="menu" hidden>
+              {signInRoles.map((role) => role.enabled ? (
+                <button class="nav-signin-item" type="button" role="menuitem" data-nav-signin-role={role.id}>
+                  {role.label}
+                </button>
+              ) : (
+                <button class="nav-signin-item is-soon" type="button" role="menuitem" disabled aria-disabled="true">
+                  <span>{role.label}</span>
+                  <span class="nav-signin-badge">Coming soon</span>
+                </button>
+              ))}
+            </div>
+          </div>
         </nav>
       </div>
     </header>
@@ -219,12 +242,45 @@ const oauthSpeakerSlugs = Object.entries(SPEAKER_BOOKING_PILOTS)
         btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       });
 
-      const signInBtn = document.querySelector("[data-speaker-signin]");
+      const signInRoot = document.querySelector("[data-nav-signin]");
+      const signInToggle = signInRoot?.querySelector("[data-nav-signin-toggle]");
+      const signInMenu = signInRoot?.querySelector("#nav-signin-menu");
       const signInDialog = document.querySelector("[data-speaker-signin-dialog]");
       const signInForm = signInDialog?.querySelector("[data-speaker-signin-form]");
       const signInCopy = "Enter the email address on file for your speaker profile and we'll send you a sign-in link.";
       const signInSent = "If that email matches this profile, we've sent a sign-in link. Check your inbox—it expires in 30 minutes.";
-      const oauthSlugs = new Set(String(signInBtn?.dataset.oauthSlugs || "").split(/\s+/).filter(Boolean));
+      const oauthSlugs = new Set(String(signInRoot?.dataset.oauthSlugs || "").split(/\s+/).filter(Boolean));
+
+      function signInMenuOpen() {
+        return Boolean(signInMenu && !signInMenu.hidden);
+      }
+
+      function placeSignInMenu() {
+        if (!signInMenu) return;
+        signInMenu.style.left = "";
+        signInMenu.style.right = "";
+        if (window.matchMedia("(max-width: 1259px)").matches) return;
+        signInMenu.style.right = "0px";
+        const margin = 12;
+        let rect = signInMenu.getBoundingClientRect();
+        if (rect.right > window.innerWidth - margin) {
+          signInMenu.style.right = `${rect.right - (window.innerWidth - margin)}px`;
+          rect = signInMenu.getBoundingClientRect();
+        }
+        if (rect.left < margin) {
+          signInMenu.style.right = "auto";
+          signInMenu.style.left = "0px";
+          rect = signInMenu.getBoundingClientRect();
+          if (rect.left < margin) signInMenu.style.left = `${margin - rect.left}px`;
+        }
+      }
+
+      function setSignInMenu(open) {
+        if (!signInToggle || !signInMenu) return;
+        signInToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        signInMenu.hidden = !open;
+        if (open) placeSignInMenu();
+      }
 
       function closeMenu() {
         nav?.classList.remove("open");
@@ -279,10 +335,32 @@ const oauthSpeakerSlugs = Object.entries(SPEAKER_BOOKING_PILOTS)
         if (!signInDialog) return;
         if (typeof signInDialog.close === "function" && signInDialog.open) signInDialog.close();
         else signInDialog.removeAttribute("open");
-        signInBtn?.focus();
+        signInToggle?.focus();
       }
 
-      signInBtn?.addEventListener("click", openSignInDialog);
+      signInToggle?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        setSignInMenu(!signInMenuOpen());
+      });
+      signInRoot?.querySelector("[data-nav-signin-role='speaker']")?.addEventListener("click", () => {
+        setSignInMenu(false);
+        openSignInDialog();
+      });
+      document.addEventListener("click", (event) => {
+        if (!signInMenuOpen()) return;
+        const target = event.target;
+        if (target instanceof Node && signInRoot?.contains(target)) return;
+        setSignInMenu(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !signInMenuOpen() || signInDialog?.open) return;
+        event.preventDefault();
+        setSignInMenu(false);
+        signInToggle?.focus();
+      });
+      window.addEventListener("resize", () => {
+        if (signInMenuOpen()) placeSignInMenu();
+      });
       signInDialog?.querySelector("[data-speaker-signin-close]")?.addEventListener("click", closeSignInDialog);
       signInDialog?.addEventListener("click", (event) => {
         if (event.target === signInDialog) closeSignInDialog();
