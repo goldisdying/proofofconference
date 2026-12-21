@@ -84,6 +84,21 @@ if (naples && /naples27/.test(naples.ticketUrl || "")) {
   fail("Bitcoin Day Naples 2027 still points at the 404 naples27 URL");
 }
 
+const bitcoin2028 = conferences.find((item) => item.slug === "bitcoin-2028");
+if (!bitcoin2028) fail("Missing bitcoin-2028");
+else {
+  if (!bitcoin2028.active) fail("bitcoin-2028 should stay active and indexable");
+  if (!bitcoin2028.hideFromDirectory) fail("bitcoin-2028 should set hideFromDirectory so it stays out of the default directory");
+  if (bitcoin2028.blogSlug !== "bitcoin-2028-guide") fail("bitcoin-2028 should keep its guide link");
+}
+const bitcoin2027 = conferences.find((item) => item.slug === "bitcoin-2027");
+if (!bitcoin2027?.preview?.links?.some((link) => link.href === "/conferences/bitcoin-2028.html")) {
+  fail("Bitcoin 2027 should link to the Bitcoin 2028 conference page");
+}
+if (!bitcoin2027?.preview?.links?.some((link) => link.href === "/blog/bitcoin-2028-guide.html")) {
+  fail("Bitcoin 2027 should link to the Bitcoin 2028 guide");
+}
+
 const expectedAds = [
   { name: "Bitcoin 2027", position: 7 },
   { name: "River", position: 11 },

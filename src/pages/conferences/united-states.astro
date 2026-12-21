@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ConferenceCard from "../../components/ConferenceCard.astro";
-import { activeConferences, isUpcoming, locationLabel, regionOf } from "../../lib/conferences";
+import { isUpcoming, listedConferences, locationLabel, regionOf } from "../../lib/conferences";
 import { breadcrumbJsonLd, graph, itemListJsonLd } from "../../lib/seo";
-const conferences = activeConferences().filter((conf) => regionOf(conf) === "usa" && isUpcoming(conf));
+const conferences = listedConferences().filter((conf) => regionOf(conf) === "usa" && isUpcoming(conf));
 ---
 <BaseLayout
   title="Bitcoin Conferences in the United States | Proof of Conference"
