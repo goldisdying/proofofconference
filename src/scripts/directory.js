@@ -1,3 +1,5 @@
+import { rankMatch, searchSortKey } from "../lib/search-rank.ts";
+
 const TODAY = "2026-12-21";
 const wraps = [...document.querySelectorAll("[data-wrap]")];
 const listView = document.getElementById("list-view");
@@ -136,8 +138,21 @@ function compareNewest(a, b) {
   return sortValue(b).localeCompare(sortValue(a)) || (a.dataset.name || "").localeCompare(b.dataset.name || "");
 }
 
+function compareSearch(a, b) {
+  const rank = rankMatch(a.dataset.name || "", state.query) - rankMatch(b.dataset.name || "", state.query);
+  if (rank) return rank;
+  return searchSortKey(a.dataset.name || "").localeCompare(searchSortKey(b.dataset.name || ""))
+    || (a.dataset.name || "").localeCompare(b.dataset.name || "");
+}
+
 function reorderDirectory() {
   if (!listView) return;
+  if (state.query) {
+    wraps.sort(compareSearch);
+    wraps.forEach((node) => listView.appendChild(node));
+    [...listView.querySelectorAll("[data-ad-slot]")].forEach((node) => listView.appendChild(node));
+    return;
+  }
   if (!newestFirst()) {
     originalDirectoryOrder.forEach((node) => listView.appendChild(node));
     wraps.sort(compareUpcoming);
@@ -482,7 +497,9 @@ function renderDirectoryPages() {
   const box = document.getElementById("search-pages");
   if (!box) return;
   const query = state.query;
-  const pages = (searchIndex.conferences || []).filter((conf) => conf.path && query && conf.name.toLowerCase().includes(query));
+  const pages = (searchIndex.conferences || [])
+    .filter((conf) => conf.path && query && rankMatch(conf.name, query) < 99)
+    .sort((a, b) => rankMatch(a.name, query) - rankMatch(b.name, query) || searchSortKey(a.name).localeCompare(searchSortKey(b.name)));
   box.replaceChildren();
   if (!pages.length) {
     box.hidden = true;
@@ -503,15 +520,6 @@ function renderDirectoryPages() {
   box.hidden = false;
 }
 
-function rankMatch(value, query) {
-  const text = value.toLowerCase();
-  if (text === query) return 0;
-  if (text.startsWith(query)) return 1;
-  if (text.split(/\s+/).some((part) => part.startsWith(query))) return 2;
-  if (text.includes(query)) return 3;
-  return 99;
-}
-
 function homepageSuggestions(query) {
   const speakers = searchIndex.speakers
     .map((speaker) => ({ ...speaker, rank: rankMatch(speaker.name, query) }))
@@ -526,12 +534,13 @@ function homepageSuggestions(query) {
   const conferences = searchIndex.conferences
     .map((conf) => ({ ...conf, rank: rankMatch(conf.name, query) }))
     .filter((conf) => conf.rank < 99)
-    .sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name))
+    .sort((a, b) => a.rank - b.rank || searchSortKey(a.name).localeCompare(searchSortKey(b.name)) || a.name.localeCompare(b.name))
     .map((conf) => ({
       value: conf.name,
       label: conf.name,
       meta: conf.path ? "Conference page" : "Conference",
       path: conf.path || "",
+      rank: conf.rank,
     }));
   const places = searchIndex.places
     .map((place) => ({ ...place, rank: rankMatch(place.name, query) }))
@@ -539,7 +548,6 @@ function homepageSuggestions(query) {
     .sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name))
     .map((place) => ({ value: place.name, label: place.name, meta: place.kind }));
 
-  const reserved = Math.min(3, conferences.length + places.length);
   const picked = [];
   const seen = new Set();
   const add = (item) => {
@@ -548,7 +556,9 @@ function homepageSuggestions(query) {
     seen.add(key);
     picked.push(item);
   };
-  speakers.slice(0, 8 - reserved).forEach(add);
+  const prefixConferences = conferences.filter((item) => item.rank <= 1);
+  prefixConferences.forEach(add);
+  speakers.slice(0, Math.max(0, 8 - prefixConferences.length)).forEach(add);
   conferences.forEach(add);
   places.forEach(add);
   speakers.forEach(add);
