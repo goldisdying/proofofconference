@@ -14,7 +14,8 @@ import {
 } from "./_form-utils.js";
 
 const SUCCESS_PATH = "/submit-speaker/";
-const ALLOWED_FIELDS = ["name", "x_handle", "topics", "conferences", "email"];
+const PROFILE_REQUIRED = "Provide at least one: X or LinkedIn";
+const ALLOWED_FIELDS = ["firstName", "lastName", "name", "x", "linkedin", "topics", "conferences", "email"];
 
 export async function GET() {
   return methodNotAllowed();
@@ -57,9 +58,12 @@ export async function POST(request) {
       });
     }
 
-    const handle = parseXHandle(fields.x_handle);
-    const clean = publicFields(fields, ALLOWED_FIELDS);
-    clean.x_handle = handle;
+    const { firstName, lastName, name } = speakerNameParts(fields);
+    const profiles = speakerProfiles(fields);
+    const clean = publicFields(
+      { ...fields, firstName, lastName, name, x: profiles.x, linkedin: profiles.linkedin },
+      ALLOWED_FIELDS,
+    );
     clean.form_type = "submit_speaker";
     await deliverSubmission({
       type: "submit_speaker",
@@ -107,19 +111,71 @@ function normalizeConferences(value) {
   return items.filter(Boolean).join("\n");
 }
 
+function speakerNameParts(fields) {
+  const firstName = asString(fields.firstName);
+  const lastName = asString(fields.lastName);
+  const legacyName = asString(fields.name);
+  const name = firstName || lastName ? `${firstName} ${lastName}`.trim() : legacyName;
+  return { firstName, lastName, legacyName, name };
+}
+
+function speakerProfiles(fields) {
+  const xInput = asString(fields.x || fields.x_handle);
+  const linkedinInput = asString(fields.linkedin);
+  const handle = xInput ? parseXHandle(xInput) : "";
+  return {
+    xInput,
+    linkedinInput,
+    x: handle ? `https://x.com/${handle}` : "",
+    linkedin: linkedinInput ? parseLinkedIn(linkedinInput) : "",
+  };
+}
+
+function parseLinkedIn(value) {
+  const raw = asString(value);
+  if (!raw) return "";
+  const withProtocol = /^https?:\/\//i.test(raw)
+    ? raw
+    : /^(?:www\.)?linkedin\.com\//i.test(raw)
+      ? `https://${raw}`
+      : "";
+  if (!withProtocol) return "";
+  try {
+    const url = new URL(withProtocol);
+    const host = url.hostname.replace(/^www\./i, "").toLowerCase();
+    if (host !== "linkedin.com") return "";
+    const parts = url.pathname.split("/").filter(Boolean);
+    if (parts[0]?.toLowerCase() !== "in" || !parts[1]) return "";
+    const slug = decodeURIComponent(parts[1]);
+    if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,100}$/.test(slug)) return "";
+    return `https://www.linkedin.com/in/${slug}`;
+  } catch {
+    return "";
+  }
+}
+
 function validateSubmitSpeaker(fields) {
   const errors = [];
-  const name = asString(fields.name);
-  const handleInput = asString(fields.x_handle);
-  const handle = parseXHandle(handleInput);
+  const { firstName, lastName, legacyName, name } = speakerNameParts(fields);
+  const profiles = speakerProfiles(fields);
   const topics = asString(fields.topics);
   const conferences = asString(fields.conferences);
   const email = asString(fields.email);
 
-  if (!name) errors.push("Your name is required.");
-  else if (name.length > 120) errors.push("Keep your name to 120 characters or fewer.");
-  if (!handleInput) errors.push("X handle is required.");
-  else if (!handle) errors.push("Enter an X handle like @yourhandle or https://x.com/yourhandle.");
+  if (firstName || lastName || !legacyName) {
+    if (!firstName) errors.push("First name is required.");
+    else if (firstName.length > 60) errors.push("Keep your first name to 60 characters or fewer.");
+    if (!lastName) errors.push("Last name is required.");
+    else if (lastName.length > 60) errors.push("Keep your last name to 60 characters or fewer.");
+  }
+  if (name.length > 120) errors.push("Keep your name to 120 characters or fewer.");
+  if (!profiles.xInput && !profiles.linkedinInput) errors.push(PROFILE_REQUIRED);
+  else {
+    if (profiles.xInput && !profiles.x) errors.push("Enter an X handle like @yourhandle or https://x.com/yourhandle.");
+    if (profiles.linkedinInput && !profiles.linkedin) {
+      errors.push("Enter a LinkedIn profile URL like https://www.linkedin.com/in/yourname.");
+    }
+  }
   if (!topics) errors.push("Tell us what you speak on.");
   else if (topics.length > 500) errors.push("Keep speaking topics to 500 characters or fewer.");
   if (!conferences) errors.push("List the Bitcoin conferences you have spoken at, including years.");

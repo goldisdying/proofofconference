@@ -80,8 +80,9 @@ const validContact = {
 };
 
 const validSpeaker = {
-  name: "Ada Speaker",
-  x_handle: "@adaspeaks",
+  firstName: "Ada",
+  lastName: "Speaker",
+  x: "@adaspeaks",
   topics: "Bitcoin self-custody, Lightning payments, and conference keynotes",
   conferences: "Bitcoin 2025, BTC Prague 2024",
   email: "ada@example.com",
@@ -224,14 +225,23 @@ try {
     process.env.POC_WEBHOOK_URL = "https://hooks.example.test/poc";
     process.env.POC_WEBHOOK_SECRET = "test-secret";
     const { status, body } = await read(
-      await submitSpeaker(jsonRequest("/api/submit-speaker", { ...validSpeaker, x_handle: "https://x.com/adaspeaks" })),
+      await submitSpeaker(jsonRequest("/api/submit-speaker", {
+        ...validSpeaker,
+        x: "https://x.com/adaspeaks",
+        linkedin: "https://www.linkedin.com/in/ada-speaker/",
+      })),
     );
     assert(status === 200 && body.ok === true, `expected 200 ok, got ${status} ${JSON.stringify(body)}`);
     assert(calls.length === 1, "valid speaker submission should be forwarded once");
     assert(calls[0].url === "https://hooks.example.test/poc", "should POST to POC_WEBHOOK_URL");
     assert(calls[0].body.type === "submit_speaker", "webhook payload should include type");
     assert(calls[0].body.form_type === "submit_speaker", "webhook payload should include form_type");
-    assert(calls[0].body.x_handle === "adaspeaks", "webhook payload should normalize the X handle");
+    assert(calls[0].body.firstName === "Ada", "webhook payload should include firstName");
+    assert(calls[0].body.lastName === "Speaker", "webhook payload should include lastName");
+    assert(calls[0].body.name === "Ada Speaker", "webhook payload should compose name from first and last");
+    assert(calls[0].body.x === "https://x.com/adaspeaks", "webhook payload should include a clean X profile");
+    assert(calls[0].body.linkedin === "https://www.linkedin.com/in/ada-speaker", "webhook payload should include a clean LinkedIn profile");
+    assert(!calls[0].body.x_handle, "webhook payload should not keep the legacy x_handle field");
     assert(calls[0].headers.Authorization === "Bearer test-secret", "webhook should send bearer secret");
     delete process.env.POC_WEBHOOK_URL;
     delete process.env.POC_WEBHOOK_SECRET;
@@ -299,6 +309,28 @@ try {
     assert(calls.length === 0, "academic spam must not be forwarded");
   });
 
+  await check("legacy speaker name is still accepted", async () => {
+    process.env.POC_WEBHOOK_URL = "https://hooks.example.test/poc";
+    process.env.POC_WEBHOOK_SECRET = "test-secret";
+    const { firstName, lastName, ...legacySpeaker } = validSpeaker;
+    const { status, body } = await read(
+      await submitSpeaker(jsonRequest("/api/submit-speaker", { ...legacySpeaker, name: "Ada Speaker" })),
+    );
+    assert(status === 200 && body.ok === true, "legacy name-only submissions should succeed");
+    assert(calls[0].body.name === "Ada Speaker", "legacy name should be forwarded");
+    assert(!calls[0].body.firstName && !calls[0].body.lastName, "legacy submissions should not invent name parts");
+    delete process.env.POC_WEBHOOK_URL;
+    delete process.env.POC_WEBHOOK_SECRET;
+  });
+
+  await check("speaker first and last name are both required", async () => {
+    const { status, body } = await read(
+      await submitSpeaker(jsonRequest("/api/submit-speaker", { ...validSpeaker, lastName: " " })),
+    );
+    assert(status === 400 && /last name is required/i.test(body.error || ""), "missing last name should return a 400");
+    assert(calls.length === 0, "incomplete names must not be forwarded");
+  });
+
   await check("missing submit-speaker fields", async () => {
     const { status, body } = await read(
       await submitSpeaker(jsonRequest("/api/submit-speaker", { _loadedAt: loadedAt(), email: "not-an-email" })),
@@ -308,11 +340,52 @@ try {
     assert(calls.length === 0, "invalid submissions must not be forwarded");
   });
 
+  await check("speaker LinkedIn alone is enough", async () => {
+    process.env.POC_WEBHOOK_URL = "https://hooks.example.test/poc";
+    process.env.POC_WEBHOOK_SECRET = "test-secret";
+    const { x, ...withoutX } = validSpeaker;
+    const { status, body } = await read(
+      await submitSpeaker(jsonRequest("/api/submit-speaker", { ...withoutX, linkedin: "linkedin.com/in/ada-speaker" })),
+    );
+    assert(status === 200 && body.ok === true, "LinkedIn-only submissions should succeed");
+    assert(calls[0].body.linkedin === "https://www.linkedin.com/in/ada-speaker", "LinkedIn URL should be canonical");
+    assert(!calls[0].body.x, "omitted X should not be forwarded");
+    delete process.env.POC_WEBHOOK_URL;
+    delete process.env.POC_WEBHOOK_SECRET;
+  });
+
+  await check("legacy speaker x_handle is accepted as x", async () => {
+    process.env.POC_WEBHOOK_URL = "https://hooks.example.test/poc";
+    process.env.POC_WEBHOOK_SECRET = "test-secret";
+    const { x, ...withoutX } = validSpeaker;
+    const { status, body } = await read(
+      await submitSpeaker(jsonRequest("/api/submit-speaker", { ...withoutX, x_handle: "@adaspeaks" })),
+    );
+    assert(status === 200 && body.ok === true, "legacy x_handle submissions should succeed");
+    assert(calls[0].body.x === "https://x.com/adaspeaks", "legacy x_handle should be forwarded as x");
+    delete process.env.POC_WEBHOOK_URL;
+    delete process.env.POC_WEBHOOK_SECRET;
+  });
+
+  await check("speaker profile requires X or LinkedIn", async () => {
+    const { x, ...withoutX } = validSpeaker;
+    const { status, body } = await read(await submitSpeaker(jsonRequest("/api/submit-speaker", withoutX)));
+    assert(status === 400 && body.error === "Provide at least one: X or LinkedIn", "missing profiles should explain the requirement");
+    assert(calls.length === 0, "submissions without a profile must not be forwarded");
+  });
+
   await check("invalid speaker X handle", async () => {
     const { status, body } = await read(
-      await submitSpeaker(jsonRequest("/api/submit-speaker", { ...validSpeaker, x_handle: "https://example.com/nope" })),
+      await submitSpeaker(jsonRequest("/api/submit-speaker", { ...validSpeaker, x: "https://example.com/nope" })),
     );
     assert(status === 400 && /X handle/i.test(body.error || ""), "invalid handle should return a 400");
+  });
+
+  await check("invalid speaker LinkedIn profile", async () => {
+    const { status, body } = await read(
+      await submitSpeaker(jsonRequest("/api/submit-speaker", { ...validSpeaker, linkedin: "https://example.com/in/ada" })),
+    );
+    assert(status === 400 && /LinkedIn profile URL/i.test(body.error || ""), "invalid LinkedIn URL should return a 400");
   });
 
   await check("invalid optional speaker email", async () => {

@@ -23,8 +23,34 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
       <input class="hp" type="text" name="website_confirm" tabindex="-1" autocomplete="off" />
       <input type="hidden" name="_loadedAt" id="submit-speaker-loaded-at" />
-      <label>Your name * <input type="text" name="name" required maxlength="120" autocomplete="name" /></label>
-      <label>X handle * <input type="text" name="x_handle" required maxlength="80" placeholder="@yourhandle or https://x.com/yourhandle" autocomplete="username" /></label>
+      <div class="speaker-name-fields">
+        <label>First name * <input type="text" name="firstName" required maxlength="60" autocomplete="given-name" /></label>
+        <label>Last name * <input type="text" name="lastName" required maxlength="60" autocomplete="family-name" /></label>
+      </div>
+      <div class="speaker-profile-fields">
+        <label>X profile
+          <input
+            type="text"
+            name="x"
+            maxlength="200"
+            placeholder="@yourhandle or https://x.com/yourhandle"
+            autocomplete="username"
+            aria-describedby="speaker-profile-hint"
+          />
+        </label>
+        <label>LinkedIn profile
+          <input
+            type="text"
+            name="linkedin"
+            maxlength="300"
+            inputmode="url"
+            placeholder="https://www.linkedin.com/in/yourname"
+            autocomplete="url"
+            aria-describedby="speaker-profile-hint"
+          />
+        </label>
+        <p class="form-hint" id="speaker-profile-hint" data-profile-hint>Provide at least one: X or LinkedIn</p>
+      </div>
       <label>What do you speak on? *
         <textarea name="topics" required maxlength="500" rows="3" placeholder="Topics, areas of focus, or your speaking headline"></textarea>
       </label>
