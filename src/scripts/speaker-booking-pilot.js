@@ -1,4 +1,7 @@
 const STORAGE_KEY = "poc-speaker-booking-pilot:neil-jacobs";
+const OWNER_DEVICE_KEY = "poc-speaker-owner-device:neil-jacobs";
+const CLAIM_LABEL = "Claim this profile";
+const OWNER_EDIT_LABEL = "Sign in to edit your profile";
 const FEE_TYPES = new Set(["Set fee", "No", "Prefer not to say", "It depends"]);
 const FORMAT_ORDER = ["Keynotes", "Panels", "Workshops", "Fireside chats"];
 const TRAVEL_OPTIONS = ["Yes", "No", "It depends"];
@@ -344,12 +347,39 @@ function syncFeeFields(form) {
   if (note) note.hidden = !showNote;
 }
 
-function setVerifiedUi(root, verified) {
+function hasOwnerDeviceFlag() {
+  try {
+    return localStorage.getItem(OWNER_DEVICE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function setOwnerDeviceFlag() {
+  try {
+    localStorage.setItem(OWNER_DEVICE_KEY, "1");
+  } catch {
+    // Ignore private-mode storage failures; the live session still gates editing.
+  }
+}
+
+function clearOwnerDeviceFlag() {
+  try {
+    localStorage.removeItem(OWNER_DEVICE_KEY);
+  } catch {
+    // Ignore storage failures on sign-out.
+  }
+}
+
+function setVerifiedUi(root, verified, ownerDevice = hasOwnerDeviceFlag()) {
   const claimBtn = root.querySelector("[data-claim-open]");
+  const label = claimBtn?.querySelector(".speaker-claim-beam-label");
   const note = root.querySelector("[data-claim-note]");
   const verifiedBox = root.querySelector("[data-claim-verified]");
-  if (claimBtn) claimBtn.hidden = verified;
-  if (note) note.hidden = verified;
+  const ownerShortcut = Boolean(verified || ownerDevice);
+  if (claimBtn) claimBtn.hidden = false;
+  if (label) label.textContent = ownerShortcut ? OWNER_EDIT_LABEL : CLAIM_LABEL;
+  if (note) note.hidden = ownerShortcut;
   if (verifiedBox) verifiedBox.hidden = !verified;
 }
 
@@ -414,7 +444,6 @@ export function bindSpeakerBookingPilot() {
   const form = dialog.querySelector("[data-claim-form]");
   const bookingForm = bookingDialog.querySelector("[data-booking-form]");
   const openBtn = claimRoot.querySelector("[data-claim-open]");
-  const editBtn = claimRoot.querySelector("[data-claim-edit]");
   const bookingOpenBtn = root.querySelector("[data-booking-open]");
   const bookingCloseBtn = bookingDialog.querySelector("[data-booking-close]");
   const closeBtn = dialog.querySelector("[data-claim-close]");
@@ -427,10 +456,12 @@ export function bindSpeakerBookingPilot() {
   let preview = loadPreview(fallbackBio);
   let usingPreview = Boolean(localStorage.getItem(STORAGE_KEY));
   let verified = false;
+  let ownerDevice = hasOwnerDeviceFlag();
 
   renderCard(root, preview, usingPreview, fallbackBio);
   if (form) fillForm(form, preview);
   markBookingLoaded(bookingForm);
+  setVerifiedUi(claimRoot, verified, ownerDevice);
 
   function openEditor() {
     if (!verified) return;
@@ -447,7 +478,7 @@ export function bindSpeakerBookingPilot() {
 
   function closeDialog() {
     closeDialogElement(dialog);
-    (verified ? editBtn : openBtn)?.focus();
+    openBtn?.focus();
   }
 
   function openChooser() {
@@ -503,7 +534,11 @@ export function bindSpeakerBookingPilot() {
     }
 
     verified = Boolean(session.matched);
-    setVerifiedUi(claimRoot, verified);
+    if (verified) {
+      setOwnerDeviceFlag();
+      ownerDevice = true;
+    }
+    setVerifiedUi(claimRoot, verified, ownerDevice);
     if (retryBtn) retryBtn.hidden = claim !== "mismatch";
 
     if (verified || claim === "verified") {
@@ -571,7 +606,6 @@ export function bindSpeakerBookingPilot() {
 
   openBtn?.addEventListener("click", openChooser);
   retryBtn?.addEventListener("click", openChooser);
-  editBtn?.addEventListener("click", openEditor);
   bookingOpenBtn?.addEventListener("click", openBookingDialog);
   bookingCloseBtn?.addEventListener("click", closeBookingDialog);
   closeBtn?.addEventListener("click", closeDialog);
@@ -608,6 +642,7 @@ export function bindSpeakerBookingPilot() {
     } catch {
       // Reload anyway so the public claim CTA returns.
     }
+    clearOwnerDeviceFlag();
     window.location.assign("/speakers/neil-jacobs.html");
   });
 
