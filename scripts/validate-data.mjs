@@ -131,6 +131,59 @@ for (const post of posts) {
 const blogFiles = readdirSync(resolve(root, "src/data/posts")).filter((name) => name.endsWith(".json"));
 if (blogFiles.length < 64) fail(`Expected 64 blog JSON files, found ${blogFiles.length}`);
 
+const historical = load("src/data/historical-conferences.json");
+if (!Array.isArray(historical) || historical.length !== 83) {
+  fail(`Expected 83 historical conferences, found ${Array.isArray(historical) ? historical.length : 0}`);
+}
+const historicalYears = new Set();
+const historicalSpeakers = new Set();
+for (const conf of Array.isArray(historical) ? historical : []) {
+  const required = ["id", "slug", "path", "name", "dateLabel", "startDate", "endDate", "active"];
+  for (const key of required) {
+    if (conf[key] === undefined || conf[key] === null || conf[key] === "") {
+      fail(`${conf.name || conf.slug || "historical"} missing ${key}`);
+    }
+  }
+  if (slugs.has(conf.slug)) fail(`Historical slug collides with the live directory: ${conf.slug}`);
+  slugs.add(conf.slug);
+  if (paths.has(conf.path)) fail(`Historical path collides with the live directory: ${conf.path}`);
+  paths.add(conf.path);
+  if (conf.path !== `/conferences/${conf.slug}.html`) {
+    fail(`${conf.slug} path must stay /conferences/${conf.slug}.html`);
+  }
+  if (conf.startDate && !/^\d{4}-\d{2}-\d{2}$/.test(conf.startDate)) {
+    fail(`${conf.slug} has invalid startDate ${conf.startDate}`);
+  }
+  if (conf.endDate && conf.startDate && conf.endDate < conf.startDate) {
+    fail(`${conf.slug} ends before it starts`);
+  }
+  if ((conf.endDate || "") >= "2026-12-21") {
+    fail(`${conf.slug} is not a past historical conference`);
+  }
+  if (conf.blogSlug) fail(`${conf.slug} should not have a blog post`);
+  if (!Array.isArray(conf.notableMoments) || conf.notableMoments.length === 0 || conf.notableMoments.some((moment) => !String(moment || "").trim())) {
+    fail(`${conf.slug} is missing verified notableMoments`);
+  }
+  if (!Array.isArray(conf.sources) || conf.sources.length === 0 || conf.sources.some((source) => !/^https?:\/\//.test(source))) {
+    fail(`${conf.slug} is missing verified sources`);
+  }
+  if (!conf.image) fail(`${conf.slug} is missing a card image`);
+  else {
+    const imagePath = resolve(root, "public", conf.image.replace(/^\//, ""));
+    if (!existsSync(imagePath)) fail(`${conf.slug} image missing: ${conf.image}`);
+  }
+  historicalYears.add((conf.startDate || "").slice(0, 4));
+  for (const name of conf.speakers || []) {
+    if (name && name.trim()) historicalSpeakers.add(name.trim());
+  }
+}
+for (let year = 2011; year <= 2024; year += 1) {
+  if (!historicalYears.has(String(year))) fail(`Historical archive is missing ${year}`);
+}
+if (historicalSpeakers.size !== 324) {
+  fail(`Expected 324 unique historical speakers, found ${historicalSpeakers.size}`);
+}
+
 const headshotFile = resolve(root, "src/data/speaker-headshots.json");
 if (!existsSync(headshotFile)) {
   fail("Missing src/data/speaker-headshots.json");
@@ -156,4 +209,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Validated ${conferences.length} conferences, ${posts.length} posts, and ${ads.length} ads.`);
+console.log(`Validated ${conferences.length} conferences, ${historical.length} historical conferences, ${posts.length} posts, and ${ads.length} ads.`);

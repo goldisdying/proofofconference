@@ -278,6 +278,26 @@ h1, h2, h3 {
   color: #160b00;
   border-color: transparent;
 }
+.year-chips { padding-top: 0; }
+.year-chips .chip { padding: 6px 11px; font-size: 0.8rem; }
+.year-label {
+  align-self: center;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.archive-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: -4px 0 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
 .view-toggle { display: flex; gap: 6px; }
 .view-label-narrow { display: none; }
 .results-meta {
@@ -595,6 +615,49 @@ h1, h2, h3 {
 .faq h2, .detail h2 {
   margin-top: 1.4em;
 }
+.notable-moments {
+  margin-top: 28px;
+  padding: 22px 24px 8px;
+  background: #101010;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--orange);
+  border-radius: 18px;
+}
+.notable-moments h2 {
+  margin: 0.25em 0 0.4em;
+}
+.notable-moments ol {
+  margin: 0.4em 0 1.1em;
+  padding-left: 1.25em;
+  display: grid;
+  gap: 14px;
+}
+.notable-moments li {
+  line-height: 1.7;
+  padding-left: 4px;
+}
+.source-list {
+  margin-top: 28px;
+}
+.source-list h2 {
+  margin-top: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.source-list ol {
+  margin: 0.55em 0 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 8px;
+}
+.source-list a {
+  color: var(--muted);
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+.source-list a:hover { color: var(--orange-2); }
 
 .update-box, .status-box, .code-banner, .cta-box, .fomo21-box, .brand-feature, .conference-entry {
   background: #101010;

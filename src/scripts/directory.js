@@ -17,14 +17,22 @@ const state = {
   attendance: "",
   discount: "",
   speaker: "",
+  year: "",
   month: new Date("2027-01-01T00:00:00"),
 };
 
-function matches(el) {
+function matches(el, options = {}) {
+  const ignoreSchedule = options.ignoreSchedule === true;
   const hay = `${el.dataset.name} ${el.dataset.country} ${el.querySelector(".meta")?.textContent || ""} ${el.dataset.speakers}`.toLowerCase();
   if (state.query && !hay.includes(state.query)) return false;
-  if (state.when === "upcoming" && el.dataset.upcoming !== "1") return false;
-  if (state.when === "past" && el.dataset.upcoming === "1") return false;
+  if (!ignoreSchedule) {
+    if (state.when === "upcoming" && el.dataset.upcoming !== "1") return false;
+    if (state.when === "past" && el.dataset.upcoming === "1") return false;
+    if (state.chip === "2027" && !(el.dataset.start || "").startsWith("2027")) return false;
+    if (state.chip === "past" && el.dataset.upcoming === "1") return false;
+    if (state.chip === "upcoming" && el.dataset.upcoming !== "1") return false;
+    if (state.year && el.dataset.startYear !== state.year) return false;
+  }
   if (state.region && el.dataset.region !== state.region) return false;
   if (state.country && el.dataset.country !== state.country) return false;
   if (state.attendance && el.dataset.attendance !== state.attendance) return false;
@@ -33,24 +41,48 @@ function matches(el) {
   if (state.chip === "discount" && el.dataset.discount !== "1") return false;
   if (state.chip === "usa" && el.dataset.region !== "usa") return false;
   if (state.chip === "europe" && el.dataset.region !== "europe") return false;
-  if (state.chip === "2027" && !(el.dataset.start || "").startsWith("2027")) return false;
-  if (state.chip === "past" && el.dataset.upcoming === "1") return false;
-  if (state.chip === "upcoming" && el.dataset.upcoming !== "1") return false;
   return true;
 }
 
+function syncYearUi() {
+  const past = state.chip === "past" || state.when === "past";
+  const bar = document.getElementById("year-chips");
+  if (bar) bar.hidden = !past;
+  if (!past) state.year = "";
+  document.querySelectorAll("#year-chips [data-year]").forEach((chip) => {
+    chip.classList.toggle("active", (chip.dataset.year || "") === state.year);
+  });
+  const select = document.getElementById("filter-year");
+  if (select && select.value !== state.year) select.value = state.year;
+}
+
 function apply() {
+  syncYearUi();
   let visible = 0;
   wraps.forEach((el) => {
     const show = matches(el);
     el.hidden = !show;
     if (show) visible += 1;
   });
-  const showAds = !state.query && !state.region && !state.country && !state.attendance && !state.discount && !state.speaker && (state.chip === "upcoming" || state.chip === "2027") && state.when === "upcoming";
+  const showAds = !state.query && !state.region && !state.country && !state.attendance && !state.discount && !state.speaker && !state.year && (state.chip === "upcoming" || state.chip === "2027") && state.when === "upcoming";
   document.querySelectorAll("[data-ad-slot]").forEach((el) => {
     el.hidden = !showAds;
   });
   if (resultCount) resultCount.textContent = `${visible} conference${visible === 1 ? "" : "s"}`;
+  const hint = document.getElementById("archive-hint");
+  const hintText = document.getElementById("archive-hint-text");
+  const searching = state.query || state.speaker || state.country || state.region;
+  const onUpcoming = state.when === "upcoming" && state.chip !== "past";
+  let archiveHits = 0;
+  if (visible === 0 && searching && onUpcoming) {
+    archiveHits = wraps.filter((el) => el.dataset.upcoming !== "1" && matches(el, { ignoreSchedule: true })).length;
+  }
+  if (hint && hintText) {
+    hint.hidden = archiveHits === 0;
+    if (archiveHits) {
+      hintText.textContent = `${archiveHits} conference${archiveHits === 1 ? "" : "s"} in the 2011–2026 archive.`;
+    }
+  }
   renderDirectoryPages();
   if (state.view === "calendar") renderCalendar();
 }
@@ -147,17 +179,45 @@ document.querySelectorAll("[data-view]").forEach((btn) => {
   btn.addEventListener("click", () => setView(btn.dataset.view));
 });
 singleColumnQuery.addEventListener("change", syncViewButtons);
-document.querySelectorAll("[data-chip]").forEach((btn) => {
+document.querySelectorAll("#quick-chips [data-chip]").forEach((btn) => {
   btn.addEventListener("click", () => {
     state.chip = btn.dataset.chip;
-    document.querySelectorAll("[data-chip]").forEach((chip) => chip.classList.toggle("active", chip === btn));
-    if (state.chip === "past") state.when = "past";
-    else if (state.chip === "all") state.when = "all";
-    else state.when = "upcoming";
+    document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip === btn));
+    if (state.chip === "past") {
+      state.when = "past";
+      if (!state.year) state.month = new Date(2026, 11, 1);
+    } else if (state.chip === "all") state.when = "all";
+    else {
+      state.when = "upcoming";
+      state.year = "";
+      if (state.chip === "upcoming" || state.chip === "2027") state.month = new Date(2027, 0, 1);
+    }
     const when = document.getElementById("filter-when");
     if (when) when.value = state.when;
     apply();
   });
+});
+document.querySelectorAll("#year-chips [data-year]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.year = btn.dataset.year || "";
+    if (state.chip === "upcoming" || state.chip === "all" || state.chip === "2027") state.chip = "past";
+    state.when = "past";
+    document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === state.chip));
+    const when = document.getElementById("filter-when");
+    if (when) when.value = "past";
+    if (state.year) state.month = new Date(Number(state.year), 0, 1);
+    else state.month = new Date(2026, 11, 1);
+    apply();
+  });
+});
+document.getElementById("show-archive")?.addEventListener("click", () => {
+  if (state.chip === "upcoming" || state.chip === "all" || state.chip === "2027") state.chip = "past";
+  state.when = "past";
+  document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === state.chip));
+  const when = document.getElementById("filter-when");
+  if (when) when.value = "past";
+  if (!state.year) state.month = new Date(2026, 11, 1);
+  apply();
 });
 search?.addEventListener("input", () => {
   state.query = search.value.trim().toLowerCase();
@@ -175,7 +235,15 @@ backdrop?.addEventListener("click", () => {
 ["filter-when", "filter-region", "filter-country", "filter-attendance", "filter-discount"].forEach((id) => {
   document.getElementById(id)?.addEventListener("change", (event) => {
     const value = event.target.value;
-    if (id === "filter-when") state.when = value;
+    if (id === "filter-when") {
+      state.when = value;
+      if ((state.chip === "upcoming" || state.chip === "past" || state.chip === "all") && state.chip !== value) {
+        state.chip = value;
+        document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === value));
+      }
+      if (value === "past") state.month = state.year ? new Date(Number(state.year), 0, 1) : new Date(2026, 11, 1);
+      if (value === "upcoming") state.month = new Date(2027, 0, 1);
+    }
     if (id === "filter-region") state.region = value;
     if (id === "filter-country") state.country = value;
     if (id === "filter-attendance") state.attendance = value;
@@ -187,18 +255,31 @@ document.getElementById("filter-speaker")?.addEventListener("input", (event) => 
   state.speaker = event.target.value.trim().toLowerCase();
   apply();
 });
+document.getElementById("filter-year")?.addEventListener("change", (event) => {
+  state.year = event.target.value;
+  if (state.year) {
+    state.when = "past";
+    if (state.chip === "upcoming" || state.chip === "all" || state.chip === "2027") state.chip = "past";
+    document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === state.chip));
+    const when = document.getElementById("filter-when");
+    if (when) when.value = "past";
+    state.month = new Date(Number(state.year), 0, 1);
+  }
+  apply();
+});
 document.getElementById("reset-filters")?.addEventListener("click", () => {
-  Object.assign(state, { chip: "upcoming", query: "", when: "upcoming", region: "", country: "", attendance: "", discount: "", speaker: "" });
+  Object.assign(state, { chip: "upcoming", query: "", when: "upcoming", region: "", country: "", attendance: "", discount: "", speaker: "", year: "" });
   if (search) search.value = "";
   searchTypeahead.close();
   speakerTypeahead.close();
-  document.querySelectorAll("[data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === "upcoming"));
-  ["filter-region", "filter-country", "filter-attendance", "filter-discount", "filter-speaker"].forEach((id) => {
+  document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === "upcoming"));
+  ["filter-region", "filter-country", "filter-attendance", "filter-discount", "filter-speaker", "filter-year"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
   const when = document.getElementById("filter-when");
   if (when) when.value = "upcoming";
+  state.month = new Date(2027, 0, 1);
   apply();
 });
 document.getElementById("cal-prev")?.addEventListener("click", () => {
