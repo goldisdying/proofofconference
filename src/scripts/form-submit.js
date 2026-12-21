@@ -7,11 +7,25 @@ function setStatus(form, kind, message) {
   status.textContent = message || "";
 }
 
+function addPayloadValue(data, key, value) {
+  if (Object.prototype.hasOwnProperty.call(data, key)) {
+    if (!Array.isArray(data[key])) data[key] = [data[key]];
+    data[key].push(value);
+    return;
+  }
+  data[key] = value;
+}
+
 function formPayload(form) {
   const data = {};
   const formData = new FormData(form);
   for (const [key, value] of formData.entries()) {
-    data[key] = typeof value === "string" ? value : "";
+    addPayloadValue(data, key, typeof value === "string" ? value : "");
+  }
+  if (Array.isArray(data.conferences)) {
+    data.conferences = data.conferences.map((value) => value.trim()).filter(Boolean);
+  } else if (typeof data.conferences === "string") {
+    data.conferences = data.conferences.trim();
   }
   for (const checkbox of form.querySelectorAll('input[type="checkbox"]')) {
     if (!checkbox.name) continue;

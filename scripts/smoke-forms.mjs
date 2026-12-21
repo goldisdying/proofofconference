@@ -225,6 +225,26 @@ try {
     delete process.env.POC_WEBHOOK_SECRET;
   });
 
+  await check("speaker conference rows are joined cleanly", async () => {
+    process.env.POC_WEBHOOK_URL = "https://hooks.example.test/poc";
+    process.env.POC_WEBHOOK_SECRET = "test-secret";
+    const { status, body } = await read(
+      await submitSpeaker(
+        jsonRequest("/api/submit-speaker", {
+          ...validSpeaker,
+          conferences: ["  Bitcoin 2024 Nashville  ", "", "BTC Prague 2024"],
+        }),
+      ),
+    );
+    assert(status === 200 && body.ok === true, "array conference rows should succeed");
+    assert(
+      calls[0].body.conferences === "Bitcoin 2024 Nashville\nBTC Prague 2024",
+      "webhook should receive trimmed non-empty conference rows",
+    );
+    delete process.env.POC_WEBHOOK_URL;
+    delete process.env.POC_WEBHOOK_SECRET;
+  });
+
   await check("optional speaker email can be omitted", async () => {
     process.env.POC_WEBHOOK_URL = "https://hooks.example.test/poc";
     process.env.POC_WEBHOOK_SECRET = "test-secret";

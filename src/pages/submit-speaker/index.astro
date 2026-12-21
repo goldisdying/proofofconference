@@ -28,9 +28,22 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <label>What do you speak on? *
         <textarea name="topics" required maxlength="500" rows="3" placeholder="Topics, areas of focus, or your speaking headline"></textarea>
       </label>
-      <label>Which Bitcoin conferences have you spoken at? *
-        <textarea name="conferences" required maxlength="2000" rows="4" placeholder="Conference names and years so we can verify, e.g. Bitcoin 2025, BTC Prague 2024"></textarea>
-      </label>
+      <div class="conference-field">
+        <p class="conference-label" id="conference-label">Which Bitcoin conferences have you spoken at? *</p>
+        <div class="conference-rows" data-conference-rows>
+          <div class="conference-row">
+            <input
+              type="text"
+              name="conferences"
+              required
+              maxlength="200"
+              placeholder="e.g., Bitcoin 2024 Nashville"
+              aria-labelledby="conference-label"
+            />
+            <button class="conference-add" type="button" data-conference-add aria-label="Add another conference">+</button>
+          </div>
+        </div>
+      </div>
       <label>Contact email
         <input type="email" name="email" maxlength="254" autocomplete="email" />
         <span class="form-hint">Optional and private. Used only if we need to follow up on your submission.</span>
@@ -44,5 +57,46 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   <script>
     import { bindPageForms } from "../../scripts/form-submit.js";
     bindPageForms();
+
+    const MAX_CONFERENCES = 25;
+    const form = document.querySelector("form[data-api-form]");
+    const rows = form?.querySelector("[data-conference-rows]");
+    const addButton = form?.querySelector("[data-conference-add]");
+
+    function conferenceInputs() {
+      return [...(rows?.querySelectorAll('input[name="conferences"]') || [])];
+    }
+
+    function syncRequired() {
+      const inputs = conferenceInputs();
+      inputs.forEach((input, index) => {
+        input.required = index === 0;
+      });
+    }
+
+    function addConferenceRow(focus = true) {
+      if (!rows || conferenceInputs().length >= MAX_CONFERENCES) return;
+      const row = document.createElement("div");
+      row.className = "conference-row";
+      row.innerHTML = `
+        <input type="text" name="conferences" maxlength="200" placeholder="e.g., Bitcoin 2024 Nashville" aria-labelledby="conference-label" />
+        <button class="conference-remove" type="button" data-conference-remove aria-label="Remove conference">×</button>
+      `;
+      rows.append(row);
+      syncRequired();
+      if (focus) row.querySelector("input")?.focus();
+    }
+
+    addButton?.addEventListener("click", () => addConferenceRow(true));
+    rows?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-conference-remove]");
+      if (!button) return;
+      button.closest(".conference-row")?.remove();
+      syncRequired();
+    });
+    form?.addEventListener("reset", () => {
+      conferenceInputs().slice(1).forEach((input) => input.closest(".conference-row")?.remove());
+      syncRequired();
+    });
   </script>
 </BaseLayout>

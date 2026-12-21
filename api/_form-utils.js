@@ -67,7 +67,7 @@ export async function parseBody(request) {
       error.status = 400;
       throw error;
     }
-    return Object.fromEntries(new URLSearchParams(raw));
+    return Object.fromEntries(collectSearchParams(raw));
   }
 
   try {
@@ -76,7 +76,20 @@ export async function parseBody(request) {
   } catch {
     // Fall through to URL-encoded parsing.
   }
-  return Object.fromEntries(new URLSearchParams(raw));
+  return Object.fromEntries(collectSearchParams(raw));
+}
+
+function collectSearchParams(raw) {
+  const out = {};
+  for (const [key, value] of new URLSearchParams(raw)) {
+    if (Object.prototype.hasOwnProperty.call(out, key)) {
+      if (!Array.isArray(out[key])) out[key] = [out[key]];
+      out[key].push(value);
+    } else {
+      out[key] = value;
+    }
+  }
+  return Object.entries(out);
 }
 
 export function asString(value) {

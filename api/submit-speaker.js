@@ -23,6 +23,7 @@ export async function GET() {
 export async function POST(request) {
   try {
     const fields = await parseBody(request);
+    fields.conferences = normalizeConferences(fields.conferences);
 
     if (honeypotFilled(fields) || submittedTooFast(fields)) {
       return finish(request, {
@@ -95,6 +96,15 @@ export default async function handler(req, res) {
   }
   const method = String(req.method || "GET").toUpperCase();
   await runNodeHandler(req, res, method === "POST" ? POST : GET);
+}
+
+function normalizeConferences(value) {
+  const items = Array.isArray(value)
+    ? value.map(asString)
+    : asString(value)
+        .split(/\n+/)
+        .map((item) => item.trim());
+  return items.filter(Boolean).join("\n");
 }
 
 function validateSubmitSpeaker(fields) {
