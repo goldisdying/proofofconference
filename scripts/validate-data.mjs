@@ -156,8 +156,8 @@ const historical = load("src/data/historical-conferences.json");
 if (!Array.isArray(conferences) || conferences.length < 267) {
   fail(`Expected the 2025 backfill to land in the live directory, found ${conferences.length} conferences`);
 }
-if (!Array.isArray(historical) || historical.length !== 189) {
-  fail(`Expected 189 historical conferences, found ${Array.isArray(historical) ? historical.length : 0}`);
+if (!Array.isArray(historical) || historical.length !== 191) {
+  fail(`Expected 191 historical conferences, found ${Array.isArray(historical) ? historical.length : 0}`);
 }
 const historicalYears = new Set();
 const historicalSpeakers = new Set();
