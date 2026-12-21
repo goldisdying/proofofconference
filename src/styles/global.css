@@ -188,6 +188,56 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; }
   grid-template-columns: 1fr auto auto;
   gap: 8px;
 }
+.search-suggest { position: relative; min-width: 0; }
+.suggest-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 70;
+  display: grid;
+  gap: 2px;
+  max-height: min(320px, 52vh);
+  overflow: auto;
+  padding: 6px;
+  background: #141414;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.search-suggest.open-up .suggest-list {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.suggest-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 10px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.suggest-item:hover, .suggest-item.active { background: #1f1f1f; }
+.suggest-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.suggest-meta {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
 .search-row input::placeholder, .field::placeholder { color: #c8c0b4; }
 .search-row input, .field, select.field {
   width: 100%;
@@ -263,6 +313,36 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; }
 .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
 .card h3 { margin: 0; font-size: 1.15rem; }
 .meta { color: var(--muted); font-size: 0.88rem; }
+.card-speakers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.speaker-tag, .speaker-more {
+  max-width: 100%;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.speaker-tag {
+  background: #1a1a1a;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.speaker-tag:hover { color: var(--orange-2); border-color: rgba(253, 145, 10, 0.45); }
+.speaker-more {
+  background: transparent;
+  border: 1px dashed #3a3a3a;
+  color: var(--muted);
+  cursor: pointer;
+}
+.speaker-more:hover { color: var(--text); border-color: rgba(253, 145, 10, 0.45); }
 .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
 .code-pill, .ticket-btn, .save-btn {
   border-radius: 999px;

@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Newsletter from "../../components/Newsletter.astro";
 import FactBlock from "../../components/FactBlock.astro";
-import { conferences, locationLabel, regionOf, type Conference } from "../../lib/conferences";
+import { conferences, listedSpeakers, locationLabel, regionOf, type Conference } from "../../lib/conferences";
 import { breadcrumbJsonLd, conferenceDescription, conferenceTitle, eventJsonLd, faqJsonLd, graph } from "../../lib/seo";
 import blogIndex from "../../data/blog-index.json";
 
@@ -80,6 +80,7 @@ export function getStaticPaths() {
 
 const { conf } = Astro.props as { conf: Conference };
 const loc = locationLabel(conf);
+const speakers = listedSpeakers(conf.speakers);
 const related = conferences.filter((item) => item.active && item.slug !== conf.slug && item.country === conf.country && (item.endDate || "") >= "2026-12-21").slice(0, 4);
 const guide = (blogIndex as { slug: string; path: string; title: string }[]).find((post) => post.slug === conf.blogSlug);
 const regionPath = regionOf(conf) === "europe" ? "/conferences/europe.html" : regionOf(conf) === "usa" ? "/conferences/united-states.html" : "/";
@@ -147,11 +148,11 @@ const faqs = conf.faqs?.length ? conf.faqs : [
         {conf.attendanceLabel && <div class="kv"><span>Attendance</span><b>{conf.attendanceLabel}</b></div>}
         <div class="kv"><span>Format</span><b>{conf.format}</b></div>
         {aboutHtml && <div class="prose" set:html={aboutHtml} />}
-        {conf.speakers.length > 0 && (
+        {speakers.length > 0 && (
           <>
             <h2>Speakers and notable attendees</h2>
             <div class="speaker-cloud">
-              {conf.speakers.slice(0, 40).map((speaker) => (
+              {speakers.slice(0, 40).map((speaker) => (
                 <a href={`/speakers?q=${encodeURIComponent(speaker)}`}>{speaker}</a>
               ))}
             </div>

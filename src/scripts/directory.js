@@ -148,8 +148,14 @@ search?.addEventListener("input", () => {
   apply();
 });
 document.getElementById("open-filters")?.addEventListener("click", () => openFilters(true));
-document.getElementById("close-filters")?.addEventListener("click", () => openFilters(false));
-backdrop?.addEventListener("click", () => openFilters(false));
+document.getElementById("close-filters")?.addEventListener("click", () => {
+  speakerTypeahead.close();
+  openFilters(false);
+});
+backdrop?.addEventListener("click", () => {
+  speakerTypeahead.close();
+  openFilters(false);
+});
 ["filter-when", "filter-region", "filter-country", "filter-attendance", "filter-discount"].forEach((id) => {
   document.getElementById(id)?.addEventListener("change", (event) => {
     const value = event.target.value;
@@ -168,6 +174,8 @@ document.getElementById("filter-speaker")?.addEventListener("input", (event) => 
 document.getElementById("reset-filters")?.addEventListener("click", () => {
   Object.assign(state, { chip: "upcoming", query: "", when: "upcoming", region: "", country: "", attendance: "", discount: "", speaker: "" });
   if (search) search.value = "";
+  searchTypeahead.close();
+  speakerTypeahead.close();
   document.querySelectorAll("[data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === "upcoming"));
   ["filter-region", "filter-country", "filter-attendance", "filter-discount", "filter-speaker"].forEach((id) => {
     const el = document.getElementById(id);
@@ -190,12 +198,215 @@ document.body.addEventListener("click", (event) => {
   if (btn) copyCode(btn.dataset.copy, btn);
 });
 
+const searchIndex = JSON.parse(document.getElementById("search-index")?.textContent || '{"speakers":[],"conferences":[],"places":[]}');
+
+function rankMatch(value, query) {
+  const text = value.toLowerCase();
+  if (text === query) return 0;
+  if (text.startsWith(query)) return 1;
+  if (text.split(/\s+/).some((part) => part.startsWith(query))) return 2;
+  if (text.includes(query)) return 3;
+  return 99;
+}
+
+function homepageSuggestions(query) {
+  const speakers = searchIndex.speakers
+    .map((speaker) => ({ ...speaker, rank: rankMatch(speaker.name, query) }))
+    .filter((speaker) => speaker.rank < 99)
+    .sort((a, b) => a.rank - b.rank || b.count - a.count || a.name.localeCompare(b.name))
+    .map((speaker) => ({
+      value: speaker.name,
+      label: speaker.name,
+      meta: speaker.count === 1 ? "Speaker · 1 event" : `Speaker · ${speaker.count} events`,
+    }));
+  const conferences = searchIndex.conferences
+    .map((conf) => ({ ...conf, rank: rankMatch(conf.name, query) }))
+    .filter((conf) => conf.rank < 99)
+    .sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name))
+    .map((conf) => ({ value: conf.name, label: conf.name, meta: "Conference" }));
+  const places = searchIndex.places
+    .map((place) => ({ ...place, rank: rankMatch(place.name, query) }))
+    .filter((place) => place.rank < 99)
+    .sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name))
+    .map((place) => ({ value: place.name, label: place.name, meta: place.kind }));
+
+  const reserved = Math.min(3, conferences.length + places.length);
+  const picked = [];
+  const seen = new Set();
+  const add = (item) => {
+    const key = item.value.toLowerCase();
+    if (seen.has(key) || picked.length === 8) return;
+    seen.add(key);
+    picked.push(item);
+  };
+  speakers.slice(0, 8 - reserved).forEach(add);
+  conferences.forEach(add);
+  places.forEach(add);
+  speakers.forEach(add);
+  return picked;
+}
+
+function speakerSuggestions(query) {
+  return searchIndex.speakers
+    .map((speaker) => ({ ...speaker, rank: rankMatch(speaker.name, query) }))
+    .filter((speaker) => speaker.rank < 99)
+    .sort((a, b) => a.rank - b.rank || b.count - a.count || a.name.localeCompare(b.name))
+    .slice(0, 8)
+    .map((speaker) => ({
+      value: speaker.name,
+      label: speaker.name,
+      meta: speaker.count === 1 ? "1 event" : `${speaker.count} events`,
+    }));
+}
+
+function attachTypeahead(input, list, getSuggestions, onSelect) {
+  if (!input || !list) return { close() {} };
+  const wrap = input.closest(".search-suggest");
+  let items = [];
+  let active = -1;
+
+  function close() {
+    list.hidden = true;
+    list.innerHTML = "";
+    wrap?.classList.remove("open-up");
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    items = [];
+    active = -1;
+  }
+
+  function placeList() {
+    wrap?.classList.remove("open-up");
+    const inputRect = input.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - inputRect.bottom;
+    const spaceAbove = inputRect.top;
+    const needed = Math.min(list.scrollHeight || 220, 280);
+    if (spaceBelow < needed + 12 && spaceAbove > spaceBelow) {
+      wrap?.classList.add("open-up");
+    }
+    list.scrollIntoView({ block: "nearest" });
+  }
+
+  function render() {
+    const query = input.value.trim().toLowerCase();
+    if (!query) {
+      close();
+      return;
+    }
+    items = getSuggestions(query);
+    if (!items.length) {
+      close();
+      return;
+    }
+    active = 0;
+    list.innerHTML = items.map((item, index) => (
+      `<button class="suggest-item${index === 0 ? " active" : ""}" type="button" role="option" id="${list.id}-opt-${index}" data-index="${index}" aria-selected="${index === 0 ? "true" : "false"}"><span class="suggest-name">${escapeHtml(item.label)}</span><span class="suggest-meta">${escapeHtml(item.meta)}</span></button>`
+    )).join("");
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    input.setAttribute("aria-activedescendant", `${list.id}-opt-0`);
+    placeList();
+  }
+
+  function highlight(next) {
+    if (!items.length) return;
+    active = (next + items.length) % items.length;
+    [...list.querySelectorAll(".suggest-item")].forEach((el, index) => {
+      const on = index === active;
+      el.classList.toggle("active", on);
+      el.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    input.setAttribute("aria-activedescendant", `${list.id}-opt-${active}`);
+    list.querySelector(".suggest-item.active")?.scrollIntoView({ block: "nearest" });
+  }
+
+  function choose(index) {
+    const item = items[index];
+    if (!item) return;
+    input.value = item.value;
+    close();
+    onSelect(item.value);
+  }
+
+  input.addEventListener("input", render);
+  input.addEventListener("focus", render);
+  input.addEventListener("keydown", (event) => {
+    if (list.hidden) {
+      if (event.key === "ArrowDown") render();
+      return;
+    }
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      highlight(active + 1);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      highlight(active - 1);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      choose(active < 0 ? 0 : active);
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+    }
+  });
+  list.addEventListener("mousedown", (event) => {
+    event.preventDefault();
+  });
+  list.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-index]");
+    if (btn) choose(Number(btn.dataset.index));
+  });
+  return { close, render };
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+const searchTypeahead = attachTypeahead(
+  search,
+  document.getElementById("search-suggest"),
+  homepageSuggestions,
+  (value) => {
+    state.query = value.trim().toLowerCase();
+    apply();
+  },
+);
+const speakerTypeahead = attachTypeahead(
+  document.getElementById("filter-speaker"),
+  document.getElementById("speaker-suggest"),
+  speakerSuggestions,
+  (value) => {
+    state.speaker = value.trim().toLowerCase();
+    apply();
+  },
+);
+
+document.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+  if (!event.target.closest(".search-suggest")) {
+    searchTypeahead.close();
+    speakerTypeahead.close();
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    searchTypeahead.close();
+    speakerTypeahead.close();
+  }
+});
+
 const params = new URLSearchParams(location.search);
 if (params.get("search") && search) {
   search.value = params.get("search");
   state.query = search.value.trim().toLowerCase();
 }
-if (params.get("view") === "calendar" || params.get("view") === "grid") {
-  setView(params.get("view"));
+const requestedView = params.get("view");
+if (requestedView === "list" || requestedView === "calendar" || requestedView === "grid") {
+  setView(requestedView);
 }
 apply();

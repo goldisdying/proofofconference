@@ -9,7 +9,9 @@ import {
   attendanceBucket,
   isUpcoming,
   locationLabel,
+  listedSpeakers,
   regionOf,
+  speakers,
 } from "../lib/conferences";
 import { faqJsonLd, graph, itemListJsonLd } from "../lib/seo";
 
@@ -20,7 +22,18 @@ const conferences = activeConferences().sort((a, b) => {
 const upcoming = conferences.filter((conf) => isUpcoming(conf));
 const featured = conferences.find((conf) => conf.pinned) || upcoming[0];
 const countries = new Set(conferences.map((conf) => conf.country).filter(Boolean));
-const speakerCount = new Set(conferences.flatMap((conf) => conf.speakers)).size;
+const speakerCount = new Set(conferences.flatMap((conf) => listedSpeakers(conf.speakers))).size;
+const searchIndex = {
+  speakers: speakers
+    .filter((speaker) => speaker.name && speaker.name !== "Coming Soon...")
+    .map((speaker) => ({ name: speaker.name, count: speaker.count })),
+  conferences: conferences.map((conf) => ({ name: conf.name })),
+  places: [
+    ...new Set(conferences.map((conf) => conf.city).filter(Boolean)),
+  ].map((name) => ({ name, kind: "City" })).concat(
+    [...countries].sort().map((name) => ({ name, kind: "Country" })),
+  ),
+};
 const adByPosition = new Map(ads.map((ad) => [ad.position, ad]));
 const upcomingCount = upcoming.length;
 let upcomingSlot = 0;
@@ -84,7 +97,10 @@ const faqs = [
   <section class="toolbar">
     <div class="wrap">
       <div class="search-row">
-        <input id="search" type="search" placeholder="Search conferences, cities, speakers" autocomplete="off" />
+        <div class="search-suggest">
+          <input id="search" type="search" placeholder="Search events, speakers" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-suggest" />
+          <div class="suggest-list" id="search-suggest" role="listbox" hidden></div>
+        </div>
         <button class="icon-btn" type="button" id="open-filters">Filters</button>
         <div class="view-toggle" role="tablist" aria-label="Directory view">
           <button class="view-btn" type="button" data-view="list">List</button>
@@ -132,7 +148,7 @@ const faqs = [
               data-region={regionOf(conf)}
               data-discount={conf.discount ? "1" : "0"}
               data-attendance={attendanceBucket(conf)}
-              data-speakers={conf.speakers.join("|")}
+              data-speakers={listedSpeakers(conf.speakers).join("|")}
               data-format={conf.format}
               data-upcoming={upcoming ? "1" : "0"}
               hidden={!upcoming}
@@ -237,7 +253,10 @@ const faqs = [
         </select>
       </label>
       <label>Speaker
-        <input class="field" id="filter-speaker" type="search" placeholder="Speaker name" />
+        <div class="search-suggest">
+          <input class="field" id="filter-speaker" type="search" placeholder="Speaker name" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="speaker-suggest" />
+          <div class="suggest-list" id="speaker-suggest" role="listbox" hidden></div>
+        </div>
       </label>
     </div>
   </aside>
@@ -250,6 +269,7 @@ const faqs = [
     datePrecision: conf.datePrecision,
     upcoming: isUpcoming(conf),
   })))} />
+  <script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex)} />
   <script>
     import "../scripts/directory.js";
   </script>

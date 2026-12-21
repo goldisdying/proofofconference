@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { activeConferences, isUpcoming, locationLabel } from "../lib/conferences";
+import { activeConferences, isUpcoming, listedSpeakers, locationLabel } from "../lib/conferences";
 import blogIndex from "../data/blog-index.json";
 
 export const GET: APIRoute = () => {
@@ -23,7 +23,7 @@ export const GET: APIRoute = () => {
     lines.push(`- Dates: ${conf.dateLabel}`);
     lines.push(`- Location: ${locationLabel(conf) || "TBA"}`);
     lines.push(`- Venue: ${conf.venue || "TBA"}`);
-    lines.push(`- Speakers: ${conf.speakers.slice(0, 20).join(", ") || "Not yet published"}`);
+    lines.push(`- Speakers: ${listedSpeakers(conf.speakers).slice(0, 20).join(", ") || "Not yet published"}`);
     lines.push(`- Discount: ${conf.discount?.code ? `code ${conf.discount.code}` : conf.discount?.label || "None listed"}`);
     lines.push(`- Tickets: ${conf.ticketUrl || "See conference page"}`);
     lines.push("");

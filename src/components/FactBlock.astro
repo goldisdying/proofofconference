@@ -1,6 +1,7 @@
 ---
+import { listedSpeakers } from "../lib/conferences";
 const { conf, loc } = Astro.props;
-const speakers = (conf.speakers || []).slice(0, 8);
+const speakers = listedSpeakers(conf.speakers || []).slice(0, 8);
 ---
 <section class="fact-block" aria-label={`${conf.name} key facts`}>
   <h2>Key facts</h2>
