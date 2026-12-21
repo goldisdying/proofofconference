@@ -17,8 +17,9 @@ const outDir = resolve(root, "public");
 const workDir = resolve(root, ".og-card-build");
 const htmlOut = resolve(workDir, "og-card.html");
 const png2x = resolve(workDir, "og-card-2x.png");
-const jpgV2 = resolve(outDir, "og-proof-of-conference-v2.jpg");
+const jpgV3 = resolve(outDir, "og-proof-of-conference-v3.jpg");
 const jpgLegacy = resolve(outDir, "og-proof-of-conference.jpg");
+const ticketPath = resolve(root, "public/poc-logo-option2-transparent.png");
 
 const FONT_SOURCES = {
   "fraunces-latin.woff2":
@@ -26,40 +27,6 @@ const FONT_SOURCES = {
   "plus-jakarta-sans-latin.woff2":
     "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
 };
-
-function listedSpeakers(speakers = []) {
-  return speakers.filter((name) => {
-    const value = String(name || "").trim();
-    return value && !/^coming soon\.?\.?\.?$/i.test(value);
-  });
-}
-
-function loadStats() {
-  const current = JSON.parse(readFileSync(resolve(root, "src/data/conferences.json"), "utf8"));
-  const historicalRaw = JSON.parse(readFileSync(resolve(root, "src/data/historical-conferences.json"), "utf8"));
-  const currentSlugs = new Set(current.map((conf) => conf.slug));
-  const historical = historicalRaw.filter((conf) => !currentSlugs.has(conf.slug));
-  const historicalSlugs = new Set(historical.map((conf) => conf.slug));
-  const listed = [...current, ...historical].filter((conf) => conf.active && !conf.hideFromDirectory);
-  const todayMatch = readFileSync(resolve(root, "src/lib/conferences.ts"), "utf8").match(/export const TODAY = "([^"]+)"/);
-  const today = todayMatch?.[1] || new Date().toISOString().slice(0, 10);
-  const upcoming = listed.filter((conf) => {
-    if (historicalSlugs.has(conf.slug)) return false;
-    if (!conf.endDate && !conf.startDate) return true;
-    return (conf.endDate || conf.startDate || "") >= today;
-  });
-  const years = [...new Set(listed.map((conf) => (conf.startDate || "").slice(0, 4)).filter(Boolean))].sort();
-  const upcomingYears = [...new Set(upcoming.map((conf) => (conf.startDate || conf.endDate || "").slice(0, 4)).filter(Boolean))].sort();
-  const speakers = new Set(listed.flatMap((conf) => listedSpeakers(conf.speakers))).size;
-  const upcomingLabel =
-    upcomingYears.length === 1 ? `Upcoming ${upcomingYears[0]} events` : "Upcoming events";
-  return {
-    upcomingCount: String(upcoming.length),
-    upcomingLabel,
-    archiveRange: years.length ? `${years[0]}–${years[years.length - 1]}` : "2011–2027",
-    speakerCount: speakers.toLocaleString("en-US"),
-  };
-}
 
 async function ensureFonts() {
   mkdirSync(fontDir, { recursive: true });
@@ -74,14 +41,13 @@ async function ensureFonts() {
   }
 }
 
-function fillTemplate(stats) {
+function fillTemplate() {
   const html = readFileSync(templatePath, "utf8")
-    .replaceAll("{{UPCOMING_COUNT}}", stats.upcomingCount)
-    .replaceAll("{{UPCOMING_LABEL}}", stats.upcomingLabel)
-    .replaceAll("{{ARCHIVE_RANGE}}", stats.archiveRange)
-    .replaceAll("{{SPEAKER_COUNT}}", stats.speakerCount)
     .replaceAll('url("./fonts/', `url("${pathToFileURL(fontDir).href}/`)
-    .replaceAll('src="../public/poc-logo-option2-transparent.png"', `src="${pathToFileURL(resolve(root, "public/poc-logo-option2-transparent.png")).href}"`);
+    .replaceAll(
+      'src="../public/poc-logo-option2-transparent.png"',
+      `src="${pathToFileURL(ticketPath).href}"`,
+    );
   mkdirSync(workDir, { recursive: true });
   writeFileSync(htmlOut, html);
 }
@@ -97,14 +63,14 @@ function downsampleToJpeg() {
       "scale=1200:630:flags=lanczos+accurate_rnd+full_chroma_int",
       "-q:v",
       "2",
-      jpgV2,
+      jpgV3,
     ],
     { encoding: "utf8" },
   );
   if (result.status !== 0) {
     throw new Error(`ffmpeg failed:\n${result.stderr || result.stdout}`);
   }
-  copyFileSync(jpgV2, jpgLegacy);
+  copyFileSync(jpgV3, jpgLegacy);
 }
 
 async function render() {
@@ -132,17 +98,15 @@ async function render() {
   }
 }
 
-const stats = loadStats();
 await ensureFonts();
-fillTemplate(stats);
+fillTemplate();
 await render();
 downsampleToJpeg();
 console.log(
   JSON.stringify(
     {
-      wrote: [jpgV2, jpgLegacy],
+      wrote: [jpgV3, jpgLegacy],
       size: "1200x630",
-      stats,
     },
     null,
     2,
