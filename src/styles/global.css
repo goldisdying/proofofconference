@@ -870,6 +870,20 @@ h1, h2, h3 {
   object-fit: contain;
   background: #0b0b0b;
 }
+.detail.sovereign-detail .detail-hero-media,
+.detail.sovereign-detail .detail-hero-media img,
+.detail.sovereign-detail .detail-hero img {
+  background: #001839;
+  border: 0;
+  box-shadow: none;
+}
+.detail.sovereignty-summit-detail .detail-hero-media,
+.detail.sovereignty-summit-detail .detail-hero-media img,
+.detail.sovereignty-summit-detail .detail-hero img {
+  background: #fcfaf6;
+  border: 0;
+  box-shadow: none;
+}
 .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
 .card-pills { display: flex; flex-wrap: wrap; gap: 6px; }
 .card h3 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
@@ -934,7 +948,16 @@ h1, h2, h3 {
 .card.sovereign-card .card-media,
 .card.sovereign-card img,
 .card.sovereign-card .ph {
-  background: #001227;
+  background: #001839;
+  border: 0;
+  box-shadow: none;
+}
+.card.sovereignty-summit-card .card-media,
+.card.sovereignty-summit-card img,
+.card.sovereignty-summit-card .ph {
+  background: #fcfaf6;
+  border: 0;
+  box-shadow: none;
 }
 .card.sovereign-card h3,
 .card.sovereign-card h3 a {

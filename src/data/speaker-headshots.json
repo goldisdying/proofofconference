@@ -6838,13 +6838,6 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
-  "maurizio": {
-    "name": "Maurizio",
-    "image": "/images/speakers/maurizio.webp",
-    "source": "https://thesovereignsummit.com/images/speakers/grazioli.webp",
-    "conference": "The Sovereign Summit 2027",
-    "conferenceDate": "2027-02-04"
-  },
   "maurizio-pedrazzoli": {
     "name": "Maurizio Pedrazzoli",
     "image": "/images/speakers/maurizio-pedrazzoli.webp",
@@ -6854,10 +6847,10 @@
   },
   "maurizio-pedrazzoli-grazioli": {
     "name": "Maurizio Pedrazzoli Grazioli",
-    "image": "/images/speakers/maurizio-pedrazzoli-grazioli.webp",
-    "source": "https://btcprague.com/wp-content/uploads/2026/11/maurizio-pedrazzoli-grazioli-768x768.webp",
-    "conference": "BTC Prague",
-    "conferenceDate": "2027-05-06"
+    "image": "/images/speakers/maurizio.webp",
+    "source": "https://thesovereignsummit.com/images/speakers/grazioli.webp",
+    "conference": "The Sovereign Summit 2027",
+    "conferenceDate": "2027-02-04"
   },
   "max-hillebrand": {
     "name": "Max Hillebrand",

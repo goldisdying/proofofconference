@@ -99,6 +99,8 @@ const faqs = conf.faqs?.length ? conf.faqs : [
 ];
 const archive = isHistorical(conf);
 const canceled = isCanceled(conf);
+const sovereignDetail = conf.slug === "the-sovereign-summit-2027";
+const sovereigntyNz = conf.slug === "sovereignty-summit-2027";
 const moments = (conf.notableMoments || []).map((moment) => moment.trim()).filter(Boolean);
 const sources = (conf.sources || []).map((source) => source.trim()).filter(Boolean);
 ---
@@ -117,7 +119,7 @@ const sources = (conf.sources || []).map((source) => source.trim()).filter(Boole
     ]))} />
   </Fragment>
 
-  <article class="wrap detail" style="margin-top:22px">
+  <article class:list={["wrap detail", sovereignDetail && "sovereign-detail", sovereigntyNz && "sovereignty-summit-detail"]} style="margin-top:22px">
     <p class="crumb"><a href="/">Home</a> · <a href={regionPath}>{regionName}</a> · {conf.name}</p>
     {canceled && (
       <div class="event-canceled-banner" role="status">

@@ -14,7 +14,11 @@
     { "source": "/:page(about|contact|speakers|privacy|terms).html", "destination": "/:page", "statusCode": 301 },
     { "source": "/conferences/:slug.html", "destination": "/conferences/:slug", "statusCode": 301 },
     { "source": "/blog/:slug.html", "destination": "/blog/:slug", "statusCode": 301 },
-    { "source": "/speakers/:slug.html", "destination": "/speakers/:slug", "statusCode": 301 }
+    { "source": "/speakers/:slug.html", "destination": "/speakers/:slug", "statusCode": 301 },
+    { "source": "/speakers/maurizio", "destination": "/speakers/maurizio-pedrazzoli-grazioli", "statusCode": 301 },
+    { "source": "/speakers/maurizio/", "destination": "/speakers/maurizio-pedrazzoli-grazioli", "statusCode": 301 },
+    { "source": "/speakers/maurizio-pedrazzoli", "destination": "/speakers/maurizio-pedrazzoli-grazioli", "statusCode": 301 },
+    { "source": "/speakers/maurizio-pedrazzoli/", "destination": "/speakers/maurizio-pedrazzoli-grazioli", "statusCode": 301 }
   ],
   "headers": [
     {

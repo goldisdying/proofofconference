@@ -1196,7 +1196,7 @@
       "Marko Tarman",
       "Mason Foard",
       "Matt Cole",
-      "Maurizio Pedrazzoli",
+      "Maurizio Pedrazzoli Grazioli",
       "Max Guise",
       "Michael Ashby",
       "Michael Martin",
@@ -7332,7 +7332,7 @@
       "Martina Golob",
       "Matt Cole",
       "Matt Crosby",
-      "Maurizio",
+      "Maurizio Pedrazzoli Grazioli",
       "Neil Woodfine",
       "Pavlenex",
       "Pedro",
@@ -9884,7 +9884,7 @@
       "Eric Yakes",
       "Halana Mediavilla",
       "Terence Michael",
-      "Maurizio",
+      "Maurizio Pedrazzoli Grazioli",
       "Rob Wallace"
     ],
     "attendance": 1000,
@@ -16777,5 +16777,85 @@
     "description": "Join the Africa Bitcoin Conference 2025 in Port Louis, Mauritius! Explore Bitcoin’s role in freedom, privacy, and financial sovereignty across Africa.",
     "seoTitle": "Africa Bitcoin Conference 2025 Port Louis | Proof of Conference",
     "aboutHtml": ""
+  },
+  {
+    "id": "sovereignty-summit-2027",
+    "slug": "sovereignty-summit-2027",
+    "path": "/conferences/sovereignty-summit-2027",
+    "name": "Sovereignty Summit 2027",
+    "dateLabel": "April 2–3, 2027",
+    "startDate": "2027-04-02",
+    "endDate": "2027-04-03",
+    "datePrecision": "day",
+    "city": "Queenstown",
+    "state": "",
+    "country": "New Zealand",
+    "venue": "Coronet Peak",
+    "discount": null,
+    "ticketUrl": "https://sovereigntysummit.nz/",
+    "speakers": [
+      "Jeff Booth",
+      "Efrat Fenigson",
+      "Willy Woo",
+      "Daniel Batten",
+      "Pete Evans",
+      "Helena Andrejko",
+      "Robert Clarkson",
+      "Damian Chaparro",
+      "Ioni Appelberg",
+      "Rodolfo Andragnes",
+      "Bisher Khudeira",
+      "Don Tsell",
+      "Nacho Pauls",
+      "Hank Harris",
+      "Paula Iversen",
+      "Fraser Beck",
+      "Erik Hersman",
+      "Ben Jarvie",
+      "Piers Cockram",
+      "Jordi Llonch Esteve",
+      "Simon Collins",
+      "Anja Dragovic",
+      "Brandon Bucher",
+      "Francisco Colombo",
+      "Michael O'Keefe",
+      "Azuraye Wycoff",
+      "Megan Walsh",
+      "Jimmy Kostro",
+      "Jolene Narula",
+      "Tim Dargavel",
+      "Ketan"
+    ],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/sovereignty-summit-2027-card.webp",
+    "imageJpg": null,
+    "recentlyAdded": "December 21, 2026",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Sovereignty Summit 2027 is a two-day Bitcoin conference at Coronet Peak in Queenstown, New Zealand, on April 2–3, 2027. Hosted by The Bitcoin Basin, it brings together speakers on sound money and living a sovereign life.",
+    "faqs": [
+      {
+        "question": "When is Sovereignty Summit 2027?",
+        "answer": "Friday 2 and Saturday 3 April 2027, at Coronet Peak in Queenstown, New Zealand. Doors open at 9am."
+      },
+      {
+        "question": "Where is Sovereignty Summit 2027?",
+        "answer": "Coronet Peak, Queenstown, New Zealand."
+      },
+      {
+        "question": "What is Sovereignty Summit 2027?",
+        "answer": "A two-day Bitcoin conference on sound money and living a sovereign life, hosted by The Bitcoin Basin. The program covers money, health, food, education, and freedom."
+      },
+      {
+        "question": "How can I pay for Sovereignty Summit 2027?",
+        "answer": "Passes are Signal, Sovereign, Freedom, Family, and Student, sold on the official site. Paying in bitcoin saves 5% on every pass."
+      }
+    ],
+    "description": "Sovereignty Summit 2027 is a two-day Bitcoin conference at Coronet Peak in Queenstown, New Zealand, on April 2–3, 2027. Hosted by The Bitcoin Basin.",
+    "seoTitle": "Sovereignty Summit 2027 | April 2–3 | Queenstown, New Zealand",
+    "aboutHtml": "<p>Sovereignty Summit 2027 is a two-day Bitcoin conference at Coronet Peak in Queenstown, New Zealand, on April 2–3, 2027. Hosted by The Bitcoin Basin, it brings together thinkers and builders working on sound money and a sovereign life across money, health, food, education, and freedom.</p>\n      <p>The summit runs Friday and Saturday, with doors at 9am. Passes include Signal, Sovereign, Freedom, Family, and Student. Paying in bitcoin saves 5% on every pass.</p>"
   }
 ]

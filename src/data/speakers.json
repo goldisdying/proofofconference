@@ -18631,26 +18631,14 @@
     "count": 1
   },
   {
-    "name": "Maurizio",
-    "conferences": [
-      "the-sovereign-summit-2027",
-      "bitcoin-asia"
-    ],
-    "count": 2
-  },
-  {
-    "name": "Maurizio Pedrazzoli",
-    "conferences": [
-      "bitcoin-mena-2025"
-    ],
-    "count": 1
-  },
-  {
     "name": "Maurizio Pedrazzoli Grazioli",
     "conferences": [
-      "btc-prague"
+      "the-sovereign-summit-2027",
+      "btc-prague",
+      "bitcoin-asia",
+      "bitcoin-mena-2025"
     ],
-    "count": 1
+    "count": 4
   },
   {
     "name": "Max Bloch",

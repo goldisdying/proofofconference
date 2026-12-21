@@ -9850,22 +9850,22 @@
   "maurizio-pedrazzoli-grazioli": {
     "slug": "maurizio-pedrazzoli-grazioli",
     "name": "Maurizio Pedrazzoli Grazioli",
-    "role": "Founder",
+    "role": "Host, Mr M Podcast",
     "location": "Dubai, United Arab Emirates",
-    "bio": "Maurizio Pedrazzoli Grazioli is a seasoned Bitcoin enthusiast and host of the long-running podcast Mr M Podcast which has been exploring the world of Bitcoin and cryptocurrency since 2021. With over a decade of experience in the crypto space, Maurizio provides insightful analysis, interviews with industry leaders, and discussions on the latest trends and developments in the blockchain ecosystem.",
-    "website": "http://youtube.com/@mrmpodcast",
-    "sourceUrl": "https://btcprague.com/speakers/maurizio-pedrazzoli-grazioli/",
+    "bio": "Maurizio Pedrazzoli Grazioli is a seasoned Bitcoin enthusiast and host of the long-running podcast Mr M Podcast, which has been exploring the world of Bitcoin since 2021. With over a decade of experience in the crypto space, he provides insightful analysis, interviews with industry leaders, and discussions on the latest trends and developments in the blockchain ecosystem.",
+    "website": "https://mrmpodcast.com",
+    "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "MrMPodcast",
     "xUrl": "https://x.com/MrMPodcast"
   },
   "Maurizio Pedrazzoli Grazioli": {
     "slug": "maurizio-pedrazzoli-grazioli",
     "name": "Maurizio Pedrazzoli Grazioli",
-    "role": "Founder",
+    "role": "Host, Mr M Podcast",
     "location": "Dubai, United Arab Emirates",
-    "bio": "Maurizio Pedrazzoli Grazioli is a seasoned Bitcoin enthusiast and host of the long-running podcast Mr M Podcast which has been exploring the world of Bitcoin and cryptocurrency since 2021. With over a decade of experience in the crypto space, Maurizio provides insightful analysis, interviews with industry leaders, and discussions on the latest trends and developments in the blockchain ecosystem.",
-    "website": "http://youtube.com/@mrmpodcast",
-    "sourceUrl": "https://btcprague.com/speakers/maurizio-pedrazzoli-grazioli/",
+    "bio": "Maurizio Pedrazzoli Grazioli is a seasoned Bitcoin enthusiast and host of the long-running podcast Mr M Podcast, which has been exploring the world of Bitcoin since 2021. With over a decade of experience in the crypto space, he provides insightful analysis, interviews with industry leaders, and discussions on the latest trends and developments in the blockchain ecosystem.",
+    "website": "https://mrmpodcast.com",
+    "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "MrMPodcast",
     "xUrl": "https://x.com/MrMPodcast"
   },
@@ -11948,22 +11948,22 @@
     "sourceUrl": "https://b.tc/conference/asia/speakers"
   },
   "maurizio": {
-    "slug": "maurizio",
-    "name": "Maurizio",
-    "role": "Host",
+    "slug": "maurizio-pedrazzoli-grazioli",
+    "name": "Maurizio Pedrazzoli Grazioli",
+    "role": "Host, Mr M Podcast",
     "location": "Dubai, United Arab Emirates",
-    "bio": "Maurizio is a seasoned Bitcoin enthusiast and host of the long-running podcast Mr M Podcast which has been exploring the world of Bitcoin. With over a decade of experience in the crypto space, Maurizio provides insightful analysis, interviews with industry leaders, and discussions on the latest trends and developments in the blockchain ecosystem.",
+    "bio": "Maurizio Pedrazzoli Grazioli is a seasoned Bitcoin enthusiast and host of the long-running podcast Mr M Podcast, which has been exploring the world of Bitcoin since 2021. With over a decade of experience in the crypto space, he provides insightful analysis, interviews with industry leaders, and discussions on the latest trends and developments in the blockchain ecosystem.",
     "website": "https://mrmpodcast.com",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "MrMPodcast",
     "xUrl": "https://x.com/MrMPodcast"
   },
   "Maurizio": {
-    "slug": "maurizio",
-    "name": "Maurizio",
-    "role": "Host",
+    "slug": "maurizio-pedrazzoli-grazioli",
+    "name": "Maurizio Pedrazzoli Grazioli",
+    "role": "Host, Mr M Podcast",
     "location": "Dubai, United Arab Emirates",
-    "bio": "Maurizio is a seasoned Bitcoin enthusiast and host of the long-running podcast Mr M Podcast which has been exploring the world of Bitcoin. With over a decade of experience in the crypto space, Maurizio provides insightful analysis, interviews with industry leaders, and discussions on the latest trends and developments in the blockchain ecosystem.",
+    "bio": "Maurizio Pedrazzoli Grazioli is a seasoned Bitcoin enthusiast and host of the long-running podcast Mr M Podcast, which has been exploring the world of Bitcoin since 2021. With over a decade of experience in the crypto space, he provides insightful analysis, interviews with industry leaders, and discussions on the latest trends and developments in the blockchain ecosystem.",
     "website": "https://mrmpodcast.com",
     "sourceUrl": "https://thesovereignsummit.com/",
     "xHandle": "MrMPodcast",
@@ -13752,5 +13752,219 @@
     "sourceUrl": "https://x.com/HodlFlorida",
     "xHandle": "HodlFlorida",
     "xUrl": "https://x.com/HodlFlorida"
+  },
+  "robert-clarkson": {
+    "slug": "robert-clarkson",
+    "name": "Robert Clarkson",
+    "role": "Co-founder & CTO, Stacked",
+    "location": "Oceania",
+    "bio": "Robert Clarkson is co-founder and CTO of Stacked, a Bitcoin-only exchange and payments platform in New Zealand.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/robert-clarkson"
+  },
+  "Robert Clarkson": {
+    "slug": "robert-clarkson",
+    "name": "Robert Clarkson",
+    "role": "Co-founder & CTO, Stacked",
+    "location": "Oceania",
+    "bio": "Robert Clarkson is co-founder and CTO of Stacked, a Bitcoin-only exchange and payments platform in New Zealand.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/robert-clarkson"
+  },
+  "damian-chaparro": {
+    "slug": "damian-chaparro",
+    "name": "Damian Chaparro",
+    "role": "Founder, Aro Hā Wellness Retreat",
+    "location": "Oceania",
+    "bio": "Damian Chaparro is founder of Aro Hā, a wellness retreat in New Zealand, and speaks on health, longevity, and living well.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/damian-chaparro"
+  },
+  "Damian Chaparro": {
+    "slug": "damian-chaparro",
+    "name": "Damian Chaparro",
+    "role": "Founder, Aro Hā Wellness Retreat",
+    "location": "Oceania",
+    "bio": "Damian Chaparro is founder of Aro Hā, a wellness retreat in New Zealand, and speaks on health, longevity, and living well.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/damian-chaparro"
+  },
+  "hank-harris": {
+    "slug": "hank-harris",
+    "name": "Hank Harris",
+    "role": "Co-owner, The Bitcoin Shop",
+    "location": "Oceania",
+    "bio": "Hank Harris is an engineer, investor, and co-owner of The Bitcoin Shop. He speaks on Bitcoin, property, and sovereignty.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/hank-harris",
+    "website": "https://thebitcoinshop.nz",
+    "xHandle": "amagienergy",
+    "xUrl": "https://x.com/amagienergy"
+  },
+  "Hank Harris": {
+    "slug": "hank-harris",
+    "name": "Hank Harris",
+    "role": "Co-owner, The Bitcoin Shop",
+    "location": "Oceania",
+    "bio": "Hank Harris is an engineer, investor, and co-owner of The Bitcoin Shop. He speaks on Bitcoin, property, and sovereignty.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/hank-harris",
+    "website": "https://thebitcoinshop.nz",
+    "xHandle": "amagienergy",
+    "xUrl": "https://x.com/amagienergy"
+  },
+  "fraser-beck": {
+    "slug": "fraser-beck",
+    "name": "Fraser Beck",
+    "role": "Founder, Optimal Health Model",
+    "location": "Oceania",
+    "bio": "Fraser Beck is a neuroscience researcher and founder of the Optimal Health Model. He works on breathing, human performance, and health sovereignty.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/fraser-beck"
+  },
+  "Fraser Beck": {
+    "slug": "fraser-beck",
+    "name": "Fraser Beck",
+    "role": "Founder, Optimal Health Model",
+    "location": "Oceania",
+    "bio": "Fraser Beck is a neuroscience researcher and founder of the Optimal Health Model. He works on breathing, human performance, and health sovereignty.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/fraser-beck"
+  },
+  "simon-collins": {
+    "slug": "simon-collins",
+    "name": "Simon Collins",
+    "role": "Co-founder & CRO, Stacked",
+    "location": "Oceania",
+    "bio": "Simon Collins is co-founder and chief revenue officer of Stacked, and founder of Stackr. He works on Bitcoin adoption in New Zealand.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/simon-collins"
+  },
+  "Simon Collins": {
+    "slug": "simon-collins",
+    "name": "Simon Collins",
+    "role": "Co-founder & CRO, Stacked",
+    "location": "Oceania",
+    "bio": "Simon Collins is co-founder and chief revenue officer of Stacked, and founder of Stackr. He works on Bitcoin adoption in New Zealand.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/simon-collins"
+  },
+  "brandon-bucher": {
+    "slug": "brandon-bucher",
+    "name": "Brandon Bucher",
+    "role": "Co-founder & CEO, Stacked",
+    "location": "Oceania",
+    "bio": "Brandon Bucher is co-founder and CEO of Stacked, a Bitcoin-only platform for saving and spending bitcoin in New Zealand.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/brandon-bucher"
+  },
+  "Brandon Bucher": {
+    "slug": "brandon-bucher",
+    "name": "Brandon Bucher",
+    "role": "Co-founder & CEO, Stacked",
+    "location": "Oceania",
+    "bio": "Brandon Bucher is co-founder and CEO of Stacked, a Bitcoin-only platform for saving and spending bitcoin in New Zealand.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/brandon-bucher"
+  },
+  "francisco-colombo": {
+    "slug": "francisco-colombo",
+    "name": "Francisco Colombo",
+    "role": "Community Educator, Bitcoin Basin",
+    "location": "Oceania",
+    "bio": "Francisco Colombo is community educator for the Bitcoin Basin and co-founder of Bitcoin Journey. He teaches practical Bitcoin and self-custody.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/francisco-colombo",
+    "website": "https://bitcoinjourney.nz",
+    "xHandle": "btcjourney21",
+    "xUrl": "https://x.com/btcjourney21"
+  },
+  "Francisco Colombo": {
+    "slug": "francisco-colombo",
+    "name": "Francisco Colombo",
+    "role": "Community Educator, Bitcoin Basin",
+    "location": "Oceania",
+    "bio": "Francisco Colombo is community educator for the Bitcoin Basin and co-founder of Bitcoin Journey. He teaches practical Bitcoin and self-custody.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/francisco-colombo",
+    "website": "https://bitcoinjourney.nz",
+    "xHandle": "btcjourney21",
+    "xUrl": "https://x.com/btcjourney21"
+  },
+  "michael-okeefe": {
+    "slug": "michael-okeefe",
+    "name": "Michael O'Keefe",
+    "role": "Gold miner and Bitcoin stacker",
+    "location": "Oceania",
+    "bio": "Michael O'Keefe is a gold miner and Bitcoin stacker who speaks on self-custody and financial sovereignty.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/michael-okeefe"
+  },
+  "Michael O'Keefe": {
+    "slug": "michael-okeefe",
+    "name": "Michael O'Keefe",
+    "role": "Gold miner and Bitcoin stacker",
+    "location": "Oceania",
+    "bio": "Michael O'Keefe is a gold miner and Bitcoin stacker who speaks on self-custody and financial sovereignty.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/michael-okeefe"
+  },
+  "azuraye-wycoff": {
+    "slug": "azuraye-wycoff",
+    "name": "Azuraye Wycoff",
+    "role": "Founder & Operator, Yellow Barn Farm",
+    "location": "North America",
+    "bio": "Azuraye Wycoff is founder and operator of Yellow Barn Farm, a regenerative local-food economy. She writes on food systems and the economics of staying put.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/azuraye-wycoff",
+    "website": "https://yellowbarn.farm"
+  },
+  "Azuraye Wycoff": {
+    "slug": "azuraye-wycoff",
+    "name": "Azuraye Wycoff",
+    "role": "Founder & Operator, Yellow Barn Farm",
+    "location": "North America",
+    "bio": "Azuraye Wycoff is founder and operator of Yellow Barn Farm, a regenerative local-food economy. She writes on food systems and the economics of staying put.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/azuraye-wycoff",
+    "website": "https://yellowbarn.farm"
+  },
+  "megan-walsh": {
+    "slug": "megan-walsh",
+    "name": "Megan Walsh",
+    "role": "Founder, Zenergy Foundation",
+    "location": "Oceania",
+    "bio": "Megan Walsh is founder of Shared Events and the Zenergy Foundation. Her work focuses on community, family, and local food.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/megan-walsh"
+  },
+  "Megan Walsh": {
+    "slug": "megan-walsh",
+    "name": "Megan Walsh",
+    "role": "Founder, Zenergy Foundation",
+    "location": "Oceania",
+    "bio": "Megan Walsh is founder of Shared Events and the Zenergy Foundation. Her work focuses on community, family, and local food.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/megan-walsh"
+  },
+  "jolene-narula": {
+    "slug": "jolene-narula",
+    "name": "Jolene Narula",
+    "role": "Founder, Zero Theory",
+    "location": "Europe",
+    "bio": "Jolene Narula is founder of Zero Theory and host of Beyond the Title. She is regional director for Europe at the Bitcoin Students Network.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/jolene-narula",
+    "xHandle": "JoleneNarula",
+    "xUrl": "https://x.com/JoleneNarula"
+  },
+  "Jolene Narula": {
+    "slug": "jolene-narula",
+    "name": "Jolene Narula",
+    "role": "Founder, Zero Theory",
+    "location": "Europe",
+    "bio": "Jolene Narula is founder of Zero Theory and host of Beyond the Title. She is regional director for Europe at the Bitcoin Students Network.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/jolene-narula",
+    "xHandle": "JoleneNarula",
+    "xUrl": "https://x.com/JoleneNarula"
+  },
+  "tim-dargavel": {
+    "slug": "tim-dargavel",
+    "name": "Tim Dargavel",
+    "role": "Founder, Escape Hatch",
+    "location": "Oceania",
+    "bio": "Tim Dargavel is founder of Escape Hatch and a volunteer at OpenSats. He co-founded the Australian Bitcoin Bush Bash and works on open-source Bitcoin education.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/tim-dargavel",
+    "xHandle": "btcschellingpt",
+    "xUrl": "https://x.com/btcschellingpt"
+  },
+  "Tim Dargavel": {
+    "slug": "tim-dargavel",
+    "name": "Tim Dargavel",
+    "role": "Founder, Escape Hatch",
+    "location": "Oceania",
+    "bio": "Tim Dargavel is founder of Escape Hatch and a volunteer at OpenSats. He co-founded the Australian Bitcoin Bush Bash and works on open-source Bitcoin education.",
+    "sourceUrl": "https://sovereigntysummit.nz/speakers/tim-dargavel",
+    "xHandle": "btcschellingpt",
+    "xUrl": "https://x.com/btcschellingpt"
   }
 }
