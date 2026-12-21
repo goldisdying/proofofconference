@@ -275,22 +275,8 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; }
 .code-pill { background: rgba(253,145,10,0.16); color: var(--orange); }
 .ticket-btn { background: var(--orange); color: #160b00; }
 .save-btn { background: #222; color: #fff; }
-.ad-card {
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid rgba(253,145,10,0.25);
-  background: #111;
-}
-.ad-card { align-self: start; }
-.ad-card img { width: 100%; height: auto; }
-.ad-label {
-  display: block;
-  padding: 8px 12px;
-  color: var(--muted);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
+.partner-card { border-color: rgba(253, 145, 10, 0.28); }
+.partner-wrap { min-width: 0; }
 
 .calendar-shell {
   background: var(--bg-elev);

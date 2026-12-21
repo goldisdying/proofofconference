@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ConferenceCard from "../components/ConferenceCard.astro";
+import PartnerCard from "../components/PartnerCard.astro";
 import Newsletter from "../components/Newsletter.astro";
 import {
   activeConferences,
@@ -21,6 +22,8 @@ const featured = conferences.find((conf) => conf.pinned) || upcoming[0];
 const countries = new Set(conferences.map((conf) => conf.country).filter(Boolean));
 const speakerCount = new Set(conferences.flatMap((conf) => conf.speakers)).size;
 const adByPosition = new Map(ads.map((ad) => [ad.position, ad]));
+const upcomingCount = upcoming.length;
+let upcomingSlot = 0;
 const faqs = [
   { question: "What is Proof of Conference?", answer: "Proof of Conference is a free directory of Bitcoin conferences worldwide, with dates, venues, speakers, ticket links, and verified discount codes." },
   { question: "How do I save money on Bitcoin conference tickets?", answer: "Use code FOMO at checkout for 10% off at participating events, including Bitcoin 2027 and BTC Prague. Each conference page shows whether a code applies." },
@@ -84,8 +87,8 @@ const faqs = [
         <input id="search" type="search" placeholder="Search conferences, cities, speakers" autocomplete="off" />
         <button class="icon-btn" type="button" id="open-filters">Filters</button>
         <div class="view-toggle" role="tablist" aria-label="Directory view">
-          <button class="view-btn active" type="button" data-view="list">List</button>
-          <button class="view-btn" type="button" data-view="grid">Grid</button>
+          <button class="view-btn" type="button" data-view="list">List</button>
+          <button class="view-btn active" type="button" data-view="grid">Grid</button>
           <button class="view-btn" type="button" data-view="calendar">Calendar</button>
         </div>
       </div>
@@ -107,33 +110,42 @@ const faqs = [
       <button class="ghost-btn" type="button" id="reset-filters">Reset</button>
     </div>
 
-    <div id="list-view" class="card-list">
-      {conferences.map((conf, index) => (
-        <>
-          <div
-            class="card-wrap"
-            data-wrap
-            data-name={conf.name}
-            data-start={conf.startDate || ""}
-            data-end={conf.endDate || ""}
-            data-country={conf.country}
-            data-region={regionOf(conf)}
-            data-discount={conf.discount ? "1" : "0"}
-            data-attendance={attendanceBucket(conf)}
-            data-speakers={conf.speakers.join("|")}
-            data-format={conf.format}
-            data-upcoming={isUpcoming(conf) ? "1" : "0"}
-            hidden={!isUpcoming(conf)}
-          >
-            <ConferenceCard conf={conf} />
-          </div>
-          {adByPosition.get(index + 1) && (
-            <a class="ad-card" href={adByPosition.get(index + 1)!.url} target="_blank" rel="noopener noreferrer sponsored">
-              <span class="ad-label">Partner</span>
-              <img src={adByPosition.get(index + 1)!.image} alt={adByPosition.get(index + 1)!.name} loading="lazy" />
-            </a>
-          )}
-        </>
+    <div id="list-view" class="card-grid">
+      {conferences.map((conf) => {
+        const upcoming = isUpcoming(conf);
+        if (upcoming) upcomingSlot += 1;
+        const ad = upcoming ? adByPosition.get(upcomingSlot) : undefined;
+        return (
+          <>
+            {ad && (
+              <div class="card-wrap partner-wrap" data-ad-slot={ad.position}>
+                <PartnerCard ad={ad} />
+              </div>
+            )}
+            <div
+              class="card-wrap"
+              data-wrap
+              data-name={conf.name}
+              data-start={conf.startDate || ""}
+              data-end={conf.endDate || ""}
+              data-country={conf.country}
+              data-region={regionOf(conf)}
+              data-discount={conf.discount ? "1" : "0"}
+              data-attendance={attendanceBucket(conf)}
+              data-speakers={conf.speakers.join("|")}
+              data-format={conf.format}
+              data-upcoming={upcoming ? "1" : "0"}
+              hidden={!upcoming}
+            >
+              <ConferenceCard conf={conf} />
+            </div>
+          </>
+        );
+      })}
+      {ads.filter((ad) => ad.position > upcomingCount).map((ad) => (
+        <div class="card-wrap partner-wrap" data-ad-slot={ad.position}>
+          <PartnerCard ad={ad} />
+        </div>
       ))}
     </div>
 
