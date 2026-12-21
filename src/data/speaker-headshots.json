@@ -20,6 +20,13 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "aaron-feickert": {
+    "name": "Aaron Feickert",
+    "image": "/images/speakers/aaron-feickert.webp",
+    "source": "https://mitbitcoinexpo.org/_next/image?url=%2F2026Speakers%2FAaron%20Feickert.webp&w=1920&q=75",
+    "conference": "MIT Bitcoin Expo 2026",
+    "conferenceDate": "2026-04-11"
+  },
   "aaron-ginn": {
     "name": "Aaron Ginn",
     "image": "/images/speakers/aaron-ginn.webp",
@@ -69,6 +76,13 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "adam-simecka": {
+    "name": "Adam Simecka",
+    "image": "/images/speakers/adam-simecka.webp",
+    "source": "https://lrxfiybrkstsoevlmvve.supabase.co/storage/v1/render/image/public/speakers/speaker_eb514547-e626-4b34-ab21-d21fab2e39ae_1782944090525.jpeg",
+    "conference": "Midwest Bitcoin Summit 2026",
+    "conferenceDate": "2026-09-23"
+  },
   "adam-wiggins": {
     "name": "Adam Wiggins",
     "image": "/images/speakers/adam-wiggins.webp",
@@ -87,14 +101,14 @@
     "name": "Adrian",
     "image": "/images/speakers/adrian.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/05/Adrian.jpeg",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "adrian-trevino": {
-    "name": "Adri\u00e1n Trevi\u00f1o",
+    "name": "Adrián Treviño",
     "image": "/images/speakers/adrian-trevino.webp",
     "source": "https://planb.sv/wp-content/uploads/2025/12/Adrian-Trevino-650x650.jpg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "afroman": {
@@ -140,7 +154,7 @@
     "conferenceDate": "2027-05-06"
   },
   "ales-michl": {
-    "name": "Ale\u0161 Michl",
+    "name": "Aleš Michl",
     "image": "/images/speakers/ales-michl.webp",
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recre6dVzlAUlJNAw-03854636d7.webp",
     "conference": "Bitcoin 2027",
@@ -157,7 +171,7 @@
     "name": "Alex Busarov",
     "image": "/images/speakers/alex-busarov.webp",
     "source": "https://planb.sv/wp-content/uploads/2026/12/Alex-Busarov.jpg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "alex-dischinger": {
@@ -196,7 +210,7 @@
     "conferenceDate": "2027-07-15"
   },
   "alex-pilar": {
-    "name": "Alex Pila\u0159",
+    "name": "Alex Pilař",
     "image": "/images/speakers/alex-pilar.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/alex-pilar-768x768.webp",
     "conference": "BTC Prague",
@@ -248,7 +262,7 @@
     "name": "Alex Voss",
     "image": "/images/speakers/alex-voss.webp",
     "source": "https://planb.sv/wp-content/uploads/2025/12/Alex-Voss-650x650.jpg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "alexander-arisi": {
@@ -283,11 +297,11 @@
     "name": "Alexander Neumueller",
     "image": "/images/speakers/alexander-neumueller.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2025/07/Alexander-Neumuller-1-e1740149870551.jpg",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "alexander-neumuller": {
-    "name": "Alexander Neum\u00fcller",
+    "name": "Alexander Neumüller",
     "image": "/images/speakers/alexander-neumuller.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/alexander-neumuller-768x768.webp",
     "conference": "BTC Prague",
@@ -342,8 +356,15 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "allison-steele": {
+    "name": "Allison Steele",
+    "image": "/images/speakers/allison-steele.webp",
+    "source": "https://bitcoinday.io/uploads/137e1ff4bd4e043e214d63d7.jpg",
+    "conference": "Bitcoin Day Naples 2027",
+    "conferenceDate": "2027-01-16"
+  },
   "alvaro-d-maria": {
-    "name": "\u00c1lvaro D.Mar\u00eda",
+    "name": "Álvaro D.María",
     "image": "/images/speakers/alvaro-d-maria.webp",
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recac8ykPAvd2QJ94-ff89df42e9.webp",
     "conference": "Bitcoin 2027",
@@ -371,7 +392,7 @@
     "conferenceDate": "2027-07-15"
   },
   "anaise-kanimba": {
-    "name": "Ana\u00efse Kanimba",
+    "name": "Anaïse Kanimba",
     "image": "/images/speakers/anaise-kanimba.webp",
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recIrJC7YbNwU34Fq-9e287e60d3.webp",
     "conference": "Bitcoin 2027",
@@ -385,7 +406,7 @@
     "conferenceDate": "2027-05-06"
   },
   "andre-dragosch": {
-    "name": "Andr\u00e9 Dragosch",
+    "name": "André Dragosch",
     "image": "/images/speakers/andre-dragosch.webp",
     "source": "https://btcprague.com/wp-content/uploads/2025/03/26_btcprg_speakerphoto_web_Andre_Dragosch-768x768.png",
     "conference": "BTC Prague",
@@ -395,7 +416,7 @@
     "name": "Andrej Majcen",
     "image": "/images/speakers/andrej-majcen.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/04/Andrej-Majcen-Headshot-26-e1777050832840.jpg",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "andrew-begin": {
@@ -404,6 +425,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recsq3o54FXhNJh5P-e8138fcfd9.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "andrew-camilleri": {
+    "name": "Andrew Camilleri",
+    "image": "/images/speakers/andrew-camilleri.webp",
+    "source": "https://mitbitcoinexpo.org/_next/image?url=%2F2026Speakers%2FAndrew%20Camilleri.webp&w=1920&q=75",
+    "conference": "MIT Bitcoin Expo 2026",
+    "conferenceDate": "2026-04-11"
   },
   "andrew-gordon": {
     "name": "Andrew Gordon",
@@ -419,6 +447,13 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "andrew-m-bailey": {
+    "name": "Andrew M. Bailey",
+    "image": "/images/speakers/andrew-m-bailey.webp",
+    "source": "https://thesovereignsummit.com/images/speakers/bailey.webp",
+    "conference": "The Sovereign Summit 2027",
+    "conferenceDate": "2027-02-04"
+  },
   "andrew-mccormick": {
     "name": "Andrew McCormick",
     "image": "/images/speakers/andrew-mccormick.webp",
@@ -430,7 +465,7 @@
     "name": "Andrew Osheroff",
     "image": "/images/speakers/andrew-osheroff.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2025/11/Andrew-Osheroff.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "andrew-poelstra": {
@@ -496,6 +531,13 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "anthony-scaramucci": {
+    "name": "Anthony Scaramucci",
+    "image": "/images/speakers/anthony-scaramucci.webp",
+    "source": "https://aibitcoinweek.com/assets/img/speaker-anthony-scaramucci-320.webp",
+    "conference": "AI x Bitcoin Investor Week 2027",
+    "conferenceDate": "2027-02-22"
+  },
   "antoine-poinsot": {
     "name": "Antoine Poinsot",
     "image": "/images/speakers/antoine-poinsot.webp",
@@ -514,7 +556,7 @@
     "name": "Arnab Naskar",
     "image": "/images/speakers/arnab-naskar.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/10/arnab_image.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "arsh-molu": {
@@ -531,12 +573,26 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "asher-genoot": {
+    "name": "Asher Genoot",
+    "image": "/images/speakers/asher-genoot.webp",
+    "source": "https://aibitcoinweek.com/assets/img/speaker-asher-genoot-320.webp",
+    "conference": "AI x Bitcoin Investor Week 2027",
+    "conferenceDate": "2027-02-22"
+  },
   "austin-arnold": {
     "name": "Austin Arnold",
     "image": "/images/speakers/austin-arnold.webp",
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/rec7vWfkrMJ1cCBOv-149e70cb51.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "austin-federa": {
+    "name": "Austin Federa",
+    "image": "/images/speakers/austin-federa.webp",
+    "source": "https://mitbitcoinexpo.org/_next/image?url=%2F2026Speakers%2FAustin%20Federa.webp&w=1920&q=75",
+    "conference": "MIT Bitcoin Expo 2026",
+    "conferenceDate": "2026-04-11"
   },
   "avi-burra": {
     "name": "Avi Burra",
@@ -558,6 +614,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recW4fjSaqKSdQLOb-81f929a29d.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "barry-silbert": {
+    "name": "Barry Silbert",
+    "image": "/images/speakers/barry-silbert.webp",
+    "source": "https://aibitcoinweek.com/assets/img/speaker-barry-silbert-320.webp",
+    "conference": "AI x Bitcoin Investor Week 2027",
+    "conferenceDate": "2027-02-22"
   },
   "bart-mol": {
     "name": "Bart Mol",
@@ -643,6 +706,13 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "ben-sessions": {
+    "name": "Ben Sessions",
+    "image": "/images/speakers/ben-sessions.webp",
+    "source": "https://thesovereignsummit.com/images/speakers/perrin.webp",
+    "conference": "The Sovereign Summit 2027",
+    "conferenceDate": "2027-02-04"
+  },
   "ben-werkman": {
     "name": "Ben Werkman",
     "image": "/images/speakers/ben-werkman.webp",
@@ -656,6 +726,13 @@
     "source": "https://btcprague.com/wp-content/uploads/2026/11/benjamin-de-waal-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "benjamin-lammon": {
+    "name": "Benjamin Lammon",
+    "image": "/images/speakers/benjamin-lammon.webp",
+    "source": "https://bitcoinday.io/uploads/3877d4d8159ce56079fea724.jpg",
+    "conference": "Bitcoin Day Naples 2027",
+    "conferenceDate": "2027-01-16"
   },
   "bert-de-groot": {
     "name": "Bert de Groot",
@@ -689,7 +766,7 @@
     "name": "Birkan Kayadibi",
     "image": "/images/speakers/birkan-kayadibi.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/09/Birk-e1788795404926.jpg",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "bisher-khudeira": {
@@ -703,8 +780,15 @@
     "name": "Bitmaker",
     "image": "/images/speakers/bitmaker.webp",
     "source": "https://planb.sv/wp-content/uploads/2026/12/Bitmaker-650x650.png",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
+  },
+  "bo-hines": {
+    "name": "Bo Hines",
+    "image": "/images/speakers/bo-hines.webp",
+    "source": "https://aibitcoinweek.com/assets/img/speaker-bo-hines-320.webp",
+    "conference": "AI x Bitcoin Investor Week 2027",
+    "conferenceDate": "2027-02-22"
   },
   "bob-burnett": {
     "name": "Bob Burnett",
@@ -717,7 +801,7 @@
     "name": "Bob McDonell",
     "image": "/images/speakers/bob-mcdonell.webp",
     "source": "https://planb.sv/wp-content/uploads/2026/12/Bob-McDonell-650x650.jpeg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "bobby-iaccino": {
@@ -811,6 +895,20 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "brett-guiley": {
+    "name": "Brett Guiley",
+    "image": "/images/speakers/brett-guiley.webp",
+    "source": "https://lrxfiybrkstsoevlmvve.supabase.co/storage/v1/render/image/public/speakers/speaker_aad02a65-f6e1-4170-921e-96c9a012b83c_1782944070320.jpeg",
+    "conference": "Midwest Bitcoin Summit 2026",
+    "conferenceDate": "2026-09-23"
+  },
+  "brett-hansen": {
+    "name": "Brett Hansen",
+    "image": "/images/speakers/brett-hansen.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_f699793f5a1d43b98776d5ca83fd7e82~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
+  },
   "brian-de-mint": {
     "name": "Brian De Mint",
     "image": "/images/speakers/brian-de-mint.webp",
@@ -874,6 +972,20 @@
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
+  "bryan-posthumus": {
+    "name": "Bryan Posthumus",
+    "image": "/images/speakers/bryan-posthumus.webp",
+    "source": "https://lrxfiybrkstsoevlmvve.supabase.co/storage/v1/object/public/speakers/1787447244104-aed8vhfma57.png",
+    "conference": "Midwest Bitcoin Summit 2026",
+    "conferenceDate": "2026-09-23"
+  },
+  "bryant-nielson": {
+    "name": "Bryant Nielson",
+    "image": "/images/speakers/bryant-nielson.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_a75e90a3fa9f4872833cfd4e20fbd51d~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
+  },
   "btc-sessions": {
     "name": "BTC Sessions",
     "image": "/images/speakers/btc-sessions.webp",
@@ -909,12 +1021,40 @@
     "conference": "bitcoin++ Toronto 2026",
     "conferenceDate": "2026-07-22"
   },
+  "cameron-stromme": {
+    "name": "Cameron Stromme",
+    "image": "/images/speakers/cameron-stromme.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_6750e5b1b7e34e7ababf1aee2ba2d3f4~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
+  },
+  "carel-de-jager": {
+    "name": "Carel de Jager",
+    "image": "/images/speakers/carel-de-jager.webp",
+    "source": "https://pretalx.com/media/avatars/WAMQX7_EZ8X22E.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
+  },
+  "carel-van-wyk": {
+    "name": "Carel van Wyk",
+    "image": "/images/speakers/carel-van-wyk.webp",
+    "source": "https://pretalx.com/media/avatars/AKTCSL_5ZYKoqj.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
+  },
   "carly-benson": {
     "name": "Carly Benson",
     "image": "/images/speakers/carly-benson.webp",
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recHedjad3FoZLqOH-78fdf2f69f.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "cathie-wood": {
+    "name": "Cathie Wood",
+    "image": "/images/speakers/cathie-wood.webp",
+    "source": "https://aibitcoinweek.com/assets/img/speaker-cathie-wood-320.webp?v=2",
+    "conference": "AI x Bitcoin Investor Week 2027",
+    "conferenceDate": "2027-02-22"
   },
   "cedric-youngelman": {
     "name": "Cedric Youngelman",
@@ -958,6 +1098,13 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "chris-giancarlo": {
+    "name": "Chris Giancarlo",
+    "image": "/images/speakers/chris-giancarlo.webp",
+    "source": "https://aibitcoinweek.com/assets/img/speaker-chris-giancarlo-320.webp",
+    "conference": "AI x Bitcoin Investor Week 2027",
+    "conferenceDate": "2027-02-22"
+  },
   "chris-guida": {
     "name": "Chris Guida",
     "image": "/images/speakers/chris-guida.webp",
@@ -985,6 +1132,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recJMkX7DKWMYvJCG-03f6ede2dd.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "chris-wenske": {
+    "name": "Chris Wenske",
+    "image": "/images/speakers/chris-wenske.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_df96f75eb2c046dc87cc81274f554470~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
   },
   "christian-papathanasiou": {
     "name": "Christian Papathanasiou",
@@ -1036,7 +1190,7 @@
     "conferenceDate": "2027-05-06"
   },
   "clara-garcia-prieto": {
-    "name": "Clara Garc\u00eda Prieto",
+    "name": "Clara García Prieto",
     "image": "/images/speakers/clara-garcia-prieto.webp",
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recDZOgMSW7uhwfie-bdf65a9234.webp",
     "conference": "Bitcoin 2027",
@@ -1055,6 +1209,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recAN1dGYKZl03gGO-f69e339c76.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "cole-tuckett": {
+    "name": "Cole Tuckett",
+    "image": "/images/speakers/cole-tuckett.webp",
+    "source": "https://pretalx.com/media/avatars/W9VECK_7GrcWWM.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
   },
   "colin-crossman": {
     "name": "Colin Crossman",
@@ -1091,6 +1252,20 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "corlia-nolte": {
+    "name": "Corlia Nolte",
+    "image": "/images/speakers/corlia-nolte.webp",
+    "source": "https://pretalx.com/media/avatars/7AJMSL_6pBLLph.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
+  },
+  "cory-fields": {
+    "name": "Cory Fields",
+    "image": "/images/speakers/cory-fields.webp",
+    "source": "https://mitbitcoinexpo.org/_next/image?url=%2F2025Speakers%2FCory%20Fields.webp&w=1920&q=75",
+    "conference": "MIT Bitcoin Expo 2026",
+    "conferenceDate": "2026-04-11"
+  },
   "cory-klippsten": {
     "name": "Cory Klippsten",
     "image": "/images/speakers/cory-klippsten.webp",
@@ -1118,6 +1293,13 @@
     "source": "https://btcprague.com/wp-content/uploads/2026/11/craig-nilsson-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "craig-raw": {
+    "name": "Craig Raw",
+    "image": "/images/speakers/craig-raw.webp",
+    "source": "https://pretalx.com/media/avatars/SENMHM_Q8N9w8j.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
   },
   "craig-warmke": {
     "name": "Craig Warmke",
@@ -1186,7 +1368,7 @@
     "name": "Dan Gould",
     "image": "/images/speakers/dan-gould.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/07/dan-gould-photo.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "dan-held": {
@@ -1202,6 +1384,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/rect1kt2Nhmc4yGN3-bde0e00d2e.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "dan-ives": {
+    "name": "Dan Ives",
+    "image": "/images/speakers/dan-ives.webp",
+    "source": "https://aibitcoinweek.com/assets/img/speaker-dan-ives-320.webp",
+    "conference": "AI x Bitcoin Investor Week 2027",
+    "conferenceDate": "2027-02-22"
   },
   "dan-koehler": {
     "name": "Dan Koehler",
@@ -1249,11 +1438,11 @@
     "name": "Daniel R",
     "image": "/images/speakers/daniel-r.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/05/Daniel-R.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "daniel-troster": {
-    "name": "Daniel Tr\u00f6ster",
+    "name": "Daniel Tröster",
     "image": "/images/speakers/daniel-troster.webp",
     "source": "https://swiss-bitcoin-conference.com/wp-content/uploads/2025/02/loddi-384x467.jpg",
     "conference": "Swiss Bitcoin Conference 2026",
@@ -1308,6 +1497,13 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "david-ansara": {
+    "name": "David Ansara",
+    "image": "/images/speakers/david-ansara.webp",
+    "source": "https://pretalx.com/media/avatars/79BRHZ_sLmFMEE.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
+  },
   "david-bailey": {
     "name": "David Bailey",
     "image": "/images/speakers/david-bailey.webp",
@@ -1323,7 +1519,7 @@
     "conferenceDate": "2027-07-15"
   },
   "david-knezic": {
-    "name": "David Knezi\u0107",
+    "name": "David Knezić",
     "image": "/images/speakers/david-knezic.webp",
     "source": "https://swiss-bitcoin-conference.com/wp-content/uploads/2024/03/david-384x467.jpg",
     "conference": "Swiss Bitcoin Conference 2026",
@@ -1354,6 +1550,13 @@
     "name": "David Strayhorn",
     "image": "/images/speakers/david-strayhorn.webp",
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recxPxVHpmESM73VU-8702977801.webp",
+    "conference": "Bitcoin 2027",
+    "conferenceDate": "2027-07-15"
+  },
+  "david-zell": {
+    "name": "David Zell",
+    "image": "/images/speakers/david-zell.webp",
+    "source": "https://conference.b.tc/_next/image?url=https%3A%2F%2Fqq5euy39tzar6mrf.public.blob.vercel-storage.com%2Fspeakers%2FrecYik4FO4yaSKa76-9eb4ce6650.webp&w=256&q=75",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
@@ -1428,7 +1631,7 @@
     "conferenceDate": "2026-04-23"
   },
   "dominik-rocek": {
-    "name": "Dominik Ro\u010dek",
+    "name": "Dominik Roček",
     "image": "/images/speakers/dominik-rocek.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/05/26_btcprg_speakerphoto_web_Dominik_Rocek-768x768.png",
     "conference": "BTC Prague",
@@ -1454,6 +1657,13 @@
     "source": "https://btcprague.com/wp-content/uploads/2026/11/douglas-bakkum-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "dr-adam-back": {
+    "name": "Dr. Adam Back",
+    "image": "/images/speakers/dr-adam-back.webp",
+    "source": "https://conference.b.tc/_next/image?url=https%3A%2F%2Fqq5euy39tzar6mrf.public.blob.vercel-storage.com%2Fspeakers%2Frecq6rf5i7xi9BlqB-1f16ae8010.webp&w=256&q=75",
+    "conference": "Bitcoin 2027",
+    "conferenceDate": "2027-07-15"
   },
   "dr-ahmad-ammous": {
     "name": "Dr. Ahmad Ammous",
@@ -1497,6 +1707,13 @@
     "conference": "Swiss Bitcoin Conference 2026",
     "conferenceDate": "2026-04-23"
   },
+  "dr-shawn-baker": {
+    "name": "Dr. Shawn Baker",
+    "image": "/images/speakers/dr-shawn-baker.webp",
+    "source": "https://images.squarespace-cdn.com/content/v1/5a78dfeacf81e0eb79f099d0/46970b6b-a254-4184-97c1-bcb9af1c2d7a/Dr+Shawn+Baker.png?format=1000w",
+    "conference": "Bitcoin Day Naples 2027",
+    "conferenceDate": "2027-01-16"
+  },
   "drew-armstrong": {
     "name": "Drew Armstrong",
     "image": "/images/speakers/drew-armstrong.webp",
@@ -1511,12 +1728,26 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "duncan-coombe-aka-i-am-gpio": {
+    "name": "Duncan Coombe aka “I Am GPIO”",
+    "image": "/images/speakers/duncan-coombe-aka-i-am-gpio.webp",
+    "source": "https://conference.b.tc/_next/image?url=https%3A%2F%2Fqq5euy39tzar6mrf.public.blob.vercel-storage.com%2Fspeakers%2Frec1GFWrt0P9kYCYk-b1d72599b8.webp&w=256&q=75",
+    "conference": "Bitcoin 2027",
+    "conferenceDate": "2027-07-15"
+  },
   "dylan-leclair": {
     "name": "Dylan LeClair",
     "image": "/images/speakers/dylan-leclair.webp",
     "source": "https://mitbitcoinexpo.org/previousYearSpeaker/DylanLeClair.webp",
     "conference": "MIT Bitcoin Expo 2026",
     "conferenceDate": "2026-04-11"
+  },
+  "eddy-chaltiel": {
+    "name": "Eddy Chaltiel",
+    "image": "/images/speakers/eddy-chaltiel.webp",
+    "source": "https://bitcoinday.io/uploads/0b8f69a07290dacdcee075aa.webp",
+    "conference": "Bitcoin Day Naples 2027",
+    "conferenceDate": "2027-01-16"
   },
   "edil-medeiros": {
     "name": "Edil Medeiros",
@@ -1557,8 +1788,15 @@
     "name": "Elizabeth Stark",
     "image": "/images/speakers/elizabeth-stark.webp",
     "source": "https://planb.sv/wp-content/uploads/2024/10/pbf-elizabeth-e1718801568955.png",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
+  },
+  "elizabeth-thurgaland": {
+    "name": "Elizabeth Thurgaland",
+    "image": "/images/speakers/elizabeth-thurgaland.webp",
+    "source": "https://bitcoinday.io/uploads/f8341dada8cb89883fcc63d0.png",
+    "conference": "Bitcoin Day Naples 2027",
+    "conferenceDate": "2027-01-16"
   },
   "ella-hough": {
     "name": "Ella Hough",
@@ -1594,6 +1832,13 @@
     "source": "https://btcprague.com/wp-content/uploads/2026/11/eric-blackstone-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "eric-fj": {
+    "name": "Eric FJ",
+    "image": "/images/speakers/eric-fj.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_1def7729960e4b73847aadd48cb4e14a~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
   },
   "eric-hadley": {
     "name": "Eric Hadley",
@@ -1650,6 +1895,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recGncmut63qrWpI8-2d4a5d9c06.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "erick-brimen": {
+    "name": "Erick Brimen",
+    "image": "/images/speakers/erick-brimen.webp",
+    "source": "https://thesovereignsummit.com/images/speakers/brimen.webp",
+    "conference": "The Sovereign Summit 2027",
+    "conferenceDate": "2027-02-04"
   },
   "erick-cestari": {
     "name": "Erick Cestari",
@@ -1746,7 +1998,7 @@
     "name": "Evelyn Lemus",
     "image": "/images/speakers/evelyn-lemus.webp",
     "source": "https://planb.sv/wp-content/uploads/2024/11/Evelyn-e1731615943517-650x650.jpeg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "fabian-jahr": {
@@ -1784,12 +2036,26 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "felipe-eduardo-rosa": {
+    "name": "Felipe Eduardo Rosa",
+    "image": "/images/speakers/felipe-eduardo-rosa.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_82f5e2d351fa4dbe864aea9a5331b382~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
+  },
   "felix-frei": {
     "name": "Felix Frei",
     "image": "/images/speakers/felix-frei.webp",
     "source": "https://swiss-bitcoin-conference.com/wp-content/uploads/2023/01/felix_frei-1-384x467.jpeg",
     "conference": "Swiss Bitcoin Conference 2026",
     "conferenceDate": "2026-04-23"
+  },
+  "femi-longe": {
+    "name": "Femi Longe",
+    "image": "/images/speakers/femi-longe.webp",
+    "source": "https://mitbitcoinexpo.org/_next/image?url=%2F2025Speakers%2FFemi%20Longe.webp&w=1920&q=75",
+    "conference": "MIT Bitcoin Expo 2026",
+    "conferenceDate": "2026-04-11"
   },
   "fidel-otieno": {
     "name": "Fidel Otieno",
@@ -1806,7 +2072,7 @@
     "conferenceDate": "2026-04-23"
   },
   "filip-pawczynski": {
-    "name": "Filip Pawczy\u0144ski",
+    "name": "Filip Pawczyński",
     "image": "/images/speakers/filip-pawczynski.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/filip-pawczynski-768x768.webp",
     "conference": "BTC Prague",
@@ -1855,7 +2121,7 @@
     "conferenceDate": "2027-05-06"
   },
   "francisco-calderon": {
-    "name": "Francisco Calder\u00f3n",
+    "name": "Francisco Calderón",
     "image": "/images/speakers/francisco-calderon.webp",
     "source": "https://btcpp.nyc3.digitaloceanspaces.com/speakers/negrung_robot.png",
     "conference": "bitcoin++ Brazil 2026",
@@ -1876,7 +2142,7 @@
     "conferenceDate": "2027-07-15"
   },
   "frantisek-kohout": {
-    "name": "Franti\u0161ek Kohout",
+    "name": "František Kohout",
     "image": "/images/speakers/frantisek-kohout.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/04/26_btcprg_speakerphoto_web_Frantisek_Kohout-768x768.png",
     "conference": "BTC Prague",
@@ -1888,6 +2154,13 @@
     "source": "https://btcprague.com/wp-content/uploads/2026/03/26_btcprg_speakerphoto_web_Fred_King_CryptoSnake_clear-768x768.png",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "fred-krueger": {
+    "name": "Fred Krueger",
+    "image": "/images/speakers/fred-krueger.webp",
+    "source": "https://lrxfiybrkstsoevlmvve.supabase.co/storage/v1/object/public/speakers/1787786154943-ojys5amp20c.jpg",
+    "conference": "Midwest Bitcoin Summit 2026",
+    "conferenceDate": "2026-09-23"
   },
   "fred-thiel": {
     "name": "Fred Thiel",
@@ -1910,6 +2183,13 @@
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
+  "freddy-mann": {
+    "name": "Freddy Mann",
+    "image": "/images/speakers/freddy-mann.webp",
+    "source": "https://lrxfiybrkstsoevlmvve.supabase.co/storage/v1/object/public/speakers/1789780548273-og9yqq1nq3.png",
+    "conference": "Midwest Bitcoin Summit 2026",
+    "conferenceDate": "2026-09-23"
+  },
   "gabriel-kurman": {
     "name": "Gabriel Kurman",
     "image": "/images/speakers/gabriel-kurman.webp",
@@ -1921,7 +2201,7 @@
     "name": "Gabriele Varrasi",
     "image": "/images/speakers/gabriele-varrasi.webp",
     "source": "https://planb.sv/wp-content/uploads/2026/11/Gabriele-Varrasi-650x650.jpeg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "garret-kelly": {
@@ -1930,6 +2210,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/reclZfVVmt9s4Vube-17d0caf266.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "gary-leland": {
+    "name": "Gary Leland",
+    "image": "/images/speakers/gary-leland.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_83e35d1c97ef44c489d313bb8ee505f0~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
   },
   "gary-vecchiarelli": {
     "name": "Gary Vecchiarelli",
@@ -1952,6 +2239,13 @@
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
+  "george-costopoulos": {
+    "name": "George Costopoulos",
+    "image": "/images/speakers/george-costopoulos.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_174ee166239d460388cc5bc647565fb9~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
+  },
   "george-mekhail": {
     "name": "George Mekhail",
     "image": "/images/speakers/george-mekhail.webp",
@@ -1970,7 +2264,7 @@
     "name": "Gio",
     "image": "/images/speakers/gio.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/08/Gio-974x1024.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "gio-galt": {
@@ -1991,7 +2285,7 @@
     "name": "Giv Zanganeh",
     "image": "/images/speakers/giv-zanganeh.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/08/Screenshot-2026-08-21-at-10.24.30-AM-e1787318703601.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "glenn-miller": {
@@ -2065,7 +2359,7 @@
     "conferenceDate": "2027-07-15"
   },
   "guido-hulsmann": {
-    "name": "Guido H\u00fclsmann",
+    "name": "Guido Hülsmann",
     "image": "/images/speakers/guido-hulsmann.webp",
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/rec01HwyOQcrHADEX-baf9e7f567.webp",
     "conference": "Bitcoin 2027",
@@ -2077,6 +2371,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recrA9WRbeO7ONQnm-cd76e49837.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "halana-mediavilla": {
+    "name": "Halana Mediavilla",
+    "image": "/images/speakers/halana-mediavilla.webp",
+    "source": "https://thesovereignsummit.com/images/speakers/mediavilla.webp",
+    "conference": "The Sovereign Summit 2027",
+    "conferenceDate": "2027-02-04"
   },
   "halston-valencia": {
     "name": "Halston Valencia",
@@ -2141,12 +2442,19 @@
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
+  "hester-m-peirce": {
+    "name": "Hester M. Peirce",
+    "image": "/images/speakers/hester-m-peirce.webp",
+    "source": "https://lrxfiybrkstsoevlmvve.supabase.co/storage/v1/render/image/public/speakers/1786663515276-yy13y0pw7s.png",
+    "conference": "Midwest Bitcoin Summit 2026",
+    "conferenceDate": "2026-09-23"
+  },
   "hester-peirce": {
     "name": "Hester Peirce",
     "image": "/images/speakers/hester-peirce.webp",
-    "source": "https://mitbitcoinexpo.org/2026Speakers/Hester%20M.%20Peirce.webp",
-    "conference": "MIT Bitcoin Expo 2026",
-    "conferenceDate": "2026-04-11"
+    "source": "https://lrxfiybrkstsoevlmvve.supabase.co/storage/v1/render/image/public/speakers/1786663515276-yy13y0pw7s.png",
+    "conference": "Midwest Bitcoin Summit 2026",
+    "conferenceDate": "2026-09-23"
   },
   "himanshu-sahay": {
     "name": "Himanshu Sahay",
@@ -2161,6 +2469,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recZyGhEsumZzYlAa-a9cabf1965.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "hodl-tarantula": {
+    "name": "Hodl Tarantula",
+    "image": "/images/speakers/hodl-tarantula.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_ecb725ed8f2844e6a815770f1466587d~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
   },
   "house-of-ralfus": {
     "name": "House of Ralfus",
@@ -2198,7 +2513,7 @@
     "conferenceDate": "2027-07-15"
   },
   "hynek-jina": {
-    "name": "Hynek J\u00edna",
+    "name": "Hynek Jína",
     "image": "/images/speakers/hynek-jina.webp",
     "source": "https://btcprague.com/wp-content/uploads/2024/05/26_btcprg_speakerphoto_web_Hynek_Jina_clear-768x768.png",
     "conference": "BTC Prague",
@@ -2310,14 +2625,14 @@
     "conferenceDate": "2027-07-15"
   },
   "jakub-kicom-vejmola": {
-    "name": "Jakub \u201cKicom\u201d Vejmola",
+    "name": "Jakub “Kicom” Vejmola",
     "image": "/images/speakers/jakub-kicom-vejmola.webp",
     "source": "https://btcprague.com/wp-content/uploads/2024/05/26_btcprg_speakerphoto_web_Jakub_Vejmola-768x768.png",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "jakub-valnicek": {
-    "name": "Jakub Valn\u00ed\u010dek",
+    "name": "Jakub Valníček",
     "image": "/images/speakers/jakub-valnicek.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/jakub-valnicek-768x768.webp",
     "conference": "BTC Prague",
@@ -2373,35 +2688,35 @@
     "conferenceDate": "2027-05-06"
   },
   "jan-dvorak": {
-    "name": "Jan Dvo\u0159\u00e1k",
+    "name": "Jan Dvořák",
     "image": "/images/speakers/jan-dvorak.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/jan-dvorak-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "jan-juranek": {
-    "name": "Jan Jur\u00e1nek",
+    "name": "Jan Juránek",
     "image": "/images/speakers/jan-juranek.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/jan-juranek-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "jan-komarek": {
-    "name": "Jan Kom\u00e1rek",
+    "name": "Jan Komárek",
     "image": "/images/speakers/jan-komarek.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/jan-komarek-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "jan-setina": {
-    "name": "Jan \u0160etina",
+    "name": "Jan Šetina",
     "image": "/images/speakers/jan-setina.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/jan-setina-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "jana-kubalova": {
-    "name": "Jana Kubalov\u00e1",
+    "name": "Jana Kubalová",
     "image": "/images/speakers/jana-kubalova.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/jana-kubalova-768x768.webp",
     "conference": "BTC Prague",
@@ -2422,7 +2737,7 @@
     "conferenceDate": "2027-07-15"
   },
   "janis-varkals": {
-    "name": "J\u0101nis Varkals",
+    "name": "Jānis Varkals",
     "image": "/images/speakers/janis-varkals.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/janis-varkals-768x768.webp",
     "conference": "BTC Prague",
@@ -2450,7 +2765,7 @@
     "conferenceDate": "2027-07-15"
   },
   "jaroslav-lachky": {
-    "name": "Jaroslav Lachk\u00fd",
+    "name": "Jaroslav Lachký",
     "image": "/images/speakers/jaroslav-lachky.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/jaroslav-lachky-768x768.webp",
     "conference": "BTC Prague",
@@ -2586,8 +2901,15 @@
     "name": "Jesse Knutson",
     "image": "/images/speakers/jesse-knutson.webp",
     "source": "https://planb.sv/wp-content/uploads/2025/12/Jesse-Knutson-e1723799972399.jpg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
+  },
+  "jesse-pielke": {
+    "name": "Jesse Pielke",
+    "image": "/images/speakers/jesse-pielke.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_0bd06a1a153e48ba930f928f65f743fa~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
   },
   "jesse-posner": {
     "name": "Jesse Posner",
@@ -2637,6 +2959,13 @@
     "source": "https://btcprague.com/wp-content/uploads/2026/11/jimmy-song-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "jodom": {
+    "name": "Jodom",
+    "image": "/images/speakers/jodom.webp",
+    "source": "https://pretalx.com/media/avatars/XABNBY_ZwIrNAW.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
   },
   "jody-mettler": {
     "name": "Jody Mettler",
@@ -2708,6 +3037,13 @@
     "conference": "Bitcoin Day Naples 2027",
     "conferenceDate": "2027-01-16"
   },
+  "john-cabello": {
+    "name": "John Cabello",
+    "image": "/images/speakers/john-cabello.webp",
+    "source": "https://lrxfiybrkstsoevlmvve.supabase.co/storage/v1/render/image/public/speakers/speaker_770bd71a-3bbf-4df4-a08f-238e315fe7dc_1782944052465.jpeg",
+    "conference": "Midwest Bitcoin Summit 2026",
+    "conferenceDate": "2026-09-23"
+  },
   "john-carvalho": {
     "name": "John Carvalho",
     "image": "/images/speakers/john-carvalho.webp",
@@ -2728,6 +3064,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/reca6ZtXwZWYdjdv3-8a2dcc8bd5.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "john-endres": {
+    "name": "John Endres",
+    "image": "/images/speakers/john-endres.webp",
+    "source": "https://pretalx.com/media/avatars/R3CFRL_2exdUsc.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
   },
   "john-koudounis": {
     "name": "John Koudounis",
@@ -2789,7 +3132,7 @@
     "name": "Jonathan Dunne",
     "image": "/images/speakers/jonathan-dunne.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/08/jonathan-dunne-e1786461226631.jpeg",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "jonathan-kirkwood": {
@@ -2820,6 +3163,13 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "jordan-schachtel": {
+    "name": "Jordan Schachtel",
+    "image": "/images/speakers/jordan-schachtel.webp",
+    "source": "https://thesovereignsummit.com/images/speakers/schachtel.webp",
+    "conference": "The Sovereign Summit 2027",
+    "conferenceDate": "2027-02-04"
+  },
   "jordan-urbs": {
     "name": "Jordan Urbs",
     "image": "/images/speakers/jordan-urbs.webp",
@@ -2840,6 +3190,13 @@
     "source": "https://btcprague.com/wp-content/uploads/2025/03/jordi-esteve-768x768.png",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "jordi-visser": {
+    "name": "Jordi Visser",
+    "image": "/images/speakers/jordi-visser.webp",
+    "source": "https://aibitcoinweek.com/assets/img/speaker-jordi-visser-320.webp",
+    "conference": "AI x Bitcoin Investor Week 2027",
+    "conferenceDate": "2027-02-22"
   },
   "jordy-den-toom": {
     "name": "Jordy Den Toom",
@@ -2862,11 +3219,18 @@
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
+  "joschisan": {
+    "name": "joschisan",
+    "image": "/images/speakers/joschisan.webp",
+    "source": "https://pretalx.com/media/avatars/NKFTZN_xK4OYd5.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
+  },
   "jose-rodriguez": {
-    "name": "Jose Rodr\u00edguez",
+    "name": "Jose Rodríguez",
     "image": "/images/speakers/jose-rodriguez.webp",
     "source": "https://planb.sv/wp-content/uploads/2024/12/Jose-Rodriguez-e1733693587220-650x650.jpeg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "jose-storopoli": {
@@ -2877,14 +3241,14 @@
     "conferenceDate": "2026-02-26"
   },
   "josef-kriz": {
-    "name": "Josef K\u0159\u00ed\u017e",
+    "name": "Josef Kříž",
     "image": "/images/speakers/josef-kriz.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/josef-kriz-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "josef-tetek": {
-    "name": "Josef T\u011btek",
+    "name": "Josef Tětek",
     "image": "/images/speakers/josef-tetek.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/josef-tetek-768x768.webp",
     "conference": "BTC Prague",
@@ -2904,6 +3268,13 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "josh-gonzales": {
+    "name": "Josh Gonzales",
+    "image": "/images/speakers/josh-gonzales.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_0f65defa5fe04640832e155a8340b233~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
+  },
   "josh-hendrickson": {
     "name": "Josh Hendrickson",
     "image": "/images/speakers/josh-hendrickson.webp",
@@ -2915,11 +3286,11 @@
     "name": "Juan Sartori",
     "image": "/images/speakers/juan-sartori.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/06/JuanSartori.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "jukka-lepikko": {
-    "name": "Jukka Lepikk\u00f6",
+    "name": "Jukka Lepikkö",
     "image": "/images/speakers/jukka-lepikko.webp",
     "source": "https://agenda.btchel.com/speakers/jukka-lepikko.webp",
     "conference": "Bitcoin Helsinki 2026",
@@ -2954,7 +3325,7 @@
     "conferenceDate": "2027-05-06"
   },
   "juraj-bednar": {
-    "name": "Juraj Bedn\u00e1r",
+    "name": "Juraj Bednár",
     "image": "/images/speakers/juraj-bednar.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/juraj-bednar-768x768.webp",
     "conference": "BTC Prague",
@@ -2966,6 +3337,13 @@
     "source": "https://8vklykhxllocxere.public.blob.vercel-storage.com/speakers/headshots/recTbv77Neq9CStSB-3edd2d7fa0.webp",
     "conference": "Bitcoin Amsterdam",
     "conferenceDate": "2026-11-05"
+  },
+  "justin-ballard": {
+    "name": "Justin Ballard",
+    "image": "/images/speakers/justin-ballard.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_748bbd38b3e14398a5fb5c4c1d2e1dae~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
   },
   "justin-dorey": {
     "name": "Justin Dorey",
@@ -3020,7 +3398,7 @@
     "name": "Katie Ananina",
     "image": "/images/speakers/katie-ananina.webp",
     "source": "https://planb.sv/wp-content/uploads/2026/12/Katie-An-650x650.png",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "katie-the-russian": {
@@ -3146,11 +3524,11 @@
     "name": "Kristian Csepcsar",
     "image": "/images/speakers/kristian-csepcsar.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2025/09/KristianC2-1024x1024.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "kristian-klager": {
-    "name": "Kristian Kl\u00e4ger",
+    "name": "Kristian Kläger",
     "image": "/images/speakers/kristian-klager.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/04/26_btcprg_speakerphoto_web_Kristian_Klager-768x768.png",
     "conference": "BTC Prague",
@@ -3162,6 +3540,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recxznFJhnp47q7XW-15fb976efb.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "kyle-pierce": {
+    "name": "Kyle Pierce",
+    "image": "/images/speakers/kyle-pierce.webp",
+    "source": "https://lrxfiybrkstsoevlmvve.supabase.co/storage/v1/render/image/public/speakers/speaker_2811e409-b6a2-46e6-b8d6-9c6ab9946f46_1782944074909.jpeg",
+    "conference": "Midwest Bitcoin Summit 2026",
+    "conferenceDate": "2026-09-23"
   },
   "kyle-schneps": {
     "name": "Kyle Schneps",
@@ -3185,7 +3570,7 @@
     "conferenceDate": "2027-07-15"
   },
   "lars-nather": {
-    "name": "Lars N\u00e4ther",
+    "name": "Lars Näther",
     "image": "/images/speakers/lars-nather.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/03/26_btcprg_speakerphoto_web_Lars_Nather-768x768.png",
     "conference": "BTC Prague",
@@ -3254,12 +3639,26 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "leopoldo-lopez": {
+    "name": "Leopoldo Lopez",
+    "image": "/images/speakers/leopoldo-lopez.webp",
+    "source": "https://oslofreedomforum.com/wp-content/uploads/2024/01/Speaker-Leopoldo-Lopez-V1.png",
+    "conference": "Oslo Freedom Forum",
+    "conferenceDate": "2026-06-01"
+  },
   "liam-eagen": {
     "name": "Liam Eagen",
     "image": "/images/speakers/liam-eagen.webp",
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recxhDfoMu5P7T2AN-291e1a3752.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "linda-wambui": {
+    "name": "Linda Wambui",
+    "image": "/images/speakers/linda-wambui.webp",
+    "source": "https://pretalx.com/media/avatars/QNRX7Z_Htpx0ma.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
   },
   "lisa-hough": {
     "name": "Lisa Hough",
@@ -3272,7 +3671,7 @@
     "name": "Lisa Tscherry",
     "image": "/images/speakers/lisa-tscherry.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/07/Lisa-Tscherry-2-1024x1024.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "livio-weng": {
@@ -3297,7 +3696,7 @@
     "conferenceDate": "2027-05-06"
   },
   "lubomir-valik": {
-    "name": "Lubom\u00edr Val\u00edk",
+    "name": "Lubomír Valík",
     "image": "/images/speakers/lubomir-valik.webp",
     "source": "https://btcprague.com/wp-content/uploads/2024/05/Lubomir-Valik-768x768.png",
     "conference": "BTC Prague",
@@ -3328,18 +3727,18 @@
     "name": "Luis Satoshi",
     "image": "/images/speakers/luis-satoshi.webp",
     "source": "https://planb.sv/wp-content/uploads/2026/11/Luis-Satoshi-e1795633510746.jpg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "lukas-hozda": {
-    "name": "Luk\u00e1\u0161 Hozda",
+    "name": "Lukáš Hozda",
     "image": "/images/speakers/lukas-hozda.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/05/26_btcprg_speakerphoto_web_Lukas_Hozda-768x768.png",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "lukas-kovanda": {
-    "name": "Luk\u00e1\u0161 Kovanda",
+    "name": "Lukáš Kovanda",
     "image": "/images/speakers/lukas-kovanda.webp",
     "source": "https://btcprague.com/wp-content/uploads/2024/05/Lukas-Kovanda-1-768x768.png",
     "conference": "BTC Prague",
@@ -3370,7 +3769,7 @@
     "name": "Luna",
     "image": "/images/speakers/luna.webp",
     "source": "https://planb.sv/wp-content/uploads/2025/12/luna-podcast.webp",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "lunaticoin": {
@@ -3379,6 +3778,13 @@
     "source": "https://btcprague.com/wp-content/uploads/2026/11/lunaticoin-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "luthando-ndabambi": {
+    "name": "Luthando Ndabambi",
+    "image": "/images/speakers/luthando-ndabambi.webp",
+    "source": "https://pretalx.com/media/avatars/QF8TRM_UakK3Bx.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
   },
   "lyn-alden": {
     "name": "Lyn Alden",
@@ -3458,7 +3864,7 @@
     "conferenceDate": "2027-05-06"
   },
   "marco-buhler": {
-    "name": "Marco B\u00fchler",
+    "name": "Marco Bühler",
     "image": "/images/speakers/marco-buhler.webp",
     "source": "https://swiss-bitcoin-conference.com/wp-content/uploads/2023/11/sunny-384x467.jpg",
     "conference": "Swiss Bitcoin Conference 2026",
@@ -3468,7 +3874,7 @@
     "name": "Marco Chiappetta",
     "image": "/images/speakers/marco-chiappetta.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/08/Marco-Chiappetta-e1758804663434.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "marco-giorgetti": {
@@ -3498,6 +3904,13 @@
     "source": "https://btcprague.com/wp-content/uploads/2025/02/26_btcprg_speakerphoto_web_Mariel_Lang_clear-768x768.png",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "mario-mojarro": {
+    "name": "Mario Mojarro",
+    "image": "/images/speakers/mario-mojarro.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_054d5eaed5054b9d8e9a3d2cc3f40484~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
   },
   "mark-artymko": {
     "name": "Mark Artymko",
@@ -3555,6 +3968,13 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "martijn-van-rooijen": {
+    "name": "Martijn van Rooijen",
+    "image": "/images/speakers/martijn-van-rooijen.webp",
+    "source": "https://pretalx.com/media/avatars/7UD7JA_Q6JHxOl.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
+  },
   "martin-gregor": {
     "name": "Martin Gregor",
     "image": "/images/speakers/martin-gregor.webp",
@@ -3577,7 +3997,7 @@
     "conferenceDate": "2027-05-06"
   },
   "martina-bacikova": {
-    "name": "Martina Bac\u00edkov\u00e1",
+    "name": "Martina Bacíková",
     "image": "/images/speakers/martina-bacikova.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/martina-bacikova-768x768.webp",
     "conference": "BTC Prague",
@@ -3605,14 +4025,14 @@
     "conferenceDate": "2027-07-15"
   },
   "matej-kriz": {
-    "name": "Mat\u011bj K\u0159\u00ed\u017e",
+    "name": "Matěj Kříž",
     "image": "/images/speakers/matej-kriz.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/matej-kriz-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "matej-zak": {
-    "name": "Mat\u011bj \u017d\u00e1k",
+    "name": "Matěj Žák",
     "image": "/images/speakers/matej-zak.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/matej-zak-768x768.webp",
     "conference": "BTC Prague",
@@ -3622,7 +4042,7 @@
     "name": "Mathias Buus",
     "image": "/images/speakers/mathias-buus.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2025/07/Mathias-e1739267589485.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "mathieu-agee": {
@@ -3633,7 +4053,7 @@
     "conferenceDate": "2027-07-15"
   },
   "matous-ledvina": {
-    "name": "Matou\u0161 Ledvina",
+    "name": "Matouš Ledvina",
     "image": "/images/speakers/matous-ledvina.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/matous-ledvina-768x768.webp",
     "conference": "BTC Prague",
@@ -3720,7 +4140,7 @@
     "name": "Matteo Ferrante",
     "image": "/images/speakers/matteo-ferrante.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/06/Matteo-Ferrante-1.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "matthew-carson": {
@@ -3757,6 +4177,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recQIF35WSSD5sNRK-0c47d45009.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "maurizio": {
+    "name": "Maurizio",
+    "image": "/images/speakers/maurizio.webp",
+    "source": "https://thesovereignsummit.com/images/speakers/grazioli.webp",
+    "conference": "The Sovereign Summit 2027",
+    "conferenceDate": "2027-02-04"
   },
   "maurizio-pedrazzoli-grazioli": {
     "name": "Maurizio Pedrazzoli Grazioli",
@@ -3863,6 +4290,13 @@
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
+  "michael-rhoden": {
+    "name": "Michael Rhoden",
+    "image": "/images/speakers/michael-rhoden.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_b0315f762add4d40a225cf9030fe6c6d~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
+  },
   "michael-saylor": {
     "name": "Michael Saylor",
     "image": "/images/speakers/michael-saylor.webp",
@@ -3899,21 +4333,21 @@
     "conferenceDate": "2027-07-15"
   },
   "michael-van-de-poppe": {
-    "name": "Micha\u00ebl van de Poppe",
+    "name": "Michaël van de Poppe",
     "image": "/images/speakers/michael-van-de-poppe.webp",
     "source": "https://8vklykhxllocxere.public.blob.vercel-storage.com/speakers/headshots/recZ0vLRRux2GSZVE-5b9d5008a4.webp",
     "conference": "Bitcoin Amsterdam",
     "conferenceDate": "2026-11-05"
   },
   "michal-novak": {
-    "name": "Michal Nov\u00e1k",
+    "name": "Michal Novák",
     "image": "/images/speakers/michal-novak.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/michal-novak-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "michal-nydrle": {
-    "name": "Michal N\u00fddrle",
+    "name": "Michal Nýdrle",
     "image": "/images/speakers/michal-nydrle.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/michal-nydrle-768x768.webp",
     "conference": "BTC Prague",
@@ -3961,11 +4395,18 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "mike-novogratz": {
+    "name": "Mike Novogratz",
+    "image": "/images/speakers/mike-novogratz.webp",
+    "source": "https://aibitcoinweek.com/assets/img/speaker-mike-novogratz-320.webp?v=2",
+    "conference": "AI x Bitcoin Investor Week 2027",
+    "conferenceDate": "2027-02-22"
+  },
   "mike-peterson": {
     "name": "Mike Peterson",
     "image": "/images/speakers/mike-peterson.webp",
     "source": "https://planb.sv/wp-content/uploads/2025/11/Mike-Peterson-e1747995674596.jpg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "mike-schmidt": {
@@ -3988,6 +4429,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recFk0DA4uSR3tkjf-1e3ec49b8b.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "mikhail-shalaginov": {
+    "name": "Mikhail Shalaginov",
+    "image": "/images/speakers/mikhail-shalaginov.webp",
+    "source": "https://mitbitcoinexpo.org/_next/image?url=%2F2026Speakers%2FMikhail%20Shalaginov.webp&w=1920&q=75",
+    "conference": "MIT Bitcoin Expo 2026",
+    "conferenceDate": "2026-04-11"
   },
   "milan-de-reede": {
     "name": "Milan de Reede",
@@ -4045,6 +4493,13 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "modibe-matsepane": {
+    "name": "Modibe Matsepane",
+    "image": "/images/speakers/modibe-matsepane.webp",
+    "source": "https://pretalx.com/media/avatars/87NRMU_F1NAWXN.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
+  },
   "mogashni-naidoo": {
     "name": "Mogashni Naidoo",
     "image": "/images/speakers/mogashni-naidoo.webp",
@@ -4063,8 +4518,15 @@
     "name": "Moritz Kaminski",
     "image": "/images/speakers/moritz-kaminski.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/06/moritz-k-e1782313174485.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
+  },
+  "muriel-medard": {
+    "name": "Muriel Médard",
+    "image": "/images/speakers/muriel-medard.webp",
+    "source": "https://mitbitcoinexpo.org/_next/image?url=%2F2026Speakers%2FMuriel%20M%C3%A9dard.webp&w=1920&q=75",
+    "conference": "MIT Bitcoin Expo 2026",
+    "conferenceDate": "2026-04-11"
   },
   "nacho-pauls": {
     "name": "Nacho Pauls",
@@ -4072,6 +4534,13 @@
     "source": "https://btcprague.com/wp-content/uploads/2026/11/nacho-pauls-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "nadav-kohen": {
+    "name": "Nadav Kohen",
+    "image": "/images/speakers/nadav-kohen.webp",
+    "source": "https://mitbitcoinexpo.org/_next/image?url=%2F2026Speakers%2FNadav%20Kohen.webp&w=1920&q=75",
+    "conference": "MIT Bitcoin Expo 2026",
+    "conferenceDate": "2026-04-11"
   },
   "naomi-brockwell": {
     "name": "Naomi Brockwell",
@@ -4084,7 +4553,7 @@
     "name": "Napoleon Osorio",
     "image": "/images/speakers/napoleon-osorio.webp",
     "source": "https://planb.sv/wp-content/uploads/2025/12/Screenshot-2024-09-16-at-15.31.26-e1726497247599-650x650-1-e1765301524586.jpg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "natalie-brunell": {
@@ -4118,9 +4587,16 @@
   "neil-jacobs": {
     "name": "Neil Jacobs",
     "image": "/images/speakers/neil-jacobs.webp",
-    "source": "https://btcprague.com/wp-content/uploads/2025/05/Neil_Jacobs-768x767.png",
-    "conference": "BTC Prague",
-    "conferenceDate": "2027-05-06"
+    "source": "https://bitcoinday.io/uploads/a3e215cc8dbbb3d9b5f08702.jpg",
+    "conference": "Bitcoin Day Naples 2027",
+    "conferenceDate": "2027-01-16"
+  },
+  "neil-ronin": {
+    "name": "Neil Ronin",
+    "image": "/images/speakers/neil-ronin.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_067ce5e039264c68b24fde9ebd4dd7eb~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
   },
   "nell-hunter": {
     "name": "Nell Hunter",
@@ -4207,7 +4683,7 @@
     "conferenceDate": "2027-05-06"
   },
   "nicolas-rincon": {
-    "name": "Nicol\u00e1s Rinc\u00f3n",
+    "name": "Nicolás Rincón",
     "image": "/images/speakers/nicolas-rincon.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/05/26_btcprg_speakerphoto_web_Nicolas_Rincon-768x768.png",
     "conference": "BTC Prague",
@@ -4228,7 +4704,7 @@
     "conferenceDate": "2027-05-06"
   },
   "niklas-gogge": {
-    "name": "Niklas G\u00f6gge",
+    "name": "Niklas Gögge",
     "image": "/images/speakers/niklas-gogge.webp",
     "source": "https://btcpp.nyc3.digitaloceanspaces.com/speakers/dergogge.jpeg",
     "conference": "bitcoin++ Brazil 2026",
@@ -4269,6 +4745,13 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "noelyne-sumba": {
+    "name": "Noelyne Sumba",
+    "image": "/images/speakers/noelyne-sumba.webp",
+    "source": "https://pretalx.com/media/avatars/MXZDFY_wZIKbAx.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
+  },
   "nolan-bauerle": {
     "name": "Nolan Bauerle",
     "image": "/images/speakers/nolan-bauerle.webp",
@@ -4290,6 +4773,13 @@
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
+  "og-bring-facts": {
+    "name": "OG Bring Facts",
+    "image": "/images/speakers/og-bring-facts.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_b6892059085b4df1bb46cbb8de54fc50~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
+  },
   "oleg-mikhalsky": {
     "name": "Oleg Mikhalsky",
     "image": "/images/speakers/oleg-mikhalsky.webp",
@@ -4298,7 +4788,7 @@
     "conferenceDate": "2027-05-06"
   },
   "ondrej-tesarek": {
-    "name": "Ond\u0159ej Tes\u00e1rek",
+    "name": "Ondřej Tesárek",
     "image": "/images/speakers/ondrej-tesarek.webp",
     "source": "https://btcprague.com/wp-content/uploads/2025/02/26_btcprg_speakerphoto_web_Ondrej_Tesarek-768x768.png",
     "conference": "BTC Prague",
@@ -4356,9 +4846,9 @@
   "parker-lewis": {
     "name": "Parker Lewis",
     "image": "/images/speakers/parker-lewis.webp",
-    "source": "https://bitcoinday.io/uploads/ea911504d553ea6e883e8fbd.jpg",
-    "conference": "Bitcoin Day Naples 2027",
-    "conferenceDate": "2027-01-16"
+    "source": "https://static.wixstatic.com/media/9a504f_37003ac7380c4b4ba6306aea694126b9~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
   },
   "patricia": {
     "name": "Patricia",
@@ -4452,11 +4942,25 @@
     "conferenceDate": "2027-07-15"
   },
   "pavol-luptak": {
-    "name": "Pavol Lupt\u00e1k",
+    "name": "Pavol Lupták",
     "image": "/images/speakers/pavol-luptak.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/pavol-luptak-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "pavol-rusnak": {
+    "name": "Pavol Rusnak",
+    "image": "/images/speakers/pavol-rusnak.webp",
+    "source": "https://freedomtechsummit.com/images/organizers/stick.png",
+    "conference": "Freedom Tech Summit 2026",
+    "conferenceDate": "2026-06-10"
+  },
+  "pedro": {
+    "name": "Pedro 🧨",
+    "image": "/images/speakers/pedro.webp",
+    "source": "https://conference.b.tc/_next/image?url=https%3A%2F%2Fqq5euy39tzar6mrf.public.blob.vercel-storage.com%2Fspeakers%2FreckIbd93qwej3PY5-9d11e0599d.webp&w=256&q=75",
+    "conference": "Bitcoin 2027",
+    "conferenceDate": "2027-07-15"
   },
   "peng-li": {
     "name": "Peng Li",
@@ -4508,14 +5012,14 @@
     "conferenceDate": "2027-05-06"
   },
   "petr-horak": {
-    "name": "Petr Hor\u00e1k",
+    "name": "Petr Horák",
     "image": "/images/speakers/petr-horak.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/petr-horak-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "petr-zabza": {
-    "name": "Petr \u017dab\u017ea",
+    "name": "Petr Žabža",
     "image": "/images/speakers/petr-zabza.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/peter-zabza-768x768.webp",
     "conference": "BTC Prague",
@@ -4641,7 +5145,7 @@
     "conferenceDate": "2026-04-23"
   },
   "rene-pickhardt": {
-    "name": "Ren\u00e9 Pickhardt",
+    "name": "René Pickhardt",
     "image": "/images/speakers/rene-pickhardt.webp",
     "source": "https://btcpp.nyc3.digitaloceanspaces.com/speakers/rene.png",
     "conference": "bitcoin++ Berlin 2026",
@@ -4653,6 +5157,13 @@
     "source": "https://btcprague.com/wp-content/uploads/2025/04/reyna-chicas-768x768.png",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "rich-spencer": {
+    "name": "Rich Spencer",
+    "image": "/images/speakers/rich-spencer.webp",
+    "source": "https://bitcoinday.io/uploads/66eaf492ad69d9937e3b2b6b.jpg",
+    "conference": "Bitcoin Day Naples 2027",
+    "conferenceDate": "2027-01-16"
   },
   "richard-byworth": {
     "name": "Richard Byworth",
@@ -4682,6 +5193,13 @@
     "conference": "Bitcoin Helsinki 2026",
     "conferenceDate": "2026-09-25"
   },
+  "ricki-allardice": {
+    "name": "Ricki Allardice",
+    "image": "/images/speakers/ricki-allardice.webp",
+    "source": "https://pretalx.com/media/avatars/PR3ZJA_WQutlRD.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
+  },
   "rino-borini": {
     "name": "Rino Borini",
     "image": "/images/speakers/rino-borini.webp",
@@ -4709,6 +5227,27 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recjQYLaLTFhQVpgA-71592349aa.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "rob-wallace": {
+    "name": "Rob Wallace",
+    "image": "/images/speakers/rob-wallace.webp",
+    "source": "https://thesovereignsummit.com/images/speakers/wallace.webp",
+    "conference": "The Sovereign Summit 2027",
+    "conferenceDate": "2027-02-04"
+  },
+  "robert-allen": {
+    "name": "Robert Allen",
+    "image": "/images/speakers/robert-allen.webp",
+    "source": "https://pretalx.com/media/avatars/HYWETX_wO0q72p.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
+  },
+  "robert-netzke": {
+    "name": "Robert Netzke",
+    "image": "/images/speakers/robert-netzke.webp",
+    "source": "https://mitbitcoinexpo.org/_next/image?url=%2F2026Speakers%2FRobert%20Netzke.webp&w=1920&q=75",
+    "conference": "MIT Bitcoin Expo 2026",
+    "conferenceDate": "2026-04-11"
   },
   "robert-schulman": {
     "name": "Robert Schulman",
@@ -4770,7 +5309,7 @@
     "name": "Rocelo Lopes",
     "image": "/images/speakers/rocelo-lopes.webp",
     "source": "https://planb.sv/wp-content/uploads/2026/11/Rocelo-Lopes-650x650.jpg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "rod-roudi": {
@@ -4802,7 +5341,7 @@
     "conferenceDate": "2027-07-15"
   },
   "roman-martinez": {
-    "name": "Rom\u00e1n Mart\u00ednez",
+    "name": "Román Martínez",
     "image": "/images/speakers/roman-martinez.webp",
     "source": "https://btcprague.com/wp-content/uploads/2024/05/26_btcprg_speakerphoto_web_Roman_Martinez-768x768.png",
     "conference": "BTC Prague",
@@ -4840,7 +5379,7 @@
     "name": "Rudy Gallardo",
     "image": "/images/speakers/rudy-gallardo.webp",
     "source": "https://planb.sv/wp-content/uploads/2026/01/RUDI-612x650.png",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "ryan-gentry": {
@@ -4903,15 +5442,22 @@
     "name": "Sahil Chaturvedi",
     "image": "/images/speakers/sahil-chaturvedi.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/05/Sahil-e1780063796113.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "saifedean-ammous": {
     "name": "Saifedean Ammous",
     "image": "/images/speakers/saifedean-ammous.webp",
     "source": "https://planb.sv/wp-content/uploads/2025/04/Saifedean-Ammous-Full-Portrait-scaled-e1743674297895.jpg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
+  },
+  "sal-e-pineda": {
+    "name": "Sal E. Pineda",
+    "image": "/images/speakers/sal-e-pineda.webp",
+    "source": "https://conference.b.tc/_next/image?url=https%3A%2F%2Fqq5euy39tzar6mrf.public.blob.vercel-storage.com%2Fspeakers%2Frec9xswx1Tu7egCrC-8926a8b2aa.webp&w=256&q=75",
+    "conference": "Bitcoin 2027",
+    "conferenceDate": "2027-07-15"
   },
   "sal-pineda": {
     "name": "Sal Pineda",
@@ -4973,7 +5519,7 @@
     "name": "Samuel Kullmann",
     "image": "/images/speakers/samuel-kullmann.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/09/Samuel-Kullmann-Kopf-mit-Kravatte-1008x1024.jpg",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "sander-andersen": {
@@ -4996,6 +5542,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recovqU3IzEeYJgWX-07fa799761.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "satoshee": {
+    "name": "Satoshee",
+    "image": "/images/speakers/satoshee.webp",
+    "source": "https://pretalx.com/media/avatars/W33UBU_nLySNjw.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
   },
   "satsie": {
     "name": "Satsie",
@@ -5046,6 +5599,13 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "scott-offord": {
+    "name": "Scott Offord",
+    "image": "/images/speakers/scott-offord.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_2677b391fcef484dbdd2a44a3c6ad4fa~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
+  },
   "sean-bill": {
     "name": "Sean Bill",
     "image": "/images/speakers/sean-bill.webp",
@@ -5077,9 +5637,9 @@
   "sen-cynthia-lummis": {
     "name": "Sen. Cynthia Lummis",
     "image": "/images/speakers/sen-cynthia-lummis.webp",
-    "source": "https://womenofbitcoin.io/wp-content/uploads/2026/01/speaker_a1999fb2-a659-40bb-9292-0fdaab11e2ec.jpg",
-    "conference": "Women of Bitcoin Summit",
-    "conferenceDate": "2027-03-10"
+    "source": "https://conference.b.tc/_next/image?url=https%3A%2F%2Fqq5euy39tzar6mrf.public.blob.vercel-storage.com%2Fspeakers%2FrecWImi0zTndjVVEm-7c31598b0d.webp&w=256&q=75",
+    "conference": "Bitcoin 2027",
+    "conferenceDate": "2027-07-15"
   },
   "serge-kaulitz": {
     "name": "Serge Kaulitz",
@@ -5101,6 +5661,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recGLF3wkdPBTLPsY-503a592343.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "shawn-baker": {
+    "name": "Shawn Baker",
+    "image": "/images/speakers/shawn-baker.webp",
+    "source": "https://images.squarespace-cdn.com/content/v1/5a78dfeacf81e0eb79f099d0/46970b6b-a254-4184-97c1-bcb9af1c2d7a/Dr+Shawn+Baker.png?format=1000w",
+    "conference": "Bitcoin Day Naples 2027",
+    "conferenceDate": "2027-01-16"
   },
   "shawn-baker-md": {
     "name": "Shawn Baker MD",
@@ -5197,7 +5764,7 @@
     "name": "Skot",
     "image": "/images/speakers/skot.webp",
     "source": "https://planb.sv/wp-content/uploads/2025/11/Skot-e1764608627900.jpg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "sminston-with": {
@@ -5236,7 +5803,7 @@
     "conferenceDate": "2026-01-30"
   },
   "stanislava-vassova": {
-    "name": "Stanislava Vassov\u00e1",
+    "name": "Stanislava Vassová",
     "image": "/images/speakers/stanislava-vassova.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/stanislava-vassova-768x768.webp",
     "conference": "BTC Prague",
@@ -5257,14 +5824,14 @@
     "conferenceDate": "2027-07-15"
   },
   "stepan-kouba": {
-    "name": "\u0160t\u011bp\u00e1n Kouba",
+    "name": "Štěpán Kouba",
     "image": "/images/speakers/stepan-kouba.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/stepan-kouba-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "stepan-uherik": {
-    "name": "\u0160t\u011bp\u00e1n Uher\u00edk",
+    "name": "Štěpán Uherík",
     "image": "/images/speakers/stepan-uherik.webp",
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recPT5ICFc4eB2UyX-5725c17403.webp",
     "conference": "Bitcoin 2027",
@@ -5291,6 +5858,20 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "sterling-lee": {
+    "name": "Sterling Lee",
+    "image": "/images/speakers/sterling-lee.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_d97322bf470242c5b8c7ceda4d340581~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
+  },
+  "steven-hood": {
+    "name": "Steven Hood",
+    "image": "/images/speakers/steven-hood.webp",
+    "source": "https://static.wixstatic.com/media/9a504f_7c91d27ff3e94284b98ba065d7abaa9e~mv2.jpg",
+    "conference": "BitBlockBoom 2027",
+    "conferenceDate": "2027-04-01"
+  },
   "steven-roose": {
     "name": "Steven Roose",
     "image": "/images/speakers/steven-roose.webp",
@@ -5304,6 +5885,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recBGkruWngPK3H7L-bd8cd628aa.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "stu-lackey": {
+    "name": "Stu Lackey",
+    "image": "/images/speakers/stu-lackey.webp",
+    "source": "https://images.squarespace-cdn.com/content/v1/5a78dfeacf81e0eb79f099d0/e54e4e73-0eae-4490-b939-eb0717fe927a/Stu+Headshot.JPG?format=1000w",
+    "conference": "Bitcoin Day Naples 2027",
+    "conferenceDate": "2027-01-16"
   },
   "suelyn-wang": {
     "name": "Suelyn Wang",
@@ -5333,8 +5921,15 @@
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
   },
+  "talip": {
+    "name": "Talip",
+    "image": "/images/speakers/talip.webp",
+    "source": "https://planb.lugano.ch/wp-content/uploads/2026/09/TALIP-e1788877398168.jpg",
+    "conference": "Lugano Plan ₿ Forum 2026",
+    "conferenceDate": "2026-10-23"
+  },
   "tanja-bachle": {
-    "name": "Tanja B\u00e4chle",
+    "name": "Tanja Bächle",
     "image": "/images/speakers/tanja-bachle.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/tanja-bachle-768x960.webp",
     "conference": "BTC Prague",
@@ -5348,7 +5943,7 @@
     "conferenceDate": "2027-07-15"
   },
   "tatana-turkova": {
-    "name": "Ta\u0165\u00e1na Turkov\u00e1",
+    "name": "Taťána Turková",
     "image": "/images/speakers/tatana-turkova.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/tatana-turkova-768x768.webp",
     "conference": "BTC Prague",
@@ -5374,6 +5969,13 @@
     "source": "https://btcprague.com/wp-content/uploads/2026/11/theo-mogenet-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
+  },
+  "theophilus-isah": {
+    "name": "Theophilus Isah",
+    "image": "/images/speakers/theophilus-isah.webp",
+    "source": "https://pretalx.com/media/avatars/XTR78G_97gIHcS.webp",
+    "conference": "Adopting Bitcoin Cape Town 2026",
+    "conferenceDate": "2026-01-30"
   },
   "thomas-brand": {
     "name": "Thomas Brand",
@@ -5453,7 +6055,7 @@
     "conferenceDate": "2026-11-05"
   },
   "tomas-bara": {
-    "name": "Tom\u00e1\u0161 B\u00e1ra",
+    "name": "Tomáš Bára",
     "image": "/images/speakers/tomas-bara.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/07/26_btcprg_speakerphoto_web_Tomas_Bara-768x768.png",
     "conference": "BTC Prague",
@@ -5467,21 +6069,21 @@
     "conferenceDate": "2027-05-06"
   },
   "tomas-najman": {
-    "name": "Tom\u00e1\u0161 Najman",
+    "name": "Tomáš Najman",
     "image": "/images/speakers/tomas-najman.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/tomas-najman-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "tomas-susanka": {
-    "name": "Tom\u00e1\u0161 Su\u0161\u00e1nka",
+    "name": "Tomáš Sušánka",
     "image": "/images/speakers/tomas-susanka.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/tomas-susanka-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "tomas-vaic": {
-    "name": "Tom\u00e1\u0161 Vaic",
+    "name": "Tomáš Vaic",
     "image": "/images/speakers/tomas-vaic.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/tomas-vaic-768x768.webp",
     "conference": "BTC Prague",
@@ -5586,7 +6188,7 @@
     "conferenceDate": "2027-07-15"
   },
   "urban-lavrencic": {
-    "name": "Urban Lavren\u010di\u010d",
+    "name": "Urban Lavrenčič",
     "image": "/images/speakers/urban-lavrencic.webp",
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recsXJjw3qnqTM7q4-6af633268d.webp",
     "conference": "Bitcoin 2027",
@@ -5603,11 +6205,11 @@
     "name": "Valentin Popescu",
     "image": "/images/speakers/valentin-popescu.webp",
     "source": "https://planb.sv/wp-content/uploads/2026/01/Valentin-Popescu-1-650x650.jpg",
-    "conference": "Plan \u20bf Forum El Salvador 2027",
+    "conference": "Plan ₿ Forum El Salvador 2027",
     "conferenceDate": "2027-01-29"
   },
   "veronika-kutt": {
-    "name": "Veronika K\u00fctt",
+    "name": "Veronika Kütt",
     "image": "/images/speakers/veronika-kutt.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/05/26_btcprg_speakerphoto_web_Veronika_Kutt-768x768.png",
     "conference": "BTC Prague",
@@ -5638,18 +6240,18 @@
     "name": "Viktor Ihnatiuk",
     "image": "/images/speakers/viktor-ihnatiuk.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2026/07/Viktor-I.png",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "viliam-klamarcik": {
-    "name": "Viliam Klamar\u010d\u00edk",
+    "name": "Viliam Klamarčík",
     "image": "/images/speakers/viliam-klamarcik.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/viliam-klamarcik-768x768.webp",
     "conference": "BTC Prague",
     "conferenceDate": "2027-05-06"
   },
   "vit-obrusnik": {
-    "name": "V\u00edt Obrusn\u00edk",
+    "name": "Vít Obrusník",
     "image": "/images/speakers/vit-obrusnik.webp",
     "source": "https://btcprague.com/wp-content/uploads/2026/11/vit-obrusnik-768x768.webp",
     "conference": "BTC Prague",
@@ -5666,7 +6268,7 @@
     "name": "Walter Maffione",
     "image": "/images/speakers/walter-maffione.webp",
     "source": "https://planb.lugano.ch/wp-content/uploads/2024/08/Walter-Maffione-e1724449592940.jpg",
-    "conference": "Lugano Plan \u20bf Forum 2026",
+    "conference": "Lugano Plan ₿ Forum 2026",
     "conferenceDate": "2026-10-23"
   },
   "wantclue": {
@@ -5675,6 +6277,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recvfKcDdQc6jkRrh-8f7e3000f0.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "wayne-highfield": {
+    "name": "Wayne Highfield",
+    "image": "/images/speakers/wayne-highfield.webp",
+    "source": "https://bitcoinday.io/uploads/52d524b47d188547c59418c1.jpg",
+    "conference": "Bitcoin Day Naples 2027",
+    "conferenceDate": "2027-01-16"
   },
   "webworthy": {
     "name": "Webworthy",
@@ -5773,6 +6382,13 @@
     "source": "https://qq5euy39tzar6mrf.public.blob.vercel-storage.com/speakers/recd16HIneAFbDbEO-2b57336173.webp",
     "conference": "Bitcoin 2027",
     "conferenceDate": "2027-07-15"
+  },
+  "yianni-psaltis": {
+    "name": "Yianni Psaltis",
+    "image": "/images/speakers/yianni-psaltis.webp",
+    "source": "https://thesovereignsummit.com/images/speakers/psaltis.webp",
+    "conference": "The Sovereign Summit 2027",
+    "conferenceDate": "2027-02-04"
   },
   "ying-tong-lai": {
     "name": "Ying Tong Lai",
