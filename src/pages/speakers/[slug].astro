@@ -18,7 +18,7 @@ import { speakerSameAs, speakerSocialLinks } from "../../lib/speaker-socials";
 import SpeakerSocialLinks from "../../components/SpeakerSocialLinks.astro";
 import SpeakerBookingPilot from "../../components/SpeakerBookingPilot.astro";
 import VerifiedSpeakerMark from "../../components/VerifiedSpeakerMark.astro";
-import { speakerBookingPilot } from "../../lib/speaker-booking";
+import { claimedSpeakerProfile, speakerBookingPilot } from "../../lib/speaker-booking";
 
 export function getStaticPaths() {
   return speakers.map((speaker) => ({
@@ -50,10 +50,12 @@ const description = bio
   || `${speaker.name} has spoken at ${speaker.count} Bitcoin conference${speaker.count === 1 ? "" : "s"}${yearSpan ? ` from ${yearSpan}` : ""}. See upcoming appearances and past conference history.`;
 const sameAs = speakerSameAs(profile);
 const bookingPilot = speakerBookingPilot(speaker.slug);
+const claimedProfile = claimedSpeakerProfile(speaker.slug);
 const isClaimed = Boolean(bookingPilot?.claimed);
 const oauthSignIn = Boolean(bookingPilot?.oauth);
 const claimHandle = (profile?.xHandle || "").replace(/^@/, "");
 const socialLinks = speakerSocialLinks(profile);
+const bookingHeadline = claimedProfile?.headline || (speaker.slug === "neil-jacobs" ? "" : role);
 const jsonLd = {
   "@type": "Person",
   "@id": `${SITE}${path}#person`,
@@ -179,9 +181,10 @@ const jsonLd = {
       claimed={isClaimed}
       oauthSignIn={oauthSignIn}
       showBooking={isClaimed}
-      headline={speaker.slug === "neil-jacobs" ? "" : role}
+      headline={bookingHeadline}
       conferenceNames={confs.map((conf) => conf.name)}
       socialLinks={socialLinks}
+      claim={claimedProfile}
     />
 
     {upcoming.length > 0 && (

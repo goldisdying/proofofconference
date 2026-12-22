@@ -14,6 +14,7 @@ const {
   headline = "",
   conferenceNames = [],
   socialLinks = [],
+  claim = null,
 } = Astro.props as {
   speakerName: string;
   speakerSlug: string;
@@ -26,19 +27,45 @@ const {
   headline?: string;
   conferenceNames?: string[];
   socialLinks?: Array<{ kind: string; href: string; label: string }>;
+  claim?: {
+    headline?: string;
+    formats?: string[];
+    open_to_moderating?: boolean;
+    travelCovered?: string;
+    flightCovered?: string;
+    hotelCovered?: string;
+    travelBreakdown?: string | boolean;
+    feeType?: string;
+    feeAmount?: string;
+    social_links?: Array<{ platform: string; url: string }>;
+  } | null;
 };
 
 const isNeil = speakerSlug === "neil-jacobs";
+const claimFormats = Array.isArray(claim?.formats) ? claim.formats.filter(Boolean) : [];
 const defaults = {
-  headline: headline || (isNeil ? "Bitcoin brand strategy, marketing, and conference growth" : ""),
-  formats: ["Keynotes", "Panels", "Workshops"],
-  travelCovered: "All travel",
-  flightCovered: "Yes",
-  hotelCovered: "Yes",
-  travelBreakdown: false,
-  feeType: "It depends",
-  feeAmount: "",
+  headline: claim?.headline || headline || (isNeil ? "Bitcoin brand strategy, marketing, and conference growth" : ""),
+  formats: claimFormats.length ? claimFormats : ["Keynotes", "Panels", "Workshops"],
+  travelCovered: claim?.travelCovered || "All travel",
+  flightCovered: claim?.flightCovered || "Yes",
+  hotelCovered: claim?.hotelCovered || "Yes",
+  travelBreakdown: claim?.travelBreakdown === true || claim?.travelBreakdown === "true",
+  feeType: claim?.feeType || "It depends",
+  feeAmount: claim?.feeAmount || "",
+  openToModerating: Boolean(claim?.open_to_moderating),
   contactEmail: isNeil ? "neil@proofofconference.com" : "",
+};
+const publishedDefaults = {
+  headline: defaults.headline,
+  formats: defaults.formats,
+  travelCovered: defaults.travelCovered,
+  flightCovered: defaults.flightCovered,
+  hotelCovered: defaults.hotelCovered,
+  travelBreakdown: defaults.travelBreakdown,
+  feeType: defaults.feeType,
+  feeAmount: defaults.feeAmount,
+  openToModerating: defaults.openToModerating,
+  socialLinks: (claim?.social_links || socialLinks.map((link) => ({ platform: link.label, url: link.href }))),
 };
 const handle = xHandle.replace(/^@/, "");
 const photoInitials = speakerName
@@ -66,6 +93,7 @@ const originalSocials = socialLinks.map((link) => ({
   data-original-bio={bio}
   data-original-headline={defaults.headline}
   data-original-socials={JSON.stringify(originalSocials)}
+  data-published-defaults={claim ? JSON.stringify(publishedDefaults) : undefined}
 >
   <div class="speaker-booking-head">
     <div>
@@ -106,14 +134,16 @@ const originalSocials = socialLinks.map((link) => ({
             <li class="pill">{format}</li>
           ))}
         </ul>
-        <p class="speaker-booking-moderating" data-booking-moderating hidden>Open to moderating</p>
+        <p class="speaker-booking-moderating" data-booking-moderating hidden={!defaults.openToModerating}>Open to moderating</p>
       </dd>
     </div>
     <div class="speaker-booking-field">
       <dt>Does {speakerName} require travel to be covered?</dt>
       <dd>
         <span class="speaker-booking-yesno" data-booking-travel>{defaults.travelCovered}</span>
-        <p class="speaker-booking-travel-detail" data-booking-travel-detail hidden></p>
+        <p class="speaker-booking-travel-detail" data-booking-travel-detail hidden={!defaults.travelBreakdown}>
+          {defaults.travelBreakdown ? `Flight: ${defaults.flightCovered} · Hotel: ${defaults.hotelCovered}` : ""}
+        </p>
       </dd>
     </div>
     <div class="speaker-booking-field">
@@ -315,13 +345,13 @@ const originalSocials = socialLinks.map((link) => ({
       <div class="speaker-claim-group speaker-claim-formats-group">
         <fieldset class="speaker-claim-fieldset">
           <legend>What formats are you available for?</legend>
-          <label class="check-label"><input type="checkbox" name="formats" value="Keynotes" checked /> Keynotes</label>
-          <label class="check-label"><input type="checkbox" name="formats" value="Panels" checked /> Panels</label>
-          <label class="check-label"><input type="checkbox" name="formats" value="Workshops" checked /> Workshops</label>
-          <label class="check-label"><input type="checkbox" name="formats" value="Fireside chats" /> Fireside chats</label>
+          <label class="check-label"><input type="checkbox" name="formats" value="Keynotes" checked={defaults.formats.includes("Keynotes")} /> Keynotes</label>
+          <label class="check-label"><input type="checkbox" name="formats" value="Panels" checked={defaults.formats.includes("Panels")} /> Panels</label>
+          <label class="check-label"><input type="checkbox" name="formats" value="Workshops" checked={defaults.formats.includes("Workshops")} /> Workshops</label>
+          <label class="check-label"><input type="checkbox" name="formats" value="Fireside chats" checked={defaults.formats.includes("Fireside chats")} /> Fireside chats</label>
         </fieldset>
         <label class="check-label speaker-claim-moderating">
-          <input type="checkbox" name="openToModerating" data-claim-moderating />
+          <input type="checkbox" name="openToModerating" data-claim-moderating checked={defaults.openToModerating} />
           Open to moderating
         </label>
       </div>
@@ -329,10 +359,10 @@ const originalSocials = socialLinks.map((link) => ({
         <label>
           Do you require travel to be covered?
           <select name="travelCovered" data-claim-travel>
-            <option value="All travel" selected>All travel</option>
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
-            <option value="It depends">It depends</option>
+            <option value="All travel" selected={defaults.travelCovered === "All travel"}>All travel</option>
+            <option value="Yes" selected={defaults.travelCovered === "Yes"}>Yes</option>
+            <option value="No" selected={defaults.travelCovered === "No"}>No</option>
+            <option value="It depends" selected={defaults.travelCovered === "It depends"}>It depends</option>
           </select>
         </label>
         <details class="speaker-claim-travel-breakdown" data-claim-travel-breakdown>
@@ -340,17 +370,17 @@ const originalSocials = socialLinks.map((link) => ({
           <label>
             Do you require flight to be covered?
             <select name="flightCovered" data-claim-flight>
-              <option value="Yes" selected>Yes</option>
-              <option value="No">No</option>
-              <option value="It depends">It depends</option>
+              <option value="Yes" selected={defaults.flightCovered === "Yes"}>Yes</option>
+              <option value="No" selected={defaults.flightCovered === "No"}>No</option>
+              <option value="It depends" selected={defaults.flightCovered === "It depends"}>It depends</option>
             </select>
           </label>
           <label>
             Do you require hotel accommodations to be covered?
             <select name="hotelCovered" data-claim-hotel>
-              <option value="Yes" selected>Yes</option>
-              <option value="No">No</option>
-              <option value="It depends">It depends</option>
+              <option value="Yes" selected={defaults.hotelCovered === "Yes"}>Yes</option>
+              <option value="No" selected={defaults.hotelCovered === "No"}>No</option>
+              <option value="It depends" selected={defaults.hotelCovered === "It depends"}>It depends</option>
             </select>
           </label>
         </details>
@@ -359,10 +389,10 @@ const originalSocials = socialLinks.map((link) => ({
         <label class="speaker-claim-fee-label">
           Do you have a speaking fee?
           <select name="feeType" data-claim-fee-type>
-            <option value="Set fee">Set fee</option>
-            <option value="No">No</option>
-            <option value="Prefer not to say">Prefer not to say</option>
-            <option value="It depends" selected>It depends</option>
+            <option value="Set fee" selected={defaults.feeType === "Set fee"}>Set fee</option>
+            <option value="No" selected={defaults.feeType === "No"}>No</option>
+            <option value="Prefer not to say" selected={defaults.feeType === "Prefer not to say"}>Prefer not to say</option>
+            <option value="It depends" selected={defaults.feeType === "It depends"}>It depends</option>
           </select>
           <span class="speaker-claim-help speaker-claim-fee-note" data-claim-fee-note hidden>
             Shows “This information is not available” on your public profile

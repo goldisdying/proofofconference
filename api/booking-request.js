@@ -26,6 +26,7 @@ const PILOT_SLUG = "neil-jacobs";
 const PILOT_PROFILES = {
   "neil-jacobs": "Neil Jacobs",
   "sharon-dow": "Sharon Dow",
+  "vince-hodlflorida": "Vince (HODLFlorida)",
 };
 const ALLOWED_FIELDS = [
   "speaker_slug",

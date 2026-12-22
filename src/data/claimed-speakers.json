@@ -1,0 +1,22 @@
+{
+  "vince-hodlflorida": {
+    "slug": "vince-hodlflorida",
+    "name": "Vince (HODLFlorida)",
+    "claimed": true,
+    "oauth": true,
+    "verificationStatus": "verified_handle_match",
+    "headline": "Host of The Bitcoin Broadcast Podcast",
+    "bio": "Vince (HODLFlorida) is the host of The Bitcoin Broadcast Podcast (@thebtcbroadcast).",
+    "formats": ["Keynotes", "Panels", "Workshops"],
+    "open_to_moderating": false,
+    "travelCovered": "It depends",
+    "flightCovered": "Yes",
+    "hotelCovered": "Yes",
+    "travelBreakdown": "",
+    "feeType": "It depends",
+    "feeAmount": "",
+    "social_links": [{ "platform": "X", "url": "https://x.com/hodlflorida" }],
+    "missedPastConferences": "",
+    "photoSyncSource": "none"
+  }
+}

@@ -23,6 +23,12 @@ export const MAGIC_EDIT_PROFILES: Record<string, { username: string; name: strin
     path: "/speakers/sharon-dow",
     claimed: true,
   },
+  "vince-hodlflorida": {
+    username: "hodlflorida",
+    name: "Vince (HODLFlorida)",
+    path: "/speakers/vince-hodlflorida",
+    claimed: true,
+  },
   "neil-jacobs": {
     username: "NeilJacobs",
     name: "Neil Jacobs",

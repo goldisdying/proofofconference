@@ -66,6 +66,15 @@ function feeDisplay(data) {
   return data.feeType || "It depends";
 }
 
+function parsePublishedDefaults(root) {
+  try {
+    const parsed = JSON.parse(String(root?.dataset.publishedDefaults || ""));
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 function originalBio(root) {
   return String(root?.dataset.originalBio || "").trim();
 }
@@ -770,14 +779,23 @@ export function bindSpeakerBookingPilot() {
   storageKey = `poc-speaker-booking-pilot:${pageSlug}`;
   ownerDeviceKey = `poc-speaker-owner-device:${pageSlug}`;
   const pageHeadline = String(root.dataset.originalHeadline || "").trim();
-  activeDefaults = pageSlug === "neil-jacobs"
-    ? DEFAULTS
-    : {
+  const publishedDefaults = parsePublishedDefaults(root);
+  activeDefaults = publishedDefaults
+    ? {
         ...DEFAULTS,
-        headline: pageHeadline,
+        ...publishedDefaults,
+        headline: String(publishedDefaults.headline || pageHeadline).trim() || pageHeadline,
         contactEmail: "",
-        socialLinks: [],
-      };
+        socialLinks: Array.isArray(publishedDefaults.socialLinks) ? publishedDefaults.socialLinks : [],
+      }
+    : pageSlug === "neil-jacobs"
+      ? DEFAULTS
+      : {
+          ...DEFAULTS,
+          headline: pageHeadline,
+          contactEmail: "",
+          socialLinks: [],
+        };
 
   const form = dialog.querySelector("[data-claim-form]");
   const bookingForm = bookingDialog?.querySelector("[data-booking-form]");
