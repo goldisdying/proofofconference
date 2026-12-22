@@ -55,7 +55,7 @@ const isClaimed = Boolean(bookingPilot?.claimed);
 const oauthSignIn = Boolean(bookingPilot?.oauth);
 const claimHandle = (profile?.xHandle || "").replace(/^@/, "");
 const socialLinks = speakerSocialLinks(profile);
-const bookingHeadline = claimedProfile?.headline || (speaker.slug === "neil-jacobs" ? "" : role);
+const bookingHeadline = claimedProfile?.headline || role;
 const jsonLd = {
   "@type": "Person",
   "@id": `${SITE}${path}#person`,
