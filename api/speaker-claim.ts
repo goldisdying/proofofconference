@@ -241,7 +241,7 @@ function validateClaim(fields: ClaimFields, sessionSlug: string, authHandle: str
   const hotelCovered = asString(fields.hotelCovered);
   const travelBreakdown = asString(fields.travelBreakdown);
   const feeType = asString(fields.feeType);
-  const contactEmail = asString(fields.contactEmail);
+  const { accountEmail, bookingEmail } = claimEmails(fields);
   const bio = asString(fields.bio);
   const missedPastConferences = asString(fields.missedPastConferences);
   const openToModerating = fields.open_to_moderating ?? fields.openToModerating;
@@ -267,8 +267,9 @@ function validateClaim(fields: ClaimFields, sessionSlug: string, authHandle: str
     if (!TRAVEL.has(hotelCovered)) errors.push("Hotel coverage must be Yes, No, or It depends.");
   }
   if (!FEE_TYPES.has(feeType)) errors.push("Select a valid speaking fee option.");
-  if (!contactEmail) errors.push("Booking contact email is required.");
-  else if (!isValidEmail(contactEmail)) errors.push("Enter a valid booking contact email.");
+  if (!accountEmail) errors.push("Account email is required.");
+  else if (!isValidEmail(accountEmail)) errors.push("Enter a valid account email.");
+  if (bookingEmail && !isValidEmail(bookingEmail)) errors.push("Enter a valid public booking email.");
   if (!bio) errors.push("Bio is required.");
   else if (bio.length > 2000) errors.push("Keep the bio to 2000 characters or fewer.");
   if (missedPastConferences.length > 2000) {
@@ -338,9 +339,17 @@ function isOpenToModerating(fields: ClaimFields) {
   return isTruthy(value);
 }
 
+function claimEmails(fields: ClaimFields) {
+  const accountEmail = asString(fields.accountEmail) || asString(fields.contactEmail);
+  const useSameBookingEmail = isTruthy(fields.useSameBookingEmail) || isTruthy(fields.sameBookingEmail);
+  const bookingEmail = useSameBookingEmail ? accountEmail : asString(fields.bookingEmail);
+  return { accountEmail, bookingEmail };
+}
+
 function publicClaim(fields: ClaimFields, session: { slug: string; provider: string }, decision: { authHandle: string; verificationStatus: string; matchedProfileHandle: string }) {
   const feeType = asString(fields.feeType);
   const target = claimTarget(session.slug);
+  const { accountEmail, bookingEmail } = claimEmails(fields);
   const xUrl = session.provider === "x" && decision.authHandle
     ? `https://x.com/${decision.authHandle}`
     : target?.xHandle
@@ -362,7 +371,9 @@ function publicClaim(fields: ClaimFields, session: { slug: string; provider: str
     travelBreakdown: asString(fields.travelBreakdown) === "true" || fields.travelBreakdown === true ? "true" : "",
     feeType,
     feeAmount: feeType === "Set fee" ? asString(fields.feeAmount) : "",
-    contactEmail: asString(fields.contactEmail),
+    accountEmail,
+    bookingEmail,
+    contactEmail: bookingEmail || accountEmail,
     bio: asString(fields.bio),
     missedPastConferences: asString(fields.missedPastConferences),
     missedPastConferencesStatus: asString(fields.missedPastConferences) ? "submitted_for_review" : "",

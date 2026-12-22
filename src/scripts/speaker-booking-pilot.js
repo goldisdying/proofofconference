@@ -34,7 +34,9 @@ const DEFAULTS = {
   travelBreakdown: false,
   feeType: "It depends",
   feeAmount: "",
-  contactEmail: "",
+  accountEmail: "",
+  bookingEmail: "",
+  useSameBookingEmail: false,
   bio: "",
   missedPastConferences: "",
   openToModerating: false,
@@ -57,6 +59,32 @@ function feeDisplay(data) {
   if (data.feeType === "Set fee") return amount ? `Set fee · ${amount}` : "Set fee";
   if (data.feeType === "It depends") return "It depends";
   return data.feeType || "It depends";
+}
+
+function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || "").trim());
+}
+
+function renderBookingContact(node, bookingEmail) {
+  const email = String(bookingEmail || "").trim();
+  if (isValidEmail(email)) {
+    const link = document.createElement("a");
+    link.href = `mailto:${encodeURIComponent(email)}`;
+    link.textContent = email;
+    node.replaceChildren(link);
+    return;
+  }
+  node.textContent = "Private for booking requests";
+}
+
+function syncSameBookingEmail(form) {
+  const same = form?.querySelector("[data-claim-same-booking-email]");
+  const account = form?.querySelector("[data-claim-account-email]");
+  const booking = form?.querySelector("[data-claim-booking-email]");
+  if (!booking) return;
+  const checked = Boolean(same?.checked);
+  booking.readOnly = checked;
+  if (checked) booking.value = String(account?.value || "").trim();
 }
 
 function parsePublishedDefaults(root) {
@@ -215,7 +243,9 @@ function normalize(raw, fallbackBio = "", fallbackSocials = DEFAULT_SOCIAL_LINKS
     travelBreakdown: Boolean(raw?.travelBreakdown) && canBreakDown,
     feeType,
     feeAmount: keepsFeeAmount(feeType) ? String(raw?.feeAmount || "").trim() : "",
-    contactEmail: String(raw?.contactEmail || activeDefaults.contactEmail).trim() || activeDefaults.contactEmail,
+    accountEmail: String(raw?.accountEmail || raw?.contactEmail || activeDefaults.accountEmail).trim() || activeDefaults.accountEmail,
+    bookingEmail: String(raw?.bookingEmail || activeDefaults.bookingEmail).trim() || activeDefaults.bookingEmail,
+    useSameBookingEmail: asBoolean(raw?.useSameBookingEmail),
     bio,
     missedPastConferences: joinMissedConferences(splitMissedConferences(raw?.missedPastConferences)),
     openToModerating: asBoolean(raw?.openToModerating ?? raw?.open_to_moderating),
@@ -562,6 +592,7 @@ function renderCard(root, data, isPreview, fallbackBio, originalSocialHtml = "")
   const travel = root.querySelector("[data-booking-travel]");
   const travelDetail = root.querySelector("[data-booking-travel-detail]");
   const fee = root.querySelector("[data-booking-fee]");
+  const contact = root.querySelector("[data-booking-contact]");
   const reset = document.querySelector("[data-speaker-claim-pilot] [data-booking-reset]")
     || root.querySelector("[data-booking-reset]");
   const review = document.querySelector("[data-speaker-claim-pilot] [data-booking-review]")
@@ -593,6 +624,7 @@ function renderCard(root, data, isPreview, fallbackBio, originalSocialHtml = "")
       : "";
   }
   if (fee) fee.textContent = feeDisplay(data);
+  if (contact) renderBookingContact(contact, data.bookingEmail);
   if (bioNode) bioNode.textContent = isPreview ? data.bio : fallbackBio;
   renderPublicSocials(data.socialLinks, isPreview, originalSocialHtml);
   if (review) review.hidden = !(isPreview && data.missedPastConferences);
@@ -601,7 +633,9 @@ function renderCard(root, data, isPreview, fallbackBio, originalSocialHtml = "")
 
 function fillForm(form, data) {
   const headline = form.querySelector("[data-claim-headline]");
-  const email = form.querySelector("[data-claim-email]");
+  const accountEmail = form.querySelector("[data-claim-account-email]");
+  const bookingEmail = form.querySelector("[data-claim-booking-email]");
+  const sameBookingEmail = form.querySelector("[data-claim-same-booking-email]");
   const feeType = form.querySelector("[data-claim-fee-type]");
   const travel = form.querySelector("[data-claim-travel]");
   const flight = form.querySelector("[data-claim-flight]");
@@ -612,7 +646,13 @@ function fillForm(form, data) {
   const moderating = form.querySelector("[data-claim-moderating]");
   const review = form.querySelector("[data-claim-review]");
   if (headline) headline.value = data.headline;
-  if (email) email.value = data.contactEmail;
+  if (accountEmail) accountEmail.value = data.accountEmail || "";
+  if (bookingEmail) bookingEmail.value = data.bookingEmail || "";
+  if (sameBookingEmail) {
+    sameBookingEmail.checked = Boolean(data.useSameBookingEmail)
+      || Boolean(data.accountEmail && data.bookingEmail && data.accountEmail === data.bookingEmail);
+  }
+  syncSameBookingEmail(form);
   if (feeType) feeType.value = data.feeType;
   if (travel) travel.value = data.travelCovered;
   if (flight) flight.value = data.flightCovered;
@@ -642,7 +682,11 @@ function readForm(form, fallbackBio, fallbackSocials = DEFAULT_SOCIAL_LINKS) {
     travelBreakdown: Boolean(form.querySelector("[data-claim-travel-breakdown]")?.open),
     feeType: form.querySelector("[data-claim-fee-type]")?.value,
     feeAmount: form.querySelector("[data-claim-fee-amount]")?.value,
-    contactEmail: form.querySelector("[data-claim-email]")?.value,
+    accountEmail: form.querySelector("[data-claim-account-email]")?.value,
+    bookingEmail: form.querySelector("[data-claim-same-booking-email]")?.checked
+      ? form.querySelector("[data-claim-account-email]")?.value
+      : form.querySelector("[data-claim-booking-email]")?.value,
+    useSameBookingEmail: Boolean(form.querySelector("[data-claim-same-booking-email]")?.checked),
     bio: form.querySelector("[data-claim-bio]")?.value,
     missedPastConferences: collectMissedConferences(form),
     openToModerating: Boolean(form.querySelector("[data-claim-moderating]")?.checked),
@@ -800,13 +844,17 @@ export function bindSpeakerBookingPilot() {
         ...DEFAULTS,
         ...publishedDefaults,
         headline: String(publishedDefaults.headline || pageHeadline).trim() || pageHeadline,
-        contactEmail: "",
+        accountEmail: "",
+        bookingEmail: String(publishedDefaults.bookingEmail || "").trim(),
+        useSameBookingEmail: false,
         socialLinks: Array.isArray(publishedDefaults.socialLinks) ? publishedDefaults.socialLinks : [],
       }
     : {
         ...DEFAULTS,
         headline: pageHeadline,
-        contactEmail: "",
+        accountEmail: "",
+        bookingEmail: "",
+        useSameBookingEmail: false,
         socialLinks: [],
       };
 
@@ -1363,6 +1411,10 @@ export function bindSpeakerBookingPilot() {
   form?.querySelector("[data-claim-fee-type]")?.addEventListener("change", () => syncFeeFields(form));
   form?.querySelector("[data-claim-fee-type]")?.addEventListener("input", () => syncFeeFields(form));
   form?.querySelector("[data-claim-travel]")?.addEventListener("change", () => syncTravelBreakdown(form));
+  form?.querySelector("[data-claim-same-booking-email]")?.addEventListener("change", () => syncSameBookingEmail(form));
+  form?.querySelector("[data-claim-account-email]")?.addEventListener("input", () => {
+    if (form.querySelector("[data-claim-same-booking-email]")?.checked) syncSameBookingEmail(form);
+  });
   form?.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
     const add = target?.closest("[data-claim-missed-add]");
@@ -1425,8 +1477,12 @@ export function bindSpeakerBookingPilot() {
       setStatus(status, "err", "Select at least one speaking format.");
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.contactEmail)) {
-      setStatus(status, "err", "Enter a valid booking contact email.");
+    if (!isValidEmail(data.accountEmail)) {
+      setStatus(status, "err", "Enter a valid account email.");
+      return;
+    }
+    if (data.bookingEmail && !isValidEmail(data.bookingEmail)) {
+      setStatus(status, "err", "Enter a valid public booking email.");
       return;
     }
     if (!data.bio) {
@@ -1456,7 +1512,10 @@ export function bindSpeakerBookingPilot() {
       travelBreakdown: data.travelBreakdown,
       feeType: data.feeType,
       feeAmount: data.feeAmount,
-      contactEmail: data.contactEmail,
+      accountEmail: data.accountEmail,
+      bookingEmail: data.bookingEmail,
+      useSameBookingEmail: Boolean(data.useSameBookingEmail),
+      contactEmail: data.bookingEmail || data.accountEmail,
       bio: data.bio,
       missedPastConferences: data.missedPastConferences,
       open_to_moderating: Boolean(data.openToModerating),

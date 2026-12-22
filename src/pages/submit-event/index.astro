@@ -20,9 +20,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       data-loading-label="Submitting…"
     >
       <p class="form-status" data-form-status hidden role="status" aria-live="polite"></p>
-      <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" />
-      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
-      <input class="hp" type="text" name="website_confirm" tabindex="-1" autocomplete="off" />
+      <input class="hp" type="text" name="company" value="" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" />
+      <input class="hp" type="text" name="_gotcha" value="" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" />
+      <input class="hp" type="text" name="website_confirm" value="" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" />
       <input type="hidden" name="_loadedAt" id="submit-loaded-at" />
       <label>Event name * <input type="text" name="event_name" required /></label>
       <label>Start date * <input type="date" name="start_date" required /></label>

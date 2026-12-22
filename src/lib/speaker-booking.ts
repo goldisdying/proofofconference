@@ -28,9 +28,23 @@ export type ClaimedSpeakerProfile = {
   social_links?: Array<{ platform: string; url: string }>;
   missedPastConferences?: string;
   photoSyncSource?: string;
+  /** Public booking contact. Never store accountEmail or other private sign-in addresses here. */
+  bookingEmail?: string;
 };
 
-const claimedSpeakers = claimedSpeakersJson as Record<string, ClaimedSpeakerProfile>;
+const claimedSpeakers = claimedSpeakersJson as Record<string, ClaimedSpeakerProfile & {
+  accountEmail?: string;
+  contactEmail?: string;
+  email?: string;
+}>;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function publicBookingEmail(value: unknown) {
+  const email = String(value ?? "").trim();
+  if (!email || email.length > 254 || !EMAIL_RE.test(email)) return "";
+  return email;
+}
 
 const claimedPilots = Object.fromEntries(
   Object.entries(claimedSpeakers)
@@ -50,5 +64,13 @@ export function speakerBookingPilot(slug: string) {
 
 export function claimedSpeakerProfile(slug: string) {
   const profile = claimedSpeakers[slug];
-  return profile?.claimed ? profile : null;
+  if (!profile?.claimed) return null;
+  const publicProfile = { ...profile };
+  delete publicProfile.accountEmail;
+  delete publicProfile.contactEmail;
+  delete publicProfile.email;
+  const safeBookingEmail = publicBookingEmail(profile.bookingEmail);
+  if (safeBookingEmail) publicProfile.bookingEmail = safeBookingEmail;
+  else delete publicProfile.bookingEmail;
+  return publicProfile;
 }
