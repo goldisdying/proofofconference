@@ -26,47 +26,70 @@ const PHOTO_SYNC_SOURCES = new Set(["none", "x", "linkedin", "instagram", "uploa
 
 type ClaimFields = Record<string, unknown>;
 
+function logClaim(level: "log" | "error", step: string, details: Record<string, unknown> = {}) {
+  const payload = { step, ...details };
+  if (level === "error") console.error("[speaker-claim]", payload);
+  else console.log("[speaker-claim]", payload);
+}
+
 export async function GET() {
   return methodNotAllowed();
 }
 
 export async function POST(request: Request) {
+  let slug = "";
   try {
     const session = readSession(request);
     if (!session) {
+      logClaim("error", "session", { status: 401, error: "missing_session" });
       return json(401, { ok: false, error: "Sign in to edit this speaker profile." });
     }
+    slug = session.slug;
+    logClaim("log", "session", {
+      slug,
+      provider: session.provider,
+      matched: session.matched,
+      verificationStatus: session.verificationStatus || "",
+    });
     if (!session.matched) {
+      logClaim("error", "session", { slug, status: 403, error: "unmatched_session" });
       return json(403, { ok: false, error: "The signed-in account does not match this speaker." });
     }
     const decision = decisionForSession(session);
     if (!claimTarget(session.slug) || decision.outcome === "mismatch") {
+      logClaim("error", "match", { slug, status: 403, error: "claim_mismatch", outcome: decision.outcome });
       return json(403, { ok: false, error: mismatchMessage(decision, session.provider) });
     }
 
     const fields = (await parseBody(request)) as ClaimFields;
     const errors = validateClaim(fields, session.slug, decision.authHandle, session.provider);
     if (errors.length) {
+      logClaim("error", "validate", { slug, status: 400, error: errors[0], errorCount: errors.length });
       return json(400, { ok: false, error: errors[0], errors });
     }
 
     const photo = parsePhotoUploadDataUrl(fields.photoUploadDataUrl ?? fields.photoDataUrl);
     if (!photo.ok) {
+      logClaim("error", "photo", { slug, status: 400, error: photo.error });
       return json(400, { ok: false, error: photo.error });
     }
     if (photo.dataUrl && !xaiModerationConfigured()) {
+      logClaim("error", "photo", { slug, status: 400, error: "moderation_unconfigured" });
       return json(400, { ok: false, error: "Custom photo uploads require automated image screening to be enabled." });
     }
     const photoSyncSource = cleanPhotoSyncSource(fields.photoSyncSource) || "none";
     if (photoSyncSource === "upload" && !photo.dataUrl) {
+      logClaim("error", "photo", { slug, status: 400, error: "missing_upload" });
       return json(400, { ok: false, error: "Choose a JPEG, PNG, or WebP photo to upload." });
     }
     if (photoSyncSource === "upload" && !xaiModerationConfigured()) {
+      logClaim("error", "photo", { slug, status: 400, error: "moderation_unconfigured" });
       return json(400, { ok: false, error: "Custom photo uploads require automated image screening to be enabled." });
     }
 
     const clean: Record<string, unknown> = { ...publicClaim(fields, session, decision) };
     const target = claimTarget(session.slug);
+    logClaim("log", "moderation_start", { slug, photoSyncSource, hasPhotoUpload: Boolean(photo.dataUrl) });
     const moderation = await moderateSpeakerClaim({
       speakerName: target?.name || session.slug,
       speakerSlug: session.slug,
@@ -76,6 +99,12 @@ export async function POST(request: Request) {
       feeAmount: String(clean.feeAmount || ""),
       socialLinks: Array.isArray(clean.social_links) ? clean.social_links as Array<{ platform?: string; url?: string }> : [],
       photoDataUrl: photoSyncSource === "upload" ? photo.dataUrl : "",
+    });
+    logClaim(moderation.status === "rejected" || moderation.status === "error_hold" ? "error" : "log", "moderation", {
+      slug,
+      status: moderation.status,
+      allowed: moderation.allowed,
+      categories: moderation.categories,
     });
     if (moderation.status === "rejected") {
       return json(400, {
@@ -88,7 +117,8 @@ export async function POST(request: Request) {
     if (photoSyncSource === "upload" && moderation.status === "approved" && photo.dataUrl) {
       clean.photoUploadDataUrl = photo.dataUrl;
     }
-    await forwardClaim(clean);
+    const forwarded = await forwardClaim(clean);
+    logClaim("log", "complete", { slug, status: 200, delivered: forwarded.delivered, moderation: moderation.status });
     return json(200, { ok: true });
   } catch (error) {
     const status = typeof error === "object" && error && "status" in error ? Number(error.status) || 500 : 500;
@@ -96,6 +126,11 @@ export async function POST(request: Request) {
       status !== 500 && error instanceof Error
         ? error.message
         : "Something went wrong. Please try again.";
+    logClaim("error", "error", {
+      slug,
+      status,
+      error: error instanceof Error ? error.message : "claim_failed",
+    });
     return json(status, { ok: false, error: message });
   }
 }
@@ -385,6 +420,7 @@ async function forwardClaim(fields: Record<string, unknown>) {
     }),
   });
   if (!response.ok) {
+    logClaim("error", "forward", { status: 502, httpStatus: response.status, error: "webhook_failed" });
     const error = new Error("The claim could not be delivered. Please try again.") as Error & { status?: number };
     error.status = 502;
     throw error;

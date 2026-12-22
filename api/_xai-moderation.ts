@@ -77,14 +77,23 @@ export function parseModerationJson(text: string) {
   }
 }
 
+function logModeration(level: "log" | "error", step: string, details: Record<string, unknown> = {}) {
+  const payload = { step, ...details };
+  if (level === "error") console.error("[xai-moderation]", payload);
+  else console.log("[xai-moderation]", payload);
+}
+
 export async function moderateSpeakerClaim(input: SpeakerClaimModerationInput): Promise<ModerationResult> {
   const model = xaiModerationModel();
+  const slug = input.speakerSlug;
   if (!xaiModerationConfigured()) {
+    logModeration("log", "skip", { slug, status: "unconfigured" });
     return { status: "unconfigured", allowed: true, reason: "", categories: [], model: "" };
   }
 
   const photo = input.photoDataUrl ? parsePhotoUploadDataUrl(input.photoDataUrl) : { ok: true as const, dataUrl: "" };
   if (!photo.ok) {
+    logModeration("error", "photo", { slug, status: "rejected", error: photo.error });
     return { status: "rejected", allowed: false, reason: photo.error, categories: ["invalid_photo"], model };
   }
 
@@ -108,6 +117,7 @@ export async function moderateSpeakerClaim(input: SpeakerClaimModerationInput): 
   }
 
   try {
+    logModeration("log", "request", { slug, model, hasPhoto: Boolean(photo.dataUrl) });
     const response = await fetch("https://api.x.ai/v1/chat/completions", {
       method: "POST",
       headers: {
@@ -129,6 +139,17 @@ export async function moderateSpeakerClaim(input: SpeakerClaimModerationInput): 
     const content = payload?.choices?.[0]?.message?.content;
     const parsed = parseModerationJson(typeof content === "string" ? content : "");
     if (!response.ok || !parsed) {
+      logModeration("error", "response", {
+        slug,
+        httpStatus: response.status,
+        parsed: Boolean(parsed),
+        status: "error_hold",
+        error: payload && typeof payload === "object" && "error" in payload
+          ? String((payload as { error?: { code?: string; message?: string } }).error?.code
+            || (payload as { error?: { message?: string } }).error?.message
+            || "screening_unavailable")
+          : "screening_unavailable",
+      });
       return {
         status: "error_hold",
         allowed: false,
@@ -138,6 +159,12 @@ export async function moderateSpeakerClaim(input: SpeakerClaimModerationInput): 
       };
     }
     if (!parsed.allowed) {
+      logModeration("error", "result", {
+        slug,
+        httpStatus: response.status,
+        status: "rejected",
+        categories: parsed.categories,
+      });
       return {
         status: "rejected",
         allowed: false,
@@ -146,6 +173,12 @@ export async function moderateSpeakerClaim(input: SpeakerClaimModerationInput): 
         model,
       };
     }
+    logModeration("log", "result", {
+      slug,
+      httpStatus: response.status,
+      status: "approved",
+      categories: parsed.categories,
+    });
     return {
       status: "approved",
       allowed: true,
@@ -153,7 +186,12 @@ export async function moderateSpeakerClaim(input: SpeakerClaimModerationInput): 
       categories: parsed.categories,
       model,
     };
-  } catch {
+  } catch (error) {
+    logModeration("error", "error", {
+      slug,
+      status: "error_hold",
+      error: error instanceof Error ? error.message : "moderation_failed",
+    });
     return {
       status: "error_hold",
       allowed: false,
