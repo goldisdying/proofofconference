@@ -281,7 +281,7 @@ const originalSocials = socialLinks.map((link) => ({
   aria-labelledby="speaker-claim-title"
   aria-describedby="speaker-claim-copy"
 >
-  <form class="speaker-claim-form" data-claim-form method="dialog">
+  <form class="speaker-claim-form" data-claim-form method="dialog" autocomplete="off">
     <div class="speaker-claim-top">
       <div>
         <p class="kicker">Verified</p>
@@ -342,7 +342,17 @@ const originalSocials = socialLinks.map((link) => ({
       <p id="speaker-claim-copy" class="speaker-claim-copy">
         Signed in as @{handle}. Update your public profile and booking details. Saving is free. Bio edits preview on this page; missed past conferences are saved for review before going live.
       </p>
-      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+      <input
+        class="hp"
+        type="text"
+        name="_gotcha"
+        value=""
+        tabindex="-1"
+        autocomplete="new-password"
+        data-lpignore="true"
+        data-1p-ignore="true"
+        aria-hidden="true"
+      />
       <div class="speaker-claim-group">
         <label>
           What do you speak on?
@@ -530,6 +540,22 @@ const originalSocials = socialLinks.map((link) => ({
     <h2 id="speaker-claim-confirm-title">Claim submitted</h2>
     <p id="speaker-claim-confirm-copy">Your claim is being processed and should go live within five to ten minutes, unless it's flagged for manual review.</p>
     <button class="primary-btn" type="button" data-claim-done>Done</button>
+  </div>
+  <div class="speaker-claim-confirm" data-claim-pending hidden>
+    <div class="speaker-claim-confirm-icon" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="48" height="48">
+        <circle cx="24" cy="24" r="22" fill="rgba(61, 220, 151, 0.14)" stroke="#3ddc97" stroke-width="2"/>
+        <path d="M15 24.5 21.2 31 33.5 17.5" fill="none" stroke="#3ddc97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2 id="speaker-claim-pending-title">You're signed in</h2>
+    <p id="speaker-claim-pending-copy" data-claim-pending-copy>
+      Your identity is verified. Edit your profile to add your booking email, headline, bio, and speaking formats, then save.
+    </p>
+    <div class="speaker-claim-confirm-actions">
+      <button class="primary-btn" type="button" data-claim-pending-edit>Edit your profile</button>
+      <button class="ghost-btn" type="button" data-claim-pending-done>Done</button>
+    </div>
   </div>
 </dialog>
 

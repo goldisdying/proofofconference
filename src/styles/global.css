@@ -2702,6 +2702,17 @@ body:has(.speaker-claim-dialog[open]) {
 .speaker-claim-confirm[hidden] {
   display: none;
 }
+.speaker-claim-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+.speaker-claim-confirm-actions .primary-btn,
+.speaker-claim-confirm-actions .ghost-btn {
+  min-width: 140px;
+}
 .speaker-claim-confirm {
   display: grid;
   justify-items: center;
@@ -2720,7 +2731,8 @@ body:has(.speaker-claim-dialog[open]) {
   font-size: 1rem;
   line-height: 1.5;
 }
-.speaker-claim-confirm .primary-btn {
+.speaker-claim-confirm .primary-btn,
+.speaker-claim-confirm .ghost-btn {
   min-width: 140px;
   margin-top: 4px;
 }

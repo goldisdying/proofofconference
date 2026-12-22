@@ -488,11 +488,19 @@ function loadPreview(fallbackBio, fallbackSocials = DEFAULT_SOCIAL_LINKS) {
 }
 
 function savePreview(data) {
-  localStorage.setItem(storageKey, JSON.stringify(data));
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(data));
+  } catch {
+    // Strict privacy modes can block storage; the confirmation popup should still open.
+  }
 }
 
 function clearPreview() {
-  localStorage.removeItem(storageKey);
+  try {
+    localStorage.removeItem(storageKey);
+  } catch {
+    // Ignore storage failures while resetting a local preview.
+  }
 }
 
 function clearSpeakerStorage() {
@@ -818,7 +826,12 @@ export function bindSpeakerBookingPilot() {
   const socialRoot = document.querySelector(".speaker-profile .speaker-socials");
   const originalSocialHtml = socialRoot?.innerHTML || "";
   let preview = loadPreview(fallbackBio, fallbackSocials);
-  let usingPreview = Boolean(localStorage.getItem(STORAGE_KEY));
+  let usingPreview = false;
+  try {
+    usingPreview = Boolean(localStorage.getItem(storageKey));
+  } catch {
+    usingPreview = false;
+  }
   let verified = false;
   let manualReview = false;
   let photoUploadEnabled = false;
@@ -833,21 +846,60 @@ export function bindSpeakerBookingPilot() {
   markBookingLoaded(bookingForm);
   setVerifiedUi(claimRoot, verified, ownerDevice);
 
-  function showClaimForm() {
+  function hideClaimPanels() {
     const confirm = dialog.querySelector("[data-claim-confirm]");
-    if (form) form.hidden = false;
+    const pending = dialog.querySelector("[data-claim-pending]");
     if (confirm) confirm.hidden = true;
+    if (pending) pending.hidden = true;
+  }
+
+  function clearClaimHoneypot() {
+    const honey = form?.querySelector("[name=_gotcha]");
+    if (honey) honey.value = "";
+  }
+
+  function showClaimForm() {
+    hideClaimPanels();
+    if (form) form.hidden = false;
     dialog.setAttribute("aria-labelledby", "speaker-claim-title");
     dialog.setAttribute("aria-describedby", "speaker-claim-copy");
   }
 
   function showClaimConfirmation() {
     const confirm = dialog.querySelector("[data-claim-confirm]");
+    hideClaimPanels();
     if (form) form.hidden = true;
     if (confirm) confirm.hidden = false;
     dialog.setAttribute("aria-labelledby", "speaker-claim-confirm-title");
     dialog.setAttribute("aria-describedby", "speaker-claim-confirm-copy");
     confirm?.querySelector("[data-claim-done]")?.focus({ preventScroll: true });
+  }
+
+  function pendingClaimCopy(session) {
+    if (manualReview) return MANUAL_REVIEW_COPY;
+    if (session?.provider === "linkedin") {
+      const identity = sanitizeIdentity(session.username) || "LinkedIn";
+      return `Signed in as ${identity}. Your identity is verified. Edit your profile to add your booking email, headline, bio, and speaking formats, then save.`;
+    }
+    const handle = String(session?.username || expectedHandle || "").replace(/^@/, "");
+    if (handle) {
+      return `Signed in as @${handle}. Your identity is verified. Edit your profile to add your booking email, headline, bio, and speaking formats, then save.`;
+    }
+    return "Your identity is verified. Edit your profile to add your booking email, headline, bio, and speaking formats, then save.";
+  }
+
+  function showClaimPending(session) {
+    const pending = dialog.querySelector("[data-claim-pending]");
+    hideClaimPanels();
+    if (form) form.hidden = true;
+    const copy = pending?.querySelector("[data-claim-pending-copy]");
+    if (copy) copy.textContent = pendingClaimCopy(session);
+    if (pending) pending.hidden = false;
+    dialog.setAttribute("aria-labelledby", "speaker-claim-pending-title");
+    dialog.setAttribute("aria-describedby", "speaker-claim-pending-copy");
+    openDialogElement(dialog);
+    resetDialogScroll(dialog);
+    pending?.querySelector("[data-claim-pending-edit]")?.focus({ preventScroll: true });
   }
 
   function openEditor() {
@@ -858,6 +910,7 @@ export function bindSpeakerBookingPilot() {
       fillForm(form, preview);
       syncFeeFields(form);
       resetPhotoSync();
+      clearClaimHoneypot();
     }
     openDialogElement(dialog);
     resetDialogScroll(dialog);
@@ -1101,6 +1154,11 @@ export function bindSpeakerBookingPilot() {
     }
 
     if (verified || claim === "verified") {
+      const pageClaimed = claimRoot.dataset.claimed === "true" || root.dataset.claimed === "true";
+      const freshOauthReturn = claim === "verified"
+        && verified
+        && !pageClaimed
+        && session.provider !== "email";
       if (verified) {
         const signedIn = session.provider === "linkedin"
           ? session.username
@@ -1120,6 +1178,7 @@ export function bindSpeakerBookingPilot() {
         setBanner(claimRoot, "err", `Sign-in finished, but this browser is not verified as ${activeSpeakerName} yet.`);
       }
       stripClaimQueryParams();
+      if (freshOauthReturn) showClaimPending(session);
       return;
     }
 
@@ -1340,7 +1399,8 @@ export function bindSpeakerBookingPilot() {
     const submit = form.querySelector("[data-claim-submit]");
     const honey = form.querySelector("[name=_gotcha]");
     if (honey?.value) {
-      closeDialog();
+      honey.value = "";
+      setStatus(status, "err", "Something interrupted the save. Please click Save booking details again.");
       return;
     }
     if (!verified) {
@@ -1444,6 +1504,8 @@ export function bindSpeakerBookingPilot() {
   });
 
   dialog.querySelector("[data-claim-done]")?.addEventListener("click", closeDialog);
+  dialog.querySelector("[data-claim-pending-done]")?.addEventListener("click", closeDialog);
+  dialog.querySelector("[data-claim-pending-edit]")?.addEventListener("click", openEditor);
 
   bookingForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
