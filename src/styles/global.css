@@ -2582,6 +2582,32 @@ h1, h2, h3 {
 body:has(.speaker-claim-dialog[open]) {
   overflow: hidden;
 }
+.speaker-claim-form[hidden],
+.speaker-claim-confirm[hidden] {
+  display: none;
+}
+.speaker-claim-confirm {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 28px 24px 24px;
+  text-align: center;
+}
+.speaker-claim-confirm h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+.speaker-claim-confirm p {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.speaker-claim-confirm .primary-btn {
+  min-width: 140px;
+  margin-top: 4px;
+}
 .speaker-claim-form {
   display: flex;
   flex-direction: column;

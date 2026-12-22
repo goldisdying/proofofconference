@@ -826,8 +826,26 @@ export function bindSpeakerBookingPilot() {
   markBookingLoaded(bookingForm);
   setVerifiedUi(claimRoot, verified, ownerDevice);
 
+  function showClaimForm() {
+    const confirm = dialog.querySelector("[data-claim-confirm]");
+    if (form) form.hidden = false;
+    if (confirm) confirm.hidden = true;
+    dialog.setAttribute("aria-labelledby", "speaker-claim-title");
+    dialog.setAttribute("aria-describedby", "speaker-claim-copy");
+  }
+
+  function showClaimConfirmation() {
+    const confirm = dialog.querySelector("[data-claim-confirm]");
+    if (form) form.hidden = true;
+    if (confirm) confirm.hidden = false;
+    dialog.setAttribute("aria-labelledby", "speaker-claim-confirm-title");
+    dialog.setAttribute("aria-describedby", "speaker-claim-confirm-copy");
+    confirm?.querySelector("[data-claim-done]")?.focus({ preventScroll: true });
+  }
+
   function openEditor() {
     if (!verified) return;
+    showClaimForm();
     setStatus(dialog.querySelector("[data-claim-status]"), "", "");
     if (form) {
       fillForm(form, preview);
@@ -1334,20 +1352,16 @@ export function bindSpeakerBookingPilot() {
     renderCard(root, preview, true, fallbackBio, originalSocialHtml);
     const review = form.querySelector("[data-claim-review]");
     if (review) review.hidden = !data.missedPastConferences;
-    const confirmation = manualReview
-      ? MANUAL_REVIEW_COPY
-      : data.missedPastConferences
-        ? "Saved. Bio preview updated. Past conferences we missed: Submitted for review."
-        : "Booking details saved. Your public card is updated.";
-    if (manualReview) setBanner(claimRoot, "warn", MANUAL_REVIEW_COPY);
-    setStatus(status, manualReview ? "warn" : "ok", confirmation);
+    setStatus(status, "", "");
     if (submit) {
       submit.disabled = false;
       submit.textContent = "Save booking details";
     }
     resetPhotoSync();
-    closeDialog();
+    showClaimConfirmation();
   });
+
+  dialog.querySelector("[data-claim-done]")?.addEventListener("click", closeDialog);
 
   bookingForm?.addEventListener("submit", async (event) => {
     event.preventDefault();

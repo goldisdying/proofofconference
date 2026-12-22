@@ -513,6 +513,17 @@ const originalSocials = socialLinks.map((link) => ({
       </div>
     </div>
   </form>
+  <div class="speaker-claim-confirm" data-claim-confirm hidden>
+    <div class="speaker-claim-confirm-icon" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="48" height="48">
+        <circle cx="24" cy="24" r="22" fill="rgba(61, 220, 151, 0.14)" stroke="#3ddc97" stroke-width="2"/>
+        <path d="M15 24.5 21.2 31 33.5 17.5" fill="none" stroke="#3ddc97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2 id="speaker-claim-confirm-title">Claim submitted</h2>
+    <p id="speaker-claim-confirm-copy">Your claim is being processed and should go live within five to ten minutes, unless it's flagged for manual review.</p>
+    <button class="primary-btn" type="button" data-claim-done>Done</button>
+  </div>
 </dialog>
 
 <script>
