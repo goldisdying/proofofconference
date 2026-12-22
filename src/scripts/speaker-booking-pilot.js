@@ -710,7 +710,7 @@ function setVerifiedUi(root, verified, ownerDevice = hasOwnerDeviceFlag()) {
   }
   const ownerShortcut = Boolean(verified || ownerDevice);
   if (claimBtn) claimBtn.hidden = false;
-  if (label) label.textContent = ownerShortcut ? OWNER_EDIT_LABEL : CLAIM_LABEL;
+  if (label) label.textContent = verified ? "Edit your profile" : ownerDevice ? OWNER_EDIT_LABEL : CLAIM_LABEL;
   if (note) note.hidden = ownerShortcut;
   if (verifiedBox) verifiedBox.hidden = !verified;
   if (signIn) signIn.hidden = true;
@@ -1112,8 +1112,6 @@ export function bindSpeakerBookingPilot() {
               ? `Signed in as ${signedIn}. You can edit this profile.`
               : "Signed in. You can edit this profile.",
         );
-        // Open once after a fresh OAuth redirect, then drop the query so Back/revisit cannot reopen it.
-        if (claim === "verified" || editRequested) openEditor();
       } else {
         setBanner(claimRoot, "err", `Sign-in finished, but this browser is not verified as ${activeSpeakerName} yet.`);
       }
