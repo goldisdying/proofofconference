@@ -10,6 +10,11 @@ import {
 import { readSession } from "./_x-oauth.js";
 import { claimTarget, decisionForSession, mismatchMessage } from "./_speaker-claims.js";
 import { normalizeXHandle } from "../src/lib/speaker-claim-match.js";
+import {
+  moderateSpeakerClaim,
+  parsePhotoUploadDataUrl,
+  xaiModerationConfigured,
+} from "./_xai-moderation.js";
 const FEE_TYPES = new Set(["Set fee", "No", "Prefer not to say", "It depends"]);
 const FORMATS = new Set(["Keynotes", "Panels", "Workshops", "Fireside chats"]);
 const TRAVEL = new Set(["Yes", "No", "It depends"]);
@@ -17,7 +22,7 @@ const TRAVEL_MAIN = new Set(["All travel", "Yes", "No", "It depends"]);
 const SOCIAL_PLATFORMS = new Set(["X", "LinkedIn", "Instagram", "TikTok", "YouTube", "Nostr", "GitHub", "Website", "Other"]);
 const MAX_SOCIAL_LINKS = 12;
 const MAX_SOCIAL_URL = 500;
-const PHOTO_SYNC_SOURCES = new Set(["none", "x", "linkedin", "instagram"]);
+const PHOTO_SYNC_SOURCES = new Set(["none", "x", "linkedin", "instagram", "upload"]);
 
 type ClaimFields = Record<string, unknown>;
 
@@ -45,7 +50,44 @@ export async function POST(request: Request) {
       return json(400, { ok: false, error: errors[0], errors });
     }
 
-    const clean = publicClaim(fields, session, decision);
+    const photo = parsePhotoUploadDataUrl(fields.photoUploadDataUrl ?? fields.photoDataUrl);
+    if (!photo.ok) {
+      return json(400, { ok: false, error: photo.error });
+    }
+    if (photo.dataUrl && !xaiModerationConfigured()) {
+      return json(400, { ok: false, error: "Custom photo uploads require automated image screening to be enabled." });
+    }
+    const photoSyncSource = cleanPhotoSyncSource(fields.photoSyncSource) || "none";
+    if (photoSyncSource === "upload" && !photo.dataUrl) {
+      return json(400, { ok: false, error: "Choose a JPEG, PNG, or WebP photo to upload." });
+    }
+    if (photoSyncSource === "upload" && !xaiModerationConfigured()) {
+      return json(400, { ok: false, error: "Custom photo uploads require automated image screening to be enabled." });
+    }
+
+    const clean: Record<string, unknown> = { ...publicClaim(fields, session, decision) };
+    const target = claimTarget(session.slug);
+    const moderation = await moderateSpeakerClaim({
+      speakerName: target?.name || session.slug,
+      speakerSlug: session.slug,
+      headline: String(clean.headline || ""),
+      bio: String(clean.bio || ""),
+      missedPastConferences: String(clean.missedPastConferences || ""),
+      feeAmount: String(clean.feeAmount || ""),
+      socialLinks: Array.isArray(clean.social_links) ? clean.social_links as Array<{ platform?: string; url?: string }> : [],
+      photoDataUrl: photoSyncSource === "upload" ? photo.dataUrl : "",
+    });
+    if (moderation.status === "rejected") {
+      return json(400, {
+        ok: false,
+        error: moderation.reason || "This submission did not pass automated screening.",
+        moderationCategories: moderation.categories,
+      });
+    }
+    clean.xaiModeration = moderation;
+    if (photoSyncSource === "upload" && moderation.status === "approved" && photo.dataUrl) {
+      clean.photoUploadDataUrl = photo.dataUrl;
+    }
     await forwardClaim(clean);
     return json(200, { ok: true });
   } catch (error) {
@@ -210,6 +252,7 @@ function validateClaim(fields: ClaimFields, sessionSlug: string, authHandle: str
     errors.push("Choose a valid profile photo source.");
   } else if (
     photoSyncSource !== "none"
+    && photoSyncSource !== "upload"
     && !claimHasPhotoSource(fields, photoSyncSource, lockedXUrl)
   ) {
     errors.push("Add that social profile before syncing a photo from it.");

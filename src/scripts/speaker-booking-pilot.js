@@ -5,7 +5,8 @@ const MANUAL_REVIEW_COPY = "This profile doesn't have an X handle on file yet �
 const OWNER_EDIT_LABEL = "Sign in to edit your profile";
 const MAGIC_LINK_SENT =
   "If that email matches this profile, we've sent a sign-in link. Check your inbox—it expires in 30 minutes.";
-const PHOTO_SYNC_SOURCES = new Set(["none", "x", "linkedin", "instagram"]);
+const PHOTO_SYNC_SOURCES = new Set(["none", "x", "linkedin", "instagram", "upload"]);
+const PHOTO_UPLOAD_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const FEE_TYPES = new Set(["Set fee", "No", "Prefer not to say", "It depends"]);
 const FORMAT_ORDER = ["Keynotes", "Panels", "Workshops", "Fireside chats"];
 const TRAVEL_OPTIONS = ["Yes", "No", "It depends"];
@@ -816,6 +817,8 @@ export function bindSpeakerBookingPilot() {
   let usingPreview = Boolean(localStorage.getItem(STORAGE_KEY));
   let verified = false;
   let manualReview = false;
+  let photoUploadEnabled = false;
+  let photoUploadDataUrl = "";
   let ownerDevice = hasOwnerDeviceFlag();
   const magicDialog = document.querySelector("[data-magic-dialog]");
   const magicForm = magicDialog?.querySelector("[data-magic-form]");
@@ -860,6 +863,7 @@ export function bindSpeakerBookingPilot() {
 
   function photoSourceAvailable(source, links) {
     if (source === "none") return true;
+    if (source === "upload") return photoUploadEnabled;
     return links.some((link) => {
       const platform = String(link?.platform || "");
       const url = String(link?.url || "").trim();
@@ -890,11 +894,57 @@ export function bindSpeakerBookingPilot() {
     for (const input of inputs) {
       input.closest(".speaker-claim-photo-option")?.classList.toggle("is-selected", input.checked && !input.disabled);
     }
+    const uploadSelected = form?.querySelector('[data-claim-photo-source][value="upload"]')?.checked;
+    const wrap = form?.querySelector("[data-claim-photo-file-wrap]");
+    if (wrap) wrap.hidden = !(photoUploadEnabled && uploadSelected);
+  }
+
+  function setPhotoUploadEnabled(enabled) {
+    photoUploadEnabled = Boolean(enabled);
+    const option = form?.querySelector("[data-claim-photo-upload-option]");
+    const help = form?.querySelector("[data-claim-photo-help]");
+    if (option) option.hidden = !photoUploadEnabled;
+    if (help) {
+      help.textContent = photoUploadEnabled
+        ? "Sync a public photo from X, LinkedIn, or Instagram, or upload a JPEG, PNG, or WebP. Uploaded photos are screened before they can go live."
+        : "We pull your public profile photo from X, LinkedIn, or Instagram—no file uploads needed.";
+    }
+    syncPhotoSources();
+  }
+
+  function showPhotoPreview(dataUrl) {
+    const preview = form?.querySelector("[data-claim-photo-preview]");
+    const fallback = form?.querySelector("[data-claim-photo-fallback]");
+    if (preview && dataUrl) {
+      preview.src = dataUrl;
+      preview.hidden = false;
+    }
+    if (fallback) fallback.hidden = Boolean(dataUrl);
+  }
+
+  async function compressPhotoFile(file) {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 512 / Math.max(bitmap.width, bitmap.height));
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Could not prepare that photo.");
+    context.drawImage(bitmap, 0, 0, width, height);
+    bitmap.close?.();
+    return canvas.toDataURL("image/jpeg", 0.85);
   }
 
   function resetPhotoSync() {
     const keep = form?.querySelector('[data-claim-photo-source][value="none"]');
     if (keep) keep.checked = true;
+    photoUploadDataUrl = "";
+    const file = form?.querySelector("[data-claim-photo-file]");
+    if (file) file.value = "";
+    const wrap = form?.querySelector("[data-claim-photo-file-wrap]");
+    if (wrap) wrap.hidden = true;
     syncPhotoSources();
   }
 
@@ -903,6 +953,7 @@ export function bindSpeakerBookingPilot() {
     const value = String(selected?.value || "none");
     if (!PHOTO_SYNC_SOURCES.has(value)) return "none";
     if (selected?.disabled || !photoSourceAvailable(value, collectSocialLinks(form))) return "none";
+    if (value === "upload" && !photoUploadDataUrl) return "none";
     return value;
   }
 
@@ -1020,6 +1071,7 @@ export function bindSpeakerBookingPilot() {
     }
 
     verified = Boolean(session.matched) && session.slug === pageSlug;
+    setPhotoUploadEnabled(session.photoUploadEnabled === true);
     manualReview = verified && session.verificationStatus === "manual_review_required";
     document.querySelectorAll("[data-claim-manual-review]").forEach((node) => {
       node.hidden = !manualReview;
@@ -1175,10 +1227,30 @@ export function bindSpeakerBookingPilot() {
       submit.textContent = "Send sign-in link";
     }
   });
-  form?.addEventListener("change", (event) => {
+  form?.addEventListener("change", async (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (target?.matches("[data-claim-photo-source], [data-claim-social-url], [data-claim-social-platform]")) {
       syncPhotoSources();
+    }
+    if (target?.matches("[data-claim-photo-file]")) {
+      const input = target;
+      const file = input.files?.[0];
+      const status = dialog.querySelector("[data-claim-status]");
+      if (!file) return;
+      if (!PHOTO_UPLOAD_TYPES.has(file.type)) {
+        photoUploadDataUrl = "";
+        input.value = "";
+        setStatus(status, "err", "Upload a JPEG, PNG, or WebP photo.");
+        return;
+      }
+      try {
+        photoUploadDataUrl = await compressPhotoFile(file);
+        showPhotoPreview(photoUploadDataUrl);
+        setStatus(status, "", "");
+      } catch {
+        photoUploadDataUrl = "";
+        setStatus(status, "err", "That photo could not be read. Try another JPEG, PNG, or WebP file.");
+      }
     }
   });
   form?.addEventListener("input", (event) => {
@@ -1297,6 +1369,11 @@ export function bindSpeakerBookingPilot() {
       setStatus(status, "err", "Add a short bio.");
       return;
     }
+    const photoSource = selectedPhotoSyncSource();
+    if (form.querySelector('[data-claim-photo-source][value="upload"]')?.checked && !photoUploadDataUrl) {
+      setStatus(status, "err", "Choose a JPEG, PNG, or WebP photo to upload.");
+      return;
+    }
 
     if (submit) {
       submit.disabled = true;
@@ -1320,7 +1397,8 @@ export function bindSpeakerBookingPilot() {
       missedPastConferences: data.missedPastConferences,
       open_to_moderating: Boolean(data.openToModerating),
       social_links: data.socialLinks,
-      photoSyncSource: selectedPhotoSyncSource(),
+      photoSyncSource: photoSource,
+      ...(photoSource === "upload" ? { photoUploadDataUrl } : {}),
     };
 
     try {

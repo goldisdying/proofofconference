@@ -9,6 +9,7 @@ import {
   sanitizeIdentity,
   sanitizeUsername,
 } from "./_x-oauth.js";
+import { xaiModerationConfigured } from "./_xai-moderation.js";
 
 export async function GET(request: Request) {
   const session = readSession(request);
@@ -22,6 +23,7 @@ export async function GET(request: Request) {
     slug: session?.slug,
     verificationStatus: session?.verificationStatus || "",
     oauthConfigured: oauthConfigured(),
+    photoUploadEnabled: xaiModerationConfigured(),
   });
 }
 

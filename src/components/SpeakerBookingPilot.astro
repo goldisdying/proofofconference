@@ -325,8 +325,16 @@ const originalSocials = socialLinks.map((link) => ({
               <input type="radio" name="photoSyncSource" value="instagram" data-claim-photo-source />
               Sync from Instagram
             </label>
+            <label class="speaker-claim-photo-option" data-claim-photo-upload-option hidden>
+              <input type="radio" name="photoSyncSource" value="upload" data-claim-photo-source disabled />
+              Upload photo
+            </label>
           </div>
-          <p class="speaker-claim-help">We pull your public profile photo from X, LinkedIn, or Instagram—no file uploads needed.</p>
+          <label class="speaker-claim-photo-file" data-claim-photo-file-wrap hidden>
+            Choose a JPEG, PNG, or WebP photo
+            <input type="file" accept="image/jpeg,image/png,image/webp" data-claim-photo-file />
+          </label>
+          <p class="speaker-claim-help" data-claim-photo-help>We pull your public profile photo from X, LinkedIn, or Instagram—no file uploads needed.</p>
         </fieldset>
       </div>
       <p class="speaker-booking-banner warn" data-claim-manual-review hidden>

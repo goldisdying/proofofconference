@@ -2464,6 +2464,16 @@ h1, h2, h3 {
   cursor: not-allowed;
 }
 .speaker-claim-photo-sync .speaker-claim-help { margin: 0; }
+.speaker-claim-photo-file {
+  display: grid;
+  gap: 6px;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.speaker-claim-photo-file[hidden],
+.speaker-claim-photo-option[hidden] { display: none; }
+.speaker-claim-photo-file input { max-width: 100%; color: var(--muted); }
 .speaker-booking-claim .primary-btn,
 .speaker-booking-claim .ghost-btn {
   display: inline-flex;
