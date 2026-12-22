@@ -20,7 +20,7 @@ import {
   GET as bookingResponseGet,
   HEAD as bookingResponseHead,
 } from "./_booking-response.js";
-import { SPEAKER_BOOKING_ENABLED } from "../src/lib/config.ts";
+import { SPEAKER_BOOKING_ENABLED } from "../src/lib/config.js";
 
 const PILOT_SLUG = "neil-jacobs";
 const PILOT_PROFILES = {
