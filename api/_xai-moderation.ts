@@ -118,6 +118,7 @@ export async function moderateSpeakerClaim(input: SpeakerClaimModerationInput): 
       body: JSON.stringify({
         model,
         temperature: 0,
+        reasoning_effort: process.env.XAI_MODERATION_REASONING_EFFORT?.trim() || "none",
         messages: [
           { role: "system", content: MODERATION_PROMPT },
           { role: "user", content: userContent },
