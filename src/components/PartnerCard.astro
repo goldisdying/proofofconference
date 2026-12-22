@@ -1,8 +1,13 @@
 ---
 const { ad } = Astro.props as { ad: { name: string; image: string; url: string } };
+const tone = ad.image.includes("fomo21") ? "light" : ad.image.includes("river") ? "photo" : "dark";
 ---
-<article class="card partner-card" data-ad>
-  <a href={ad.url} target="_blank" rel="noopener noreferrer sponsored" aria-label={`${ad.name} special offer`}>
+<article
+  class="card partner-card"
+  data-ad
+  data-ad-tone={tone}
+>
+  <a class="card-media" href={ad.url} target="_blank" rel="noopener noreferrer sponsored" aria-label={`${ad.name} special offer`}>
     <img src={ad.image} alt={`${ad.name} special offer`} width="640" height="360" loading="lazy" decoding="async" />
   </a>
   <div class="card-body">
