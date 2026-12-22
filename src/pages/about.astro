@@ -1,35 +1,119 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import YearBarChart from "../components/YearBarChart.astro";
-import { conferenceYearCounts } from "../lib/conferences";
-import { breadcrumbJsonLd, graph } from "../lib/seo";
+import FaqList from "../components/FaqList.astro";
+import { directorySnapshot, conferenceYearCounts } from "../lib/conferences";
+import { speakers } from "../lib/speakers";
+import { breadcrumbJsonLd, faqJsonLd, graph } from "../lib/seo";
 
-const yearCounts = conferenceYearCounts(2011, 2027);
+const snapshot = directorySnapshot();
+const speakerCount = speakers.length;
+const chartEndYear = Number(snapshot.yearEnd) >= 2028 ? 2028 : 2027;
+const yearCounts = conferenceYearCounts(2011, chartEndYear);
+const chartTitle = `Growth of Bitcoin Conferences (2011–${chartEndYear})`;
+const dateModified = new Date().toISOString().slice(0, 10);
+const hidden2028 = snapshot.year2028Hidden;
+const listed2028 = snapshot.year2028ListedEvents;
+const aboutDescription = `Proof of Conference is the Bitcoin conference directory founded by Neil Jacobs. It tracks ${snapshot.listed} events across ${snapshot.countries} countries, with speakers, venues, and verified discount codes.`;
+
+const faqs = [
+  {
+    question: "What is Proof of Conference?",
+    answer: `Proof of Conference is an independent Bitcoin conference directory founded by Neil Jacobs. It tracks dates, venues, speakers, ticket links, and verified discount codes. This build lists ${snapshot.listed} conferences from ${snapshot.yearStart} through ${snapshot.yearEnd} across ${snapshot.countries} countries, plus ${speakerCount} indexed speakers.`,
+  },
+  {
+    question: "How often is the directory updated?",
+    answer: "Listings are reviewed weekly, and records are also updated when organizers or speakers submit corrections. Dates, venues, speakers, and verified discount codes are checked against organizer sources before they stay live.",
+  },
+  {
+    question: "How does the FOMO discount code work?",
+    answer: `Use code FOMO for 10% off tickets at participating conferences. Each event page shows whether the code applies, and the promo pill copies it in one tap. This build lists a verified discount code on ${snapshot.upcomingVerifiedCodes} upcoming events.`,
+  },
+  {
+    question: "Is claiming a speaker profile free?",
+    answer: "Yes. Claiming or submitting a speaker profile is free. Search the speaker index, open your profile, and claim it, or submit a new speaker listing for review.",
+  },
+  {
+    question: "How do organizers or speakers submit an event or profile?",
+    answer: "Organizers can submit an event at https://www.proofofconference.com/submit-event/. Speakers can submit a profile at https://www.proofofconference.com/submit-speaker/. Every submission is reviewed before it appears in the directory.",
+  },
+  {
+    question: "Does Proof of Conference use affiliate links?",
+    answer: "Yes. Some ticket links are affiliate links and are marked Special Offer. Affiliate relationships do not change which events are listed. Conference email alerts run on Kit.",
+  },
+];
 ---
 <BaseLayout
   title="About Proof of Conference | Bitcoin Conference Directory"
-  description="Proof of Conference is the leading Bitcoin conference directory, tracking events in 30+ countries. Founded by Neil Jacobs."
+  description={aboutDescription}
   canonical="https://www.proofofconference.com/about"
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(graph([
       breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }]),
-      { "@type": "AboutPage", name: "About Proof of Conference", url: "https://www.proofofconference.com/about" },
+      {
+        "@type": "AboutPage",
+        "@id": "https://www.proofofconference.com/about#webpage",
+        name: "About Proof of Conference",
+        url: "https://www.proofofconference.com/about",
+        description: aboutDescription,
+        dateModified,
+        mainEntity: { "@id": "https://www.proofofconference.com/#organization" },
+      },
+      faqJsonLd(faqs),
     ]))} />
   </Fragment>
-  <article class="wrap legal prose" style="margin-top:22px">
+  <article class="wrap legal prose about-page" style="margin-top:22px">
     <p class="kicker">About</p>
     <h1>The directory for people who actually go</h1>
-    <p>Proof of Conference tracks Bitcoin conferences worldwide — dates, venues, speakers, ticket links, and verified discount codes — so you can plan a conference year in one place.</p>
-    <p>The site is independent. Some listings include affiliate links, and those are marked on the page. Always confirm details with the organizer before you travel.</p>
-    <YearBarChart counts={yearCounts} variant="about" title="Growth of Bitcoin Conferences (2011–2027)" />
+    <p>Proof of Conference is an independent Bitcoin conference directory. It tracks dates, venues, speakers, ticket links, and verified discount codes so attendees can plan a conference year in one place. Start with the <a href="/">live directory</a>, browse the <a href="/speakers">speaker index</a>, or read <a href="/blog/">conference guides</a>. Regional lists cover upcoming events in <a href="/conferences/europe">Europe</a> and the <a href="/conferences/united-states">United States</a>.</p>
+    <p>The site is independent. Some listings include affiliate links, marked on the page as a Special Offer. Always confirm details with the organizer before you travel.</p>
+
+    <h2>Directory snapshot</h2>
+    <p>These figures are computed at build time from the conference and speaker records on this site. They are the current directory totals.</p>
+    <div class="about-stats" role="list">
+      <div class="stat" role="listitem"><b>{snapshot.listed}</b><span>Conferences listed</span></div>
+      <div class="stat" role="listitem"><b>{snapshot.upcoming}</b><span>Upcoming events</span></div>
+      <div class="stat" role="listitem"><b>{snapshot.past}</b><span>Past events</span></div>
+      <div class="stat" role="listitem"><b>{snapshot.countries}</b><span>Countries represented</span></div>
+      <div class="stat" role="listitem"><b>{speakerCount}</b><span>Speakers indexed</span></div>
+      <div class="stat" role="listitem"><b>{snapshot.upcomingVerifiedCodes}</b><span>Upcoming verified codes</span></div>
+    </div>
+    <p>Proof of Conference currently lists <strong>{snapshot.listed} Bitcoin conferences</strong> from <strong>{snapshot.yearStart} through {snapshot.yearEnd}</strong>: <strong>{snapshot.upcoming} upcoming</strong> and <strong>{snapshot.past} past</strong>. Those listings cover <strong>{snapshot.countries} countries</strong> and <strong>{speakerCount} indexed speakers</strong>. <strong>{snapshot.upcomingVerifiedCodes} upcoming events</strong> list a verified discount code. The archive also keeps {snapshot.canceled} canceled {snapshot.canceled === 1 ? "event" : "events"} visible with a public cancellation note.</p>
+
+    <YearBarChart counts={yearCounts} variant="about" title={chartTitle} />
+    {chartEndYear >= 2028 && (
+      <p class="about-chart-note">
+        The chart counts directory listings by start year.
+        {listed2028.length > 0 && <> The 2028 bar includes {listed2028.map((conf, index) => <>{index > 0 ? " and " : ""}<a href={conf.path}>{conf.name}</a></>)}.</>}
+        {hidden2028.length > 0 && <> {hidden2028.map((conf, index) => <>{index > 0 ? " and " : ""}<a href={conf.path}>{conf.name}</a></>)}{hidden2028.length === 1 ? " stays on its own conference page while dates remain TBA, so that record is tracked separately from the directory bars." : " stay on their own conference pages while dates remain TBA, so those records are tracked separately from the directory bars."}</>}
+      </p>
+    )}
+
+    <h2>How listings are verified</h2>
+    <p>Dates, venues, speakers, and verified discount codes are reviewed weekly. Organizer and speaker submissions are checked before a listing is added or changed. A discount code is shown only when it is stored on the conference record.</p>
+    <p>Canceled events stay in the archive. The page remains public with a cancellation note, so the history is preserved instead of deleted. Affiliate ticket links are labeled Special Offer. Conference alerts run on Kit. Proof of Conference does not sell speaker placement, and claiming a profile is free.</p>
+    <p>Organizers can <a href="/submit-event/">submit an event</a>. Speakers can <a href="/submit-speaker/">submit a speaker profile</a> or claim an existing page from the speaker index.</p>
+
     <h2>Who runs it</h2>
-    <p>Proof of Conference was founded by <a href="https://neiljacobs.info">Neil Jacobs</a>, a Bitcoin brand and marketing strategist who has spoken at Bitcoin 2023, 2024, 2025, BTC Prague, and other events. Neil also founded <a href="https://fomo21.com">FOMO21</a>.</p>
+    <p><a href="/speakers/neil-jacobs">Neil Jacobs</a> is the founder of Proof of Conference and the founder of <a href="https://fomo21.com">FOMO21</a>. He is Chief Strategy Officer of <a href="https://www.thesovereignsummit.com/">The Sovereign Summit</a>, a former Big Four CPA, and previously Head of Brand Engagement at Swan Bitcoin from January 2023 to January 2024. He is a Bitcoin brand and marketing strategist who has spoken at Bitcoin 2023, 2024, 2025, BTC Prague, and other events.</p>
+    <p class="about-entity-links">
+      <a href="/speakers/neil-jacobs">Speaker profile</a>
+      <a href="https://neiljacobs.info">neiljacobs.info</a>
+      <a href="https://fomo21.com">FOMO21</a>
+      <a href="https://www.thesovereignsummit.com/">The Sovereign Summit</a>
+      <a href="https://x.com/NeilJacobs">X</a>
+      <a href="https://www.linkedin.com/in/neiljacobs">LinkedIn</a>
+    </p>
+
     <h2>The FOMO code</h2>
-    <p>Use code <strong>FOMO</strong> for 10% off tickets at participating conferences. Each event page shows whether the code applies, and the promo pill copies it in one tap.</p>
+    <p>Use code <strong>FOMO</strong> for 10% off tickets at participating conferences. Each event page shows whether the code applies, and the promo pill copies it in one tap. See the current <a href="/blog/bitcoin-conference-discount-codes-2026">discount-code guide</a> for the live list.</p>
     <p class="cta-row">
       <a class="primary-btn" href="/submit-event/">Submit an event</a>
       <a class="primary-btn" href="/submit-speaker/">Submit a speaker</a>
     </p>
   </article>
+  <section class="wrap about-faq">
+    <FaqList items={faqs} title="Frequently asked questions" />
+  </section>
 </BaseLayout>

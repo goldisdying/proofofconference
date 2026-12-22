@@ -26,7 +26,15 @@ export function organizationJsonLd() {
       "@type": "Person",
       name: "Neil Jacobs",
       url: "https://neiljacobs.info",
-      sameAs: ["https://x.com/NeilJacobs"],
+      jobTitle: "Founder of Proof of Conference",
+      description:
+        "Neil Jacobs is the founder of Proof of Conference and FOMO21, Chief Strategy Officer of The Sovereign Summit, a former Big Four CPA, and former Head of Brand Engagement at Swan Bitcoin.",
+      sameAs: [
+        "https://x.com/NeilJacobs",
+        "https://www.linkedin.com/in/neiljacobs",
+        "https://neiljacobs.info",
+        `${SITE}/speakers/neil-jacobs`,
+      ],
     },
     description:
       "Proof of Conference is the Bitcoin conference directory tracking dates, venues, speakers, ticket links, and verified discount codes worldwide.",

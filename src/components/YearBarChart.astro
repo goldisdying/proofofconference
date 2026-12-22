@@ -26,10 +26,15 @@ const isAbout = variant === "about";
   data-year-chart={variant}
 >
   <figcaption class="year-chart-caption">
-    <span class="year-chart-kicker">{isAbout ? "Growth of Bitcoin Conferences (2011–2027)" : title}</span>
+    <span class="year-chart-kicker">{title}</span>
     {!isAbout && <span class="year-chart-hint">Tap a year to filter</span>}
   </figcaption>
-  <div class="year-chart-plot" role={isAbout ? "list" : "toolbar"} aria-label={title}>
+  <div
+    class="year-chart-plot"
+    role={isAbout ? "list" : "toolbar"}
+    aria-label={title}
+    style={`grid-template-columns: repeat(${Math.max(counts.length, 1)}, minmax(0, 1fr))`}
+  >
     {counts.map((item) => {
       const height = Math.max(8, Math.round((item.count / max) * 100));
       const shortYear = `'${item.year.slice(2)}`;
