@@ -41,10 +41,9 @@ const {
   } | null;
 };
 
-const isNeil = speakerSlug === "neil-jacobs";
 const claimFormats = Array.isArray(claim?.formats) ? claim.formats.filter(Boolean) : [];
 const defaults = {
-  headline: claim?.headline || headline || (isNeil ? "Bitcoin brand strategy, marketing, and conference growth" : ""),
+  headline: claim?.headline || headline || "",
   formats: claimFormats.length ? claimFormats : ["Keynotes", "Panels", "Workshops"],
   travelCovered: claim?.travelCovered || "All travel",
   flightCovered: claim?.flightCovered || "Yes",
@@ -53,7 +52,7 @@ const defaults = {
   feeType: claim?.feeType || "It depends",
   feeAmount: claim?.feeAmount || "",
   openToModerating: Boolean(claim?.open_to_moderating),
-  contactEmail: isNeil ? "neil@proofofconference.com" : "",
+  contactEmail: "",
 };
 const publishedDefaults = {
   headline: defaults.headline,
