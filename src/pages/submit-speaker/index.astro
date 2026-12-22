@@ -19,9 +19,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       data-loading-label="Submitting…"
     >
       <p class="form-status" data-form-status hidden role="status" aria-live="polite"></p>
-      <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" />
-      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
-      <input class="hp" type="text" name="website_confirm" tabindex="-1" autocomplete="off" />
+      <input class="hp" type="text" name="company" value="" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" />
+      <input class="hp" type="text" name="_gotcha" value="" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" />
+      <input class="hp" type="text" name="website_confirm" value="" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" />
       <input type="hidden" name="_loadedAt" id="submit-speaker-loaded-at" />
       <div class="speaker-name-fields">
         <label>First name * <input type="text" name="firstName" required maxlength="60" autocomplete="given-name" /></label>
@@ -72,7 +72,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       </div>
       <label>Contact email
         <input type="email" name="email" maxlength="254" autocomplete="email" />
-        <span class="form-hint">Optional and private. Used only if we need to follow up on your submission.</span>
+        <span class="form-hint">This email is only for Proof of Conference to contact you about your page. Your booking email gets set separately in your profile.</span>
       </label>
       <button class="primary-btn" type="submit">Submit speaker</button>
       <noscript>

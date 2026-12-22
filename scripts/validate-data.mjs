@@ -263,6 +263,28 @@ if (!existsSync(canonicalFile)) {
   }
 }
 
+const claimedFile = resolve(root, "src/data/claimed-speakers.json");
+if (!existsSync(claimedFile)) {
+  fail("Missing src/data/claimed-speakers.json");
+} else {
+  const claimed = load("src/data/claimed-speakers.json");
+  const privateEmailFields = ["accountEmail", "contactEmail", "email"];
+  for (const [slug, profile] of Object.entries(claimed || {})) {
+    if (!profile || typeof profile !== "object") {
+      fail(`Claimed speaker ${slug} must be an object`);
+      continue;
+    }
+    for (const field of privateEmailFields) {
+      if (profile[field]) fail(`Claimed speaker ${slug} must not publish private ${field}`);
+    }
+    if (profile.bookingEmail != null && profile.bookingEmail !== "") {
+      if (typeof profile.bookingEmail !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.bookingEmail.trim())) {
+        fail(`Claimed speaker ${slug} has an invalid public bookingEmail`);
+      }
+    }
+  }
+}
+
 if (errors.length) {
   console.error(`Data validation failed with ${errors.length} error(s):`);
   for (const error of errors) console.error(`- ${error}`);

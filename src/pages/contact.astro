@@ -19,9 +19,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       data-loading-label="Sending…"
     >
       <p class="form-status" data-form-status hidden role="status" aria-live="polite"></p>
-      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
-      <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" />
-      <input class="hp" type="text" name="website_confirm" tabindex="-1" autocomplete="off" />
+      <input class="hp" type="text" name="_gotcha" value="" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" />
+      <input class="hp" type="text" name="company_website" value="" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" />
+      <input class="hp" type="text" name="website_confirm" value="" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" />
       <input type="hidden" name="_loadedAt" id="contact-loaded-at" />
       <label>Name <input type="text" name="name" required /></label>
       <label>Email <input type="email" name="email" required /></label>

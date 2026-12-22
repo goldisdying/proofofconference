@@ -79,25 +79,88 @@ export function normalizeEmail(value: unknown) {
   return email;
 }
 
-/** Private addresses live only in SPEAKER_EMAILS_JSON. Never commit them. */
-export function configuredSpeakerEmails(slug: string) {
+type SpeakerEmailRecord = {
+  accountEmail: string;
+  bookingEmail: string;
+};
+
+function emptySpeakerEmailRecord(): SpeakerEmailRecord {
+  return { accountEmail: "", bookingEmail: "" };
+}
+
+function parseSpeakerEmailsJson(): Record<string, unknown> | null {
   const raw = (process.env.SPEAKER_EMAILS_JSON || "").trim();
-  if (!raw) return [];
-  let parsed: unknown;
+  if (!raw) return null;
   try {
-    parsed = JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+    return parsed as Record<string, unknown>;
   } catch {
-    return [];
+    return null;
   }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return [];
-  const value = (parsed as Record<string, unknown>)[slug];
-  const list = Array.isArray(value) ? value : typeof value === "string" ? [value] : [];
-  const emails: string[] = [];
-  for (const item of list) {
-    const email = normalizeEmail(item);
-    if (email) emails.push(email);
+}
+
+function parseSpeakerEmailValue(value: unknown): SpeakerEmailRecord {
+  if (typeof value === "string") {
+    return { accountEmail: normalizeEmail(value), bookingEmail: "" };
   }
-  return emails;
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const parsed = parseSpeakerEmailValue(item);
+      if (parsed.accountEmail || parsed.bookingEmail) return parsed;
+    }
+    return emptySpeakerEmailRecord();
+  }
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    const accountEmail = normalizeEmail(record.accountEmail);
+    const bookingEmail = normalizeEmail(record.bookingEmail);
+    return {
+      accountEmail: accountEmail || bookingEmail,
+      bookingEmail,
+    };
+  }
+  return emptySpeakerEmailRecord();
+}
+
+/** Private addresses live only in SPEAKER_EMAILS_JSON. Never commit them. */
+export function speakerEmailRecord(slug: string): SpeakerEmailRecord {
+  const parsed = parseSpeakerEmailsJson();
+  if (!parsed) return emptySpeakerEmailRecord();
+  return parseSpeakerEmailValue(parsed[slug]);
+}
+
+function signInEmailsFromValue(value: unknown): string[] {
+  if (typeof value === "string") {
+    const email = normalizeEmail(value);
+    return email ? [email] : [];
+  }
+  if (Array.isArray(value)) {
+    const emails: string[] = [];
+    for (const item of value) {
+      for (const email of signInEmailsFromValue(item)) {
+        if (!emails.includes(email)) emails.push(email);
+      }
+    }
+    return emails;
+  }
+  const { accountEmail } = parseSpeakerEmailValue(value);
+  return accountEmail ? [accountEmail] : [];
+}
+
+export function configuredSpeakerEmails(slug: string) {
+  const parsed = parseSpeakerEmailsJson();
+  if (!parsed) return [];
+  return signInEmailsFromValue(parsed[slug]);
+}
+
+export function configuredSpeakerBookingEmail(slug: string) {
+  return speakerEmailRecord(slug).bookingEmail;
+}
+
+export function configuredSpeakerForwardEmail(slug: string) {
+  const record = speakerEmailRecord(slug);
+  return record.bookingEmail || record.accountEmail;
 }
 
 export function speakerEmailMatches(slug: string, normalizedEmail: string) {
@@ -113,20 +176,12 @@ export function speakerEmailMatches(slug: string, normalizedEmail: string) {
 }
 
 function speakerEmailDirectory() {
-  const raw = (process.env.SPEAKER_EMAILS_JSON || "").trim();
-  if (!raw) return [];
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    return [];
-  }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return [];
-  return Object.entries(parsed as Record<string, unknown>).map(([slug, value]) => {
-    const list = Array.isArray(value) ? value : typeof value === "string" ? [value] : [];
-    const emails = list.map((item) => normalizeEmail(item)).filter(Boolean);
-    return { slug, emails };
-  });
+  const parsed = parseSpeakerEmailsJson();
+  if (!parsed) return [];
+  return Object.keys(parsed).map((slug) => ({
+    slug,
+    emails: configuredSpeakerEmails(slug),
+  }));
 }
 
 /** Find a claimed profile for this email without stopping at the first slug. */

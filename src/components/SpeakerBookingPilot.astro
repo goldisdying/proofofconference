@@ -38,6 +38,7 @@ const {
     feeType?: string;
     feeAmount?: string;
     social_links?: Array<{ platform: string; url: string }>;
+    bookingEmail?: string;
   } | null;
 };
 
@@ -52,7 +53,9 @@ const defaults = {
   feeType: claim?.feeType || "It depends",
   feeAmount: claim?.feeAmount || "",
   openToModerating: Boolean(claim?.open_to_moderating),
-  contactEmail: "",
+  accountEmail: "",
+  bookingEmail: String(claim?.bookingEmail || "").trim(),
+  useSameBookingEmail: false,
 };
 const publishedDefaults = {
   headline: defaults.headline,
@@ -64,8 +67,10 @@ const publishedDefaults = {
   feeType: defaults.feeType,
   feeAmount: defaults.feeAmount,
   openToModerating: defaults.openToModerating,
+  bookingEmail: defaults.bookingEmail,
   socialLinks: (claim?.social_links || socialLinks.map((link) => ({ platform: link.label, url: link.href }))),
 };
+const publicBookingEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(defaults.bookingEmail) ? defaults.bookingEmail : "";
 const handle = xHandle.replace(/^@/, "");
 const photoInitials = speakerName
   .split(/\s+/)
@@ -151,7 +156,13 @@ const originalSocials = socialLinks.map((link) => ({
     </div>
     <div class="speaker-booking-field speaker-booking-field-wide">
       <dt>How do you send a booking request?</dt>
-      <dd data-booking-contact>Private for booking requests</dd>
+      <dd data-booking-contact>
+        {publicBookingEmail ? (
+          <a href={`mailto:${encodeURIComponent(publicBookingEmail)}`}>{publicBookingEmail}</a>
+        ) : (
+          "Private for booking requests"
+        )}
+      </dd>
     </div>
   </dl>
 
@@ -423,10 +434,29 @@ const originalSocials = socialLinks.map((link) => ({
       <div class="speaker-claim-group">
         <label class="speaker-claim-email-label">
           <span class="speaker-claim-email-heading">
-            <span>Where should booking requests go?</span>
-            <span class="speaker-claim-email-privacy">Your email will not be shared publicly. It is only used to forward you booking requests.</span>
+            <span>Account email</span>
+            <span class="speaker-claim-email-privacy">Your account email is never shown publicly. It is only used to sign in to Proof of Conference.</span>
           </span>
-          <input type="email" name="contactEmail" required value={defaults.contactEmail} data-claim-email />
+          <input type="email" name="accountEmail" required maxlength="254" autocomplete="email" value={defaults.accountEmail} data-claim-account-email />
+        </label>
+        <label class="speaker-claim-email-label">
+          <span class="speaker-claim-email-heading">
+            <span>Public booking email</span>
+          </span>
+          <input
+            type="email"
+            name="bookingEmail"
+            maxlength="254"
+            autocomplete="off"
+            placeholder="bookings@company.com"
+            value={defaults.bookingEmail}
+            data-claim-booking-email
+          />
+        </label>
+        <p class="speaker-claim-help">Optional. Shown on your claimed profile so organizers can contact you. Leave blank to keep booking requests private.</p>
+        <label class="check-label">
+          <input type="checkbox" name="useSameBookingEmail" value="yes" data-claim-same-booking-email />
+          Use the same email for public booking
         </label>
       </div>
       <div class="speaker-claim-group">

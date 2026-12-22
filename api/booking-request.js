@@ -21,6 +21,11 @@ import {
   HEAD as bookingResponseHead,
 } from "./_booking-response.js";
 import { SPEAKER_BOOKING_ENABLED } from "../src/lib/config.js";
+import { configuredSpeakerBookingEmail, configuredSpeakerForwardEmail, normalizeEmail } from "./_x-oauth.js";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const claimedSpeakers = require("../src/data/claimed-speakers.json");
 
 const PILOT_SLUG = "neil-jacobs";
 const PILOT_PROFILES = {
@@ -160,6 +165,11 @@ function isIsoDate(value) {
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
+function speakerBookingEmail(slug) {
+  const claimed = claimedSpeakers?.[slug];
+  return normalizeEmail(claimed?.bookingEmail);
+}
+
 async function deliverBookingRequest(fields) {
   const webhookUrl = process.env.POC_WEBHOOK_URL;
   const webhookSecret = process.env.POC_WEBHOOK_SECRET;
@@ -192,6 +202,8 @@ async function deliverBookingRequest(fields) {
     message: fields.message,
     responseLinks,
   });
+  const bookingEmail = speakerBookingEmail(fields.speaker_slug) || configuredSpeakerBookingEmail(fields.speaker_slug);
+  const speakerEmail = bookingEmail || configuredSpeakerForwardEmail(fields.speaker_slug);
   const response = await fetch(webhookUrl, {
     method: "POST",
     headers: {
@@ -204,6 +216,8 @@ async function deliverBookingRequest(fields) {
       submittedAt,
       requestId,
       ...fields,
+      ...(bookingEmail ? { bookingEmail } : {}),
+      ...(speakerEmail ? { speakerEmail } : {}),
       response_links: responseLinks,
       speaker_email_html: speakerEmailHtml,
     }),
