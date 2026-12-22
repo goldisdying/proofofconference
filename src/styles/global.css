@@ -769,20 +769,34 @@ h1, h2, h3 {
   min-height: 100%;
 }
 .card:hover { border-color: rgba(253, 145, 10, 0.55); color: inherit; }
-.card-grid .card { grid-template-rows: 168px 1fr; }
-.card-list .card { grid-template-columns: 220px 1fr; }
+.card-grid .card { grid-template-rows: auto 1fr; }
+.card-list .card { grid-template-columns: 280px 1fr; }
 .card-media {
   position: relative;
   display: block;
-  height: 100%;
-  min-height: 168px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  overflow: hidden;
   background: #0b0b0b;
 }
-.card img, .card .ph {
+.card-list .card-media {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  align-self: center;
+}
+.card img, .card .ph, .card-media img, .card-media .ph {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   background: #0b0b0b;
+}
+.card-media img[src*="bitcoin-2027-card"],
+.card-media img[src*="bitcoin-asia-2026-card"],
+.card-media img[src*="bitcoin-amsterdam-2026-card"] {
+  object-fit: contain;
+  background: #000;
 }
 .canceled-badge {
   position: absolute;
@@ -934,6 +948,31 @@ h1, h2, h3 {
 .save-btn { background: #222; color: #fff; }
 .partner-card { border-color: rgba(253, 145, 10, 0.28); }
 .partner-wrap { min-width: 0; }
+.partner-card .card-media {
+  aspect-ratio: 1280 / 450;
+}
+.partner-card .card-media img {
+  object-fit: cover;
+  background: transparent;
+}
+.card-list .partner-card .card-media {
+  aspect-ratio: 1280 / 450;
+  height: auto;
+  min-height: 0;
+  align-self: center;
+}
+.partner-card[data-ad-tone="light"] .card-media,
+.partner-card[data-ad-tone="light"] .card-media img {
+  background: #fff;
+}
+.partner-card[data-ad-tone="dark"] .card-media,
+.partner-card[data-ad-tone="dark"] .card-media img {
+  background: #050505;
+}
+.partner-card[data-ad-tone="photo"] .card-media,
+.partner-card[data-ad-tone="photo"] .card-media img {
+  background: #171717;
+}
 
 .card.sovereign-card {
   background: var(--bg-card);
@@ -1619,7 +1658,7 @@ h1, h2, h3 {
 }
 @media (max-width: 980px) {
   .detail-hero, .detail-grid, .blog-grid, .card-grid { grid-template-columns: 1fr 1fr; }
-  .card-list .card { grid-template-columns: 140px 1fr; }
+  .card-list .card { grid-template-columns: 220px 1fr; }
 }
 @media (max-width: 760px) {
   .wrap { width: min(1280px, calc(100% - 40px)); }
@@ -1727,7 +1766,7 @@ h1, h2, h3 {
   }
   .search-row { grid-template-columns: 1fr auto; }
   .view-toggle [data-view="list"] { display: none; }
-  .card-grid .card, .card-list .card { grid-template-rows: 180px 1fr; grid-template-columns: 1fr; }
+  .card-grid .card, .card-list .card { grid-template-rows: auto 1fr; grid-template-columns: 1fr; }
   .cal-day { min-height: 64px; padding: 4px; }
   .cal-bar { font-size: 0.58rem; padding: 1px 3px; }
   .calendar-shell { padding: 10px; }
