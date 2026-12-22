@@ -2653,6 +2653,29 @@ section.newsletter .primary-btn:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .speaker-claim-beam::before { animation: none; }
 }
+.speaker-claim-beam.is-claim-pending,
+.speaker-claim-beam.is-claim-pending:hover,
+.speaker-claim-beam.is-claim-pending:focus-visible,
+.speaker-claim-beam:disabled {
+  color: #8d8d8d;
+  box-shadow: none;
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 1;
+}
+.speaker-claim-beam.is-claim-pending::before,
+.speaker-claim-beam:disabled::before {
+  animation: none;
+  background: #3a3a3a;
+}
+.speaker-claim-beam.is-claim-pending::after,
+.speaker-claim-beam:disabled::after {
+  background: #2a2a2a;
+}
+.speaker-booking-claim .speaker-claim-beam.is-claim-pending,
+.speaker-booking-claim .speaker-claim-beam:disabled {
+  color: #8d8d8d;
+}
 .speaker-booking-reset {
   margin-top: 4px;
   padding: 0;
@@ -2730,6 +2753,45 @@ body:has(.speaker-claim-dialog[open]) {
   color: var(--text);
   font-size: 1rem;
   line-height: 1.5;
+}
+.speaker-claim-pending p[data-claim-pending-copy],
+.speaker-claim-pending .speaker-claim-pending-saved {
+  max-width: 42ch;
+}
+.speaker-claim-pending-email {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 28rem);
+  text-align: left;
+}
+.speaker-claim-pending-email[hidden],
+.speaker-claim-pending-saved[hidden],
+.speaker-claim-pending [data-claim-pending-saved-done][hidden] {
+  display: none;
+}
+.speaker-claim-pending-email .speaker-claim-email-label {
+  display: grid;
+  gap: 6px;
+}
+.speaker-claim-pending {
+  overflow-y: auto;
+  max-height: inherit;
+}
+.speaker-claim-pending-email input[type="email"] {
+  color-scheme: dark;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: #161616;
+  color: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 14px;
+  font-size: 16px;
+}
+.speaker-claim-pending .speaker-claim-email-privacy {
+  margin: 0;
 }
 .speaker-claim-confirm .primary-btn,
 .speaker-claim-confirm .ghost-btn {

@@ -185,6 +185,13 @@ const originalSocials = socialLinks.map((link) => ({
         : "Direct speaker booking opens soon for verified conference organizers."}
     </p>
   </div>
+  {claimed && (
+    <p class="speaker-booking-signin" data-booking-signin>
+      <button class="speaker-booking-signin-link" type="button" data-magic-open>
+        Sign in to edit your profile
+      </button>
+    </p>
+  )}
 </section>
 
 {SPEAKER_BOOKING_ENABLED && <dialog
@@ -567,27 +574,100 @@ const originalSocials = socialLinks.map((link) => ({
         <path d="M15 24.5 21.2 31 33.5 17.5" fill="none" stroke="#3ddc97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <h2 id="speaker-claim-confirm-title">Claim submitted</h2>
-    <p id="speaker-claim-confirm-copy">Your claim is being processed and should go live within five to ten minutes, unless it's flagged for manual review.</p>
+    <h2 id="speaker-claim-confirm-title" data-claim-confirm-title>Profile saved</h2>
+    <p id="speaker-claim-confirm-copy" data-claim-confirm-copy>Your profile updates are saved.</p>
     <button class="primary-btn" type="button" data-claim-done>Done</button>
   </div>
-  <div class="speaker-claim-confirm" data-claim-pending hidden>
+  <div class="speaker-claim-confirm speaker-claim-pending" data-claim-pending hidden>
     <div class="speaker-claim-confirm-icon" aria-hidden="true">
       <svg viewBox="0 0 48 48" width="48" height="48">
         <circle cx="24" cy="24" r="22" fill="rgba(61, 220, 151, 0.14)" stroke="#3ddc97" stroke-width="2"/>
         <path d="M15 24.5 21.2 31 33.5 17.5" fill="none" stroke="#3ddc97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <h2 id="speaker-claim-pending-title">You're signed in</h2>
+    <h2 id="speaker-claim-pending-title">Claim submitted</h2>
     <p id="speaker-claim-pending-copy" data-claim-pending-copy>
-      Your identity is verified. Edit your profile to add your booking email, headline, bio, and speaking formats, then save.
+      Your claim is being processed and should go live within five to ten minutes, unless it's flagged for manual review.
     </p>
-    <div class="speaker-claim-confirm-actions">
-      <button class="primary-btn" type="button" data-claim-pending-edit>Edit your profile</button>
-      <button class="ghost-btn" type="button" data-claim-pending-done>Done</button>
-    </div>
+    <form class="speaker-claim-pending-email" data-claim-pending-email-form>
+      <label class="speaker-claim-email-label">
+        <span class="speaker-claim-email-heading">
+          <span>Account email</span>
+        </span>
+        <span class="speaker-claim-help">Where should we send your sign-in magic link once your profile is verified?</span>
+        <input
+          type="email"
+          name="accountEmail"
+          maxlength="254"
+          autocomplete="email"
+          data-claim-pending-email
+        />
+      </label>
+      <p class="speaker-claim-email-privacy">Your account email is never shown publicly. It is only used to sign in to Proof of Conference.</p>
+      <p class="form-status" data-claim-pending-status hidden role="status" aria-live="polite"></p>
+      <div class="speaker-claim-confirm-actions">
+        <button class="primary-btn" type="submit" data-claim-pending-save>Save email</button>
+        <button class="ghost-btn" type="button" data-claim-pending-done>Done</button>
+      </div>
+    </form>
+    <p class="speaker-claim-pending-saved" data-claim-pending-saved hidden>
+      Saved — once your checkmark is live, use this email to sign in and edit your profile.
+    </p>
+    <button class="primary-btn" type="button" data-claim-pending-saved-done hidden>Done</button>
   </div>
 </dialog>
+
+{claimed && (
+  <dialog
+    class="speaker-claim-dialog"
+    data-magic-dialog
+    aria-labelledby="speaker-magic-title"
+    aria-describedby="speaker-magic-copy"
+  >
+    <form class="speaker-claim-form" data-magic-form method="dialog">
+      <div class="speaker-claim-top">
+        <div>
+          <p class="kicker">Email sign-in</p>
+          <h2 id="speaker-magic-title">Sign in to edit your profile</h2>
+        </div>
+        <button class="speaker-claim-close" type="button" data-magic-close aria-label="Close sign-in dialog">
+          Close
+        </button>
+      </div>
+      <div class="speaker-claim-fields" data-claim-scroll>
+        <p id="speaker-magic-copy" class="speaker-claim-copy" data-magic-copy>
+          Enter the email address on file for this profile and we'll send you a sign-in link.
+        </p>
+        <div data-magic-fields>
+          <div class="speaker-claim-group">
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                required
+                maxlength="254"
+                autocomplete="email"
+                data-magic-email
+              />
+            </label>
+          </div>
+        </div>
+        <p class="form-status" data-magic-status hidden role="status" aria-live="polite" tabindex="-1"></p>
+        <div class="speaker-claim-actions" data-magic-actions>
+          <button class="primary-btn" type="submit" data-magic-submit>Send sign-in link</button>
+        </div>
+        {oauthSignIn && (
+          <p class="speaker-magic-alt" data-magic-alt>
+            <button class="speaker-booking-signin-link" type="button" data-magic-oauth>
+              Or sign in with X or LinkedIn
+            </button>
+          </p>
+        )}
+      </div>
+    </form>
+  </dialog>
+)}
 
 <script>
   import { bindSpeakerBookingPilot } from "../scripts/speaker-booking-pilot.js";

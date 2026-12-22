@@ -16,7 +16,7 @@ import {
   xOauthClientId,
   xOauthClientSecret,
 } from "./_x-oauth.js";
-import { claimTarget, evaluateXClaim } from "./_speaker-claims.js";
+import { claimTarget, evaluateXClaim, isClaimedSpeaker, notifySpeakerClaim } from "./_speaker-claims.js";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -65,7 +65,19 @@ export async function GET(request: Request) {
       ]);
     }
 
-    return redirectWithCookies(claimRedirect(slug, "verified"), [
+    const claimed = isClaimedSpeaker(slug);
+    if (!claimed) {
+      await notifySpeakerClaim({
+        slug,
+        speakerName: decision.speakerName,
+        provider: "x",
+        authHandle: decision.authHandle,
+        verificationStatus: decision.verificationStatus,
+        matchedProfileHandle: decision.matchedProfileHandle,
+      });
+    }
+
+    return redirectWithCookies(claimRedirect(slug, claimed ? "verified" : "pending"), [
       clearOauth,
       clearCookieHeader(request, MISMATCH_COOKIE),
       cookieHeader(

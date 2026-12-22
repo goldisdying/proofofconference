@@ -22,6 +22,7 @@ export async function GET(request: Request) {
     provider: session?.provider || (typeof mismatch?.provider === "string" ? mismatch.provider : undefined),
     slug: session?.slug,
     verificationStatus: session?.verificationStatus || "",
+    accountEmail: session?.accountEmail || undefined,
     oauthConfigured: oauthConfigured(),
     photoUploadEnabled: xaiModerationConfigured(),
   });

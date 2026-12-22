@@ -403,6 +403,7 @@ export function readSession(request: Request) {
     verificationStatus,
     matchedProfileHandle: String(payload.matchedProfileHandle || ""),
     oauthSlug: String(payload.oauthSlug || ""),
+    accountEmail: normalizeEmail(payload.accountEmail),
   };
 }
 

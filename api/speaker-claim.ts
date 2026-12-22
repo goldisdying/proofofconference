@@ -8,7 +8,7 @@ import {
   runNodeHandler,
 } from "./_form-utils.js";
 import { readSession } from "./_x-oauth.js";
-import { claimTarget, decisionForSession, mismatchMessage } from "./_speaker-claims.js";
+import { claimTarget, decisionForSession, mismatchMessage, notifySpeakerClaim } from "./_speaker-claims.js";
 import { normalizeXHandle } from "../src/lib/speaker-claim-match.js";
 import {
   moderateSpeakerClaim,
@@ -62,6 +62,9 @@ export async function POST(request: Request) {
     }
 
     const fields = (await parseBody(request)) as ClaimFields;
+    if (asString(fields.action) === "set_account_email") {
+      return saveAccountEmail(fields, session, decision);
+    }
     const errors = validateClaim(fields, session.slug, decision.authHandle, session.provider);
     if (errors.length) {
       logClaim("error", "validate", { slug, status: 400, error: errors[0], errorCount: errors.length });
@@ -142,6 +145,46 @@ export default async function handler(req: any, res?: any) {
   }
   const method = String(req.method || "GET").toUpperCase();
   await runNodeHandler(req, res, method === "POST" ? POST : GET);
+}
+
+async function saveAccountEmail(
+  fields: ClaimFields,
+  session: { slug: string; provider: string },
+  decision: { authHandle: string; verificationStatus: string; matchedProfileHandle: string; speakerName: string },
+) {
+  const slug = asString(fields.slug) || asString(fields.speakerSlug);
+  const accountEmail = asString(fields.accountEmail);
+  if (!slug || slug !== session.slug) {
+    logClaim("error", "account_email", { slug: session.slug, status: 400, error: "slug_mismatch" });
+    return json(400, { ok: false, error: "Choose a speaker profile to claim." });
+  }
+  if (!accountEmail) {
+    logClaim("error", "account_email", { slug, status: 400, error: "missing_email" });
+    return json(400, { ok: false, error: "Enter a valid account email." });
+  }
+  if (!isValidEmail(accountEmail)) {
+    logClaim("error", "account_email", { slug, status: 400, error: "invalid_email" });
+    return json(400, { ok: false, error: "Enter a valid account email." });
+  }
+  const target = claimTarget(session.slug);
+  await notifySpeakerClaim(
+    {
+      slug: session.slug,
+      speakerName: target?.name || decision.speakerName || session.slug,
+      provider: session.provider,
+      authHandle: decision.authHandle,
+      verificationStatus: decision.verificationStatus,
+      matchedProfileHandle: decision.matchedProfileHandle,
+      accountEmail,
+      action: "set_account_email",
+    },
+    { timeoutMs: 8000, failOnError: true },
+  );
+  logClaim("log", "account_email", { slug, status: 200, delivered: "webhook_or_none" });
+  return json(200, {
+    ok: true,
+    message: "Saved — once your checkmark is live, use this email to sign in and edit your profile.",
+  });
 }
 
 function asList(value: unknown) {

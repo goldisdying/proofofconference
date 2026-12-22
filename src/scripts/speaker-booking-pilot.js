@@ -1,7 +1,11 @@
 const STORAGE_KEY = "poc-speaker-booking-pilot:";
 const OWNER_DEVICE_KEY = "poc-speaker-owner-device:";
+const CLAIM_PENDING_KEY = "poc-speaker-claim-pending:";
 const CLAIM_LABEL = "Claim this profile";
+const CLAIM_PENDING_LABEL = "Claim pending";
 const MANUAL_REVIEW_COPY = "This profile doesn't have an X handle on file yet — your submission will be reviewed and verified before going live.";
+const CLAIM_PENDING_COPY = "Your claim is being processed and should go live within five to ten minutes, unless it's flagged for manual review.";
+const CLAIM_EMAIL_SAVED_COPY = "Saved — once your checkmark is live, use this email to sign in and edit your profile.";
 const OWNER_EDIT_LABEL = "Sign in to edit your profile";
 const MAGIC_LINK_SENT =
   "If that email matches this profile, we've sent a sign-in link. Check your inbox—it expires in 30 minutes.";
@@ -46,6 +50,7 @@ let activeHandle = "";
 let activeDefaults = DEFAULTS;
 let storageKey = STORAGE_KEY;
 let ownerDeviceKey = OWNER_DEVICE_KEY;
+let claimPendingKey = CLAIM_PENDING_KEY;
 let activeSpeakerName = "";
 
 function keepsFeeAmount(feeType) {
@@ -538,7 +543,11 @@ function clearSpeakerStorage() {
     const keys = [];
     for (let index = 0; index < localStorage.length; index += 1) {
       const key = localStorage.key(index);
-      if (key && (key.startsWith("poc-speaker-owner-device:") || key.startsWith("poc-speaker-booking-pilot:"))) {
+      if (key && (
+        key.startsWith("poc-speaker-owner-device:")
+        || key.startsWith("poc-speaker-booking-pilot:")
+        || key.startsWith("poc-speaker-claim-pending:")
+      )) {
         keys.push(key);
       }
     }
@@ -742,6 +751,30 @@ function clearOwnerDeviceFlag() {
   }
 }
 
+function hasClaimPendingFlag() {
+  try {
+    return localStorage.getItem(claimPendingKey) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function setClaimPendingFlag() {
+  try {
+    localStorage.setItem(claimPendingKey, "1");
+  } catch {
+    // Ignore private-mode storage failures; the live session still gates the pending button.
+  }
+}
+
+function clearClaimPendingFlag() {
+  try {
+    localStorage.removeItem(claimPendingKey);
+  } catch {
+    // Ignore storage failures on sign-out.
+  }
+}
+
 function hasProfilePath(url) {
   try {
     const path = new URL(url).pathname.replace(/\/+$/, "");
@@ -751,7 +784,7 @@ function hasProfilePath(url) {
   }
 }
 
-function setVerifiedUi(root, verified, ownerDevice = hasOwnerDeviceFlag()) {
+function setVerifiedUi(root, verified, ownerDevice = hasOwnerDeviceFlag(), pending = hasClaimPendingFlag()) {
   const booking = document.querySelector("[data-speaker-booking-pilot]");
   const claimed = root?.dataset.claimed === "true" || booking?.dataset.claimed === "true";
   const claimBtn = root.querySelector("[data-claim-open]");
@@ -760,17 +793,28 @@ function setVerifiedUi(root, verified, ownerDevice = hasOwnerDeviceFlag()) {
   const verifiedBox = document.querySelector("[data-claim-verified]");
   const signIn = document.querySelector("[data-booking-signin]");
   if (claimed) {
-    if (claimBtn) claimBtn.hidden = true;
+    if (claimBtn) {
+      claimBtn.hidden = true;
+      claimBtn.disabled = false;
+      claimBtn.classList.remove("is-claim-pending");
+      claimBtn.removeAttribute("aria-disabled");
+    }
     if (note) note.hidden = true;
     if (verifiedBox) verifiedBox.hidden = !verified;
     if (signIn) signIn.hidden = Boolean(verified);
     return;
   }
-  const ownerShortcut = Boolean(verified || ownerDevice);
-  if (claimBtn) claimBtn.hidden = false;
-  if (label) label.textContent = verified ? "Edit your profile" : ownerDevice ? OWNER_EDIT_LABEL : CLAIM_LABEL;
-  if (note) note.hidden = ownerShortcut;
-  if (verifiedBox) verifiedBox.hidden = !verified;
+  const claimPending = Boolean(verified || pending);
+  if (claimBtn) {
+    claimBtn.hidden = false;
+    claimBtn.disabled = claimPending;
+    claimBtn.classList.toggle("is-claim-pending", claimPending);
+    if (claimPending) claimBtn.setAttribute("aria-disabled", "true");
+    else claimBtn.removeAttribute("aria-disabled");
+  }
+  if (label) label.textContent = claimPending ? CLAIM_PENDING_LABEL : CLAIM_LABEL;
+  if (note) note.hidden = claimPending;
+  if (verifiedBox) verifiedBox.hidden = !claimPending;
   if (signIn) signIn.hidden = true;
 }
 
@@ -837,6 +881,7 @@ export function bindSpeakerBookingPilot() {
   activeSpeakerName = String(root.dataset.speakerName || claimRoot.dataset.speakerName || "");
   storageKey = `poc-speaker-booking-pilot:${pageSlug}`;
   ownerDeviceKey = `poc-speaker-owner-device:${pageSlug}`;
+  claimPendingKey = `poc-speaker-claim-pending:${pageSlug}`;
   const pageHeadline = String(root.dataset.originalHeadline || "").trim();
   const publishedDefaults = parsePublishedDefaults(root);
   activeDefaults = publishedDefaults
@@ -885,6 +930,7 @@ export function bindSpeakerBookingPilot() {
   let photoUploadEnabled = false;
   let photoUploadDataUrl = "";
   let ownerDevice = hasOwnerDeviceFlag();
+  let claimPending = hasClaimPendingFlag();
   const magicDialog = document.querySelector("[data-magic-dialog]");
   const magicForm = magicDialog?.querySelector("[data-magic-form]");
   const magicOpenBtn = root.querySelector("[data-magic-open]");
@@ -892,7 +938,7 @@ export function bindSpeakerBookingPilot() {
   renderCard(root, preview, usingPreview, fallbackBio, originalSocialHtml);
   if (form) fillForm(form, preview);
   markBookingLoaded(bookingForm);
-  setVerifiedUi(claimRoot, verified, ownerDevice);
+  setVerifiedUi(claimRoot, verified, ownerDevice, claimPending);
 
   function hideClaimPanels() {
     const confirm = dialog.querySelector("[data-claim-confirm]");
@@ -915,43 +961,56 @@ export function bindSpeakerBookingPilot() {
 
   function showClaimConfirmation() {
     const confirm = dialog.querySelector("[data-claim-confirm]");
+    const title = confirm?.querySelector("[data-claim-confirm-title]");
+    const copy = confirm?.querySelector("[data-claim-confirm-copy]");
+    const pageClaimed = claimRoot.dataset.claimed === "true" || root.dataset.claimed === "true";
     hideClaimPanels();
     if (form) form.hidden = true;
+    if (title) title.textContent = pageClaimed ? "Profile saved" : "Claim submitted";
+    if (copy) {
+      copy.textContent = pageClaimed
+        ? "Your profile updates are saved."
+        : CLAIM_PENDING_COPY;
+    }
     if (confirm) confirm.hidden = false;
     dialog.setAttribute("aria-labelledby", "speaker-claim-confirm-title");
     dialog.setAttribute("aria-describedby", "speaker-claim-confirm-copy");
     confirm?.querySelector("[data-claim-done]")?.focus({ preventScroll: true });
   }
 
-  function pendingClaimCopy(session) {
-    if (manualReview) return MANUAL_REVIEW_COPY;
-    if (session?.provider === "linkedin") {
-      const identity = sanitizeIdentity(session.username) || "LinkedIn";
-      return `Signed in as ${identity}. Your identity is verified. Edit your profile to add your booking email, headline, bio, and speaking formats, then save.`;
-    }
-    const handle = String(session?.username || expectedHandle || "").replace(/^@/, "");
-    if (handle) {
-      return `Signed in as @${handle}. Your identity is verified. Edit your profile to add your booking email, headline, bio, and speaking formats, then save.`;
-    }
-    return "Your identity is verified. Edit your profile to add your booking email, headline, bio, and speaking formats, then save.";
+  function resetClaimPending(session) {
+    const pending = dialog.querySelector("[data-claim-pending]");
+    const formEl = pending?.querySelector("[data-claim-pending-email-form]");
+    const saved = pending?.querySelector("[data-claim-pending-saved]");
+    const savedDone = pending?.querySelector("[data-claim-pending-saved-done]");
+    const emailInput = pending?.querySelector("[data-claim-pending-email]");
+    const copy = pending?.querySelector("[data-claim-pending-copy]");
+    if (copy) copy.textContent = CLAIM_PENDING_COPY;
+    if (formEl) formEl.hidden = false;
+    if (saved) saved.hidden = true;
+    if (savedDone) savedDone.hidden = true;
+    setStatus(pending?.querySelector("[data-claim-pending-status]"), "", "");
+    const prefill = String(session?.accountEmail || "").trim()
+      || (String(session?.username || "").includes("@") ? String(session.username).trim() : "");
+    if (emailInput) emailInput.value = isValidEmail(prefill) ? prefill : "";
   }
 
   function showClaimPending(session) {
     const pending = dialog.querySelector("[data-claim-pending]");
     hideClaimPanels();
     if (form) form.hidden = true;
-    const copy = pending?.querySelector("[data-claim-pending-copy]");
-    if (copy) copy.textContent = pendingClaimCopy(session);
+    resetClaimPending(session);
     if (pending) pending.hidden = false;
     dialog.setAttribute("aria-labelledby", "speaker-claim-pending-title");
     dialog.setAttribute("aria-describedby", "speaker-claim-pending-copy");
     openDialogElement(dialog);
     resetDialogScroll(dialog);
-    pending?.querySelector("[data-claim-pending-edit]")?.focus({ preventScroll: true });
+    pending?.querySelector("[data-claim-pending-email]")?.focus({ preventScroll: true });
   }
 
   function openEditor() {
-    if (!verified) return;
+    const pageClaimed = claimRoot.dataset.claimed === "true" || root.dataset.claimed === "true";
+    if (!verified || !pageClaimed) return;
     showClaimForm();
     setStatus(dialog.querySelector("[data-claim-status]"), "", "");
     if (form) {
@@ -1120,8 +1179,12 @@ export function bindSpeakerBookingPilot() {
   }
 
   function openChooser() {
-    if (verified) {
+    const pageClaimed = claimRoot.dataset.claimed === "true" || root.dataset.claimed === "true";
+    if (verified && pageClaimed) {
       openEditor();
+      return;
+    }
+    if ((verified || claimPending) && !pageClaimed) {
       return;
     }
     openDialogElement(chooser);
@@ -1184,11 +1247,19 @@ export function bindSpeakerBookingPilot() {
     if (verified && session.provider === "x" && session.username) {
       activeHandle = String(session.username).replace(/^@/, "");
     }
+    const pageClaimedNow = claimRoot.dataset.claimed === "true" || root.dataset.claimed === "true";
+    if (pageClaimedNow) {
+      clearClaimPendingFlag();
+      claimPending = false;
+    } else if (verified) {
+      setClaimPendingFlag();
+      claimPending = true;
+    }
     if (verified) {
       setOwnerDeviceFlag();
       ownerDevice = true;
     }
-    setVerifiedUi(claimRoot, verified, ownerDevice);
+    setVerifiedUi(claimRoot, verified, ownerDevice, claimPending);
     if (retryBtn) retryBtn.hidden = claim !== "mismatch";
 
     if (claimError === "invalid_link" || (editRequested && !verified)) {
@@ -1201,13 +1272,15 @@ export function bindSpeakerBookingPilot() {
       return;
     }
 
-    if (verified || claim === "verified") {
+    if (verified || claim === "verified" || claim === "pending") {
       const pageClaimed = claimRoot.dataset.claimed === "true" || root.dataset.claimed === "true";
-      const freshOauthReturn = claim === "verified"
+      const freshOauthReturn = (claim === "pending" || claim === "verified")
         && verified
         && !pageClaimed
         && session.provider !== "email";
-      if (verified) {
+      if (verified && !pageClaimed) {
+        setBanner(claimRoot, manualReview ? "warn" : "ok", CLAIM_PENDING_COPY);
+      } else if (verified) {
         const signedIn = session.provider === "linkedin"
           ? session.username
           : session.provider === "email"
@@ -1227,6 +1300,7 @@ export function bindSpeakerBookingPilot() {
       }
       stripClaimQueryParams();
       if (freshOauthReturn) showClaimPending(session);
+      if (editRequested && verified && pageClaimed) openEditor();
       return;
     }
 
@@ -1403,6 +1477,7 @@ export function bindSpeakerBookingPilot() {
       // Reload anyway so the public claim CTA returns.
     }
     clearOwnerDeviceFlag();
+    clearClaimPendingFlag();
     clearPreview();
     clearSpeakerStorage();
     window.location.assign(`/speakers/${pageSlug}`);
@@ -1564,7 +1639,58 @@ export function bindSpeakerBookingPilot() {
 
   dialog.querySelector("[data-claim-done]")?.addEventListener("click", closeDialog);
   dialog.querySelector("[data-claim-pending-done]")?.addEventListener("click", closeDialog);
-  dialog.querySelector("[data-claim-pending-edit]")?.addEventListener("click", openEditor);
+  dialog.querySelector("[data-claim-pending-saved-done]")?.addEventListener("click", closeDialog);
+  dialog.querySelector("[data-claim-pending-email-form]")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const pending = dialog.querySelector("[data-claim-pending]");
+    const status = pending?.querySelector("[data-claim-pending-status]");
+    const saveBtn = pending?.querySelector("[data-claim-pending-save]");
+    const email = String(pending?.querySelector("[data-claim-pending-email]")?.value || "").trim();
+    if (!isValidEmail(email)) {
+      setStatus(status, "err", "Enter a valid account email.");
+      return;
+    }
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving…";
+    }
+    setStatus(status, "", "");
+    try {
+      const response = await fetch("/api/speaker-claim", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          action: "set_account_email",
+          slug: pageSlug,
+          accountEmail: email,
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.ok === false) {
+        throw new Error(result.error || "Please check the email and try again.");
+      }
+      const formEl = pending?.querySelector("[data-claim-pending-email-form]");
+      const saved = pending?.querySelector("[data-claim-pending-saved]");
+      const savedDone = pending?.querySelector("[data-claim-pending-saved-done]");
+      if (formEl) formEl.hidden = true;
+      if (saved) {
+        saved.hidden = false;
+        saved.textContent = result.message || CLAIM_EMAIL_SAVED_COPY;
+      }
+      if (savedDone) savedDone.hidden = false;
+      savedDone?.focus?.({ preventScroll: true });
+    } catch (error) {
+      setStatus(status, "err", error.message || "Something went wrong. Please try again.");
+    }
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Save email";
+    }
+  });
 
   bookingForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
