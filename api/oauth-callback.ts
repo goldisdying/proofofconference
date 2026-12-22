@@ -130,8 +130,8 @@ export async function POST(request: Request) {
     return json(400, { ok: false, error: "Unsupported action." });
   }
   const slug = String(fields.slug || "").trim();
-  if (!magicEditProfile(slug)) {
-    return json(400, { ok: false, error: "This edit link is limited to approved speaker profiles." });
+  if (!claimedMagicEditProfile(slug)) {
+    return json(400, { ok: false, error: "This edit link is limited to claimed speaker profiles." });
   }
   const minted = signMagicEditToken(slug);
   if (!minted) {

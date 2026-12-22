@@ -27,7 +27,7 @@ export const MAGIC_EDIT_PROFILES: Record<string, { username: string; name: strin
     username: "NeilJacobs",
     name: "Neil Jacobs",
     path: "/speakers/neil-jacobs",
-    claimed: true,
+    claimed: false,
   },
 };
 
@@ -218,7 +218,7 @@ export function readSignedPayload(value: string | null | undefined, secret = ses
 
 export function signMagicEditToken(slug: string, ttlMs: number = MAGIC_EDIT_TTL_MS) {
   const secret = magicLinkSecret();
-  const profile = magicEditProfile(slug);
+  const profile = claimedMagicEditProfile(slug);
   if (!secret || !profile) return null;
   const lifetime = Number.isFinite(ttlMs) && ttlMs > 0 ? Math.floor(ttlMs) : MAGIC_EDIT_TTL_MS;
   const exp = Date.now() + lifetime;
@@ -239,7 +239,7 @@ export function readMagicEditToken(value: string | null | undefined) {
   const payload = readSignedPayload(value, secret);
   if (!payload || payload.type !== "magic_edit") return null;
   const slug = String(payload.slug || "");
-  const profile = magicEditProfile(slug);
+  const profile = claimedMagicEditProfile(slug);
   const username = String(payload.username || "");
   if (!profile || username !== profile.username) return null;
   if (typeof payload.exp !== "number" || payload.exp <= Date.now()) return null;

@@ -7,9 +7,8 @@ export type SpeakerBookingPilot = {
   oauth?: boolean;
 };
 
-/** Pilot speaker profiles only. Every other speaker page stays unchanged. */
+/** Claimed speaker profiles. Every other speaker page can be claimed. */
 export const SPEAKER_BOOKING_PILOTS: Record<string, SpeakerBookingPilot> = {
-  "neil-jacobs": { claimed: true, oauth: true },
   "sharon-dow": { claimed: true, oauth: false },
 };
 
