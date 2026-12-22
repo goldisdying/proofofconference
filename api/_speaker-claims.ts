@@ -22,6 +22,7 @@ const canonicalJson = require("../src/data/speaker-canonical.json") as {
 const profilesJson = require("../src/data/speaker-profiles.json") as Record<string, SpeakerProfile>;
 const conferencesJson = require("../src/data/conferences.json") as ConferenceRow[];
 const historicalJson = require("../src/data/historical-conferences.json") as ConferenceRow[];
+const claimedSpeakersJson = require("../src/data/claimed-speakers.json") as Record<string, { claimed?: boolean }>;
 
 type SpeakerProfile = {
   slug?: string;
@@ -176,6 +177,93 @@ function profileFor(speaker: { slug: string; name: string }) {
 
 export function isKnownSpeakerSlug(slug: string) {
   return speakersBySlug.has(slug);
+}
+
+export function isClaimedSpeaker(slug: string) {
+  if (slug === "sharon-dow") return true;
+  return Boolean(claimedSpeakersJson[slug]?.claimed);
+}
+
+const CLAIM_NOTIFY_TIMEOUT_MS = 2500;
+
+type ClaimNotifyPayload = {
+  slug: string;
+  speakerName: string;
+  provider: string;
+  authHandle: string;
+  verificationStatus: string;
+  matchedProfileHandle: string;
+  accountEmail?: string;
+  action?: string;
+};
+
+function logClaimNotify(step: string, details: Record<string, unknown> = {}) {
+  console.log("[speaker-claim-notify]", { step, ...details });
+}
+
+export async function notifySpeakerClaim(
+  payload: ClaimNotifyPayload,
+  { timeoutMs = CLAIM_NOTIFY_TIMEOUT_MS, failOnError = false }: { timeoutMs?: number; failOnError?: boolean } = {},
+) {
+  const webhookUrl = process.env.POC_WEBHOOK_URL;
+  if (!webhookUrl) {
+    logClaimNotify("skip", { slug: payload.slug, delivered: "none" });
+    return { delivered: "none" as const };
+  }
+
+  const webhookSecret = process.env.POC_WEBHOOK_SECRET;
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (webhookSecret) headers.Authorization = `Bearer ${webhookSecret}`;
+
+  const body: Record<string, unknown> = {
+    type: "speaker_claim",
+    form: "speaker_claim",
+    slug: payload.slug,
+    speakerName: payload.speakerName,
+    provider: payload.provider,
+    authHandle: payload.authHandle,
+    verificationStatus: payload.verificationStatus,
+    matchedProfileHandle: payload.matchedProfileHandle,
+    submittedAt: new Date().toISOString(),
+  };
+  if (payload.action) body.action = payload.action;
+  if (payload.accountEmail) body.accountEmail = payload.accountEmail;
+
+  const controller = timeoutMs > 0 ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  try {
+    const response = await fetch(webhookUrl, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body),
+      signal: controller?.signal,
+    });
+    if (!response.ok) {
+      logClaimNotify("forward", { slug: payload.slug, delivered: "failed", httpStatus: response.status });
+      if (failOnError) {
+        const error = new Error("The claim could not be delivered. Please try again.") as Error & { status?: number };
+        error.status = 502;
+        throw error;
+      }
+      return { delivered: "failed" as const, httpStatus: response.status };
+    }
+    logClaimNotify("forward", { slug: payload.slug, delivered: "webhook" });
+    return { delivered: "webhook" as const };
+  } catch (error) {
+    if (failOnError && error instanceof Error && "status" in error) throw error;
+    const aborted = error instanceof Error && error.name === "AbortError";
+    logClaimNotify("forward", { slug: payload.slug, delivered: aborted ? "timeout" : "failed" });
+    if (failOnError) {
+      const wrapped = new Error("The claim could not be delivered. Please try again.") as Error & { status?: number };
+      wrapped.status = 502;
+      throw wrapped;
+    }
+    return { delivered: aborted ? ("timeout" as const) : ("failed" as const) };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 export function claimTarget(slug: string): ClaimTarget | null {

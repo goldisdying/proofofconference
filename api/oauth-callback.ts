@@ -1,4 +1,4 @@
-import { deliverSubmission, json, parseBody, runNodeHandler } from "./_form-utils.js";
+import { deliverSubmission, isValidEmail, json, parseBody, runNodeHandler } from "./_form-utils.js";
 import {
   exchangeProviderCode,
   fetchProviderProfile,
@@ -6,7 +6,7 @@ import {
   profileLabel,
   providerConfigured,
 } from "./_oauth-providers.js";
-import { claimTarget, evaluateLinkedInClaim } from "./_speaker-claims.js";
+import { claimTarget, evaluateLinkedInClaim, isClaimedSpeaker, notifySpeakerClaim } from "./_speaker-claims.js";
 import {
   MAGIC_EDIT_TTL_MS,
   MAGIC_REQUEST_COOKIE,
@@ -85,7 +85,21 @@ export async function GET(request: Request) {
       ]);
     }
 
-    return redirectWithCookies(claimRedirect(slug, "verified", { provider }), [
+    const accountEmail = isValidEmail(profile.email) ? String(profile.email).trim() : "";
+    const claimed = isClaimedSpeaker(slug);
+    if (!claimed) {
+      await notifySpeakerClaim({
+        slug,
+        speakerName: decision.speakerName,
+        provider,
+        authHandle: decision.authHandle,
+        verificationStatus: decision.verificationStatus,
+        matchedProfileHandle: decision.matchedProfileHandle,
+        ...(accountEmail ? { accountEmail } : {}),
+      });
+    }
+
+    return redirectWithCookies(claimRedirect(slug, claimed ? "verified" : "pending", { provider }), [
       clearOauth,
       clearCookieHeader(request, MISMATCH_COOKIE),
       cookieHeader(
@@ -100,6 +114,7 @@ export async function GET(request: Request) {
           verificationStatus: decision.verificationStatus,
           matchedProfileHandle: decision.matchedProfileHandle,
           oauthSlug: profile.linkedinSlug || "",
+          ...(accountEmail ? { accountEmail } : {}),
           exp: Date.now() + SESSION_TTL_SEC * 1000,
         }),
         SESSION_TTL_SEC,
