@@ -504,6 +504,21 @@ function clearPreview() {
   localStorage.removeItem(storageKey);
 }
 
+function clearSpeakerStorage() {
+  try {
+    const keys = [];
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (key && (key.startsWith("poc-speaker-owner-device:") || key.startsWith("poc-speaker-booking-pilot:"))) {
+        keys.push(key);
+      }
+    }
+    for (const key of keys) localStorage.removeItem(key);
+  } catch {
+    // Ignore storage failures on sign-out.
+  }
+}
+
 function setStatus(node, kind, message) {
   if (!node) return;
   node.hidden = !message;
@@ -1292,6 +1307,8 @@ export function bindSpeakerBookingPilot() {
       // Reload anyway so the public claim CTA returns.
     }
     clearOwnerDeviceFlag();
+    clearPreview();
+    clearSpeakerStorage();
     window.location.assign(`/speakers/${pageSlug}`);
   });
 
