@@ -194,6 +194,35 @@ export function conferenceYearCounts(fromYear = 2011, toYear = 2027) {
   return [...counts.entries()].map(([year, count]) => ({ year, count }));
 }
 
+export function directorySnapshot() {
+  const listed = listedConferences();
+  const tracked = activeConferences();
+  const upcoming = listed.filter((conf) => isUpcoming(conf));
+  const past = listed.filter((conf) => !isUpcoming(conf));
+  const years = listed
+    .map((conf) => (conf.startDate || "").slice(0, 4))
+    .filter((year) => /^\d{4}$/.test(year))
+    .sort();
+  const year2028Listed = listed.filter((conf) => (conf.startDate || "").startsWith("2028"));
+  const year2028Tracked = tracked.filter((conf) => (conf.startDate || "").startsWith("2028"));
+  return {
+    tracked: tracked.length,
+    listed: listed.length,
+    upcoming: upcoming.length,
+    past: past.length,
+    canceled: listed.filter((conf) => isCanceled(conf)).length,
+    countries: new Set(listed.map((conf) => conf.country).filter(Boolean)).size,
+    upcomingVerifiedCodes: upcoming.filter((conf) => Boolean(conf.discount?.code)).length,
+    upcomingSpecialOffers: upcoming.filter((conf) => Boolean(conf.discount?.code || conf.discount?.label)).length,
+    yearStart: years[0] || "",
+    yearEnd: years[years.length - 1] || "",
+    year2028Listed: year2028Listed.length,
+    year2028ListedEvents: year2028Listed,
+    year2028Tracked: year2028Tracked.length,
+    year2028Hidden: year2028Tracked.filter((conf) => conf.hideFromDirectory),
+  };
+}
+
 export function attendanceBucket(conf: Conference) {
   const n = conf.attendance;
   if (!n) return "";

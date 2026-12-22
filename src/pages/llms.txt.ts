@@ -31,6 +31,7 @@ export const GET: APIRoute = () => {
     "## Key pages",
     "",
     "- Directory: https://www.proofofconference.com/",
+    "- About: https://www.proofofconference.com/about",
     "- Guides: https://www.proofofconference.com/blog/",
     "- Speakers: https://www.proofofconference.com/speakers",
     "- Submit a speaker: https://www.proofofconference.com/submit-speaker/",
