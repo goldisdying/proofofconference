@@ -18,5 +18,31 @@
     "social_links": [{ "platform": "X", "url": "https://x.com/hodlflorida" }],
     "missedPastConferences": "",
     "photoSyncSource": "none"
+  },
+  "neil-jacobs": {
+    "slug": "neil-jacobs",
+    "name": "Neil Jacobs",
+    "claimed": true,
+    "oauth": true,
+    "verificationStatus": "verified_handle_match",
+    "headline": "Chief Strategy Officer, The Sovereign Summit · Founder, FOMO21",
+    "bio": "Neil Jacobs is Chief Strategy Officer at The Sovereign Summit, founder of FOMO21, and founder of Proof of Conference. A former Big Four CPA, he is a Bitcoin brand and marketing strategist and regular speaker at Bitcoin conferences worldwide. Previously, he served as Head of Brand Engagement at Swan Bitcoin.",
+    "formats": ["Keynotes", "Panels", "Workshops"],
+    "open_to_moderating": false,
+    "travelCovered": "It depends",
+    "flightCovered": "Yes",
+    "hotelCovered": "Yes",
+    "travelBreakdown": "",
+    "feeType": "It depends",
+    "feeAmount": "",
+    "social_links": [
+      { "platform": "X", "url": "https://x.com/NeilJacobs" },
+      { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/neiljacobs" },
+      { "platform": "Instagram", "url": "https://www.instagram.com/therealneiljacobs" },
+      { "platform": "TikTok", "url": "https://www.tiktok.com/@therealneiljacobs" },
+      { "platform": "Website", "url": "https://www.thesovereignsummit.com/" }
+    ],
+    "missedPastConferences": "",
+    "photoSyncSource": "none"
   }
 }

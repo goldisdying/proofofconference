@@ -33,7 +33,7 @@ export const MAGIC_EDIT_PROFILES: Record<string, { username: string; name: strin
     username: "NeilJacobs",
     name: "Neil Jacobs",
     path: "/speakers/neil-jacobs",
-    claimed: false,
+    claimed: true,
   },
 };
 
