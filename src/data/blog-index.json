@@ -1,5 +1,15 @@
 [
   {
+    "slug": "usdt-bitcoin-mainnet-rgb-utexo-2027-lightning-conferences",
+    "path": "/blog/usdt-bitcoin-mainnet-rgb-utexo-2027-lightning-conferences",
+    "title": "USDT Returns to Bitcoin Mainnet via RGB: What Utexo's Genesis Issuance Means for Lightning & 2027 Bitcoin Conferences",
+    "description": "Tether-backed Utexo recorded the genesis mainnet issuance of USDTBitcoin on RGB on Dec 23, 2026. Here is how the 1:1 bridge works and the 2027 conferences covering it.",
+    "excerpt": "Tether-backed Utexo recorded the genesis mainnet issuance of USDTBitcoin on Bitcoin via the RGB protocol on December 23, 2026, with Lightning Network support slated for Q1 2027. Here is how the bridged rail works, what is still pending before supply circulates, and the 2027 Bitcoin conferences—starting with Plan B Forum El Salvador—where Paolo Ardoino, Giacomo Zucco, and Lightning builders take the stage.",
+    "datePublished": "2026-12-24",
+    "image": "/conference-images/planb-forum-2027-card.webp",
+    "lang": "en"
+  },
+  {
     "slug": "post-quantum-bitcoin-upgrade-2027-developer-ai-conferences",
     "path": "/blog/post-quantum-bitcoin-upgrade-2027-developer-ai-conferences",
     "title": "Post-Quantum Bitcoin Takes Center Stage for 2027: Anthropic's Claude Review, Waystone, House Warning & Where to Follow the Debate Live",
