@@ -32,6 +32,7 @@ const PILOT_PROFILES = {
   "neil-jacobs": "Neil Jacobs",
   "sharon-dow": "Sharon Dow",
   "vince-hodlflorida": "Vince (HODLFlorida)",
+  "jeff-fischbach": "Jeff Fischbach",
 };
 const ALLOWED_FIELDS = [
   "speaker_slug",

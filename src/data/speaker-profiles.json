@@ -13966,5 +13966,17 @@
     "sourceUrl": "https://sovereigntysummit.nz/speakers/tim-dargavel",
     "xHandle": "btcschellingpt",
     "xUrl": "https://x.com/btcschellingpt"
+  },
+  "jeff-fischbach": {
+    "slug": "jeff-fischbach",
+    "name": "Jeff Fischbach",
+    "xHandle": "FischTech",
+    "xUrl": "https://x.com/FischTech"
+  },
+  "Jeff Fischbach": {
+    "slug": "jeff-fischbach",
+    "name": "Jeff Fischbach",
+    "xHandle": "FischTech",
+    "xUrl": "https://x.com/FischTech"
   }
 }

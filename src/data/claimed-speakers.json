@@ -44,5 +44,19 @@
     ],
     "missedPastConferences": "",
     "photoSyncSource": "none"
+  },
+  "jeff-fischbach": {
+    "slug": "jeff-fischbach",
+    "name": "Jeff Fischbach",
+    "claimed": true,
+    "oauth": true,
+    "verificationStatus": "verified_handle_match",
+    "social_links": [
+      {
+        "platform": "X",
+        "url": "https://x.com/FischTech"
+      }
+    ],
+    "photoSyncSource": "none"
   }
 }

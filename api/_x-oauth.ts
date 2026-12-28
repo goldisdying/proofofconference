@@ -29,6 +29,12 @@ export const MAGIC_EDIT_PROFILES: Record<string, { username: string; name: strin
     path: "/speakers/vince-hodlflorida",
     claimed: true,
   },
+  "jeff-fischbach": {
+    username: "FischTech",
+    name: "Jeff Fischbach",
+    path: "/speakers/jeff-fischbach",
+    claimed: true,
+  },
   "neil-jacobs": {
     username: "NeilJacobs",
     name: "Neil Jacobs",
@@ -88,8 +94,8 @@ function emptySpeakerEmailRecord(): SpeakerEmailRecord {
   return { accountEmail: "", bookingEmail: "" };
 }
 
-function parseSpeakerEmailsJson(): Record<string, unknown> | null {
-  const raw = (process.env.SPEAKER_EMAILS_JSON || "").trim();
+function parsePrivateEmailMap(value: string | undefined): Record<string, unknown> | null {
+  const raw = (value || "").trim();
   if (!raw) return null;
   try {
     const parsed = JSON.parse(raw);
@@ -98,6 +104,15 @@ function parseSpeakerEmailsJson(): Record<string, unknown> | null {
   } catch {
     return null;
   }
+}
+
+// The original Vercel secret cannot be read back. Additional private entries
+// live in a separate secret so existing speakers' sign-in emails are preserved.
+function parseSpeakerEmailsJson(): Record<string, unknown> | null {
+  const primary = parsePrivateEmailMap(process.env.SPEAKER_EMAILS_JSON);
+  const additional = parsePrivateEmailMap(process.env.SPEAKER_ADDITIONAL_EMAILS_JSON);
+  if (!additional) return primary;
+  return { ...additional, ...(primary || {}) };
 }
 
 function parseSpeakerEmailValue(value: unknown): SpeakerEmailRecord {
@@ -123,7 +138,7 @@ function parseSpeakerEmailValue(value: unknown): SpeakerEmailRecord {
   return emptySpeakerEmailRecord();
 }
 
-/** Private addresses live only in SPEAKER_EMAILS_JSON. Never commit them. */
+/** Private addresses live only in SPEAKER_EMAILS_JSON and SPEAKER_ADDITIONAL_EMAILS_JSON. Never commit them. */
 export function speakerEmailRecord(slug: string): SpeakerEmailRecord {
   const parsed = parseSpeakerEmailsJson();
   if (!parsed) return emptySpeakerEmailRecord();
