@@ -40,6 +40,9 @@ for (const conf of conferences) {
   if (conf.startDate && !/^\d{4}-\d{2}-\d{2}$/.test(conf.startDate)) {
     fail(`${conf.slug} has invalid startDate ${conf.startDate}`);
   }
+  if (conf.addedAt && !/^\d{4}-\d{2}-\d{2}$/.test(conf.addedAt)) {
+    fail(`${conf.slug} has invalid addedAt ${conf.addedAt}`);
+  }
   if (conf.endDate && conf.startDate && conf.endDate < conf.startDate) {
     fail(`${conf.slug} ends before it starts`);
   }

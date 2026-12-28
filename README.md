@@ -10,6 +10,8 @@ Bitcoin conference directory. This rebuild is a static Astro site that deploys o
 
 Required fields: `id`, `slug`, `path` (`/conferences/{slug}`), `name`, `dateLabel`, `startDate`, `endDate`, `active`.
 
+Optional field: `addedAt` (`YYYY-MM-DD`) is the date the conference was first added to the directory. The homepage **Recently Added** filter uses it to sort upcoming events newest-first.
+
 ## Local development
 
 ```bash

@@ -108,6 +108,7 @@ const faqs = [
       </div>
       <div class="chips" id="quick-chips">
         <button class="chip active" type="button" data-chip="upcoming">Upcoming</button>
+        <button class="chip" type="button" data-chip="recently-added">Recently Added</button>
         <button class="chip" type="button" data-chip="past">Past (2011–2026)</button>
         <button class="chip" type="button" data-chip="all">All</button>
         <button class="chip" type="button" data-chip="discount">Discounts</button>
@@ -182,6 +183,7 @@ const faqs = [
               data-start={conf.startDate || ""}
               data-end={conf.endDate || ""}
               data-sort={sortKey(conf)}
+              data-added-at={conf.addedAt || ""}
               data-precision={conf.datePrecision}
               data-pinned={conf.pinned ? "1" : "0"}
               data-start-year={(conf.startDate || "").slice(0, 4)}

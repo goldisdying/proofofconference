@@ -34,6 +34,7 @@ function matches(el, options = {}) {
     if (state.chip === "2027" && !(el.dataset.start || "").startsWith("2027")) return false;
     if (state.chip === "past" && el.dataset.upcoming === "1") return false;
     if (state.chip === "upcoming" && el.dataset.upcoming !== "1") return false;
+    if (state.chip === "recently-added" && el.dataset.upcoming !== "1") return false;
     if (state.year && el.dataset.startYear !== state.year) return false;
   }
   if (state.region && el.dataset.region !== state.region) return false;
@@ -138,6 +139,14 @@ function compareNewest(a, b) {
   return sortValue(b).localeCompare(sortValue(a)) || (a.dataset.name || "").localeCompare(b.dataset.name || "");
 }
 
+function compareRecentlyAdded(a, b) {
+  const added = (b.dataset.addedAt || "").localeCompare(a.dataset.addedAt || "");
+  if (added) return added;
+  const start = (a.dataset.start || "9999-99-99").localeCompare(b.dataset.start || "9999-99-99");
+  if (start) return start;
+  return (a.dataset.name || "").localeCompare(b.dataset.name || "");
+}
+
 function compareSearch(a, b) {
   const rank = rankMatch(a.dataset.name || "", state.query) - rankMatch(b.dataset.name || "", state.query);
   if (rank) return rank;
@@ -149,6 +158,12 @@ function reorderDirectory() {
   if (!listView) return;
   if (state.query) {
     wraps.sort(compareSearch);
+    wraps.forEach((node) => listView.appendChild(node));
+    [...listView.querySelectorAll("[data-ad-slot]")].forEach((node) => listView.appendChild(node));
+    return;
+  }
+  if (state.chip === "recently-added") {
+    wraps.sort(compareRecentlyAdded);
     wraps.forEach((node) => listView.appendChild(node));
     [...listView.querySelectorAll("[data-ad-slot]")].forEach((node) => listView.appendChild(node));
     return;
@@ -357,7 +372,7 @@ document.querySelectorAll("#quick-chips [data-chip]").forEach((btn) => {
     else {
       state.when = "upcoming";
       state.year = "";
-      if (state.chip === "upcoming" || state.chip === "2027") state.month = new Date(2027, 0, 1);
+      if (state.chip === "upcoming" || state.chip === "recently-added" || state.chip === "2027") state.month = new Date(2027, 0, 1);
     }
     const when = document.getElementById("filter-when");
     if (when) when.value = state.when;
@@ -395,7 +410,7 @@ document.querySelectorAll("#year-chart [data-year-bar]").forEach((btn) => {
   });
 });
 document.getElementById("show-archive")?.addEventListener("click", () => {
-  if (state.chip === "upcoming" || state.chip === "all" || state.chip === "2027") state.chip = "past";
+  if (state.chip === "upcoming" || state.chip === "recently-added" || state.chip === "all" || state.chip === "2027") state.chip = "past";
   state.when = "past";
   document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === state.chip));
   const when = document.getElementById("filter-when");
@@ -421,7 +436,9 @@ backdrop?.addEventListener("click", () => {
     const value = event.target.value;
     if (id === "filter-when") {
       state.when = value;
-      if ((state.chip === "upcoming" || state.chip === "past" || state.chip === "all") && state.chip !== value) {
+      if (state.chip === "recently-added" && value === "upcoming") {
+        document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === "recently-added"));
+      } else if ((state.chip === "upcoming" || state.chip === "recently-added" || state.chip === "past" || state.chip === "all") && state.chip !== value) {
         state.chip = value;
         document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === value));
       }
@@ -742,9 +759,9 @@ if (requestedView === "list" || requestedView === "calendar" || requestedView ==
 }
 const requestedFilter = params.get("filter");
 const requestedYear = params.get("year");
-if (requestedFilter === "past" || requestedFilter === "all" || requestedFilter === "upcoming") {
+if (requestedFilter === "past" || requestedFilter === "all" || requestedFilter === "upcoming" || requestedFilter === "recently-added") {
   state.chip = requestedFilter;
-  state.when = requestedFilter;
+  state.when = requestedFilter === "recently-added" ? "upcoming" : requestedFilter;
   document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === state.chip));
   const when = document.getElementById("filter-when");
   if (when) when.value = state.when;

@@ -33,6 +33,7 @@ export type Conference = {
   image: string | null;
   imageJpg: string | null;
   recentlyAdded: string;
+  addedAt?: string;
   active: boolean;
   pinned: boolean;
   blogSlug: string | null;
