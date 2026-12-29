@@ -9808,12 +9808,22 @@
     "city": "",
     "state": "",
     "country": "El Salvador",
-    "venue": "El Encanto Resort",
+    "venue": "El Encanto Country Club",
     "discount": null,
     "ticketUrl": "https://bitcoingolfinvitational.com/",
     "speakers": [
       "Max Keiser",
-      "Stacy Herbert"
+      "Stacy Herbert",
+      "Marc Seal",
+      "Efrat Fenigson",
+      "Nacho Pauls",
+      "Nicolas Burtey",
+      "Jon Atack",
+      "Michael Ruiz",
+      "Jimmy Song",
+      "Ginger Luckey Gaetz",
+      "Tom Taber",
+      "Dr. Luis May"
     ],
     "attendance": 100,
     "attendanceLabel": "100",
@@ -9825,7 +9835,7 @@
     "active": true,
     "pinned": false,
     "blogSlug": null,
-    "summary": "Max & Stacy Golf Invitational 2027 takes place January 11–13, 2027 in El Salvador.",
+    "summary": "Max & Stacy Golf Invitational 2027 takes place January 11–13, 2027 at El Encanto Country Club in El Salvador.",
     "faqs": [
       {
         "question": "When is Max & Stacy Golf Invitational 2027?",
@@ -9833,10 +9843,10 @@
       },
       {
         "question": "Where is Max & Stacy Golf Invitational 2027?",
-        "answer": "Max & Stacy Golf Invitational 2027 is listed in El Salvador at El Encanto Resort."
+        "answer": "Max & Stacy Golf Invitational 2027 is listed in El Salvador at El Encanto Country Club."
       }
     ],
-    "description": "Max & Stacy Golf Invitational 2027 takes place January 11–13, 2027 in El Salvador.",
+    "description": "Max & Stacy Golf Invitational 2027 takes place January 11–13, 2027 at El Encanto Country Club in El Salvador.",
     "seoTitle": "Max & Stacy Golf Invitational 2027 | Proof of Conference",
     "aboutHtml": ""
   },
@@ -9853,7 +9863,11 @@
     "state": "Florida",
     "country": "United States",
     "venue": "Naples Beach Club, A Four Seasons Resort",
-    "discount": null,
+    "discount": {
+      "label": "Use code HODLDAY21 for 21% OFF through January 1, 2027",
+      "code": "HODLDAY21",
+      "percent": 21
+    },
     "ticketUrl": "https://bitcoinday.io/",
     "speakers": [
       "Lawrence Lepard",
@@ -9886,7 +9900,13 @@
       "Mark Hindley",
       "John Albers",
       "Jon Taylor",
-      "Rich Spencer"
+      "Rich Spencer",
+      "Craig Shapiro",
+      "Efrat Fenigson",
+      "Chris Sullivan",
+      "Tracy Wright",
+      "Marcus Uselman",
+      "Chantel Lillycrop-Kostiuk"
     ],
     "attendance": 200,
     "attendanceLabel": "~200",
@@ -9907,6 +9927,10 @@
       {
         "question": "Where is Bitcoin Day Naples 2027?",
         "answer": "Bitcoin Day Naples 2027 is listed in Naples, Florida, United States at Naples Beach Club, A Four Seasons Resort."
+      },
+      {
+        "question": "Is there a discount code for Bitcoin Day Naples 2027?",
+        "answer": "Yes. Use code HODLDAY21 for 21% off through January 1, 2027."
       }
     ],
     "description": "BitcoinDay Naples 2027 is a one-day, high-signal Bitcoin event at the Naples Beach Club, A Four Seasons Resort.",
@@ -9925,7 +9949,7 @@
     "city": "San Salvador",
     "state": "",
     "country": "El Salvador",
-    "venue": "",
+    "venue": "Sheraton Presidents San Salvador Hotel and Museum of Art of El Salvador",
     "discount": null,
     "ticketUrl": "https://planb.sv/",
     "speakers": [
@@ -9948,7 +9972,7 @@
     "active": true,
     "pinned": false,
     "blogSlug": "plan-b-forum-el-salvador-2027-guide",
-    "summary": "Plan B Forum El Salvador 2027 takes place January 29–30, 2027 in San Salvador, El Salvador.",
+    "summary": "Plan B Forum El Salvador 2027 takes place January 29–30, 2027 at the Sheraton Presidents San Salvador Hotel and Museum of Art of El Salvador.",
     "faqs": [
       {
         "question": "When is Plan ₿ Forum El Salvador 2027?",
@@ -9956,7 +9980,7 @@
       },
       {
         "question": "Where is Plan ₿ Forum El Salvador held?",
-        "answer": "Ticketing lists Museo de Arte de El Salvador (MARTE) in San Salvador for 2027. Past editions have used multiple venues including the Sheraton Presidente Hotel and Teatro Presidente."
+        "answer": "Sheraton Presidents San Salvador Hotel and Museum of Art of El Salvador, in San Salvador."
       },
       {
         "question": "How much are Plan ₿ Forum El Salvador tickets?",
@@ -9976,7 +10000,7 @@
       }
     ],
     "seoTitle": "Plan ₿ Forum El Salvador 2027 | Jan 29-30 | Tickets & Guide",
-    "description": "Plan ₿ Forum El Salvador 2027 runs January 29-30, 2027 in San Salvador. Central America's premier Bitcoin conference. Dates, venue, speakers, and ticket information.",
+    "description": "Plan ₿ Forum El Salvador 2027 runs January 29-30, 2027 at the Sheraton Presidents San Salvador Hotel and Museum of Art of El Salvador in San Salvador. Central America's premier Bitcoin conference. Dates, venue, speakers, and ticket information.",
     "aboutHtml": "<p>Plan ₿ Forum El Salvador is the leading Bitcoin conference in Central America. It brings together heads of state, technologists, entrepreneurs, and Bitcoin educators around nation-state adoption, economics, financial freedom, and freedom of speech.</p>\n      <p>The forum is the El Salvador edition of the Plan ₿ series, which also runs an annual event in Lugano, Switzerland. Past El Salvador editions have been held across San Salvador venues including the Sheraton Presidente Hotel, the Museum of Art of El Salvador (MARTE), and Teatro Presidente.</p>\n      <p>Previous speakers have included Paolo Ardoino of Tether, Adam Back of Blockstream, Elizabeth Stark of Lightning Labs, Samson Mow of Jan3, and Jameson Lopp of Casa. The 2025 edition sold out at roughly 2,500 tickets, about half of them to Salvadorans, and was the first Bitcoin conference in the country to run a stage dedicated entirely to Spanish-language content.</p>"
   },
   {
@@ -10004,7 +10028,7 @@
       "Jeff Booth",
       "Jordi Visser",
       "Erick Brimen",
-      "Ben Sessions",
+      "Ben Perrin",
       "Nico Moran",
       "Mike Germano",
       "Jordan Schachtel",
@@ -10016,7 +10040,9 @@
       "Halana Mediavilla",
       "Terence Michael",
       "Maurizio Pedrazzoli Grazioli",
-      "Rob Wallace"
+      "Rob Wallace",
+      "Marty Bent",
+      "Scott Marmoll"
     ],
     "attendance": 1000,
     "attendanceLabel": "1,000",
@@ -11071,9 +11097,9 @@
     "slug": "women-of-bitcoin-summit-2027",
     "path": "/conferences/women-of-bitcoin-summit-2027",
     "name": "Women of Bitcoin Summit 2027",
-    "dateLabel": "March 10-11, 2027",
-    "startDate": "2027-03-10",
-    "endDate": "2027-03-11",
+    "dateLabel": "March 17–18, 2027",
+    "startDate": "2027-03-17",
+    "endDate": "2027-03-18",
     "datePrecision": "day",
     "city": "Online",
     "state": "",
@@ -11092,11 +11118,11 @@
     "active": true,
     "pinned": false,
     "blogSlug": "women-of-bitcoin-summit-2027-guide",
-    "summary": "Women of Bitcoin Summit 2027 is a free two-day virtual summit of Bitcoin education for women. Registration for 2027 opens soon.",
+    "summary": "Women of Bitcoin Summit 2027 is a free two-day virtual summit of Bitcoin education for women. It runs live online on March 17–18, 2027. Registration for 2027 opens soon.",
     "faqs": [
       {
         "question": "When is Women of Bitcoin Summit 2027?",
-        "answer": "March 10-11, 2027."
+        "answer": "March 17–18, 2027."
       },
       {
         "question": "Where is Women of Bitcoin Summit 2027?",
@@ -11111,9 +11137,9 @@
         "answer": "No. The site lists past speakers."
       }
     ],
-    "description": "Women of Bitcoin Summit 2027 is a free live online summit on March 10-11, 2027. Registration opens soon. Speakers shown on the site are past speakers.",
-    "seoTitle": "Women of Bitcoin Summit 2027 | Free online, March 10-11",
-    "aboutHtml": "<p>Women of Bitcoin Summit 2027 is a free two-day virtual summit of Bitcoin education for women. It runs live online on March 10-11, 2027.</p>\n<p>Registration for 2027 opens soon. Speakers listed on the site are past speakers, so they are not shown here as the 2027 lineup.</p>"
+    "description": "Women of Bitcoin Summit 2027 is a free live online summit on March 17–18, 2027. Registration opens soon. Speakers shown on the site are past speakers.",
+    "seoTitle": "Women of Bitcoin Summit 2027 | Free online, March 17–18",
+    "aboutHtml": "<p>Women of Bitcoin Summit 2027 is a free two-day virtual summit of Bitcoin education for women. It runs live online on March 17–18, 2027.</p>\n<p>Registration for 2027 opens soon. Speakers listed on the site are past speakers, so they are not shown here as the 2027 lineup.</p>"
   },
   {
     "id": "bitcoin-bush-bash-beechworth-2027",
@@ -17126,5 +17152,250 @@
     "description": "Sovereignty Summit 2027 is a two-day Bitcoin conference at Coronet Peak in Queenstown, New Zealand, on April 2–3, 2027. Hosted by The Bitcoin Basin.",
     "seoTitle": "Sovereignty Summit 2027 | April 2–3 | Queenstown, New Zealand",
     "aboutHtml": "<p>Sovereignty Summit 2027 is a two-day Bitcoin conference at Coronet Peak in Queenstown, New Zealand, on April 2–3, 2027. Hosted by The Bitcoin Basin, it brings together thinkers and builders working on sound money and a sovereign life across money, health, food, education, and freedom.</p>\n      <p>The summit runs Friday and Saturday, with doors at 9am. Passes include Signal, Sovereign, Freedom, Family, and Student. Paying in bitcoin saves 5% on every pass.</p>"
+  },
+  {
+    "id": "bitcoin-bush-bash-clare-2027",
+    "slug": "bitcoin-bush-bash-clare-2027",
+    "path": "/conferences/bitcoin-bush-bash-clare-2027",
+    "name": "Bitcoin Bush Bash - Clare 2027",
+    "dateLabel": "January 22–24, 2027",
+    "startDate": "2027-01-22",
+    "endDate": "2027-01-24",
+    "datePrecision": "day",
+    "city": "Clare",
+    "state": "South Australia",
+    "country": "Australia",
+    "venue": "Clare Town Hall, On the Main Street",
+    "discount": null,
+    "ticketUrl": "https://bitcoinbushbash.info/clare/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-bush-bash-clare-2027-card.webp",
+    "imageJpg": "/conference-images/bitcoin-bush-bash-clare-2027-card.jpg",
+    "recentlyAdded": "December 28, 2026",
+    "addedAt": "2026-12-28",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Bitcoin Bush Bash Clare 2027 is the first South Australian Bush Bash. It is a free, no-ticket gathering at Clare Town Hall on January 22–24, 2027.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Bush Bash Clare 2027?",
+        "answer": "January 22–24, 2027."
+      },
+      {
+        "question": "Where is Bitcoin Bush Bash Clare 2027?",
+        "answer": "Clare Town Hall, On the Main Street, Clare, South Australia, Australia."
+      },
+      {
+        "question": "Do I need a ticket?",
+        "answer": "No. It is free, with no tickets and no KYC. Donations are welcome."
+      },
+      {
+        "question": "Is this the first South Australian Bush Bash?",
+        "answer": "Yes. The official site calls it the first South Australian Bitcoin Bush Bash."
+      }
+    ],
+    "description": "Bitcoin Bush Bash Clare 2027 runs January 22–24, 2027 at Clare Town Hall in Clare, South Australia. It is free, with no tickets.",
+    "seoTitle": "Bitcoin Bush Bash Clare 2027 | January 22–24",
+    "aboutHtml": "<p>Bitcoin Bush Bash Clare 2027 is the first South Australian Bush Bash. It runs January 22–24, 2027 at Clare Town Hall, On the Main Street, Clare, South Australia.</p>\n<p>The gathering is free. There are no tickets and no KYC. Donations are welcome.</p>"
+  },
+  {
+    "id": "bitcoin-plus-plus-europe-2027",
+    "slug": "bitcoin-plus-plus-europe-2027",
+    "path": "/conferences/bitcoin-plus-plus-europe-2027",
+    "name": "bitcoin++ Europe 2027",
+    "dateLabel": "April 9–11, 2027",
+    "startDate": "2027-04-09",
+    "endDate": "2027-04-11",
+    "datePrecision": "day",
+    "city": "Eindhoven",
+    "state": "",
+    "country": "Netherlands",
+    "venue": "",
+    "discount": null,
+    "ticketUrl": "https://btcpp.dev/euro27",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-plus-plus-europe-2027-card.webp",
+    "imageJpg": "/conference-images/bitcoin-plus-plus-europe-2027-card.jpg",
+    "recentlyAdded": "December 28, 2026",
+    "addedAt": "2026-12-28",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "bitcoin++ Europe 2027 is the cryptography edition in Eindhoven, The Netherlands, on April 9–11, 2027. Tickets are live. A venue beyond the city has not been named.",
+    "faqs": [
+      {
+        "question": "When is bitcoin++ Europe 2027?",
+        "answer": "April 9–11, 2027."
+      },
+      {
+        "question": "Where is bitcoin++ Europe 2027?",
+        "answer": "Eindhoven, Netherlands. The official events list says the venue is to be determined."
+      },
+      {
+        "question": "What is the edition?",
+        "answer": "The cryptography edition, with a focus on topics such as post-quantum bitcoin, witness encryption, and garbled circuits."
+      },
+      {
+        "question": "Are tickets on sale?",
+        "answer": "Yes. Tickets are live on the official site."
+      }
+    ],
+    "description": "bitcoin++ Europe 2027, cryptography edition, runs April 9–11, 2027 in Eindhoven, Netherlands. Tickets are live. The venue is still to be determined.",
+    "seoTitle": "bitcoin++ Europe 2027 | Eindhoven, April 9–11",
+    "aboutHtml": "<p>bitcoin++ Europe 2027 is the cryptography edition. It runs April 9–11, 2027 in Eindhoven, Netherlands.</p>\n<p>Tickets are live. The official events list names Eindhoven and says the venue is to be determined, so no venue is listed here. No 2027 speaker list has been published on the event page.</p>"
+  },
+  {
+    "id": "bitcoin-plus-plus-usa-2027",
+    "slug": "bitcoin-plus-plus-usa-2027",
+    "path": "/conferences/bitcoin-plus-plus-usa-2027",
+    "name": "bitcoin++ USA 2027",
+    "dateLabel": "July 13–15, 2027",
+    "startDate": "2027-07-13",
+    "endDate": "2027-07-15",
+    "datePrecision": "day",
+    "city": "Nashville",
+    "state": "Tennessee",
+    "country": "United States",
+    "venue": "",
+    "discount": null,
+    "ticketUrl": "https://btcpp.dev/usa27",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-plus-plus-usa-2027-card.webp",
+    "imageJpg": "/conference-images/bitcoin-plus-plus-usa-2027-card.jpg",
+    "recentlyAdded": "December 28, 2026",
+    "addedAt": "2026-12-28",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "bitcoin++ USA 2027 is a developer expo in Nashville, Tennessee, on July 13–15, 2027, with talks, workshops, and a hackathon. Tickets are live.",
+    "faqs": [
+      {
+        "question": "When is bitcoin++ USA 2027?",
+        "answer": "July 13–15, 2027."
+      },
+      {
+        "question": "Where is bitcoin++ USA 2027?",
+        "answer": "Nashville, Tennessee. A venue has not been published."
+      },
+      {
+        "question": "What is the format?",
+        "answer": "A developer expo with talks, workshops, and a hackathon."
+      },
+      {
+        "question": "Are tickets on sale?",
+        "answer": "Yes. Tickets are live on the official site."
+      }
+    ],
+    "description": "bitcoin++ USA 2027 runs July 13–15, 2027 in Nashville, Tennessee. The developer expo has talks, workshops, and a hackathon. Tickets are live.",
+    "seoTitle": "bitcoin++ USA 2027 | Nashville, July 13–15",
+    "aboutHtml": "<p>bitcoin++ USA 2027 is a developer expo with talks, workshops, and a hackathon. It runs July 13–15, 2027 in Nashville, Tennessee.</p>\n<p>Tickets are live. A venue has not been published. No 2027 speaker list has been announced.</p>"
+  },
+  {
+    "id": "bitcoin-bush-bash-parkes-2027",
+    "slug": "bitcoin-bush-bash-parkes-2027",
+    "path": "/conferences/bitcoin-bush-bash-parkes-2027",
+    "name": "Bitcoin Bush Bash - Parkes 2027",
+    "dateLabel": "November 19–21, 2027",
+    "startDate": "2027-11-19",
+    "endDate": "2027-11-21",
+    "datePrecision": "day",
+    "city": "Parkes",
+    "state": "NSW",
+    "country": "Australia",
+    "venue": "Cooke Park Pavilion",
+    "discount": null,
+    "ticketUrl": "https://bitcoinbushbash.info/parkes/",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-bush-bash-parkes-2027-card.webp",
+    "imageJpg": "/conference-images/bitcoin-bush-bash-parkes-2027-card.jpg",
+    "recentlyAdded": "December 28, 2026",
+    "addedAt": "2026-12-28",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "Bitcoin Bush Bash Parkes 2027 is a free, no-ticket gathering at Cooke Park Pavilion. The official header lists November 19–21, 2027.",
+    "faqs": [
+      {
+        "question": "When is Bitcoin Bush Bash Parkes 2027?",
+        "answer": "November 19–21, 2027, as listed in the official save-the-date and When fields."
+      },
+      {
+        "question": "Where is Bitcoin Bush Bash Parkes 2027?",
+        "answer": "Cooke Park Pavilion, Parkes, NSW, Australia."
+      },
+      {
+        "question": "Do I need a ticket?",
+        "answer": "No. It is free, with no tickets and no KYC. Donations are welcome."
+      },
+      {
+        "question": "Why aren't speakers listed?",
+        "answer": "The program block on the official page still shows November 2026 dates, so those speaker names are not treated as the 2027 lineup."
+      }
+    ],
+    "description": "Bitcoin Bush Bash Parkes 2027 is listed for November 19–21, 2027 at Cooke Park Pavilion, Parkes, NSW. It is free, with no tickets. Speakers from the leftover 2026 program are not listed.",
+    "seoTitle": "Bitcoin Bush Bash Parkes 2027 | November 19–21",
+    "aboutHtml": "<p>Bitcoin Bush Bash Parkes 2027 is a free, no-ticket gathering at Cooke Park Pavilion in Parkes, NSW. The official header lists November 19–21, 2027.</p>\n<p>The program block on the same page still shows November 2026 dates, so those speaker names are not listed as the 2027 lineup.</p>"
+  },
+  {
+    "id": "bitcoin-plus-plus-antarctica-2028",
+    "slug": "bitcoin-plus-plus-antarctica-2028",
+    "path": "/conferences/bitcoin-plus-plus-antarctica-2028",
+    "name": "bitcoin++ Antarctica, Cold Storage Edition",
+    "dateLabel": "January 24–February 5, 2028",
+    "startDate": "2028-01-24",
+    "endDate": "2028-02-05",
+    "datePrecision": "day",
+    "city": "Antarctic Peninsula",
+    "state": "",
+    "country": "Antarctica",
+    "venue": "",
+    "discount": null,
+    "ticketUrl": "https://btcpp.dev/antarctica",
+    "speakers": [],
+    "attendance": null,
+    "attendanceLabel": "",
+    "format": "In-Person",
+    "image": "/conference-images/bitcoin-plus-plus-antarctica-2028-card.webp",
+    "imageJpg": "/conference-images/bitcoin-plus-plus-antarctica-2028-card.jpg",
+    "recentlyAdded": "December 28, 2026",
+    "addedAt": "2026-12-28",
+    "active": true,
+    "pinned": false,
+    "blogSlug": null,
+    "summary": "bitcoin++ Antarctica, Cold Storage Edition, is a bitcoin++ conference with an expedition from January 24 to February 5, 2028. It departs and returns in Ushuaia, Argentina, and explores the Antarctic Peninsula. Reservations are open.",
+    "faqs": [
+      {
+        "question": "When is bitcoin++ Antarctica?",
+        "answer": "January 24–February 5, 2028."
+      },
+      {
+        "question": "Where does bitcoin++ Antarctica go?",
+        "answer": "The expedition departs and returns in Ushuaia, Argentina, and explores the Antarctic Peninsula."
+      },
+      {
+        "question": "What is the format?",
+        "answer": "A bitcoin++ conference with an expedition. It is an unconference run by attendees, with sessions fitted around the voyage."
+      },
+      {
+        "question": "Are reservations open?",
+        "answer": "Yes. Reservations are open on the official site."
+      }
+    ],
+    "description": "bitcoin++ Antarctica, Cold Storage Edition, runs January 24–February 5, 2028. The conference expedition departs and returns in Ushuaia, Argentina, and explores the Antarctic Peninsula. Reservations are open.",
+    "seoTitle": "bitcoin++ Antarctica | Cold Storage Edition, January 24–February 5, 2028",
+    "aboutHtml": "<p>bitcoin++ Antarctica, Cold Storage Edition, is a bitcoin++ conference with an expedition. It runs January 24–February 5, 2028.</p>\n<p>The voyage departs and returns in Ushuaia, Argentina, and explores the Antarctic Peninsula. Reservations are open. The agenda is an unconference shaped by attendees.</p>"
   }
 ]
