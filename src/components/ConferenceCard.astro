@@ -34,12 +34,12 @@ const sovereigntyNz = conf.slug === "sovereignty-summit-2027";
     ) : (
       <div class="ph"></div>
     )}
+    {conf.pinned && <span class="featured-badge">Featured partner</span>}
     {canceled && <span class="canceled-badge">CANCELED</span>}
   </a>
   <div class="card-body">
     <div class="card-pills">
       {canceled && <span class="pill canceled-pill">CANCELED</span>}
-      {conf.pinned && <span class="pill">Featured partner</span>}
       {!canceled && conf.discount?.code && sovereign && (
         <button class="pill sovereign-code" type="button" data-copy={conf.discount.code} data-copied={`Copied ${conf.discount.code}`}>
           {conf.discount.percent || 10}% off with code {conf.discount.code}
