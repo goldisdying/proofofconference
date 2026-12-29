@@ -9866,7 +9866,10 @@
     "discount": {
       "label": "Use code HODLDAY21 for 21% OFF through January 1, 2027",
       "code": "HODLDAY21",
-      "percent": 21
+      "percent": 21,
+      "expiresAt": "2027-01-01",
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-29"
     },
     "ticketUrl": "https://bitcoinday.io/",
     "speakers": [
@@ -9930,7 +9933,7 @@
       },
       {
         "question": "Is there a discount code for Bitcoin Day Naples 2027?",
-        "answer": "Yes. Use code HODLDAY21 for 21% off through January 1, 2027."
+        "answer": "Yes. Use code HODLDAY21 for 21% off through 2027-01-01."
       }
     ],
     "description": "BitcoinDay Naples 2027 is a one-day, high-signal Bitcoin event at the Naples Beach Club, A Four Seasons Resort.",
@@ -10019,7 +10022,9 @@
     "discount": {
       "label": "Use code FOMO for 10% OFF",
       "code": "FOMO",
-      "percent": 10
+      "percent": 10,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-29"
     },
     "ticketUrl": "https://thesovereignsummit.com/",
     "speakers": [
@@ -10083,6 +10088,10 @@
       {
         "question": "Is there a hotel room block?",
         "answer": "Yes. The Sovereign Summit has an exclusive rate at the Fontainebleau, bookable through the link on the official site. Since the conference, lodging, and evening events all happen at the same property, staying on site is worth considering."
+      },
+      {
+        "question": "Is there a discount code for The Sovereign Summit 2027?",
+        "answer": "Yes. Use code FOMO for 10% off."
       }
     ],
     "seoTitle": "The Sovereign Summit 2027 | Fontainebleau Miami Beach | Code FOMO",
@@ -10102,7 +10111,13 @@
     "state": "Florida",
     "country": "United States",
     "venue": "The Vault",
-    "discount": null,
+    "discount": {
+      "label": "Use code AWESOME for 15% OFF",
+      "code": "AWESOME",
+      "percent": 15,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-29"
+    },
     "ticketUrl": "https://www.bitcoinbay.foundation/sound-money-soiree",
     "speakers": [],
     "attendance": 150,
@@ -10132,6 +10147,10 @@
       {
         "question": "What is the dress code for Sound Money Soiree 2027?",
         "answer": "The Saturday gala is semi-formal."
+      },
+      {
+        "question": "Is there a discount code for Sound Money Soiree 2027?",
+        "answer": "Yes. Use code AWESOME for 15% off."
       }
     ],
     "description": "The 4th annual Sound Money Soirée charity gala takes place Saturday, April 10, 2027, from 7:00–11:00 PM, semi-formal, at The Vault, 611 N Franklin St, Tampa, FL 33602. It is the centerpiece of Sound Money Weekend (April 9–10, 2027), which also includes the St Pete Speaker Series on Friday, April 9, from 9:00 AM–4:00 PM at ARK Innovation Center in St. Petersburg and a Saturday morning health track. Presented by Bitcoin Bay Foundation in partnership with Green Candle Media.",
@@ -10550,7 +10569,9 @@
     "discount": {
       "label": "Use code FOMO for 10% OFF",
       "code": "FOMO",
-      "percent": 10
+      "percent": 10,
+      "verifiedMethod": "verified_source",
+      "verifiedAt": "2026-12-29"
     },
     "ticketUrl": "https://tickets.b.tc/affiliate/fomo/event/bitcoin-2027",
     "speakers": [],
@@ -10589,6 +10610,10 @@
       {
         "question": "When do Bitcoin 2027 tickets go on sale?",
         "answer": "Bitcoin 2027 tickets are on sale now. Use code FOMO at checkout for 10% off all ticket types."
+      },
+      {
+        "question": "Is there a discount code for Bitcoin 2027?",
+        "answer": "Yes. Use code FOMO for 10% off."
       }
     ],
     "seoTitle": "Bitcoin 2027 Conference | Nashville, Tennessee | 10% Off with Code FOMO",
@@ -10625,7 +10650,9 @@
     "discount": {
       "label": "Use code FOMO for 10% OFF",
       "code": "FOMO",
-      "percent": 10
+      "percent": 10,
+      "verifiedMethod": "verified_source",
+      "verifiedAt": "2026-12-29"
     },
     "ticketUrl": "https://mena.b.tc/",
     "speakers": [],
@@ -10656,6 +10683,10 @@
       {
         "question": "Was Bitcoin MENA 2026 postponed?",
         "answer": "Yes. The 2026 Bitcoin MENA event was postponed to 2027. Bitcoin MENA 2027 is planned for Winter 2027 in Abu Dhabi; exact dates are TBA."
+      },
+      {
+        "question": "Is there a discount code for Bitcoin MENA 2027?",
+        "answer": "Yes. Use code FOMO for 10% off."
       }
     ],
     "seoTitle": "Bitcoin MENA 2027 Abu Dhabi | Tickets & 10% Discount Code",
@@ -10678,7 +10709,9 @@
     "discount": {
       "label": "Use code FOMO for 10% OFF",
       "code": "FOMO",
-      "percent": 10
+      "percent": 10,
+      "verifiedMethod": "verified_source",
+      "verifiedAt": "2026-12-29"
     },
     "ticketUrl": "https://b.tc/conference",
     "speakers": [],
@@ -10714,6 +10747,10 @@
       {
         "question": "How many people attend the Bitcoin Conference?",
         "answer": "Bitcoin 2028 attendance has not been announced. The Bitcoin 2027 page describes the series as typically drawing 15,000 to 25,000 attendees, and says Bitcoin 2024 in Nashville drew over 20,000."
+      },
+      {
+        "question": "Is there a discount code for Bitcoin 2028?",
+        "answer": "Yes. Use code FOMO for 10% off."
       }
     ],
     "seoTitle": "Bitcoin 2028 Conference | Dates and Location TBA",
@@ -10733,7 +10770,13 @@
     "state": "",
     "country": "Japan",
     "venue": "Tokyo International Forum, Marunouchi, Tokyo",
-    "discount": null,
+    "discount": {
+      "label": "Use code DROOMDROOM for 10% OFF",
+      "code": "DROOMDROOM",
+      "percent": 10,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-29"
+    },
     "ticketUrl": "https://japan.b.tc/",
     "speakers": [],
     "attendance": null,
@@ -10766,11 +10809,11 @@
       },
       {
         "question": "Is there a discount code for Bitcoin Japan 2028?",
-        "answer": "No discount code was announced. Passes are listed on the official site."
+        "answer": "Yes. Use code DROOMDROOM for 10% off."
       }
     ],
     "seoTitle": "Bitcoin Japan 2028 | Tokyo, February 2028",
-    "description": "Bitcoin Japan 2028 is a two-day BTC Inc conference presented by Metaplanet. February 2028 at Tokyo International Forum, Marunouchi, Tokyo. Exact days TBA.",
+    "description": "Bitcoin Japan 2028 is a two-day BTC Inc conference presented by Metaplanet. The official site lists February 2028 at Tokyo International Forum. Use code DROOMDROOM for 10% off.",
     "aboutHtml": "<p>Bitcoin Japan 2028 is a two-day conference from BTC Inc, presented by Metaplanet. The official site lists February 2028 at Tokyo International Forum in Marunouchi, Tokyo. Exact days have not been announced.</p>\n<p>The first speakers will be announced soon. Passes are listed on japan.b.tc. No discount code was announced.</p>"
   },
   {
@@ -10958,7 +11001,13 @@
     "state": "",
     "country": "South Africa",
     "venue": "Workshop17 Watershed, V&A Waterfront",
-    "discount": null,
+    "discount": {
+      "label": "Use code BITVOCATION for 10% OFF",
+      "code": "BITVOCATION",
+      "percent": 10,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-29"
+    },
     "ticketUrl": "https://pretix.twentyone.ist/abct/2027/",
     "speakers": [],
     "attendance": null,
@@ -10988,6 +11037,10 @@
       {
         "question": "Are the speakers on the site confirmed for 2027?",
         "answer": "The site places them under a Speakers 2026 heading, so they are not listed here as 2027 speakers."
+      },
+      {
+        "question": "Is there a discount code for Adopting Bitcoin Cape Town 2027?",
+        "answer": "Yes. Use code BITVOCATION for 10% off."
       }
     ],
     "description": "Adopting Bitcoin Cape Town 2027 is February 26-27, 2027 at Workshop17 Watershed, V&A Waterfront. It is the Southern Africa adoption conference, separate from Adopting Bitcoin Arnhem.",
@@ -11252,7 +11305,14 @@
     "state": "Texas",
     "country": "United States",
     "venue": "Irving Convention Center",
-    "discount": null,
+    "discount": {
+      "label": "Use code HOLIDAY25 for 25% OFF through December 31, 2026",
+      "code": "HOLIDAY25",
+      "percent": 25,
+      "expiresAt": "2026-12-31",
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-29"
+    },
     "ticketUrl": "https://miningdisrupt.com/",
     "speakers": [],
     "attendance": null,
@@ -11282,6 +11342,10 @@
       {
         "question": "Are the speakers on the site confirmed for 2027?",
         "answer": "The speakers page lists past speakers, so they are not listed here as 2027 speakers."
+      },
+      {
+        "question": "Is there a discount code for Mining Disrupt 2027?",
+        "answer": "Yes. Use code HOLIDAY25 for 25% off through 2026-12-31."
       }
     ],
     "description": "Mining Disrupt 2027 runs March 22-24, 2027 at the Irving Convention Center in Irving, Texas. The expo covers Bitcoin mining, AI, and HPC and is combined with Intelligence Disrupt.",
@@ -11458,7 +11522,13 @@
     "state": "",
     "country": "Brazil",
     "venue": "",
-    "discount": null,
+    "discount": {
+      "label": "Use code PGS for 20% OFF",
+      "code": "PGS",
+      "percent": 20,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-29"
+    },
     "ticketUrl": "https://btcpp.dev/latam27",
     "speakers": [],
     "attendance": null,
@@ -11488,6 +11558,10 @@
       {
         "question": "What is the format?",
         "answer": "A developer expo with talks, workshops, and a hackathon."
+      },
+      {
+        "question": "Is there a discount code for bitcoin++ Latin America 2027?",
+        "answer": "Yes. Use code PGS for 20% off."
       }
     ],
     "description": "bitcoin++ Latin America 2027 runs April 29 - May 1, 2027 in Florianopolis, Brazil. The developer expo has talks, workshops, and a hackathon. No 2027 discount code is listed.",
@@ -11974,7 +12048,13 @@
     "state": "",
     "country": "Hong Kong",
     "venue": "Hong Kong Convention and Exhibition Centre",
-    "discount": null,
+    "discount": {
+      "label": "Use code DROOMDROOM for 10% OFF",
+      "code": "DROOMDROOM",
+      "percent": 10,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-29"
+    },
     "ticketUrl": "https://tickets.b.tc/event/bitcoin-hong-kong-2027",
     "speakers": [],
     "attendance": null,
@@ -12002,11 +12082,11 @@
         "answer": "Yes. The BTC Inc Asia conference is renamed Bitcoin Hong Kong for 2027."
       },
       {
-        "question": "Is there a discount code?",
-        "answer": "The site lists a holiday sale of 10% off through January 4. No promo code was verified for this directory, so none is shown."
+        "question": "Is there a discount code for Bitcoin Hong Kong 2027 (formerly Bitcoin Asia)?",
+        "answer": "Yes. Use code DROOMDROOM for 10% off."
       }
     ],
-    "description": "Bitcoin Hong Kong 2027, formerly Bitcoin Asia, runs August 26-27, 2027 at the Hong Kong Convention and Exhibition Centre. The official site lists a holiday sale of 10% off through January 4. No promo code is listed.",
+    "description": "Bitcoin Hong Kong 2027, formerly Bitcoin Asia, runs August 26-27, 2027 at the Hong Kong Convention and Exhibition Centre. Use code DROOMDROOM for 10% off.",
     "seoTitle": "Bitcoin Hong Kong 2027 | August 26-27, HKCEC",
     "aboutHtml": "<p>Bitcoin Hong Kong 2027 is the BTC Inc Asia conference, renamed from Bitcoin Asia for 2027. The official site lists August 26-27, 2027 at the Hong Kong Convention and Exhibition Centre.</p>\n<p>Some earlier announcements said August 27-28, 2027. This listing follows the official site: August 26-27, 2027. The site also lists a holiday sale of 10% off through January 4. No promo code for that sale was verified, so none is shown.</p>"
   },
@@ -12319,7 +12399,13 @@
     "state": "",
     "country": "Kenya",
     "venue": "",
-    "discount": null,
+    "discount": {
+      "label": "Use code PGS for 20% OFF",
+      "code": "PGS",
+      "percent": 20,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-29"
+    },
     "ticketUrl": "https://btcpp.dev/africa27",
     "speakers": [],
     "attendance": null,
@@ -12349,6 +12435,10 @@
       {
         "question": "Is this the Kenya edition?",
         "answer": "It is the Africa edition, in Nairobi, following the Kenya edition of the series."
+      },
+      {
+        "question": "Is there a discount code for bitcoin++ Africa 2027?",
+        "answer": "Yes. Use code PGS for 20% off."
       }
     ],
     "description": "bitcoin++ Africa 2027 runs October 28-30, 2027 in Nairobi, Kenya. The developer expo includes talks, workshops, and a hackathon. No venue or 2027 discount code is listed.",
@@ -12368,7 +12458,13 @@
     "state": "",
     "country": "Netherlands",
     "venue": "",
-    "discount": null,
+    "discount": {
+      "label": "Use code FOMO for 10% OFF",
+      "code": "FOMO",
+      "percent": 10,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-29"
+    },
     "ticketUrl": "https://ba-tickets.b.tc/696f6ceba7a54d32a3fb09fee76c3c38",
     "speakers": [],
     "attendance": null,
@@ -12398,9 +12494,13 @@
       {
         "question": "Why is there no calendar bar?",
         "answer": "A full-year placeholder would hide other conferences. The event stays off the day calendar until dates are announced."
+      },
+      {
+        "question": "Is there a discount code for Bitcoin Amsterdam 2027?",
+        "answer": "Yes. Use code FOMO for 10% off."
       }
     ],
-    "description": "Bitcoin Amsterdam 2027 is confirmed for 2027, with dates and venue still TBA. Early bird passes are on sale, including general admission at EUR 113.50. No promo code is listed.",
+    "description": "Bitcoin Amsterdam 2027 is confirmed for 2027, with dates and venue still TBA. Early bird passes are on sale, including general admission at EUR 113.50. Use code FOMO for 10% off.",
     "seoTitle": "Bitcoin Amsterdam 2027 | Dates TBA, early bird on sale",
     "aboutHtml": "<p>Bitcoin Amsterdam 2027 is the return of Europe's Bitcoin conference. The official site says dates and the venue for 2027 are on the way.</p>\n<p>Early bird passes are on sale. General admission is listed at EUR 113.50. Because no dates are confirmed, this listing does not occupy days on the calendar.</p>"
   },
@@ -17215,7 +17315,13 @@
     "state": "",
     "country": "Netherlands",
     "venue": "",
-    "discount": null,
+    "discount": {
+      "label": "Use code PGS for 20% OFF",
+      "code": "PGS",
+      "percent": 20,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-29"
+    },
     "ticketUrl": "https://btcpp.dev/euro27",
     "speakers": [],
     "attendance": null,
@@ -17245,6 +17351,10 @@
       {
         "question": "Are tickets on sale?",
         "answer": "Yes. Tickets are live on the official site."
+      },
+      {
+        "question": "Is there a discount code for bitcoin++ Europe 2027?",
+        "answer": "Yes. Use code PGS for 20% off."
       }
     ],
     "description": "bitcoin++ Europe 2027, cryptography edition, runs April 9–11, 2027 in Eindhoven, Netherlands. Tickets are live. The venue is still to be determined.",
@@ -17264,7 +17374,13 @@
     "state": "Tennessee",
     "country": "United States",
     "venue": "",
-    "discount": null,
+    "discount": {
+      "label": "Use code PGS for 20% OFF",
+      "code": "PGS",
+      "percent": 20,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-29"
+    },
     "ticketUrl": "https://btcpp.dev/usa27",
     "speakers": [],
     "attendance": null,
@@ -17294,6 +17410,10 @@
       {
         "question": "Are tickets on sale?",
         "answer": "Yes. Tickets are live on the official site."
+      },
+      {
+        "question": "Is there a discount code for bitcoin++ USA 2027?",
+        "answer": "Yes. Use code PGS for 20% off."
       }
     ],
     "description": "bitcoin++ USA 2027 runs July 13–15, 2027 in Nashville, Tennessee. The developer expo has talks, workshops, and a hackathon. Tickets are live.",

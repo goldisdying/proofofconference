@@ -67,6 +67,33 @@ for (const conf of conferences) {
   if (conf.status === "canceled" && !String(conf.cancellationNote || "").trim()) {
     fail(`${conf.slug} is canceled but missing cancellationNote`);
   }
+  if (conf.discount) {
+    if (typeof conf.discount !== "object") fail(`${conf.slug} discount must be an object or null`);
+    else {
+      if (conf.discount.verifiedAt && !/^\d{4}-\d{2}-\d{2}$/.test(conf.discount.verifiedAt)) {
+        fail(`${conf.slug} has invalid discount.verifiedAt ${conf.discount.verifiedAt}`);
+      }
+      if (conf.discount.expiresAt && !/^\d{4}-\d{2}-\d{2}$/.test(conf.discount.expiresAt)) {
+        fail(`${conf.slug} has invalid discount.expiresAt ${conf.discount.expiresAt}`);
+      }
+      if (
+        conf.discount.verifiedMethod &&
+        !["verified_checkout", "verified_source"].includes(conf.discount.verifiedMethod)
+      ) {
+        fail(`${conf.slug} has invalid discount.verifiedMethod ${conf.discount.verifiedMethod}`);
+      }
+    }
+  }
+}
+
+const discountVerificationFile = resolve(root, "src/data/discount-verification.json");
+if (!existsSync(discountVerificationFile)) {
+  fail("Missing src/data/discount-verification.json");
+} else {
+  const verification = load("src/data/discount-verification.json");
+  if (!verification || typeof verification !== "object" || Array.isArray(verification)) {
+    fail("discount-verification.json must be an object keyed by conference slug");
+  }
 }
 
 if (conferences.some((item) => item.slug === "golden-gate-bitcoin-conference-2027-2026")) {

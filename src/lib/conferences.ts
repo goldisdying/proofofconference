@@ -9,6 +9,9 @@ export type Discount = {
   label: string;
   code: string | null;
   percent: number | null;
+  verifiedAt?: string;
+  expiresAt?: string;
+  verifiedMethod?: "verified_checkout" | "verified_source";
 } | null;
 
 export type Conference = {
