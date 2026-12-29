@@ -18,7 +18,7 @@ import {
 } from "../lib/conferences";
 import YearBarChart from "../components/YearBarChart.astro";
 import { speakerPath, speakers } from "../lib/speakers";
-import { faqJsonLd, graph, itemListJsonLd } from "../lib/seo";
+import { faqJsonLd, graph, homepageDescription, homepageTitle, itemListJsonLd } from "../lib/seo";
 
 const directoryHidden = activeConferences().filter((conf) => conf.hideFromDirectory);
 const conferences = listedConferences().sort((a, b) => {
@@ -60,8 +60,8 @@ const faqs = [
 ];
 ---
 <BaseLayout
-  title="Proof of Conference | Bitcoin Conferences & Event Discounts Worldwide"
-  description="Discover verified Bitcoin conferences worldwide, including upcoming events, speakers, venues, and available conference discount or promo codes."
+  title={homepageTitle()}
+  description={homepageDescription({ upcoming: upcomingCount, countries: upcomingCountries.size, speakers: upcomingSpeakerCount })}
   canonical="https://www.proofofconference.com/"
 >
   <Fragment slot="head">

@@ -193,31 +193,218 @@ export function itemListJsonLd(name: string, items: { name: string; path: string
   };
 }
 
+const TITLE_MAX = 60;
+const DESCRIPTION_MIN = 150;
+const DESCRIPTION_MAX = 160;
+const NO_PROMO_CODE_EVENTS = [
+  /btc\s*prague/i,
+  /bitblock\s*boom/i,
+  /bitcoin ireland/i,
+];
+
+function cleanText(value: string) {
+  return value.replace(/\s+/g, " ").trim();
+}
+
+function clipAtWord(value: string, max: number) {
+  const text = cleanText(value);
+  if (text.length <= max) return text;
+  const sliced = text.slice(0, max);
+  const breakAt = Math.max(sliced.lastIndexOf(" "), sliced.lastIndexOf(":"), sliced.lastIndexOf(","));
+  const clipped = (breakAt >= Math.floor(max * 0.55) ? sliced.slice(0, breakAt) : sliced).replace(/[:\-,&|]+$/g, "").trim();
+  return clipped || sliced.trim();
+}
+
+function firstFittingTitle(candidates: string[]) {
+  for (const candidate of candidates) {
+    const title = cleanText(candidate);
+    if (title && title.length <= TITLE_MAX) return title;
+  }
+  return clipAtWord(candidates.filter(Boolean).at(-1) || candidates[0] || "", TITLE_MAX);
+}
+
+function asSentence(value: string) {
+  const text = cleanText(value).replace(/[.,;:]+$/g, "");
+  return text ? `${text}.` : "";
+}
+
+export function fitMetaDescription(value: string, extras: string[] = []) {
+  let text = asSentence(value);
+  if (text.length > DESCRIPTION_MAX) {
+    text = asSentence(clipAtWord(text, DESCRIPTION_MAX - 1));
+  }
+  const pads = [
+    ...extras,
+    "See dates, tickets, speakers, and venue details",
+    "Compare tickets and speakers before you book",
+    "Plan travel with dates, tickets, and speakers",
+    "Tickets, speakers, and dates are listed",
+    "See tickets and speakers on this page",
+    "Full dates and tickets are listed",
+    "See tickets and speakers",
+    "Details are listed here",
+    "See the full listing",
+    "More details listed",
+    "See more details",
+    "See more",
+  ];
+  for (const extra of pads) {
+    if (text.length >= DESCRIPTION_MIN) break;
+    const sentence = asSentence(extra);
+    if (!sentence || text.includes(sentence.slice(0, -1))) continue;
+    const next = `${text} ${sentence}`;
+    if (next.length <= DESCRIPTION_MAX) text = next;
+  }
+  return text;
+}
+
+function conferenceYear(conf: Conference) {
+  const fromName = conf.name.match(/\b(20\d{2})\b/);
+  if (fromName) return fromName[1];
+  const fromDate = (conf.startDate || conf.endDate || "").slice(0, 4);
+  return /^\d{4}$/.test(fromDate) ? fromDate : "";
+}
+
+export function conferenceDisplayName(conf: Conference) {
+  const year = conferenceYear(conf);
+  if (year && !conf.name.includes(year)) return `${conf.name} ${year}`;
+  return conf.name;
+}
+
+function conferencePlace(conf: Conference) {
+  if (conf.format === "Online" || conf.city === "Online") return "Online";
+  return conf.city || conf.country || "";
+}
+
+function conferenceHasOffer(conf: Conference) {
+  return Boolean(conf.discount?.code || conf.discount?.label || conf.discount?.percent);
+}
+
+function hidesPromoCodes(conf: Conference) {
+  const haystack = `${conf.slug} ${conf.name} ${conf.path}`;
+  return NO_PROMO_CODE_EVENTS.some((pattern) => pattern.test(haystack));
+}
+
 export function conferenceTitle(conf: Conference) {
-  if (isCanceled(conf)) return `${conf.name} Canceled | Proof of Conference`;
-  if (conf.seoTitle && !conf.seoTitle.endsWith("| Proof of Conference")) return conf.seoTitle;
-  const loc = [conf.city, conf.country].filter(Boolean).join(", ");
-  const discount = conf.discount?.code ? ` | ${conf.discount.percent || 10}% Off with Code ${conf.discount.code}` : "";
-  return `${conf.name}${loc ? ` | ${loc}` : ""}${discount} | Proof of Conference`;
+  const name = conferenceDisplayName(conf);
+  if (isCanceled(conf)) {
+    return firstFittingTitle([
+      `${name}: Canceled`,
+      `${name} Canceled`,
+      name,
+    ]);
+  }
+  const place = conferencePlace(conf);
+  const offerWord = conferenceHasOffer(conf) ? "Special Offers" : "Discounts";
+  return firstFittingTitle([
+    place ? `${name}: ${place} Dates, Tickets, Speakers & ${offerWord}` : `${name}: Dates, Tickets, Speakers & ${offerWord}`,
+    place ? `${name}: ${place} Dates, Tickets & Speakers` : `${name}: Dates, Tickets & Speakers`,
+    place ? `${name}: ${place} Dates & Tickets` : `${name}: Dates & Tickets`,
+    place ? `${name}: ${place}` : name,
+    name,
+  ]);
 }
 
 export function conferenceDescription(conf: Conference) {
+  const name = conferenceDisplayName(conf);
+  const when = conf.dateLabel || "dates to be announced";
+  const place = conferencePlace(conf);
+  const venue = (conf.venue || "").trim();
   if (isCanceled(conf)) {
-    if (conf.description && conf.description.length > 70) return conf.description;
     const note = cancellationNote(conf);
-    return `${conf.name} was scheduled for ${conf.dateLabel} and was canceled prior to the event.${note ? ` ${note}` : ""}`.replace(/\s+/g, " ").trim();
+    const where = venue && place ? ` at ${venue} in ${place}` : venue ? ` at ${venue}` : place ? ` in ${place}` : "";
+    return fitMetaDescription(
+      `${name} was scheduled for ${when}${where} and was canceled prior to the event.${note ? ` ${note}` : ""}`,
+      [
+        "See the original dates, venue, and cancellation details",
+        "This listing keeps the archived event facts in one place",
+      ],
+    );
   }
-  if (conf.description && conf.description.length > 70 && !conf.description.startsWith(`${conf.name} takes place`)) {
-    return conf.description;
+  let text = `${name} is ${when}`;
+  if (venue && place) text += ` at ${venue} in ${place}`;
+  else if (venue) text += ` at ${venue}`;
+  else if (place) text += ` in ${place}`;
+  text += ".";
+  const offerLine = conferenceHasOffer(conf) && !hidesPromoCodes(conf)
+    ? "See tickets, speakers, and special offers"
+    : "See tickets, speakers, and venue details";
+  return fitMetaDescription(text, [
+    offerLine,
+    "Plan travel with dates, tickets, and speakers",
+    "Compare tickets and speakers before you book",
+    "Full dates, venue, and ticket details are listed",
+  ]);
+}
+
+export function speakerTitle(name: string) {
+  return firstFittingTitle([
+    `${name}: Bitcoin Speaker Profile, Talks & Upcoming Conferences`,
+    `${name}: Speaker Profile, Talks & Upcoming Conferences`,
+    `${name}: Speaker Profile, Talks & Conferences`,
+    `${name}: Bitcoin Speaker Profile & Talks`,
+    `${name}: Speaker Profile & Talks`,
+    `${name}: Speaker Profile`,
+    name,
+  ]);
+}
+
+export function speakerDescription(opts: {
+  name: string;
+  count: number;
+  yearSpan?: string;
+  upcomingNames?: string[];
+  bio?: string;
+}) {
+  const countLabel = `${opts.count} Bitcoin conference${opts.count === 1 ? "" : "s"}`;
+  const years = opts.yearSpan ? ` (${opts.yearSpan})` : "";
+  const upcoming = (opts.upcomingNames || []).filter(Boolean).slice(0, 2);
+  let text = `${opts.name} has spoken at ${countLabel}${years}.`;
+  if (upcoming.length) text += ` Upcoming: ${upcoming.join("; ")}.`;
+  else text += " See talks and past conference appearances.";
+  if (opts.bio && text.length < DESCRIPTION_MIN) {
+    const bio = cleanText(opts.bio);
+    if (bio) text = `${text} ${bio}`;
   }
-  const loc = locationLabel(conf) || "location TBA";
-  const venue = conf.venue ? ` at ${conf.venue}` : "";
-  const discount = conf.discount?.code
-    ? ` Use code ${conf.discount.code} for ${conf.discount.percent || 10}% off tickets.`
-    : conf.discount?.label
-      ? ` ${conf.discount.label}.`
-      : "";
-  return `${conf.name} is scheduled for ${conf.dateLabel} in ${loc}${venue}.${discount}`.replace(/\s+/g, " ").trim();
+  return fitMetaDescription(text, [
+    "Open the speaker profile for talks and conference history",
+    "See upcoming appearances and past conference history",
+    "Review talks, dates, and listed conference appearances",
+  ]);
+}
+
+export function homepageTitle() {
+  return firstFittingTitle([
+    "Bitcoin Conferences: Dates, Tickets, Speakers & Discounts",
+    "Bitcoin Conferences: Dates, Tickets & Discounts",
+  ]);
+}
+
+export function homepageDescription(opts: { upcoming: number; countries: number; speakers: number }) {
+  return fitMetaDescription(
+    `Browse ${opts.upcoming} upcoming Bitcoin conferences across ${opts.countries} countries, with dates, venues, ${opts.speakers} speakers, tickets, and discounts.`,
+    [
+      "Compare events and book from the directory",
+      "Find dates, tickets, speakers, and discounts",
+    ],
+  );
+}
+
+export function blogIndexTitle() {
+  return firstFittingTitle([
+    "Bitcoin Conference Guides: Dates, Tickets & Speakers",
+    "Bitcoin Conference Blog: Dates, Tickets & Speakers",
+  ]);
+}
+
+export function blogIndexDescription(postCount: number) {
+  return fitMetaDescription(
+    `Read ${postCount} Bitcoin conference guides with dates, venues, tickets, speakers, discount codes, and travel tips for upcoming events.`,
+    [
+      "Start with the latest 2027 conference calendars",
+      "Use the guides to compare dates, tickets, and speakers",
+    ],
+  );
 }
 
 export function graph(nodes: Record<string, unknown>[]) {

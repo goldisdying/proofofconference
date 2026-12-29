@@ -13,7 +13,7 @@ import {
 } from "../../lib/speakers";
 import { locationLabel } from "../../lib/conferences";
 import { speakerRegionLabel } from "../../lib/speaker-region";
-import { absoluteUrl, breadcrumbJsonLd, graph, SITE } from "../../lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, graph, SITE, speakerDescription, speakerTitle } from "../../lib/seo";
 import { speakerSameAs, speakerSocialLinks } from "../../lib/speaker-socials";
 import SpeakerSocialLinks from "../../components/SpeakerSocialLinks.astro";
 import SpeakerBookingPilot from "../../components/SpeakerBookingPilot.astro";
@@ -45,9 +45,14 @@ const jobTitle = speakerJobTitle(profile);
 const region = speakerRegionLabel(profile?.location);
 const bio = profile?.bio || "";
 const path = speaker.path;
-const title = `${speaker.name} | Bitcoin Conference Speaker | Proof of Conference`;
-const description = bio
-  || `${speaker.name} has spoken at ${speaker.count} Bitcoin conference${speaker.count === 1 ? "" : "s"}${yearSpan ? ` from ${yearSpan}` : ""}. See upcoming appearances and past conference history.`;
+const title = speakerTitle(speaker.name);
+const description = speakerDescription({
+  name: speaker.name,
+  count: speaker.count,
+  yearSpan,
+  upcomingNames: upcoming.map((conf) => conf.name),
+  bio,
+});
 const sameAs = speakerSameAs(profile);
 const bookingPilot = speakerBookingPilot(speaker.slug);
 const claimedProfile = claimedSpeakerProfile(speaker.slug);

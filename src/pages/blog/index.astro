@@ -1,11 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import blogIndex from "../../data/blog-index.json";
-import { breadcrumbJsonLd, graph, itemListJsonLd } from "../../lib/seo";
+import { blogIndexDescription, blogIndexTitle, breadcrumbJsonLd, graph, itemListJsonLd } from "../../lib/seo";
 ---
 <BaseLayout
-  title="Bitcoin Conference Blog & Guides | Proof of Conference"
-  description="Complete guides to every major Bitcoin conference — dates, tickets, speakers, discount codes, and travel tips."
+  title={blogIndexTitle()}
+  description={blogIndexDescription(blogIndex.length)}
   canonical="https://www.proofofconference.com/blog/"
 >
   <Fragment slot="head">

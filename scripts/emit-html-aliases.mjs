@@ -15,4 +15,4 @@ for (const [from, to] of [
   if (existsSync(source)) cpSync(source, join(dist, to));
 }
 
-console.log("Copied endpoint payloads to public filenames. Page URLs stay extensionless.");
+console.log("Copied endpoint payloads to public filenames. Legacy .html page URLs redirect to clean canonicals.");
