@@ -8,6 +8,7 @@ import {
   activeConferences,
   ads,
   attendanceBucket,
+  conferencePromoCode,
   conferenceYearCounts,
   isCanceled,
   isUpcoming,
@@ -239,7 +240,7 @@ const faqs = [
             <span class="event-date">{conf.dateLabel}</span>
             {(conf.city || conf.state || conf.country) && <span class="event-meta">{[conf.city, conf.state || conf.country].filter(Boolean).join(", ")}</span>}
             {conf.venue && <span class="event-meta">{conf.venue}</span>}
-            {conf.discount?.code && <span class="event-code">Discount code {conf.discount.code}</span>}
+            {conferencePromoCode(conf) && <span class="event-code">Discount code {conferencePromoCode(conf)}</span>}
           </a>
         </li>
       ))}

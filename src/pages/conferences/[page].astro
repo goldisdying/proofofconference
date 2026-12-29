@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Newsletter from "../../components/Newsletter.astro";
 import FactBlock from "../../components/FactBlock.astro";
 import FaqList from "../../components/FaqList.astro";
-import { canceledEventBanner, conferences, isCanceled, isHistorical, listedSpeakers, locationLabel, regionOf, speakersSectionLabel, type Conference } from "../../lib/conferences";
+import { canceledEventBanner, conferencePromoCode, conferences, isCanceled, isHistorical, listedSpeakers, locationLabel, regionOf, speakersSectionLabel, type Conference } from "../../lib/conferences";
 import { speakerHref } from "../../lib/speakers";
 import { breadcrumbJsonLd, conferenceDescription, conferenceTitle, eventJsonLd, faqJsonLd, graph } from "../../lib/seo";
 import blogIndex from "../../data/blog-index.json";
@@ -103,6 +103,7 @@ const sovereignDetail = conf.slug === "the-sovereign-summit-2027";
 const sovereigntyNz = conf.slug === "sovereignty-summit-2027";
 const moments = (conf.notableMoments || []).map((moment) => moment.trim()).filter(Boolean);
 const sources = (conf.sources || []).map((source) => source.trim()).filter(Boolean);
+const promoCode = conferencePromoCode(conf);
 ---
 <BaseLayout
   title={title}
@@ -139,7 +140,7 @@ const sources = (conf.sources || []).map((source) => source.trim()).filter(Boole
         {!canceled && (
           <div class="card-actions">
             {conf.ticketUrl && <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">{archive ? "Read source" : "Get tickets"}</a>}
-            {conf.discount?.code && <button class="code-pill" type="button" data-copy={conf.discount.code}>Copy {conf.discount.code}</button>}
+            {promoCode && <button class="code-pill" type="button" data-copy={promoCode}>Copy {promoCode}</button>}
           </div>
         )}
       </div>
@@ -163,12 +164,12 @@ const sources = (conf.sources || []).map((source) => source.trim()).filter(Boole
       </section>
     )}
 
-    {!canceled && conf.discount && (
+    {!canceled && conf.discount && (promoCode || !conf.discount.code) && (
       <div class="newsletter" style="margin-top:18px">
         <p class="kicker">Ticket offer</p>
-        <h2>{conf.discount.code ? `Use code ${conf.discount.code}` : "Discount available"}</h2>
+        <h2>{promoCode ? `Use code ${promoCode}` : "Discount available"}</h2>
         <p>{conf.discount.label}</p>
-        {conf.discount.code && <button class="primary-btn" type="button" data-copy={conf.discount.code}>Copy promo code</button>}
+        {promoCode && <button class="primary-btn" type="button" data-copy={promoCode}>Copy promo code</button>}
       </div>
     )}
 
@@ -236,14 +237,17 @@ const sources = (conf.sources || []).map((source) => source.trim()).filter(Boole
     </div>
   </article>
   <script>
-    document.body.addEventListener("click", (event) => {
-      const btn = event.target.closest("[data-copy]");
-      if (!btn) return;
-      navigator.clipboard?.writeText(btn.dataset.copy).then(() => {
-        const original = btn.textContent;
-        btn.textContent = "Copied";
-        setTimeout(() => { btn.textContent = original; }, 1200);
+    if (!window.__pocCopyBound) {
+      window.__pocCopyBound = true;
+      document.body.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-copy]");
+        if (!btn) return;
+        navigator.clipboard?.writeText(btn.dataset.copy).then(() => {
+          const original = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = original; }, 1200);
+        });
       });
-    });
+    }
   </script>
 </BaseLayout>

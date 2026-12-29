@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { activeConferences, isCanceled, isUpcoming, listedSpeakers, locationLabel } from "../lib/conferences";
+import { activeConferences, conferencePromoCode, isCanceled, isUpcoming, listedSpeakers, locationLabel } from "../lib/conferences";
 
 export const GET: APIRoute = () => {
   const conferences = activeConferences().map((conf) => ({
@@ -14,7 +14,7 @@ export const GET: APIRoute = () => {
     location: locationLabel(conf),
     venue: conf.venue,
     speakers: listedSpeakers(conf.speakers),
-    discountCode: conf.discount?.code || null,
+    discountCode: conferencePromoCode(conf) || null,
     discount: conf.discount?.label || null,
     ticketUrl: isCanceled(conf) ? null : conf.ticketUrl,
     upcoming: isUpcoming(conf),

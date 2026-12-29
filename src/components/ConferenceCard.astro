@@ -1,6 +1,6 @@
 ---
 import SpeakerPills from "./SpeakerPills.astro";
-import { cancellationNote, isCanceled, isHistorical, listedSpeakers, locationLabel, speakersSectionLabel, type Conference } from "../lib/conferences";
+import { cancellationNote, conferencePromoCode, isCanceled, isHistorical, listedSpeakers, locationLabel, speakersSectionLabel, type Conference } from "../lib/conferences";
 const { conf } = Astro.props as { conf: Conference };
 const loc = locationLabel(conf);
 const speakers = listedSpeakers(conf.speakers);
@@ -9,6 +9,8 @@ const canceled = isCanceled(conf);
 const note = cancellationNote(conf);
 const sovereign = conf.slug === "the-sovereign-summit-2027";
 const sovereigntyNz = conf.slug === "sovereignty-summit-2027";
+const promoCode = conferencePromoCode(conf);
+const promoPercent = conf.discount?.percent || 10;
 ---
 <article
   class:list={["card", canceled && "canceled", sovereign && "sovereign-card", sovereigntyNz && "sovereignty-summit-card"]}
@@ -21,7 +23,7 @@ const sovereigntyNz = conf.slug === "sovereignty-summit-2027";
   data-city={conf.city}
   data-region=""
   data-discount={conf.discount ? "1" : "0"}
-  data-code={conf.discount?.code || ""}
+  data-code={promoCode}
   data-attendance={conf.attendance || ""}
   data-speakers={speakers.join("|")}
   data-upcoming=""
@@ -40,12 +42,11 @@ const sovereigntyNz = conf.slug === "sovereignty-summit-2027";
   <div class="card-body">
     <div class="card-pills">
       {canceled && <span class="pill canceled-pill">CANCELED</span>}
-      {!canceled && conf.discount?.code && sovereign && (
-        <button class="pill sovereign-code" type="button" data-copy={conf.discount.code} data-copied={`Copied ${conf.discount.code}`}>
-          {conf.discount.percent || 10}% off with code {conf.discount.code}
+      {!canceled && promoCode && (
+        <button class="pill sovereign-code" type="button" data-copy={promoCode} data-copied={`Copied ${promoCode}`}>
+          {promoPercent}% off with code {promoCode}
         </button>
       )}
-      {!canceled && conf.discount?.code && !sovereign && <span class="pill">{conf.discount.percent || 10}% off</span>}
     </div>
     <h3><a href={conf.path} style="color:inherit">{conf.name}</a></h3>
     <div class="meta">{conf.dateLabel}{loc ? ` · ${loc}` : ""}</div>
@@ -54,9 +55,6 @@ const sovereigntyNz = conf.slug === "sovereignty-summit-2027";
     {speakers.length > 0 && canceled && <p class="card-speakers-label">{speakersSectionLabel(conf)}</p>}
     <SpeakerPills speakers={speakers} preview={4} />
     <div class="card-actions">
-      {!canceled && conf.discount?.code && !sovereign && (
-        <button class="code-pill" type="button" data-copy={conf.discount.code}>Copy {conf.discount.code}</button>
-      )}
       {!canceled && conf.ticketUrl && (
         <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">{archive ? "Source" : "Tickets"}</a>
       )}

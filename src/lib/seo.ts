@@ -1,4 +1,4 @@
-import { cancellationNote, isCanceled, isUpcoming, listedSpeakers, locationLabel, type Conference } from "./conferences";
+import { cancellationNote, hidesPromoCodes, isCanceled, isUpcoming, listedSpeakers, locationLabel, type Conference } from "./conferences";
 
 export const SITE = "https://www.proofofconference.com";
 export const ORG_NAME = "Proof of Conference";
@@ -195,12 +195,6 @@ export function itemListJsonLd(name: string, items: { name: string; path: string
 
 const TITLE_MAX = 60;
 const DESCRIPTION_MAX = 160;
-const NO_PROMO_CODE_EVENTS = [
-  /btc\s*prague/i,
-  /bitblock\s*boom/i,
-  /bitcoin ireland/i,
-];
-
 function cleanText(value: string) {
   return value.replace(/\s+/g, " ").trim();
 }
@@ -255,11 +249,6 @@ function conferencePlace(conf: Conference) {
 
 function conferenceHasOffer(conf: Conference) {
   return Boolean(conf.discount?.code || conf.discount?.label || conf.discount?.percent);
-}
-
-function hidesPromoCodes(conf: Conference) {
-  const haystack = `${conf.slug} ${conf.name} ${conf.path}`;
-  return NO_PROMO_CODE_EVENTS.some((pattern) => pattern.test(haystack));
 }
 
 function discountCode(conf: Conference) {

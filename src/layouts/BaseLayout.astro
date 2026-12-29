@@ -472,5 +472,19 @@ const signInRoles = [
     <script>
       import "../scripts/btc-price.js";
     </script>
+    <script>
+      if (!window.__pocCopyBound) {
+        window.__pocCopyBound = true;
+        document.body.addEventListener("click", (event) => {
+          const btn = event.target.closest("[data-copy]");
+          if (!(btn instanceof HTMLElement) || !btn.dataset.copy) return;
+          navigator.clipboard?.writeText(btn.dataset.copy).then(() => {
+            const original = btn.textContent;
+            btn.textContent = btn.dataset.copied || "Copied";
+            setTimeout(() => { btn.textContent = original; }, 1200);
+          }).catch(() => {});
+        });
+      }
+    </script>
   </body>
 </html>

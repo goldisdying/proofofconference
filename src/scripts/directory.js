@@ -503,10 +503,13 @@ document.getElementById("cal-next")?.addEventListener("click", () => {
   state.month = new Date(state.month.getFullYear(), state.month.getMonth() + 1, 1);
   renderCalendar();
 });
-document.body.addEventListener("click", (event) => {
-  const btn = event.target.closest("[data-copy]");
-  if (btn) copyCode(btn.dataset.copy, btn);
-});
+if (!window.__pocCopyBound) {
+  window.__pocCopyBound = true;
+  document.body.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-copy]");
+    if (btn) copyCode(btn.dataset.copy, btn);
+  });
+}
 
 const searchIndex = JSON.parse(document.getElementById("search-index")?.textContent || '{"speakers":[],"conferences":[],"places":[]}');
 

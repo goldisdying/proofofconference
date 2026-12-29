@@ -1025,7 +1025,7 @@ h1, h2, h3 {
   box-shadow: none;
   padding: 0;
 }
-.card.sovereign-card .sovereign-code {
+.card .sovereign-code {
   border: 0;
   cursor: pointer;
   font: inherit;
@@ -1033,8 +1033,8 @@ h1, h2, h3 {
   font-weight: 700;
   white-space: nowrap;
 }
-.card.sovereign-card .sovereign-code:hover,
-.card.sovereign-card .sovereign-code:focus-visible {
+.card .sovereign-code:hover,
+.card .sovereign-code:focus-visible {
   color: var(--orange-2);
   outline: none;
 }

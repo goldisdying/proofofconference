@@ -234,6 +234,16 @@ export function attendanceBucket(conf: Conference) {
   return "10000+";
 }
 
+export function hidesPromoCodes(conf: Conference) {
+  const haystack = `${conf.slug} ${conf.name} ${conf.path}`;
+  return /btc\s*prague/i.test(haystack) || /bitblock\s*boom/i.test(haystack) || /bitcoin ireland/i.test(haystack);
+}
+
+export function conferencePromoCode(conf: Conference) {
+  if (hidesPromoCodes(conf)) return "";
+  return (conf.discount?.code || "").trim();
+}
+
 export function conferenceBySlug(slug: string) {
   return conferences.find((conf) => conf.slug === slug);
 }
