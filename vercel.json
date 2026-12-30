@@ -19,6 +19,8 @@
     { "source": "/submit-speaker/index.html", "destination": "/submit-speaker/", "statusCode": 301 },
     { "source": "/:path*/index.html", "destination": "/:path*", "statusCode": 301 },
     { "source": "/:page(about|contact|speakers|privacy|terms).html", "destination": "/:page", "statusCode": 301 },
+    { "source": "/conferences/bitcoin-amsterdam", "destination": "/conferences/bitcoin-amsterdam-2026", "permanent": true },
+    { "source": "/conferences/bitcoin-amsterdam/", "destination": "/conferences/bitcoin-amsterdam-2026", "permanent": true },
     { "source": "/conferences/:slug.html", "destination": "/conferences/:slug", "statusCode": 301 },
     { "source": "/blog/:slug.html", "destination": "/blog/:slug", "statusCode": 301 },
     { "source": "/speakers/:slug.html", "destination": "/speakers/:slug", "statusCode": 301 },
