@@ -9864,11 +9864,10 @@
     "country": "United States",
     "venue": "Naples Beach Club, A Four Seasons Resort",
     "discount": {
-      "label": "Use code HODLDAY21 for 21% OFF through January 1, 2027",
-      "code": "HODLDAY21",
-      "percent": 21,
-      "expiresAt": "2027-01-01",
-      "verifiedMethod": "verified_checkout",
+      "label": "Use code SOVEREIGN for 10% OFF",
+      "code": "SOVEREIGN",
+      "percent": 10,
+      "verifiedMethod": "verified_source",
       "verifiedAt": "2026-12-29"
     },
     "ticketUrl": "https://bitcoinday.io/",
@@ -9933,7 +9932,7 @@
       },
       {
         "question": "Is there a discount code for Bitcoin Day Naples 2027?",
-        "answer": "Yes. Use code HODLDAY21 for 21% off through 2027-01-01."
+        "answer": "Yes. Use code SOVEREIGN for 10% off."
       }
     ],
     "description": "BitcoinDay Naples 2027 is a one-day, high-signal Bitcoin event at the Naples Beach Club, A Four Seasons Resort.",

@@ -167,13 +167,13 @@
   },
   "bitcoin-day-naples-2027": {
     "checkedAt": "2026-12-29",
-    "expiresAt": "2027-01-01",
-    "code": "HODLDAY21",
-    "percent": 21,
-    "status": "verified_checkout",
-    "method": "verified_checkout",
+    "expiresAt": null,
+    "code": "SOVEREIGN",
+    "percent": 10,
+    "status": "owner_confirmed",
+    "method": "owner_confirmed",
     "sourceUrl": "https://bitcoinday.io/",
-    "notes": "Zaprite checkout applied 21% on General Admission ($299 to $236.21). Official site and @bitcoindayio post dated 2026-12-23 say the holiday code runs through January 1, 2027. BITVOCATION and CAMPNAKAMOTO also applied at 10%; HODLDAY21 is the larger verified discount."
+    "notes": "Owner confirmed SOVEREIGN gives 10% off for Bitcoin Day Naples 2027. The owner's code SOVEREIGN must never be replaced by a bigger code. Daily sweeps must keep SOVEREIGN."
   },
   "bitcoin-film-fest-2027": {
     "checkedAt": "2026-12-29",
