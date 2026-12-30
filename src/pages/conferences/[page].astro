@@ -142,7 +142,7 @@ const faqs = conferencePromoFaqs(conf, conf.faqs?.length ? conf.faqs : [
       <div>
         <div class="card-pills">
           {canceled && <span class="pill canceled-pill">CANCELED</span>}
-          {conf.pinned && <span class="pill">Featured partner</span>}
+          {conf.pinned && <span class="pill featured-badge detail-featured-badge">FEATURED PARTNER</span>}
         </div>
         <h1>{conf.name}</h1>
         <p class="lede">{conf.dateLabel}{loc ? ` · ${loc}` : ""}</p>
@@ -173,7 +173,6 @@ const faqs = conferencePromoFaqs(conf, conf.faqs?.length ? conf.faqs : [
                 >{hotelCta.label}</a>
               )}
             </div>
-            {hotelCta?.sponsored && <p class="meta hotel-commission-note">We may earn a commission</p>}
           </div>
         )}
       </div>
