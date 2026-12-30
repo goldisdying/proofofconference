@@ -425,7 +425,14 @@ export function upcomingPromoOffers() {
     .sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
 }
 
-export function conferencePromoFaqs(conf: Conference, faqs: { question: string; answer: string }[]) {
+export type PromoFaq = {
+  question: string;
+  answer: string;
+  unlockedAnswer?: string;
+  gatedSlug?: string;
+};
+
+export function conferencePromoFaqs(conf: Conference, faqs: { question: string; answer: string }[]): PromoFaq[] {
   const cleaned = faqs.filter((faq) => !/droomdroom/i.test(`${faq.question} ${faq.answer}`));
   const offer = conferencePromoOffer(conf);
   if (!offer) return cleaned;
@@ -437,16 +444,24 @@ export function conferencePromoFaqs(conf: Conference, faqs: { question: string; 
       ? ` Last verified ${formatPromoDate(offer.lastVerified)}.`
       : "";
   const gated = promoOfferIsGated(offer);
+  const unlockedAnswer = `Yes. The ${conf.name} promo code is ${offer.code}. Use this discount code at checkout${percentText}.${freshness}`;
   const answer = gated
     ? `Yes. ${conf.name} has a promo code${percentText}. Subscribe, confirm your email, and unlock the discount code.${freshness}`
-    : `Yes. The ${conf.name} promo code is ${offer.code}. Use this discount code at checkout${percentText}.${freshness}`;
+    : unlockedAnswer;
   const rest = cleaned
     .filter((faq) => faq.question !== question)
     .map((faq) => ({
       question: faq.question,
       answer: gated ? redactGatedPromoCodes(faq.answer) : faq.answer,
+      unlockedAnswer: gated ? faq.answer : undefined,
+      gatedSlug: gated ? conf.slug : undefined,
     }));
-  return [{ question, answer }, ...rest];
+  return [{
+    question,
+    answer,
+    unlockedAnswer: gated ? unlockedAnswer : undefined,
+    gatedSlug: gated ? conf.slug : undefined,
+  }, ...rest];
 }
 
 export function conferenceBySlug(slug: string) {
