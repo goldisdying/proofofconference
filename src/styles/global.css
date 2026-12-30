@@ -15,6 +15,10 @@
   --header: 72px;
   --font: "Plus Jakarta Sans", system-ui, sans-serif;
   --display: "Fraunces", Georgia, serif;
+  --promo-pill-bg: rgba(253, 145, 10, 0.14);
+  --promo-pill-fg: var(--orange);
+  --promo-pill-weight: 700;
+  --promo-pill-radius: 999px;
 }
 
 * { box-sizing: border-box; }
@@ -413,12 +417,12 @@ h1, h2, h3 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-radius: 999px;
+  border-radius: var(--promo-pill-radius);
   padding: 5px 10px;
   font-size: 0.75rem;
-  font-weight: 700;
-  background: rgba(253, 145, 10, 0.14);
-  color: var(--orange);
+  font-weight: var(--promo-pill-weight);
+  background: var(--promo-pill-bg);
+  color: var(--promo-pill-fg);
 }
 
 .toolbar {
@@ -808,15 +812,17 @@ h1, h2, h3 {
   justify-content: center;
   max-width: calc(100% - 24px);
   padding: 10px 20px;
-  border-radius: 999px;
-  background: var(--orange);
-  color: var(--orange-ink);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(0, 0, 0, 0.18);
+  border-radius: var(--promo-pill-radius);
+  background-color: rgba(20, 16, 12, 0.82);
+  background-image: linear-gradient(var(--promo-pill-bg), var(--promo-pill-bg));
+  color: var(--promo-pill-fg);
+  border: 0;
+  box-shadow: none;
   font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
+  font-weight: var(--promo-pill-weight);
+  letter-spacing: 0.04em;
   line-height: 1;
+  text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
 }
