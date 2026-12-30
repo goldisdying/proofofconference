@@ -9809,7 +9809,13 @@
     "state": "",
     "country": "El Salvador",
     "venue": "El Encanto Country Club",
-    "discount": null,
+    "discount": {
+      "label": "Use code BIES for 21% OFF",
+      "code": "BIES",
+      "percent": 21,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-30"
+    },
     "ticketUrl": "https://bitcoingolfinvitational.com/",
     "speakers": [
       "Max Keiser",
@@ -9867,8 +9873,8 @@
       "label": "Use code SOVEREIGN for 10% OFF",
       "code": "SOVEREIGN",
       "percent": 10,
-      "verifiedMethod": "verified_source",
-      "verifiedAt": "2026-12-29"
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://bitcoinday.io/",
     "speakers": [
@@ -10023,7 +10029,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://thesovereignsummit.com/",
     "hotelUrl": "https://thesovereignsummit.com/hotel",
@@ -10117,7 +10123,7 @@
       "code": "AWESOME",
       "percent": 15,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://www.bitcoinbay.foundation/sound-money-soiree",
     "speakers": [],
@@ -10436,7 +10442,13 @@
     "state": "",
     "country": "Netherlands",
     "venue": "Koepelgevangenis",
-    "discount": null,
+    "discount": {
+      "label": "Use code BITVOCATION for 10% OFF",
+      "code": "BITVOCATION",
+      "percent": 10,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-30"
+    },
     "ticketUrl": "https://nl27.adoptingbitcoin.org",
     "speakers": [],
     "attendance": 750,
@@ -10572,7 +10584,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_source",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://tickets.b.tc/affiliate/fomo/event/bitcoin-2027",
     "speakers": [],
@@ -10653,7 +10665,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_source",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://mena.b.tc/",
     "speakers": [],
@@ -10712,7 +10724,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_source",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://b.tc/conference",
     "speakers": [],
@@ -10776,7 +10788,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_source",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://japan.b.tc/",
     "speakers": [],
@@ -11007,7 +11019,7 @@
       "code": "BITVOCATION",
       "percent": 10,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://pretix.twentyone.ist/abct/2027/",
     "speakers": [],
@@ -11310,8 +11322,8 @@
       "label": "Use code FOMO for 10% OFF",
       "code": "FOMO",
       "percent": 10,
-      "verifiedMethod": "verified_source",
-      "verifiedAt": "2026-12-29"
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://miningdisrupt.com/attend?cart=1&code=FOMO",
     "speakers": [],
@@ -11527,7 +11539,7 @@
       "code": "PGS",
       "percent": 20,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://btcpp.dev/latam27",
     "speakers": [],
@@ -12053,7 +12065,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_source",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://tickets.b.tc/event/bitcoin-hong-kong-2027",
     "speakers": [],
@@ -12103,7 +12115,13 @@
     "state": "",
     "country": "Finland",
     "venue": "Cable Factory (Kaapelitehdas)",
-    "discount": null,
+    "discount": {
+      "label": "Use code BITVOCATION for 10% OFF",
+      "code": "BITVOCATION",
+      "percent": 10,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-30"
+    },
     "ticketUrl": "https://btchel.com/event/btchel-2027/",
     "speakers": [],
     "attendance": null,
@@ -12404,7 +12422,7 @@
       "code": "PGS",
       "percent": 20,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://btcpp.dev/africa27",
     "speakers": [],
@@ -12463,7 +12481,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://ba-tickets.b.tc/696f6ceba7a54d32a3fb09fee76c3c38",
     "speakers": [],
@@ -17320,7 +17338,7 @@
       "code": "PGS",
       "percent": 20,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://btcpp.dev/euro27",
     "speakers": [],
@@ -17379,7 +17397,7 @@
       "code": "PGS",
       "percent": 20,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://btcpp.dev/usa27",
     "speakers": [],
