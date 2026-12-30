@@ -22,7 +22,7 @@ import { blogIndexDescription, blogIndexTitle, breadcrumbJsonLd, graph, itemList
     <div class="blog-grid" style="margin-top:22px">
       {blogIndex.map((post) => (
         <a class="blog-card" href={post.path}>
-          <img src={post.image} alt={post.title} loading="lazy" width="640" height="360" />
+          <img src={post.image} alt={post.imageAlt || post.title} loading="lazy" width="640" height="360" />
           <div>
             <div class="meta">{post.datePublished}{post.lang === "es" ? " · Español" : ""}</div>
             <h2 style="font-size:1.15rem">{post.title}</h2>
