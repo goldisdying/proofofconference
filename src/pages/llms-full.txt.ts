@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { activeConferences, conferencePromoCode, historicalConferences, isUpcoming, listedSpeakers, locationLabel } from "../lib/conferences";
+import { activeConferences, conferencePromoOffer, historicalConferences, isUpcoming, listedSpeakers, locationLabel, promoOfferIsGated } from "../lib/conferences";
 import blogIndex from "../data/blog-index.json";
 
 export const GET: APIRoute = () => {
@@ -24,8 +24,9 @@ export const GET: APIRoute = () => {
     lines.push(`- Location: ${locationLabel(conf) || "TBA"}`);
     lines.push(`- Venue: ${conf.venue || "TBA"}`);
     lines.push(`- Speakers: ${listedSpeakers(conf.speakers).slice(0, 20).join(", ") || "Not yet published"}`);
-    const promoCode = conferencePromoCode(conf);
-    lines.push(`- Discount: ${promoCode ? `code ${promoCode}` : conf.discount?.label && !conf.discount?.code ? conf.discount.label : "None listed"}`);
+    const offer = conferencePromoOffer(conf);
+    const promoCode = offer && !promoOfferIsGated(offer) ? offer.code : "";
+    lines.push(`- Discount: ${promoCode ? `code ${promoCode}` : offer ? `${offer.percent != null ? `${offer.percent}% ` : ""}promo code` : conf.discount?.label && !conf.discount?.code ? conf.discount.label : "None listed"}`);
     lines.push(`- Tickets: ${conf.ticketUrl || "See conference page"}`);
     lines.push("");
   }

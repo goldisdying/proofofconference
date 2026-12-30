@@ -346,6 +346,75 @@ export function conferencePromoCode(conf: Conference) {
   return conferencePromoOffer(conf)?.code || "";
 }
 
+export const KIT_NEWSLETTER_FORM_ACTION = "https://app.kit.com/forms/8960292/subscriptions";
+export const KIT_POPUP_FORM_ACTION = "https://app.kit.com/forms/9003632/subscriptions";
+const PUBLIC_PROMO_CODES = new Set(["FOMO", "SOVEREIGN"]);
+
+export function isPublicPromoCode(code: string | null | undefined) {
+  return PUBLIC_PROMO_CODES.has(String(code || "").trim().toUpperCase());
+}
+
+export function promoOfferIsGated(offer: PromoOffer | null | undefined) {
+  return Boolean(offer?.code && !isPublicPromoCode(offer.code));
+}
+
+export function unlockPromoLabel(percent: number | null | undefined) {
+  return typeof percent === "number" && Number.isFinite(percent) ? `Unlock ${percent}% off` : "Unlock promo code";
+}
+
+export function gatedPromoMap() {
+  const map: Record<string, { code: string; percent: number | null; name: string }> = {};
+  for (const conf of conferences) {
+    const offer = conferencePromoOffer(conf);
+    if (!offer || !promoOfferIsGated(offer)) continue;
+    map[conf.slug] = { code: offer.code, percent: offer.percent, name: conf.name };
+  }
+  return map;
+}
+
+export function gatedPromoCodeList() {
+  return [...new Set(Object.values(gatedPromoMap()).map((item) => item.code))];
+}
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export function redactGatedPromoCodes(text: string) {
+  let output = String(text || "");
+  for (const code of gatedPromoCodeList()) {
+    output = output.replace(new RegExp(`\\b${escapeRegExp(code)}\\b`, "gi"), "newsletter promo code");
+  }
+  return output;
+}
+
+export function publicPromoCode(conf: Conference) {
+  const offer = conferencePromoOffer(conf);
+  if (!offer || promoOfferIsGated(offer)) return "";
+  return offer.code;
+}
+
+export function publicDiscountFeedValue(conf: Conference) {
+  const offer = conferencePromoOffer(conf);
+  if (!offer) return null;
+  if (!promoOfferIsGated(offer)) return offer.code;
+  return offer.percent != null ? `${offer.percent}% promo code` : "promo code";
+}
+
+export function publicDiscountLabel(conf: Conference) {
+  const offer = conferencePromoOffer(conf);
+  if (offer) {
+    if (promoOfferIsGated(offer)) {
+      return offer.percent != null
+        ? `${offer.percent}% off with a ${conf.name} promo code`
+        : `${conf.name} promo code`;
+    }
+    return offer.percent != null ? `Use code ${offer.code} for ${offer.percent}% off` : `Use code ${offer.code}`;
+  }
+  if (conf.discount?.label && !conf.discount?.code) return redactGatedPromoCodes(conf.discount.label);
+  return "";
+}
+
 export function upcomingPromoOffers() {
   return listedConferences()
     .concat(activeConferences().filter((conf) => conf.hideFromDirectory))
@@ -365,8 +434,17 @@ export function conferencePromoFaqs(conf: Conference, faqs: { question: string; 
     : offer.lastVerified
       ? ` Last verified ${formatPromoDate(offer.lastVerified)}.`
       : "";
-  const answer = `Yes. The ${conf.name} promo code is ${offer.code}. Use this discount code at checkout${percentText}.${freshness}`;
-  return [{ question, answer }, ...cleaned.filter((faq) => faq.question !== question)];
+  const gated = promoOfferIsGated(offer);
+  const answer = gated
+    ? `Yes. ${conf.name} has a promo code${percentText}. Subscribe to the Proof of Conference newsletter to unlock the discount code.${freshness}`
+    : `Yes. The ${conf.name} promo code is ${offer.code}. Use this discount code at checkout${percentText}.${freshness}`;
+  const rest = cleaned
+    .filter((faq) => faq.question !== question)
+    .map((faq) => ({
+      question: faq.question,
+      answer: gated ? redactGatedPromoCodes(faq.answer) : faq.answer,
+    }));
+  return [{ question, answer }, ...rest];
 }
 
 export function conferenceBySlug(slug: string) {

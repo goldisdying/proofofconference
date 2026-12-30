@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { activeConferences, conferencePromoCode, historicalConferences, isUpcoming, locationLabel } from "../lib/conferences";
+import { activeConferences, historicalConferences, isUpcoming, locationLabel, promoOfferIsGated, conferencePromoOffer } from "../lib/conferences";
 import { speakers } from "../lib/speakers";
 
 export const GET: APIRoute = () => {
@@ -18,8 +18,13 @@ export const GET: APIRoute = () => {
     "## Upcoming Bitcoin conferences",
     "",
     ...upcoming.map((conf) => {
-      const promoCode = conferencePromoCode(conf);
-      const discount = promoCode ? `; discount code ${promoCode}` : conf.discount?.label && !conf.discount?.code ? `; ${conf.discount.label}` : "";
+      const offer = conferencePromoOffer(conf);
+      const promoCode = offer && !promoOfferIsGated(offer) ? offer.code : "";
+      const discount = promoCode
+        ? `; discount code ${promoCode}`
+        : offer
+          ? `; ${offer.percent != null ? `${offer.percent}% ` : ""}promo code`
+          : conf.discount?.label && !conf.discount?.code ? `; ${conf.discount.label}` : "";
       return `- ${conf.name}: ${conf.dateLabel}; ${locationLabel(conf) || "location TBA"}${conf.venue ? `; ${conf.venue}` : ""}${discount}. https://www.proofofconference.com${conf.path}`;
     }),
     "",

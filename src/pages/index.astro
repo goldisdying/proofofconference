@@ -4,11 +4,12 @@ import ConferenceCard from "../components/ConferenceCard.astro";
 import PartnerCard from "../components/PartnerCard.astro";
 import Newsletter from "../components/Newsletter.astro";
 import FaqList from "../components/FaqList.astro";
+import GatedPromo from "../components/GatedPromo.astro";
 import {
   activeConferences,
   ads,
   attendanceBucket,
-  conferencePromoCode,
+  conferencePromoOffer,
   conferenceYearCounts,
   isCanceled,
   isUpcoming,
@@ -241,7 +242,7 @@ const faqs = [
             <span class="event-date">{conf.dateLabel}</span>
             {(conf.city || conf.state || conf.country) && <span class="event-meta">{[conf.city, conf.state || conf.country].filter(Boolean).join(", ")}</span>}
             {conf.venue && <span class="event-meta">{conf.venue}</span>}
-            {conferencePromoCode(conf) && <span class="event-code">Discount code {conferencePromoCode(conf)}</span>}
+            {conferencePromoOffer(conf) && <span class="event-code"><GatedPromo conf={conf} view="event-code" /></span>}
           </a>
         </li>
       ))}

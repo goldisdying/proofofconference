@@ -3,7 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Newsletter from "../../components/Newsletter.astro";
 import FactBlock from "../../components/FactBlock.astro";
 import FaqList from "../../components/FaqList.astro";
-import { canceledEventBanner, conferencePromoCode, conferencePromoFaqs, conferencePromoOffer, conferences, formatPromoDate, isCanceled, isHistorical, listedSpeakers, locationLabel, regionOf, speakersSectionLabel, type Conference } from "../../lib/conferences";
+import GatedPromo from "../../components/GatedPromo.astro";
+import { canceledEventBanner, conferencePromoFaqs, conferencePromoOffer, conferences, formatPromoDate, isCanceled, isHistorical, listedSpeakers, locationLabel, promoOfferIsGated, publicDiscountLabel, regionOf, speakersSectionLabel, type Conference } from "../../lib/conferences";
 import { speakerHref } from "../../lib/speakers";
 import { breadcrumbJsonLd, conferenceDescription, conferenceTitle, eventJsonLd, faqJsonLd, graph } from "../../lib/seo";
 import blogIndex from "../../data/blog-index.json";
@@ -100,7 +101,7 @@ const sovereigntyNz = conf.slug === "sovereignty-summit-2027";
 const moments = (conf.notableMoments || []).map((moment) => moment.trim()).filter(Boolean);
 const sources = (conf.sources || []).map((source) => source.trim()).filter(Boolean);
 const promoOffer = canceled ? null : conferencePromoOffer(conf);
-const promoCode = promoOffer?.code || conferencePromoCode(conf);
+const promoGated = promoOfferIsGated(promoOffer);
 const promoPercent = promoOffer?.percent;
 const promoFreshness = promoOffer?.partnerCode
   ? "Partner code"
@@ -147,10 +148,10 @@ const faqs = conferencePromoFaqs(conf, conf.faqs?.length ? conf.faqs : [
           <div class="promo-offer" role="status">
             {promoOffer.specialOffer && <p class="kicker">Special Offer</p>}
             <p class="promo-offer-line">
-              <strong>{conf.name} promo code: {promoOffer.code}{promoPercent != null ? ` (${promoPercent}% off)` : ""}</strong>
+              <GatedPromo conf={conf} view="detail-line" />
             </p>
             <div class="card-actions">
-              <button class="code-pill" type="button" data-copy={promoOffer.code} data-copied={`Copied ${promoOffer.code}`}>{promoOffer.code}</button>
+              <GatedPromo conf={conf} view="detail-copy" />
             </div>
             {promoFreshness && <p class="meta">{promoFreshness}</p>}
           </div>
@@ -159,7 +160,7 @@ const faqs = conferencePromoFaqs(conf, conf.faqs?.length ? conf.faqs : [
         {!canceled && (
           <div class="card-actions">
             {conf.ticketUrl && <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">{archive ? "Read source" : "Get tickets"}</a>}
-            {promoCode && <button class="code-pill" type="button" data-copy={promoCode}>Copy {promoCode}</button>}
+            {promoOffer && <GatedPromo conf={conf} view="copy-code" />}
           </div>
         )}
       </div>
@@ -188,17 +189,19 @@ const faqs = conferencePromoFaqs(conf, conf.faqs?.length ? conf.faqs : [
         <p class="kicker">{promoOffer.specialOffer ? "Special Offer" : "Ticket offer"}</p>
         <h2>{conf.name} promo code and discount code</h2>
         <p>
-          The {conf.name} discount code is {promoOffer.code}. Enter this promo code at checkout{promoPercent != null ? ` for ${promoPercent}% off` : ""}.
+          {promoGated
+            ? `${conf.name} has a promo code${promoPercent != null ? ` for ${promoPercent}% off` : ""}. Unlock the discount code with the newsletter to copy it and enter it at checkout.`
+            : `The ${conf.name} discount code is ${promoOffer.code}. Enter this promo code at checkout${promoPercent != null ? ` for ${promoPercent}% off` : ""}.`}
           {promoFreshness ? ` ${promoFreshness}.` : ""}
         </p>
-        <button class="primary-btn" type="button" data-copy={promoOffer.code}>Copy promo code</button>
+        <GatedPromo conf={conf} view="offer-copy" />
       </div>
     )}
     {!canceled && !promoOffer && conf.discount && !conf.discount.code && (
       <div class="newsletter" style="margin-top:18px">
         <p class="kicker">Ticket offer</p>
         <h2>Discount available</h2>
-        <p>{conf.discount.label}</p>
+        <p>{publicDiscountLabel(conf) || conf.discount.label}</p>
       </div>
     )}
 

@@ -1,0 +1,76 @@
+---
+import { gatedPromoMap, KIT_POPUP_FORM_ACTION } from "../lib/conferences";
+
+const gatedPromos = gatedPromoMap();
+---
+<script type="application/json" id="poc-gated-promos" set:html={JSON.stringify(gatedPromos)} />
+
+<dialog
+  class="promo-unlock-dialog"
+  id="promo-unlock-dialog"
+  data-promo-unlock-dialog
+  aria-labelledby="promo-unlock-title"
+  aria-describedby="promo-unlock-copy"
+>
+  <form class="promo-unlock-form" data-kit-form data-unlock-form action={KIT_POPUP_FORM_ACTION} method="post">
+    <div class="promo-unlock-top">
+      <div>
+        <p class="kicker">Newsletter</p>
+        <h2 id="promo-unlock-title">Unlock every conference discount</h2>
+      </div>
+      <button class="promo-unlock-close" type="button" data-unlock-close aria-label="Close unlock form">Close</button>
+    </div>
+    <p id="promo-unlock-copy">Enter your email to join the Proof of Conference newsletter. We'll reveal every gated conference discount on this site as soon as you subscribe. Check your inbox to confirm your subscription.</p>
+    <label class="promo-unlock-label" for="promo-unlock-email">Email</label>
+    <input
+      id="promo-unlock-email"
+      type="email"
+      name="email_address"
+      required
+      autocomplete="email"
+      inputmode="email"
+      placeholder="Enter your email"
+      data-unlock-email
+    />
+    <p class="form-status" data-form-status hidden role="status" aria-live="polite"></p>
+    <button class="primary-btn" type="submit">Unlock discounts</button>
+  </form>
+</dialog>
+
+<div
+  class="newsletter-popup"
+  id="newsletter-popup"
+  data-newsletter-popup
+  hidden
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="newsletter-popup-title"
+  aria-describedby="newsletter-popup-copy"
+>
+  <div class="newsletter-popup-card">
+    <div class="newsletter-popup-top">
+      <p class="kicker">Conference alerts</p>
+      <button class="promo-unlock-close" type="button" data-popup-close aria-label="Dismiss newsletter signup">Close</button>
+    </div>
+    <h2 id="newsletter-popup-title">Get the latest Bitcoin conference updates</h2>
+    <p id="newsletter-popup-copy">Get the latest Bitcoin conference updates and unlock every conference discount.</p>
+    <form data-kit-form data-popup-form action={KIT_POPUP_FORM_ACTION} method="post">
+      <label class="promo-unlock-label" for="newsletter-popup-email">Email</label>
+      <input
+        id="newsletter-popup-email"
+        type="email"
+        name="email_address"
+        required
+        autocomplete="email"
+        inputmode="email"
+        placeholder="Enter your email"
+      />
+      <p class="form-status" data-form-status hidden role="status" aria-live="polite"></p>
+      <button class="primary-btn" type="submit">Subscribe and unlock</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  import "../scripts/promo-gate.js";
+</script>

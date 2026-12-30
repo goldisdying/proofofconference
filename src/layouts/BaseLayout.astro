@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Logo from "../components/Logo.astro";
+import PromoGate from "../components/PromoGate.astro";
 import { SPEAKER_BOOKING_PILOTS } from "../lib/speaker-booking";
 import ads from "../data/ads.json";
 import { absoluteUrl, organizationJsonLd } from "../lib/seo";
@@ -79,6 +80,13 @@ const signInRoles = [
       gtag('config', 'G-JS07Z38EX9');
     </script>
     <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", ...organizationJsonLd() })} />
+    <script is:inline>
+      try {
+        if (localStorage.getItem("poc-promo-unlock") === "1" || localStorage.getItem("poc-newsletter-subscriber") === "1") {
+          document.documentElement.classList.add("poc-promos-unlocked");
+        }
+      } catch {}
+    </script>
     <slot name="head" />
   </head>
   <body>
@@ -473,6 +481,7 @@ const signInRoles = [
         });
       }
     </script>
+    <PromoGate />
     <script>
       import "../scripts/btc-price.js";
     </script>
