@@ -135,6 +135,7 @@
   {
     "name": "Aaron van Wirdum",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-2026",
       "bitcoin-mena-2025",
       "bitcoin-2025",
@@ -149,7 +150,7 @@
       "bitcoin-2019-san-francisco",
       "breaking-bitcoin-2019"
     ],
-    "count": 13
+    "count": 14
   },
   {
     "name": "Abderrahman Ghiadi",
@@ -246,6 +247,8 @@
   {
     "name": "Abubakar Nur Khalil",
     "conferences": [
+      "africa-bitcoin-conference-2026",
+      "bitcoin-amsterdam-2026",
       "baltic-honeybadger-2025",
       "africa-bitcoin-conference-2024",
       "baltic-honeybadger-2024",
@@ -257,14 +260,15 @@
       "africa-bitcoin-conference-2022",
       "bitcoin-2022-miami"
     ],
-    "count": 10
+    "count": 12
   },
   {
     "name": "Abubakar Sadiq Ismail",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "baltic-honeybadger-2025"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Achyut Katiyar",
@@ -290,7 +294,8 @@
   {
     "name": "Adam Back",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "btc-prague-2025",
       "lugano-plan-b-forum-2026",
       "bitcoin-helsinki-2026",
       "btc-prague",
@@ -318,7 +323,7 @@
       "scaling-bitcoin-milan-2016",
       "scaling-bitcoin-hong-kong-2015"
     ],
-    "count": 27
+    "count": 28
   },
   {
     "name": "Adam Bartha",
@@ -414,7 +419,7 @@
   {
     "name": "Adam Krellenstein",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -613,9 +618,10 @@
   {
     "name": "Advaxe Ndayisenga",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "adopting-bitcoin-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Ady Shimony",
@@ -838,11 +844,12 @@
   {
     "name": "Alejandra Guajardo",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "mad-bitcoin-summit-2026",
       "bitcoin-2025",
       "adopting-bitcoin-2024"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "Alejandra Guajardo Sada",
@@ -928,6 +935,7 @@
   {
     "name": "Aleksandar Svetski",
     "conferences": [
+      "btc-prague-2025",
       "bitcoin-rodeo-2026",
       "btc-prague",
       "bitcoin-mena-2025",
@@ -935,7 +943,7 @@
       "bitcoin-atlantis-2024",
       "bitcoin-2021-miami"
     ],
-    "count": 6
+    "count": 7
   },
   {
     "name": "Aleksei Moskvin",
@@ -1137,9 +1145,10 @@
   {
     "name": "Alex Li",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "bitcoin-2025"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Alex Mann",
@@ -1183,7 +1192,7 @@
   {
     "name": "Alex Pilař",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "btc-prague",
       "btc-prague-2023"
     ],
@@ -1271,9 +1280,10 @@
   {
     "name": "Alex Waltz",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitfest-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Alex Witt",
@@ -1399,7 +1409,7 @@
   {
     "name": "Alexandre Laizet",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-asia",
       "btc-prague",
       "mad-bitcoin-summit-2026",
@@ -1414,9 +1424,10 @@
   {
     "name": "Alexandre Stachtchenko",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "surfin-bitcoin-2023"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Alexei Semischastov",
@@ -1566,12 +1577,13 @@
   {
     "name": "Allen Helm",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-2026",
       "bitcoin-mena-2025",
       "bitcoin-2025"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Allison Steele",
@@ -1630,14 +1642,15 @@
   {
     "name": "Amanda Fabiano",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-2026",
       "bitcoin-amsterdam-2024",
       "bitcoin-asia-2024",
       "bitcoin-2022-miami",
       "bitcoin-2021-miami"
     ],
-    "count": 6
+    "count": 7
   },
   {
     "name": "Amber Harris",
@@ -2079,12 +2092,13 @@
   {
     "name": "André Dragosch",
     "conferences": [
+      "bitcoin-amsterdam-2025",
       "bitcoin-oesterreich-2027",
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2026",
       "btc-prague",
       "mad-bitcoin-summit-2026"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "André Loja",
@@ -2576,7 +2590,7 @@
   {
     "name": "Arjen",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -2606,7 +2620,7 @@
   {
     "name": "Arno",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -2970,7 +2984,7 @@
   {
     "name": "Bam Alasi",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -2984,12 +2998,13 @@
   {
     "name": "Bart Mol",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "btc-prague",
       "bitcoin-2025",
       "bitcoin-amsterdam-2022"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Barun Kar",
@@ -3001,7 +3016,7 @@
   {
     "name": "Bas Lemmens",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -3022,7 +3037,7 @@
   {
     "name": "Bastien Taquet",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "lugano-plan-b-forum-2026",
       "bitcoin-2026"
     ],
@@ -3031,7 +3046,7 @@
   {
     "name": "Bastien Teinturier",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "surfin-bitcoin-2023",
       "tabconf-2022",
       "adopting-bitcoin-2021",
@@ -3160,7 +3175,7 @@
   {
     "name": "Ben Cowen",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2025"
     ],
     "count": 2
@@ -3245,6 +3260,7 @@
   {
     "name": "Ben Perrin",
     "conferences": [
+      "btc-prague-2025",
       "mining-disrupt-2026",
       "bitcoin-rodeo-2026",
       "baltic-honeybadger-2025",
@@ -3254,7 +3270,7 @@
       "btc-prague-2023",
       "bitcoin-2021-miami"
     ],
-    "count": 8
+    "count": 9
   },
   {
     "name": "Ben Prentice",
@@ -3340,6 +3356,7 @@
   {
     "name": "Ben Werkman",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "midwest-bitcoin-summit-2026",
       "btc-prague",
       "strategy-world-2026",
@@ -3347,7 +3364,7 @@
       "baltic-honeybadger-2025",
       "bitcoin-2025"
     ],
-    "count": 6
+    "count": 7
   },
   {
     "name": "Ben Woosley",
@@ -3469,6 +3486,7 @@
   {
     "name": "Bernard Parah",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "africa-bitcoin-conference-2024",
       "africa-bitcoin-conference-2023",
       "bitcoin-2023-miami",
@@ -3477,7 +3495,7 @@
       "bitcoin-2022-miami",
       "adopting-bitcoin-2021"
     ],
-    "count": 7
+    "count": 8
   },
   {
     "name": "Bernardo Braga",
@@ -3489,20 +3507,22 @@
   {
     "name": "Bert de Groot",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "noderunners-conference-2026",
       "freedom-tech-summit-2026",
       "bitcoin-atlantis-2024"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Bert Slagter",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-amsterdam-2022"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Besotted",
@@ -3705,10 +3725,11 @@
   {
     "name": "Bitmaker",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "acelerando-bitcoin-2026",
       "barcelona-cyphers-conference-2026"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Bitoshi Blockamoto",
@@ -3861,7 +3882,7 @@
   {
     "name": "Bob Davidoff",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "pacific-bitcoin-2022"
     ],
     "count": 2
@@ -4052,7 +4073,7 @@
   {
     "name": "Brady Swenson",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitblockboom-2026",
       "pacific-bitcoin-2022"
     ],
@@ -4075,11 +4096,12 @@
   {
     "name": "Bram Kanstein",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "noderunners-conference-2026",
       "bitcoin-2025"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "Brandon Arvanaghi",
@@ -4091,7 +4113,7 @@
   {
     "name": "Brandon Bailey",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2025"
     ],
     "count": 2
@@ -4126,11 +4148,12 @@
   {
     "name": "Brandon Green",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-plus-plus-nevada-2026",
       "bitcoin-mena-2025",
       "bitcoin-2022-miami"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "Brandon Iglesias",
@@ -4144,7 +4167,8 @@
   {
     "name": "Brandon Keys",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "btc-prague",
       "bitcoin-2026",
       "bitcoin-medellin-2026",
@@ -4152,7 +4176,7 @@
       "bitcoin-atlantis-2024",
       "adopting-bitcoin-2023"
     ],
-    "count": 7
+    "count": 8
   },
   {
     "name": "Brandon Lucas",
@@ -4246,7 +4270,7 @@
   {
     "name": "Brett Reeves",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -4299,7 +4323,7 @@
   {
     "name": "Brian Dixon",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2026",
       "bitcoin-mena-2025",
       "bitcoin-2025"
@@ -4328,12 +4352,13 @@
   {
     "name": "Brian Hirschfield",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "midwest-bitcoin-summit-2026",
       "btc-prague",
       "bitcoin-2026",
       "the-canadian-bitcoin-conference-2025"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Brian Hoonjong Lee",
@@ -4427,10 +4452,11 @@
   {
     "name": "Bright Kportiklah",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "bitcoin-plus-plus-germany-2026",
       "bitcoin-plus-plus-kenya-2026"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Brindon Mwiine",
@@ -4456,7 +4482,7 @@
   {
     "name": "Brinkie Noderunner",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -4755,7 +4781,7 @@
   {
     "name": "Calle",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-plus-plus-germany-2026",
       "freedom-tech-summit-2026",
       "opnext-2026",
@@ -4806,7 +4832,7 @@
   {
     "name": "Cameron & Tyler Winklevoss",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2021-miami"
     ],
     "count": 2
@@ -4970,9 +4996,10 @@
   {
     "name": "Carlos Marques",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-atlantis-2024"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Carlos Miguel Rivas Carrillo",
@@ -5218,11 +5245,12 @@
   {
     "name": "Charles Guillemet",
     "conferences": [
+      "btc-prague-2025",
       "btc-prague-2024",
       "surfin-bitcoin-2021",
       "breaking-bitcoin-2019"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "Charles Hill",
@@ -5441,7 +5469,7 @@
   {
     "name": "Chris Kiew-Smith",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -5531,14 +5559,15 @@
   {
     "name": "Chris Seedor",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-helsinki-2026",
       "bitcoin-asia",
       "btc-prague",
       "bitcoin-plus-plus-austria-2026",
       "bitcoin-2026"
     ],
-    "count": 6
+    "count": 7
   },
   {
     "name": "Chris Stewart",
@@ -5581,7 +5610,7 @@
   {
     "name": "Christian Angermayer",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -5874,10 +5903,11 @@
   {
     "name": "Claire Chisholm",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "btc-prague"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Claire Marrinan",
@@ -6155,13 +6185,14 @@
   {
     "name": "Cory Klippsten",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitblockboom-2026",
       "btc-in-dc-2025",
       "pacific-bitcoin-2023",
       "pacific-bitcoin-2022",
       "bitcoin-2021-miami"
     ],
-    "count": 5
+    "count": 6
   },
   {
     "name": "Cory Morgan",
@@ -6187,12 +6218,13 @@
   {
     "name": "Craig Deutsch",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-mena-2025",
       "bitcoin-2025",
       "bitcoin-2023-miami"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Craig Nilsson",
@@ -6473,7 +6505,8 @@
   {
     "name": "Dan Held",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-asia-2024",
       "bitcoin-2023-miami",
       "bitcoin-amsterdam-2022",
@@ -6484,7 +6517,7 @@
       "baltic-honeybadger-2019",
       "bitcoin-2019-san-francisco"
     ],
-    "count": 10
+    "count": 11
   },
   {
     "name": "Dan Hersey",
@@ -6569,10 +6602,11 @@
   {
     "name": "Dan Webb",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-2026",
       "bitcoin-mena-2025"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Dana Criswell",
@@ -6660,7 +6694,7 @@
   {
     "name": "Daniel Jonsson",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2026",
       "bitcoin-mena-2025",
       "bitcoin-atlantis-2024"
@@ -6698,6 +6732,7 @@
   {
     "name": "Daniel Prince",
     "conferences": [
+      "btc-prague-2025",
       "bitfest-2026",
       "bitcoin-helsinki-2026",
       "btc-prague",
@@ -6711,7 +6746,7 @@
       "bitcoin-2023-miami",
       "bitcoin-amsterdam-2022"
     ],
-    "count": 12
+    "count": 13
   },
   {
     "name": "Daniel R",
@@ -6833,7 +6868,7 @@
   {
     "name": "Daniël Mol",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -7073,7 +7108,7 @@
   {
     "name": "David Bailey",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-asia",
       "bitcoin-2026",
       "bitcoin-investor-week-2026",
@@ -7172,7 +7207,7 @@
   {
     "name": "David Johansson",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -7394,7 +7429,7 @@
   {
     "name": "Decentralized Mind",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "noderunners-conference-2026"
     ],
     "count": 2
@@ -7473,9 +7508,10 @@
   {
     "name": "Denis van Beetz",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Denise Torsy",
@@ -7540,7 +7576,7 @@
   {
     "name": "Derar Islim",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-mena-2025",
       "bitcoin-2021-miami"
     ],
@@ -7563,13 +7599,14 @@
   {
     "name": "Derek Ross",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitfest-2026",
       "freedom-tech-summit-2026",
       "bitcoin-2026",
       "btc-prague-2024",
       "bitcoin-atlantis-2024"
     ],
-    "count": 5
+    "count": 6
   },
   {
     "name": "Desiree Dickerson",
@@ -7925,13 +7962,14 @@
   {
     "name": "Douglas Bakkum",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "btc-prague",
       "btc-prague-2023",
       "bitcoin-2023-miami",
       "bitcoin-amsterdam-2022"
     ],
-    "count": 5
+    "count": 6
   },
   {
     "name": "Dr Bitcoin MD",
@@ -8119,15 +8157,16 @@
   {
     "name": "Duncan Coombe",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitfest-2026",
       "bitcoin-2026"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Duncan Coombe aka “I Am GPIO”",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -8155,7 +8194,7 @@
   {
     "name": "Dusty Daemon",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-asia",
       "bitcoin-plus-plus-austin-2024",
       "bitblockboom-2023",
@@ -8168,6 +8207,7 @@
   {
     "name": "Dušan Matuška",
     "conferences": [
+      "btc-prague-2025",
       "lugano-plan-b-forum-2026",
       "btc-prague",
       "plan-b-forum-el-salvador-2026",
@@ -8177,7 +8217,7 @@
       "btc-prague-2023",
       "adopting-bitcoin-2022"
     ],
-    "count": 8
+    "count": 9
   },
   {
     "name": "Dylan LeClair",
@@ -8327,7 +8367,7 @@
   {
     "name": "Edward Hill",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -8392,6 +8432,7 @@
   {
     "name": "Efrat Fenigson",
     "conferences": [
+      "btc-prague-2025",
       "bitcoin-historico-2026",
       "lugano-plan-b-forum-2026",
       "bitcoin-helsinki-2026",
@@ -8407,16 +8448,17 @@
       "btc-prague-2024",
       "bitcoin-atlantis-2024"
     ],
-    "count": 14
+    "count": 15
   },
   {
     "name": "Egge",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-plus-plus-germany-2026",
       "bitcoin-plus-plus-berlin-2024",
       "adopting-bitcoin-2022"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "ek",
@@ -8453,9 +8495,10 @@
   {
     "name": "El the Freedom Fairy",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "women-of-bitcoin-summit-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Elaine Ou",
@@ -8531,9 +8574,10 @@
   {
     "name": "Elizabeth Musanga",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "bitcoin-plus-plus-kenya-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Elizabeth Ploshay",
@@ -8620,7 +8664,7 @@
   {
     "name": "Elvin Folkebrant Sababi",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -8700,9 +8744,10 @@
   {
     "name": "Emmanuel Mangalashi",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "adopting-bitcoin-cape-town-2024"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Emmanuel Montero",
@@ -9012,7 +9057,7 @@
   {
     "name": "Erik De Smedt",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "freedom-tech-summit-2026"
     ],
     "count": 2
@@ -9027,6 +9072,8 @@
   {
     "name": "Erik Hersman",
     "conferences": [
+      "africa-bitcoin-conference-2026",
+      "bitcoin-amsterdam-2026",
       "btc-prague",
       "cheatcode-2026",
       "bitcoin-mena-2025",
@@ -9034,7 +9081,7 @@
       "bitcoin-atlantis-2024",
       "bitcoin-2023-miami"
     ],
-    "count": 6
+    "count": 8
   },
   {
     "name": "Erik Kellogg",
@@ -9379,10 +9426,11 @@
   {
     "name": "Farida Nabourema",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "bitcoin-atlantis-2024",
       "btc-prague-2023"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Farooq Ahmed",
@@ -9423,10 +9471,11 @@
   {
     "name": "Federico Rivi",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "btc-prague",
       "bitcare-forum-2026"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Federico Tenga",
@@ -9476,13 +9525,14 @@
   {
     "name": "Femi Longe",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "bitcoin-plus-plus-kenya-2026",
       "baltic-honeybadger-2025",
       "bitcoin-atlantis-2024",
       "adopting-bitcoin-cape-town-2024",
       "africa-bitcoin-conference-2023"
     ],
-    "count": 5
+    "count": 6
   },
   {
     "name": "Ferdinando Ametrano",
@@ -9545,7 +9595,7 @@
   {
     "name": "Filip Baturan",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -9617,9 +9667,10 @@
   {
     "name": "Florence Humblet",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "btc-prague"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Florian Bruce-Boye",
@@ -9731,9 +9782,10 @@
   {
     "name": "Francesco Madonna",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-ireland"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Francesco Pelle",
@@ -9850,7 +9902,7 @@
   {
     "name": "Frank Corva",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2026",
       "mit-bitcoin-expo-2026",
       "bitcoin-medellin-2026",
@@ -9917,10 +9969,11 @@
   {
     "name": "Fred King",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "btc-prague",
       "bitcoin-mena-2025"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Fred Krueger",
@@ -9945,12 +9998,13 @@
   {
     "name": "Freddie New",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "btc-prague",
       "cheatcode-2026",
       "baltic-honeybadger-2025",
       "bitcoin-2025"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Freddie Wernerman",
@@ -9969,7 +10023,7 @@
   {
     "name": "Frederick Coleman",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -10118,7 +10172,7 @@
   {
     "name": "Gareth Jenkinson",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2025"
     ],
     "count": 2
@@ -10133,7 +10187,7 @@
   {
     "name": "Garry Krugljakow",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -10293,7 +10347,8 @@
   {
     "name": "George Mekhail",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-2026",
       "strategy-world-2026",
       "bitcoin-mena-2025",
@@ -10301,7 +10356,7 @@
       "bitcoin-2023-miami",
       "bitcoin-2022-miami"
     ],
-    "count": 7
+    "count": 8
   },
   {
     "name": "Georgios Konstantopoulos",
@@ -10352,9 +10407,10 @@
   {
     "name": "Ghaffar Hussain",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "baltic-honeybadger-2025"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Ghazaleh Barman",
@@ -10459,7 +10515,7 @@
   {
     "name": "Gilles Roth",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -10502,7 +10558,7 @@
   {
     "name": "Giovanni Santostasi",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "btc-prague"
     ],
     "count": 2
@@ -10630,7 +10686,7 @@
   {
     "name": "Grafton Clark",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-helsinki-2026",
       "bitcoin-ireland",
       "btc-prague-2024",
@@ -11041,7 +11097,7 @@
   {
     "name": "Harald Rauter",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "btc-prague",
       "baltic-honeybadger-2025",
       "bitcoin-atlantis-2024"
@@ -11258,7 +11314,7 @@
   {
     "name": "Henry Elder",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2025"
     ],
     "count": 2
@@ -11287,6 +11343,7 @@
   {
     "name": "Hermann Vivier",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "lugano-plan-b-forum-2026",
       "btc-prague",
       "adopting-bitcoin-2026",
@@ -11299,7 +11356,7 @@
       "africa-bitcoin-conference-2022",
       "adopting-bitcoin-2022"
     ],
-    "count": 11
+    "count": 12
   },
   {
     "name": "Hernan",
@@ -11311,14 +11368,14 @@
   {
     "name": "Hero van Kampen",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
   {
     "name": "Hervé Larren",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -11516,7 +11573,7 @@
   {
     "name": "Hunter Albright",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-asia",
       "bitcoin-2026",
       "bitcoin-mena-2025",
@@ -11717,7 +11774,7 @@
   {
     "name": "InvertedX",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -11787,13 +11844,14 @@
   {
     "name": "Isabella Santos",
     "conferences": [
+      "btc-prague-2025",
       "bitcoin-historico-2026",
       "bitcoin-2026",
       "women-of-bitcoin-summit-2026",
       "bitcoin-2025",
       "btc-prague-2024"
     ],
-    "count": 5
+    "count": 6
   },
   {
     "name": "Isaiah Jackson",
@@ -11931,7 +11989,7 @@
   {
     "name": "Jaap Barneveld",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -11980,18 +12038,20 @@
   {
     "name": "Jack Lee",
     "conferences": [
+      "btc-prague-2025",
       "bitcoin-asia",
       "btc-prague",
       "baltic-honeybadger-2025",
       "adopting-bitcoin-2024",
       "btc-prague-2024"
     ],
-    "count": 5
+    "count": 6
   },
   {
     "name": "Jack Mallers",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "lugano-plan-b-forum-2026",
       "btc-prague",
       "bitcoin-2026",
@@ -12015,7 +12075,7 @@
       "the-lightning-conference-2019",
       "bitcoin-2019-san-francisco"
     ],
-    "count": 23
+    "count": 24
   },
   {
     "name": "Jack Sweeney",
@@ -12189,7 +12249,7 @@
   {
     "name": "James Maxfield",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -12264,9 +12324,10 @@
   {
     "name": "James Van Straten",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "James Wallace",
@@ -12381,7 +12442,7 @@
   {
     "name": "Jan Scheele",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -12673,7 +12734,7 @@
   {
     "name": "Jason Sosa",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -12967,7 +13028,8 @@
   {
     "name": "Jeff Walton",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-asia",
       "btc-prague",
       "strategy-world-2026",
@@ -12975,7 +13037,7 @@
       "the-canadian-bitcoin-conference-2025",
       "bitcoin-2025"
     ],
-    "count": 7
+    "count": 8
   },
   {
     "name": "Jeff Yew",
@@ -13288,7 +13350,7 @@
   {
     "name": "Jesse Shrader",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-plus-plus-germany-2026",
       "bitcoin-2026",
       "baltic-honeybadger-2025",
@@ -13415,7 +13477,7 @@
   {
     "name": "Jim Crider",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2025"
     ],
     "count": 2
@@ -13564,13 +13626,14 @@
   {
     "name": "Joe Bryan",
     "conferences": [
+      "btc-prague-2025",
       "lugano-plan-b-forum-2026",
       "btc-prague",
       "mad-bitcoin-summit-2026",
       "cheatcode-2026",
       "bitcoin-2025"
     ],
-    "count": 5
+    "count": 6
   },
   {
     "name": "Joe Carlasare",
@@ -13671,6 +13734,7 @@
   {
     "name": "Joe Nakamoto",
     "conferences": [
+      "btc-prague-2025",
       "bitfest-2026",
       "lugano-plan-b-forum-2026",
       "bitcoin-helsinki-2026",
@@ -13681,7 +13745,7 @@
       "btc-prague-2024",
       "bitcoin-atlantis-2024"
     ],
-    "count": 9
+    "count": 10
   },
   {
     "name": "Joe Suzuki",
@@ -13729,9 +13793,10 @@
   {
     "name": "Johan Bergman",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Johan Halseth",
@@ -13800,6 +13865,7 @@
   {
     "name": "John Carvalho",
     "conferences": [
+      "btc-prague-2025",
       "lugano-plan-b-forum-2026",
       "plan-b-forum-el-salvador-2026",
       "lugano-plan-b-forum-2024",
@@ -13812,7 +13878,7 @@
       "baltic-honeybadger-2022",
       "adopting-bitcoin-2021"
     ],
-    "count": 11
+    "count": 12
   },
   {
     "name": "John D'Agostini",
@@ -14235,7 +14301,7 @@
   {
     "name": "Jonathan",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -14436,10 +14502,11 @@
   {
     "name": "Jordan Walker",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "btc-prague",
       "bitcoin-atlantis-2024"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Jordan Wilk",
@@ -14489,10 +14556,11 @@
   {
     "name": "Jordy Den Toom",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "mad-bitcoin-summit-2026"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Jorge Colindres",
@@ -14526,12 +14594,13 @@
   {
     "name": "Jos Lazet",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "noderunners-conference-2026",
       "btc-prague",
       "bitcoin-plus-plus-austria-2026"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "joschisan",
@@ -14632,6 +14701,7 @@
   {
     "name": "Josef Tětek",
     "conferences": [
+      "btc-prague-2025",
       "btc-prague",
       "adopting-bitcoin-2026",
       "btc-prague-2024",
@@ -14640,7 +14710,7 @@
       "btc-prague-2023",
       "bitcoin-2022-miami"
     ],
-    "count": 7
+    "count": 8
   },
   {
     "name": "Joseph Barbuto",
@@ -15007,6 +15077,7 @@
   {
     "name": "Julian Liniger",
     "conferences": [
+      "btc-prague-2025",
       "bitcoin-historico-2026",
       "lugano-plan-b-forum-2026",
       "btc-prague",
@@ -15016,7 +15087,7 @@
       "bitcoin-amsterdam-2023",
       "btc-prague-2023"
     ],
-    "count": 8
+    "count": 9
   },
   {
     "name": "Julian Moik",
@@ -15105,9 +15176,10 @@
   {
     "name": "Jurjen Meijer",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Jurvis Tan",
@@ -15514,11 +15586,12 @@
   {
     "name": "Keith Gardner",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "midwest-bitcoin-summit-2026",
       "bitcoin-asia",
       "bitcoin-2026"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "Keith Mukai",
@@ -15557,9 +15630,10 @@
   {
     "name": "Kelvin Isievwore",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "bitcoin-plus-plus-kenya-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Kemal Yaşar",
@@ -15735,9 +15809,10 @@
   {
     "name": "Kevin Ravensberg",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Kevin Zhang",
@@ -15752,7 +15827,7 @@
   {
     "name": "Keypleb",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-asia",
       "baltic-honeybadger-2025"
     ],
@@ -15761,6 +15836,7 @@
   {
     "name": "Kgothatso Ngako",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "bitcoin-plus-plus-kenya-2026",
       "adopting-bitcoin-2026",
       "bitcoin-mena-2025",
@@ -15769,7 +15845,7 @@
       "adopting-bitcoin-cape-town-2024",
       "adopting-bitcoin-2022"
     ],
-    "count": 7
+    "count": 8
   },
   {
     "name": "Khatia",
@@ -15781,11 +15857,12 @@
   {
     "name": "Khing Oei",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-2026",
       "bitcoin-mena-2025"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "Khushboo Khullar",
@@ -15867,7 +15944,7 @@
   {
     "name": "Kingsley Advani",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-mena-2025"
     ],
     "count": 2
@@ -15918,6 +15995,7 @@
   {
     "name": "Knut Svanholm",
     "conferences": [
+      "btc-prague-2025",
       "bitcoin-historico-2026",
       "lugano-plan-b-forum-2026",
       "bitcoin-helsinki-2026",
@@ -15936,7 +16014,7 @@
       "bitcoin-2023-miami",
       "bitcoin-amsterdam-2022"
     ],
-    "count": 17
+    "count": 18
   },
   {
     "name": "Kody Low",
@@ -16077,7 +16155,7 @@
   {
     "name": "Kristyna Mazankova",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2026",
       "bitcoin-mena-2025",
       "bitcoin-2025"
@@ -16156,7 +16234,7 @@
   {
     "name": "Kwon Park",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -16260,9 +16338,10 @@
   {
     "name": "Lance Vitanza",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "strategy-world-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Landabaso",
@@ -16411,6 +16490,7 @@
   {
     "name": "Lawrence Lepard",
     "conferences": [
+      "btc-prague-2025",
       "bitcoin-day-naples-2027",
       "mining-disrupt-2026",
       "bitblockboom-2026",
@@ -16421,7 +16501,7 @@
       "bitcoin-atlantis-2024",
       "pacific-bitcoin-2022"
     ],
-    "count": 9
+    "count": 10
   },
   {
     "name": "Lawrence Nahum",
@@ -16452,18 +16532,20 @@
   {
     "name": "Lea Petrášová",
     "conferences": [
+      "btc-prague-2025",
       "btc-prague-2024",
       "btc-prague-2023"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Lea Thompson",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-asia",
       "btc-prague"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Leah Wald",
@@ -16599,7 +16681,7 @@
   {
     "name": "Leon S Foong",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -16613,11 +16695,12 @@
   {
     "name": "Leon Wankum",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-2026",
       "baltic-honeybadger-2025",
       "btc-prague-2024"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "Leonardo",
@@ -16729,7 +16812,7 @@
   {
     "name": "Lindey Magee",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -16871,10 +16954,11 @@
   {
     "name": "Lorena Ortiz",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "plan-b-forum-el-salvador-2026",
       "bitcoin-atlantis-2024"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Lorraine Marcel",
@@ -17026,7 +17110,7 @@
   {
     "name": "Luke Broyles",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitblockboom-2026",
       "adopting-bitcoin-2024",
       "btc-prague-2024",
@@ -17050,6 +17134,7 @@
   {
     "name": "Luke De Wolf",
     "conferences": [
+      "btc-prague-2025",
       "lugano-plan-b-forum-2026",
       "btc-prague",
       "bitcoin-plus-plus-austria-2026",
@@ -17057,7 +17142,7 @@
       "the-bitcoin-rodeo-2025",
       "bitcoin-atlantis-2024"
     ],
-    "count": 6
+    "count": 7
   },
   {
     "name": "Luke Mikic",
@@ -17094,7 +17179,7 @@
   {
     "name": "Lukáš Kovanda",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "btc-prague-2023"
     ],
     "count": 2
@@ -17189,7 +17274,8 @@
   {
     "name": "Lyudmyla Kozlovska",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-helsinki-2026",
       "btc-prague",
       "mad-bitcoin-summit-2026",
@@ -17198,7 +17284,7 @@
       "btc-prague-2023",
       "bitcoin-amsterdam-2022"
     ],
-    "count": 8
+    "count": 9
   },
   {
     "name": "M Sean Gilligan",
@@ -17243,7 +17329,7 @@
   {
     "name": "Madeline Morning",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-mena-2025"
     ],
     "count": 2
@@ -17425,7 +17511,8 @@
   {
     "name": "Marco Argentieri",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "lugano-plan-b-forum-2026",
       "freedom-tech-summit-2026",
       "bitcoin-plus-plus-austria-2026",
@@ -17436,7 +17523,7 @@
       "adopting-bitcoin-2022",
       "bitcoin-plus-plus-austin-2022"
     ],
-    "count": 10
+    "count": 11
   },
   {
     "name": "Marco Bühler",
@@ -17509,7 +17596,7 @@
   {
     "name": "Marek Szabelski",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -17523,13 +17610,14 @@
   {
     "name": "Margot Paez",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-policy-summit-2024",
       "bitcoin-atlantis-2024",
       "bitcoin-2023-miami",
       "bitcoin-policy-summit-2023",
       "bitcoin-2022-miami"
     ],
-    "count": 5
+    "count": 6
   },
   {
     "name": "Maria Palma",
@@ -17584,9 +17672,10 @@
   {
     "name": "Mariel Lang",
     "conferences": [
+      "btc-prague-2025",
       "btc-prague"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Marina Spindler",
@@ -17722,7 +17811,7 @@
   {
     "name": "Mark Jennings",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -17854,7 +17943,7 @@
   {
     "name": "Mars",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -17973,13 +18062,16 @@
   {
     "name": "Martina Golob",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-asia"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Martti Malmi",
     "conferences": [
+      "btc-prague-2025",
+      "bitcoin-amsterdam-2026",
       "bitfest-2026",
       "bitcoin-helsinki-2026",
       "btc-prague",
@@ -17989,7 +18081,7 @@
       "bitcoin-amsterdam-2024",
       "btc-prague-2024"
     ],
-    "count": 8
+    "count": 10
   },
   {
     "name": "Marty Bent",
@@ -18190,12 +18282,13 @@
   {
     "name": "Matt Crosby",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-asia",
       "bitcoin-2026",
       "bitcoin-2025"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Matt Curtis",
@@ -18379,7 +18472,7 @@
   {
     "name": "Matt Williams",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2026",
       "bitcoin-ski-summit-2026",
       "bitcoin-2025"
@@ -18461,7 +18554,7 @@
   {
     "name": "Matthew Mežinskis",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "btc-prague",
       "cheatcode-2026",
       "baltic-honeybadger-2025",
@@ -18650,10 +18743,11 @@
   {
     "name": "Max DeMarco",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "adopting-bitcoin-2024",
       "bitcoin-atlantis-2024"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Max Guise",
@@ -18860,10 +18954,11 @@
   {
     "name": "Megasley",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "lugano-plan-b-forum-2026",
       "bitcoin-plus-plus-kenya-2026"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Mehdi Al Malla",
@@ -19001,7 +19096,7 @@
   {
     "name": "Michael Bloch",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -19203,13 +19298,14 @@
   {
     "name": "Michael S",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
   {
     "name": "Michael Saylor",
     "conferences": [
+      "btc-prague-2025",
       "strategy-world-2027",
       "the-sovereign-summit-2027",
       "btc-prague",
@@ -19229,7 +19325,7 @@
       "bitcoin-2022-miami",
       "bitcoin-2021-miami"
     ],
-    "count": 18
+    "count": 19
   },
   {
     "name": "Michael Schmid",
@@ -19275,7 +19371,7 @@
   {
     "name": "Michael Theo Dülk",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -19336,9 +19432,10 @@
   {
     "name": "Michaël van de Poppe",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Michel Gustavsson",
@@ -19417,7 +19514,7 @@
   {
     "name": "Mick Morucci",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-atlantis-2024",
       "bitcoin-2023-miami",
       "bitcoin-amsterdam-2022"
@@ -19566,7 +19663,7 @@
   {
     "name": "Mike Jarmuz",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "baltic-honeybadger-2025",
       "bitblockboom-2023",
       "btc-prague-2023",
@@ -19593,7 +19690,7 @@
   {
     "name": "Mike Lelieveld",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -19800,6 +19897,7 @@
   {
     "name": "Mir Liponi",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-historico-2026",
       "lugano-plan-b-forum-2026",
       "btc-prague",
@@ -19813,17 +19911,18 @@
       "bitcoin-2023-miami",
       "bitcoin-amsterdam-2022"
     ],
-    "count": 12
+    "count": 13
   },
   {
     "name": "Misha Komarov",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-2026",
       "bitcoin-plus-plus-nevada-2026",
       "opnext-2026",
       "mit-bitcoin-expo-2026"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Mishkin Fitzgerald",
@@ -19878,10 +19977,11 @@
   {
     "name": "Modibe Matsepane",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "adopting-bitcoin-2026",
       "adopting-bitcoin-cape-town-2024"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Mogashni Miko",
@@ -19893,9 +19993,10 @@
   {
     "name": "Mogashni Naidoo",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Mohammed Allam",
@@ -19914,7 +20015,7 @@
   {
     "name": "Mohammed Bakhashwain",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -20333,6 +20434,8 @@
   {
     "name": "Neil Jacobs",
     "conferences": [
+      "btc-prague-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-day-naples-2027",
       "midwest-bitcoin-summit-2026",
       "bitcoin-medellin-2026",
@@ -20342,7 +20445,7 @@
       "bitblockboom-2023",
       "pacific-bitcoin-2022"
     ],
-    "count": 8
+    "count": 10
   },
   {
     "name": "Neil Ronin",
@@ -20454,9 +20557,10 @@
   {
     "name": "Nick Carpousis",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-day-naples-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Nick Farrow",
@@ -20589,6 +20693,7 @@
   {
     "name": "Nico Moran",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "the-sovereign-summit-2027",
       "plan-b-forum-el-salvador-2027",
       "bitcoin-day-naples-2027",
@@ -20605,7 +20710,7 @@
       "bitcoin-2023-miami",
       "pacific-bitcoin-2022"
     ],
-    "count": 15
+    "count": 16
   },
   {
     "name": "Nico Preti",
@@ -20618,7 +20723,7 @@
   {
     "name": "Nico Smid",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2026",
       "bitcoin-2025"
     ],
@@ -20765,7 +20870,9 @@
   {
     "name": "Niko Jilch",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "btc-prague-2025",
+      "bitcoin-amsterdam-2026",
       "btc-prague",
       "bitcoin-burgenland-2026",
       "swiss-bitcoin-conference-2026",
@@ -20776,7 +20883,7 @@
       "btc-prague-2023",
       "bitcoin-amsterdam-2022"
     ],
-    "count": 10
+    "count": 12
   },
   {
     "name": "Niko Laamanen",
@@ -21094,11 +21201,12 @@
   {
     "name": "Oleg Andreev",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-plus-plus-germany-2026",
       "baltic-honeybadger-2019",
       "scaling-bitcoin-tel-aviv-2019"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "Oleg Mikhalsky",
@@ -21560,7 +21668,7 @@
   {
     "name": "Pascal Hügli",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -21574,7 +21682,7 @@
   {
     "name": "Pat Riley",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -21639,7 +21747,7 @@
   {
     "name": "Patrick Liou",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2025"
     ],
     "count": 2
@@ -21694,10 +21802,11 @@
   {
     "name": "Patrick van der Meijde",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitfest-2026",
       "adopting-bitcoin-2023"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Patrick Walters",
@@ -21740,7 +21849,7 @@
   {
     "name": "Paul",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-plus-plus-austin-2023",
       "bitcoin-plus-plus-austin-2022"
     ],
@@ -21763,9 +21872,10 @@
   {
     "name": "Paul Buitink",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Paul Dawalibi",
@@ -21882,6 +21992,7 @@
   {
     "name": "Paul Sztorc",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-plus-plus-canada-2026",
       "bitcoin-2026",
       "bitcoin-2025",
@@ -21895,7 +22006,7 @@
       "scaling-bitcoin-milan-2016",
       "scaling-bitcoin-montreal-2015"
     ],
-    "count": 12
+    "count": 13
   },
   {
     "name": "Paul Tarantino",
@@ -22003,7 +22114,8 @@
   {
     "name": "Pedro",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-asia",
       "bitcoin-2026",
       "bitcoin-mena-2025",
@@ -22012,7 +22124,7 @@
       "bitcoin-atlantis-2024",
       "adopting-bitcoin-2023"
     ],
-    "count": 8
+    "count": 9
   },
   {
     "name": "Pedro Moreno-Sanchez",
@@ -22040,7 +22152,7 @@
   {
     "name": "Peng Li",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-asia",
       "mining-disrupt-2026",
       "bitcoin-2026",
@@ -22176,7 +22288,7 @@
   {
     "name": "Peter McCormack",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "lugano-plan-b-forum-2026",
       "bitcoin-2026",
       "cheatcode-2026",
@@ -22232,10 +22344,11 @@
   {
     "name": "Peter Slagter",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-amsterdam-2022"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Peter Smith",
@@ -22263,6 +22376,7 @@
   {
     "name": "Peter Todd",
     "conferences": [
+      "btc-prague-2025",
       "lugano-plan-b-forum-2026",
       "bitcoin-plus-plus-canada-2026",
       "btc-prague",
@@ -22301,7 +22415,7 @@
       "scaling-bitcoin-montreal-2015",
       "mit-bitcoin-expo-2015"
     ],
-    "count": 37
+    "count": 38
   },
   {
     "name": "Peter Vessenes",
@@ -22485,12 +22599,13 @@
   {
     "name": "Pierre Corbin",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "freedom-tech-summit-2026",
       "bitcoin-atlantis-2024",
       "adopting-bitcoin-2023",
       "adopting-bitcoin-2022"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Pierre Marie Padiou",
@@ -22502,9 +22617,10 @@
   {
     "name": "Pierre Noizat",
     "conferences": [
+      "btc-prague-2025",
       "bitcoin-amsterdam-2022"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Pierre Roberge",
@@ -22560,7 +22676,7 @@
   {
     "name": "Pieter",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "noderunners-conference-2026"
     ],
     "count": 2
@@ -22908,6 +23024,7 @@
   {
     "name": "Rahim Taghizadegan",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "lugano-plan-b-forum-2026",
       "acelerando-bitcoin-2026",
       "btc-prague",
@@ -22922,7 +23039,7 @@
       "btc-prague-2023",
       "btc22-innsbruck"
     ],
-    "count": 13
+    "count": 14
   },
   {
     "name": "Rainier Nanquil",
@@ -23008,9 +23125,10 @@
   {
     "name": "Randi Hipper",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-asia"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Randy Brito",
@@ -23099,12 +23217,13 @@
   {
     "name": "Rational Root",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-2026",
       "btc-prague-2024",
       "bitcoin-amsterdam-2023"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Ray Redacted",
@@ -23224,7 +23343,7 @@
   {
     "name": "René Pickhardt",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-plus-plus-germany-2026",
       "bitcoin-plus-plus-austria-2026",
       "bitcoin-amsterdam-2023",
@@ -23371,12 +23490,13 @@
   {
     "name": "Richard Byworth",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "btc-prague",
       "mad-bitcoin-summit-2026",
       "bitcoin-2026",
       "bitcoin-2025"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Richard Dias",
@@ -23532,13 +23652,14 @@
   {
     "name": "Rikki",
     "conferences": [
+      "btc-prague-2025",
       "freedom-tech-summit-2026",
       "bitcare-forum-2026",
       "btc-prague-2024",
       "bitcoin-atlantis-2024",
       "btc-prague-2023"
     ],
-    "count": 5
+    "count": 6
   },
   {
     "name": "Rikki Frega",
@@ -23588,6 +23709,7 @@
   {
     "name": "Rob Hamilton",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-2026",
       "cheatcode-2026",
       "bitcoin-ski-summit-2026",
@@ -23595,7 +23717,7 @@
       "bitcoin-plus-plus-austin-2024",
       "bitcoin-plus-plus-austin-2023"
     ],
-    "count": 6
+    "count": 7
   },
   {
     "name": "Rob Holub",
@@ -23666,6 +23788,7 @@
   {
     "name": "Robert Breedlove",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-amsterdam-2023",
       "btc-prague-2023",
       "bitcoin-2023-miami",
@@ -23673,7 +23796,7 @@
       "bitcoin-2022-miami",
       "bitcoin-2021-miami"
     ],
-    "count": 6
+    "count": 7
   },
   {
     "name": "Robert F. Kennedy Jr.",
@@ -23693,7 +23816,7 @@
   {
     "name": "Robert Harrison",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -23774,7 +23897,7 @@
   {
     "name": "Robin Linus",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "btc-prague",
       "bitcoin-2026",
       "opnext-2026",
@@ -23796,7 +23919,9 @@
   {
     "name": "Robin Seyr",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "btc-prague-2025",
+      "bitcoin-amsterdam-2026",
       "lugano-plan-b-forum-2026",
       "btc-prague",
       "bitcoin-ireland",
@@ -23805,7 +23930,7 @@
       "bitcoin-mena-2025",
       "bitcoin-2025"
     ],
-    "count": 8
+    "count": 10
   },
   {
     "name": "Robin Smith",
@@ -23959,12 +24084,13 @@
   {
     "name": "Roger Huang",
     "conferences": [
+      "btc-prague-2025",
       "bitcoin-2026",
       "the-bitcoin-rodeo-2025",
       "bitcoin-2025",
       "adopting-bitcoin-2024"
     ],
-    "count": 4
+    "count": 5
   },
   {
     "name": "Roger Ver",
@@ -24173,9 +24299,9 @@
   {
     "name": "Roy Sheinfeld",
     "conferences": [
+      "bitcoin-amsterdam-2025",
       "the-sovereign-summit-2027",
       "plan-b-forum-el-salvador-2027",
-      "bitcoin-amsterdam",
       "lugano-plan-b-forum-2026",
       "freedom-tech-summit-2026",
       "bitcoin-2026",
@@ -24275,7 +24401,7 @@
   {
     "name": "Russel Coultart",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -24518,14 +24644,15 @@
   {
     "name": "Sabina Waithira Gitau",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "bitcoin-plus-plus-kenya-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Sadiq Jaffer",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -24539,7 +24666,7 @@
   {
     "name": "Sadri Sali",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -24553,9 +24680,10 @@
   {
     "name": "Sagun Garg",
     "conferences": [
+      "btc-prague-2025",
       "bitcoin-2025"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Sahil Chaturvedi",
@@ -24569,9 +24697,10 @@
   {
     "name": "Saifedean Ammous",
     "conferences": [
+      "bitcoin-amsterdam-2025",
+      "btc-prague-2025",
       "plan-b-forum-el-salvador-2027",
       "bitcoin-historico-2026",
-      "bitcoin-amsterdam",
       "lugano-plan-b-forum-2026",
       "plan-b-forum-el-salvador-2026",
       "bitcoin-mena-2025",
@@ -24588,7 +24717,7 @@
       "baltic-honeybadger-2018",
       "bitblockboom-2018"
     ],
-    "count": 18
+    "count": 19
   },
   {
     "name": "Sal Pineda",
@@ -24719,9 +24848,10 @@
   {
     "name": "Sam Roberts",
     "conferences": [
+      "btc-prague-2025",
       "mad-bitcoin-summit-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Sam Rule",
@@ -24756,7 +24886,7 @@
   {
     "name": "Sam Wouters",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-atlantis-2024",
       "bitcoin-amsterdam-2022",
       "baltic-honeybadger-2019"
@@ -24780,6 +24910,7 @@
   {
     "name": "Samson Mow",
     "conferences": [
+      "btc-prague-2025",
       "lugano-plan-b-forum-2026",
       "mining-disrupt-2026",
       "btc-in-dc-2025",
@@ -24792,7 +24923,7 @@
       "bitcoin-2022-miami",
       "baltic-honeybadger-2019"
     ],
-    "count": 11
+    "count": 12
   },
   {
     "name": "Samson Olusegun",
@@ -24811,7 +24942,7 @@
   {
     "name": "Samuel Kullmann",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "lugano-plan-b-forum-2026",
       "bitcoin-amsterdam-2024"
     ],
@@ -24820,7 +24951,7 @@
   {
     "name": "Sander Andersen",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-helsinki-2026",
       "baltic-honeybadger-2025"
     ],
@@ -24964,10 +25095,11 @@
   {
     "name": "Schnuartz",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "lugano-plan-b-forum-2026",
       "noderunners-conference-2026"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Schwarzt",
@@ -25167,14 +25299,15 @@
   {
     "name": "Sebastian Frank",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "btc-prague"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Sebastian Hagens",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -25209,7 +25342,7 @@
   {
     "name": "Sebastien Hess",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -25275,10 +25408,11 @@
   {
     "name": "Serge Kaulitz",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "lugano-plan-b-forum-2026",
       "swiss-bitcoin-conference-2026"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Sergej Kotliar",
@@ -25306,7 +25440,7 @@
   {
     "name": "Sergi Delgado",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "the-lightning-conference-2019"
     ],
     "count": 2
@@ -25368,11 +25502,12 @@
   {
     "name": "Seth for Privacy",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "btc-prague",
       "bitcoin-2026",
       "bitcoin-2025"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "Seth Hertlein",
@@ -25578,7 +25713,7 @@
   {
     "name": "Shinobi",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2026",
       "adopting-bitcoin-2022",
       "bitcoin-2022-miami"
@@ -25706,9 +25841,10 @@
   {
     "name": "Siim Land",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-helsinki-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Silent Link",
@@ -25768,9 +25904,10 @@
   {
     "name": "Simon Lelieveldt",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Simon Raven",
@@ -25818,13 +25955,14 @@
   {
     "name": "Sjors Provoost",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "noderunners-conference-2026",
       "freedom-tech-summit-2026",
       "bitcoin-plus-plus-brazil-2026",
       "bitcoin-amsterdam-2022"
     ],
-    "count": 5
+    "count": 6
   },
   {
     "name": "Skinner",
@@ -25998,10 +26136,11 @@
   {
     "name": "Staci Costopoulos",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitblockboom",
       "bitcoin-2026"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Stacie W",
@@ -26057,7 +26196,7 @@
   {
     "name": "Stafford Masie",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "adopting-bitcoin-2026",
       "bitcoin-mena-2025"
     ],
@@ -26087,7 +26226,7 @@
   {
     "name": "Steef",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "noderunners-conference-2026"
     ],
     "count": 2
@@ -26159,7 +26298,7 @@
   {
     "name": "Stefania Barbaglio",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "lugano-plan-b-forum-2026",
       "bitcoin-2026"
     ],
@@ -26230,6 +26369,7 @@
   {
     "name": "Stephan Livera",
     "conferences": [
+      "btc-prague-2025",
       "lugano-plan-b-forum-2026",
       "bitcoin-asia",
       "btc-prague",
@@ -26258,12 +26398,12 @@
       "the-lightning-conference-2019",
       "baltic-honeybadger-2019"
     ],
-    "count": 27
+    "count": 28
   },
   {
     "name": "Stephan Lutz",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -26444,7 +26584,7 @@
   {
     "name": "Steven Reiss",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -26465,7 +26605,7 @@
   {
     "name": "Steven Wisbrun",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -26500,9 +26640,10 @@
   {
     "name": "Stu",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Stu Lackey",
@@ -26626,8 +26767,10 @@
   {
     "name": "Susie Violet Ward",
     "conferences": [
+      "africa-bitcoin-conference-2026",
+      "bitcoin-amsterdam-2025",
       "bitfest-2026",
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2026",
       "btc-prague",
       "bitcoin-2026",
       "cheatcode-2026",
@@ -26638,7 +26781,7 @@
       "bitcoin-atlantis-2024",
       "bitcoin-amsterdam-2023"
     ],
-    "count": 11
+    "count": 13
   },
   {
     "name": "Sven Hildebrandt",
@@ -26763,9 +26906,10 @@
   {
     "name": "Talip",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-plus-plus-austria-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Tamara Lich",
@@ -26844,10 +26988,11 @@
   {
     "name": "Tatum Turn Up",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-rodeo-2026",
       "bitcoin-2026"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Taylor Monnig",
@@ -26912,7 +27057,7 @@
   {
     "name": "Temo Bezhiashvili",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -27041,9 +27186,10 @@
   {
     "name": "Theophilus Isah",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "bitcoin-plus-plus-kenya-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Theresa Morrison",
@@ -27069,7 +27215,7 @@
   {
     "name": "Thijs van Boven",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -27188,7 +27334,7 @@
   {
     "name": "Thunder",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-atlantis-2024"
     ],
     "count": 2
@@ -27421,9 +27567,10 @@
   {
     "name": "Tobechi Chukwuleta",
     "conferences": [
+      "africa-bitcoin-conference-2026",
       "baltic-honeybadger-2025"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Tobias Grünenfelder",
@@ -27560,9 +27707,10 @@
   {
     "name": "Tom van Lamoen",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Tomas Dzurilla",
@@ -27731,9 +27879,10 @@
   {
     "name": "Tony",
     "conferences": [
+      "btc-prague-2025",
       "btc-prague-2024"
     ],
-    "count": 1
+    "count": 2
   },
   {
     "name": "Tony Beck",
@@ -27883,7 +28032,7 @@
   {
     "name": "Tracy Hoyos-Lopez",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2026",
       "bitcoin-mena-2025",
       "bitcoin-2025"
@@ -27943,11 +28092,12 @@
   {
     "name": "Trey Sellers",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitcoin-2026",
       "bitcoin-2025",
       "bitblockboom-2023"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "Tristan Bietsch",
@@ -28082,15 +28232,16 @@
   {
     "name": "Tycho Onnasch",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-amsterdam-2022"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Tyler Evans",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-mena-2025",
       "bitcoin-2025",
       "bitcoin-2023-miami",
@@ -28286,7 +28437,7 @@
   {
     "name": "Veronika Kütt",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "btc-prague",
       "adopting-bitcoin-2021"
     ],
@@ -28347,7 +28498,7 @@
   {
     "name": "Vijay Selvam",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "bitcoin-2026"
     ],
     "count": 2
@@ -28355,7 +28506,7 @@
   {
     "name": "Vik Sharma",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -28377,10 +28528,11 @@
   {
     "name": "Viktor Kořínek",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "btc-prague-2024",
       "btc-prague-2023"
     ],
-    "count": 2
+    "count": 3
   },
   {
     "name": "Viliam Klamarčík",
@@ -28399,7 +28551,7 @@
   {
     "name": "Vince van Hoesel",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -28489,11 +28641,12 @@
   {
     "name": "Vlad Costea",
     "conferences": [
+      "bitcoin-amsterdam-2026",
       "bitfest-2026",
       "btc-prague-2023",
       "adopting-bitcoin-2022"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "Vlad Stan",
@@ -28533,7 +28686,7 @@
   {
     "name": "Vladislav Dramaliev",
     "conferences": [
-      "bitcoin-amsterdam"
+      "bitcoin-amsterdam-2025"
     ],
     "count": 1
   },
@@ -28645,7 +28798,7 @@
   {
     "name": "WantClue",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
       "noderunners-conference-2026",
       "bitcoin-2026"
     ],
@@ -28859,11 +29012,12 @@
   {
     "name": "Willem Middelkoop",
     "conferences": [
-      "bitcoin-amsterdam",
+      "bitcoin-amsterdam-2025",
+      "bitcoin-amsterdam-2026",
       "bitcoin-amsterdam-2023",
       "bitcoin-amsterdam-2022"
     ],
-    "count": 3
+    "count": 4
   },
   {
     "name": "Willem Schroé",
@@ -29531,5 +29685,608 @@
       "bitcoin-2026"
     ],
     "count": 2
+  },
+  {
+    "name": "Maarten van der Noordaa",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Ahmad Ammous",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Alexandra Overgaag",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Alexis Cowan",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Alyssa Gammoudy",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Ben Howard",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "BitMaker",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Blake Kaufman",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Candace Gawler",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Captain Remington",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Charlotte van Brabander",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Clarisse Monahan",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Cormac Dinan",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "El The Freedom Fairy",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Emin Mahrt",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Eric Balance",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Francesca Oddie",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Gwyn Lauber",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Henry Herbert",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Immanuel J. Rodulfo",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "João Pedro Lobo Miranda",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Jordy den Toom",
+    "conferences": [
+      "bitcoin-amsterdam-2026",
+      "bitcoin-amsterdam-2025"
+    ],
+    "count": 2
+  },
+  {
+    "name": "José Antonio Bravo Mateu",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Keith Grose",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Kelly Ann Collins",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Koen Dil",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Lance Nelson",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Lewin Boehnke",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Marc van Versendaal",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Mars Spits Bars",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Martin Bruncko",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Matyas Kuchar",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Mauro Lorenzo Halve",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Milko Hensel",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Moti Joseph",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Neil Steinhardt",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Niels Van Groningen",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Paulina Cetina",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Pavla Nydrle",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Peter Lane",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Remu Karhulahti",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Rob Netzke",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Russ Jacobsen",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Sebastian Förste",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Seth For Privacy",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Stefan Koelewijn",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "stickies-v",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Thomas Bollen",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Ton Kunen",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Tony Dicarlo",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Tristan Scott",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Victor",
+    "conferences": [
+      "bitcoin-amsterdam-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Adolfo Contreras",
+    "conferences": [
+      "btc-prague-2025"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Joseph Adereti",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Chanda Chewe",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Nikolai Tjongarero",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Barakana Guy-Eudes",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Raphael Osaze Eyerin",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Tuedon Tuoyo",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Innocencia Ndembera",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Daniel Mensah Dzansi",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Loraine Marcel Atieno",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Dr. Nabila Fash",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Shadrick Namalomba",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Isaac Jomo Osman",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Prince Akpah",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Mubarak Muhammad Aminu",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Chika Charles Aniekwe",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Paul Eke",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Solomon Eze",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Grant Gombwa",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Judy Imasuen",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Sadeeq Ismail",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Charles J Kelly",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Sandra Kimberley",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Sooly Kobayashi",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Jodom Konuko",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Kondwani Konyani",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Mbamwabi Kaygan Mumba",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Nombuyiselo Murage",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Michael Pelete",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Sibongile Momo Rakgatjane",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Eréndira Ramos",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Umar Inusa Salihu",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Luis Schwab",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
+  },
+  {
+    "name": "Anmol Sharma",
+    "conferences": [
+      "africa-bitcoin-conference-2026"
+    ],
+    "count": 1
   }
 ]
