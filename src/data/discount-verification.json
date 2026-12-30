@@ -73,12 +73,12 @@
     "expiresAt": null,
     "code": "FOMO",
     "percent": 10,
-    "status": "untested",
-    "method": "verified_source",
+    "status": "verified_checkout",
+    "method": "verified_checkout",
     "sourceUrl": "https://tickets.b.tc/affiliate/fomo/event/bitcoin-2027",
-    "notes": "FOMO kept and flagged. Checkout on tickets.b.tc was blocked by a human-verification captcha on 2026-12-30, so the code could not be applied. On 2026-12-29 the same checkout returned Invalid promo code FOMO. Official affiliate page still shows Referred By: FOMO, and FOMO21 still publishes the code. HODL is not substituted for FOMO.",
-    "priceBefore": null,
-    "priceAfter": null
+    "notes": "Dec 30 2026 checkout on tickets.b.tc applied FOMO: General Admission $199.00 to $179.10 (10%). BTC Inc confirmed the code was reactivated on Dec 30. FOMO is the displayed code for Bitcoin 2027.",
+    "priceBefore": "$199.00",
+    "priceAfter": "$179.10"
   },
   "bitcoin-2028": {
     "checkedAt": "2026-12-30",
@@ -215,12 +215,12 @@
     "expiresAt": null,
     "code": "FOMO",
     "percent": 10,
-    "status": "owner_confirmed",
-    "method": "owner_confirmed",
+    "status": "verified_checkout",
+    "method": "verified_checkout",
     "sourceUrl": "https://tickets.b.tc/event/bitcoin-hong-kong-2027?promoCodeTask=apply&promoCodeInput=FOMO",
-    "notes": "Owner confirmed FOMO gives 10% off for Bitcoin Hong Kong 2027. The previously listed third-party affiliate code is banned and must never be used anywhere on the site. FOMO is never replaced for this event. Daily sweeps must keep FOMO. Checkout on 2026-12-30 was blocked by a human-verification captcha.",
-    "priceBefore": null,
-    "priceAfter": null
+    "notes": "Dec 30 2026 checkout on tickets.b.tc applied FOMO: General Admission $62.00 to $55.80 (10%). FOMO is never replaced for this event.",
+    "priceBefore": "$62.00",
+    "priceAfter": "$55.80"
   },
   "bitcoin-ireland-2027": {
     "code": null,
@@ -239,7 +239,7 @@
     "status": "owner_confirmed",
     "method": "owner_confirmed",
     "sourceUrl": "https://tickets.b.tc/event/bitcoin-japan-2028",
-    "notes": "Owner confirmed FOMO gives 10% off for Bitcoin Japan 2028. The previously listed third-party affiliate code is banned and must never be used anywhere on the site. FOMO is never replaced for this event. Daily sweeps must keep FOMO. GA tickets are listed at $125, but checkout on 2026-12-30 was blocked by a human-verification captcha.",
+    "notes": "Owner confirmed FOMO gives 10% off for Bitcoin Japan 2028. FOMO is never replaced for this event. Daily sweeps must keep FOMO. Dec 30 2026 checkout: \"This promo code does not apply to your current selection(s)\" on GA $125; BTC Inc reactivated FOMO for other events same day; recheck.",
     "priceBefore": null,
     "priceAfter": null
   },
