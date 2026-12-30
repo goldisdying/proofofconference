@@ -276,7 +276,7 @@ if (!existsSync(profilesFile)) {
   const profiles = load("src/data/speaker-profiles.json");
   const slugs = Object.values(profiles).filter((entry) => entry && typeof entry === "object" && entry.slug);
   if (slugs.length < 700) fail(`Expected verified speaker profiles, found ${slugs.length}`);
-  const socialFields = ["website", "xUrl", "linkedin", "instagram", "tiktok"];
+  const socialFields = ["website", "xUrl", "linkedin", "instagram", "tiktok", "youtube", "nostr", "podcast"];
   for (const [key, entry] of Object.entries(profiles)) {
     if (!entry || typeof entry !== "object") continue;
     for (const field of socialFields) {
