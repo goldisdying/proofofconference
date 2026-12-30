@@ -1,10 +1,13 @@
 const UNLOCK_KEY = "poc-promo-unlock";
 const SUBSCRIBER_KEY = "poc-newsletter-subscriber";
+const PENDING_KEY = "poc-newsletter-pending";
 const POPUP_KEY = "poc-newsletter-popup";
 const POPUP_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 const KIT_INLINE_ACTION = "https://app.kit.com/forms/8960292/subscriptions";
 const KIT_POPUP_ACTION = "https://app.kit.com/forms/9003632/subscriptions";
-const CONFIRM_NOTE = "Check your inbox to confirm your subscription.";
+const PENDING_MESSAGE = "Check your inbox and click the confirmation link to unlock all codes.";
+const UNLOCK_TOAST = "You're in. All discount codes are unlocked.";
+const TOAST_MS = 4200;
 
 function storageGet(key) {
   try {
@@ -23,13 +26,24 @@ function storageSet(key, value) {
 }
 
 function isUnlocked() {
-  return storageGet(UNLOCK_KEY) === "1" || storageGet(SUBSCRIBER_KEY) === "1";
+  return storageGet(UNLOCK_KEY) === "1";
+}
+
+function hasPendingConfirm() {
+  return storageGet(PENDING_KEY) === "1" || storageGet(SUBSCRIBER_KEY) === "1";
 }
 
 function markUnlocked() {
   storageSet(UNLOCK_KEY, "1");
   storageSet(SUBSCRIBER_KEY, "1");
+  storageSet(PENDING_KEY, "0");
   document.documentElement.classList.add("poc-promos-unlocked");
+}
+
+function markPendingConfirm() {
+  storageSet(PENDING_KEY, "1");
+  storageSet(SUBSCRIBER_KEY, "1");
+  rememberPopup();
 }
 
 function popupState() {
@@ -41,7 +55,7 @@ function popupState() {
 }
 
 function popupBlocked() {
-  if (isUnlocked()) return true;
+  if (isUnlocked() || hasPendingConfirm()) return true;
   const state = popupState();
   if (!state?.at) return false;
   return Date.now() - Number(state.at) < POPUP_TTL_MS;
@@ -190,10 +204,53 @@ async function subscribeToKit(email, form) {
   return payload;
 }
 
-function unlockUi({ hidePopupAfter = false } = {}) {
+function unlockUi() {
   markUnlocked();
   revealAllGatedPromos();
-  if (hidePopupAfter) hidePopup(false);
+}
+
+function consumeUnlockConfirm() {
+  let params;
+  try {
+    params = new URLSearchParams(window.location.search);
+  } catch {
+    return false;
+  }
+  if (params.get("unlock") !== "confirmed") return false;
+  unlockUi();
+  params.delete("unlock");
+  const search = params.toString();
+  const next = `${window.location.pathname}${search ? `?${search}` : ""}${window.location.hash}`;
+  try {
+    history.replaceState(history.state, "", next);
+  } catch {
+    // Ignore history errors in restricted environments.
+  }
+  return true;
+}
+
+function showUnlockToast() {
+  document.querySelector("[data-promo-unlock-toast]")?.remove();
+  const toast = document.createElement("div");
+  toast.className = "promo-unlock-toast";
+  toast.dataset.promoUnlockToast = "";
+  toast.setAttribute("role", "status");
+  toast.setAttribute("aria-live", "polite");
+  toast.textContent = UNLOCK_TOAST;
+  document.body.append(toast);
+  window.setTimeout(() => {
+    toast.classList.add("is-leaving");
+    window.setTimeout(() => toast.remove(), 280);
+  }, TOAST_MS);
+}
+
+function showPendingConfirm(form) {
+  markPendingConfirm();
+  form.classList.add("is-pending-confirm");
+  form.querySelectorAll("label, input, button[type='submit']").forEach((node) => {
+    node.hidden = true;
+  });
+  setStatus(form, "ok", PENDING_MESSAGE);
 }
 
 function bindKitForm(form) {
@@ -216,9 +273,8 @@ function bindKitForm(form) {
     setStatus(form, "", "");
     try {
       await subscribeToKit(email, form);
-      unlockUi({ hidePopupAfter: !form.matches("[data-popup-form]") });
-      setStatus(form, "ok", `Conference discounts are unlocked. ${CONFIRM_NOTE}`);
       form.reset();
+      showPendingConfirm(form);
     } catch (error) {
       setStatus(form, "err", error.message || "Something went wrong. Please try again.");
     } finally {
@@ -368,9 +424,13 @@ document.addEventListener("keydown", (event) => {
 
 document.querySelectorAll("form[data-kit-form]").forEach(bindKitForm);
 
+const confirmedNow = consumeUnlockConfirm();
+
 if (isUnlocked()) {
   document.documentElement.classList.add("poc-promos-unlocked");
   revealAllGatedPromos();
 } else {
   schedulePopup();
 }
+
+if (confirmedNow) showUnlockToast();

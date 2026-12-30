@@ -20,7 +20,7 @@ const gatedPromos = gatedPromoMap();
       </div>
       <button class="promo-unlock-close" type="button" data-unlock-close aria-label="Close unlock form">Close</button>
     </div>
-    <p id="promo-unlock-copy">Enter your email to join the Proof of Conference newsletter. We'll reveal every gated conference discount on this site as soon as you subscribe. Check your inbox to confirm your subscription.</p>
+    <p id="promo-unlock-copy">Subscribe, confirm your email, and unlock every conference discount.</p>
     <label class="promo-unlock-label" for="promo-unlock-email">Email</label>
     <input
       id="promo-unlock-email"
@@ -33,7 +33,7 @@ const gatedPromos = gatedPromoMap();
       data-unlock-email
     />
     <p class="form-status" data-form-status hidden role="status" aria-live="polite"></p>
-    <button class="primary-btn" type="submit">Unlock discounts</button>
+    <button class="primary-btn" type="submit">Subscribe</button>
   </form>
 </dialog>
 
@@ -53,7 +53,7 @@ const gatedPromos = gatedPromoMap();
       <button class="promo-unlock-close" type="button" data-popup-close aria-label="Dismiss newsletter signup">Close</button>
     </div>
     <h2 id="newsletter-popup-title">Get the latest Bitcoin conference updates</h2>
-    <p id="newsletter-popup-copy">Get the latest Bitcoin conference updates and unlock every conference discount.</p>
+    <p id="newsletter-popup-copy">Get the latest Bitcoin conference updates. Subscribe, confirm your email, and unlock every conference discount.</p>
     <form data-kit-form data-popup-form action={KIT_POPUP_FORM_ACTION} method="post">
       <label class="promo-unlock-label" for="newsletter-popup-email">Email</label>
       <input
@@ -66,7 +66,7 @@ const gatedPromos = gatedPromoMap();
         placeholder="Enter your email"
       />
       <p class="form-status" data-form-status hidden role="status" aria-live="polite"></p>
-      <button class="primary-btn" type="submit">Subscribe and unlock</button>
+      <button class="primary-btn" type="submit">Subscribe</button>
     </form>
   </div>
 </div>
