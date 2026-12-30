@@ -30,6 +30,11 @@ const conferences = listedConferences().sort((a, b) => {
 const upcoming = conferences.filter((conf) => isUpcoming(conf));
 const countries = new Set(conferences.map((conf) => conf.country).filter(Boolean));
 const upcomingCountries = new Set(upcoming.map((conf) => conf.country).filter(Boolean));
+const countryOptions = [...countries].sort((a, b) => {
+  if (a === "United States") return -1;
+  if (b === "United States") return 1;
+  return a.localeCompare(b);
+});
 const pastYears = [...new Set(
   conferences.filter((conf) => !isUpcoming(conf) && conf.startDate).map((conf) => (conf.startDate || "").slice(0, 4)),
 )].sort((a, b) => b.localeCompare(a));
@@ -47,7 +52,7 @@ const searchIndex = {
   places: [
     ...new Set(conferences.map((conf) => conf.city).filter(Boolean)),
   ].map((name) => ({ name, kind: "City" })).concat(
-    [...countries].sort().map((name) => ({ name, kind: "Country" })),
+    countryOptions.map((name) => ({ name, kind: "Country" })),
   ),
 };
 const upcomingCount = upcoming.length;
@@ -112,11 +117,10 @@ const faqs = [
       </div>
       <div class="chips" id="quick-chips">
         <button class="chip active" type="button" data-chip="upcoming">Upcoming</button>
+        <button class="chip chip-discount" type="button" data-chip="discount">Discounts</button>
         <button class="chip" type="button" data-chip="recently-added">Recently Added</button>
         <button class="chip" type="button" data-chip="past">Past (2011–2026)</button>
         <button class="chip" type="button" data-chip="all">All</button>
-        <button class="chip" type="button" data-chip="discount">Discounts</button>
-        <a class="chip" href="/promo-codes">Promo codes</a>
         <button class="chip" type="button" data-chip="usa">USA</button>
         <button class="chip" type="button" data-chip="europe">Europe</button>
         <button class="chip" type="button" data-chip="2027">2027</button>
@@ -188,7 +192,7 @@ const faqs = [
               data-start-year={(conf.startDate || "").slice(0, 4)}
               data-country={conf.country}
               data-region={regionOf(conf)}
-              data-discount={conf.discount ? "1" : "0"}
+              data-discount={conf.discount || conferencePromoOffer(conf) ? "1" : "0"}
               data-attendance={attendanceBucket(conf)}
               data-speakers={listedSpeakers(conf.speakers).join("|")}
               data-format={conf.format}
@@ -310,7 +314,7 @@ const faqs = [
       <label>Country
         <select class="field" id="filter-country">
           <option value="">All countries</option>
-          {[...countries].sort().map((country) => <option value={country}>{country}</option>)}
+          {countryOptions.map((country) => <option value={country}>{country}</option>)}
         </select>
       </label>
       <label>Attendance

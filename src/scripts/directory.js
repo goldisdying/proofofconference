@@ -762,9 +762,11 @@ if (requestedView === "list" || requestedView === "calendar" || requestedView ==
 }
 const requestedFilter = params.get("filter");
 const requestedYear = params.get("year");
-if (requestedFilter === "past" || requestedFilter === "all" || requestedFilter === "upcoming" || requestedFilter === "recently-added") {
-  state.chip = requestedFilter;
-  state.when = requestedFilter === "recently-added" ? "upcoming" : requestedFilter;
+const promoCodeFilters = new Set(["promo-codes", "promo_codes", "promocodes", "promo-code", "promo"]);
+const discountFilter = requestedFilter === "discount" || requestedFilter === "discounts" || promoCodeFilters.has(requestedFilter || "");
+if (requestedFilter === "past" || requestedFilter === "all" || requestedFilter === "upcoming" || requestedFilter === "recently-added" || discountFilter) {
+  state.chip = discountFilter ? "discount" : requestedFilter;
+  state.when = requestedFilter === "recently-added" || discountFilter ? "upcoming" : requestedFilter;
   document.querySelectorAll("#quick-chips [data-chip]").forEach((chip) => chip.classList.toggle("active", chip.dataset.chip === state.chip));
   const when = document.getElementById("filter-when");
   if (when) when.value = state.when;
