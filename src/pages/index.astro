@@ -50,8 +50,10 @@ const searchIndex = {
     [...countries].sort().map((name) => ({ name, kind: "Country" })),
   ),
 };
-const adByPosition = new Map(ads.map((ad) => [ad.position, ad]));
 const upcomingCount = upcoming.length;
+const gridOffer = ads[0];
+const extraOffers = ads.slice(1);
+const gridOfferAfter = Math.min(3, upcomingCount);
 let upcomingSlot = 0;
 const faqs = [
   { question: "What is Proof of Conference?", answer: "Proof of Conference is a free directory of Bitcoin conferences worldwide, with dates, venues, speakers, ticket links, and verified discount codes." },
@@ -171,14 +173,8 @@ const faqs = [
       {conferences.map((conf) => {
         const upcoming = isUpcoming(conf);
         if (upcoming) upcomingSlot += 1;
-        const ad = upcoming ? adByPosition.get(upcomingSlot) : undefined;
         return (
           <>
-            {ad && (
-              <div class="card-wrap partner-wrap" data-ad-slot={ad.position}>
-                <PartnerCard ad={ad} />
-              </div>
-            )}
             <div
               class="card-wrap"
               data-wrap
@@ -202,14 +198,14 @@ const faqs = [
             >
               <ConferenceCard conf={conf} />
             </div>
+            {gridOffer && upcoming && upcomingSlot === gridOfferAfter && (
+              <div class="card-wrap partner-wrap" data-ad-slot="grid">
+                <PartnerCard ad={gridOffer} />
+              </div>
+            )}
           </>
         );
       })}
-      {ads.filter((ad) => ad.position > upcomingCount).map((ad) => (
-        <div class="card-wrap partner-wrap" data-ad-slot={ad.position}>
-          <PartnerCard ad={ad} />
-        </div>
-      ))}
     </div>
 
     <div id="calendar-view" class="calendar-shell" hidden>
@@ -223,6 +219,21 @@ const faqs = [
       <p class="meta" id="cal-note">Bars that share a day are date conflicts. Tap a bar to open the conference.</p>
     </div>
   </section>
+
+  {extraOffers.length > 0 && (
+    <section class="wrap special-offers home-close" id="special-offers">
+      <p class="kicker">Partner offers</p>
+      <h2>More special offers</h2>
+      <p class="lede">Ticket and partner deals from Proof of Conference affiliates.</p>
+      <div class="card-grid special-offers-grid">
+        {extraOffers.map((ad) => (
+          <div class="card-wrap partner-wrap">
+            <PartnerCard ad={ad} />
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="wrap home-close">
     <Newsletter />
