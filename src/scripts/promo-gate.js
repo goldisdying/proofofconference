@@ -154,13 +154,24 @@ function revealAllGatedPromos() {
   document.querySelectorAll("[data-gated-promo]").forEach((slot) => {
     const promo = map[slot.dataset.gatedPromo];
     if (!promo?.code) return;
+    if (slot.querySelector(".gated-unlocked")) {
+      slot.classList.add("is-unlocked");
+      return;
+    }
     revealNode(slot, promo);
   });
   document.querySelectorAll("[data-gated-faq]").forEach((node) => {
+    if (node.parentElement?.querySelector(".gated-unlocked")) return;
     const promo = map[node.dataset.gatedFaq];
     if (!promo?.code) return;
     node.textContent = node.dataset.gatedFaqUnlocked?.replaceAll("{code}", promo.code) || promo.code;
   });
+}
+
+function applyUnlockedState() {
+  markUnlocked();
+  revealAllGatedPromos();
+  hidePopup(false);
 }
 
 function setStatus(form, kind, message) {
@@ -205,8 +216,7 @@ async function subscribeToKit(email, form) {
 }
 
 function unlockUi() {
-  markUnlocked();
-  revealAllGatedPromos();
+  applyUnlockedState();
 }
 
 function consumeUnlockConfirm() {
@@ -427,10 +437,14 @@ document.querySelectorAll("form[data-kit-form]").forEach(bindKitForm);
 const confirmedNow = consumeUnlockConfirm();
 
 if (isUnlocked()) {
-  document.documentElement.classList.add("poc-promos-unlocked");
-  revealAllGatedPromos();
+  applyUnlockedState();
 } else {
   schedulePopup();
 }
+
+window.addEventListener("storage", (event) => {
+  if (event.key !== UNLOCK_KEY || event.newValue !== "1") return;
+  applyUnlockedState();
+});
 
 if (confirmedNow) showUnlockToast();

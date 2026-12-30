@@ -1,5 +1,10 @@
 ---
-type Faq = { question: string; answer: string };
+type Faq = {
+  question: string;
+  answer: string;
+  unlockedAnswer?: string;
+  gatedSlug?: string;
+};
 
 const {
   items,
@@ -26,7 +31,18 @@ function answerParagraphs(answer: string) {
           </span>
         </summary>
         <div class="faq-answer">
-          {answerParagraphs(faq.answer).map((paragraph) => <p>{paragraph}</p>)}
+          {faq.unlockedAnswer ? (
+            <>
+              <div class="gated-locked" data-gated-faq={faq.gatedSlug} data-gated-faq-unlocked={faq.unlockedAnswer}>
+                {answerParagraphs(faq.answer).map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+              <div class="gated-unlocked">
+                {answerParagraphs(faq.unlockedAnswer).map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+            </>
+          ) : (
+            answerParagraphs(faq.answer).map((paragraph) => <p>{paragraph}</p>)
+          )}
         </div>
       </details>
     ))}

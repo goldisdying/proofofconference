@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import FaqList from "../../components/FaqList.astro";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { conferences } from "../../lib/conferences";
+import { conferencePromoFaqs, conferences } from "../../lib/conferences";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, graph } from "../../lib/seo";
 
 export function getStaticPaths() {
@@ -24,7 +24,12 @@ const relatedConference = conferences.find((conf) => conf.blogSlug === post.slug
 const title = post.seoTitle?.includes("Proof of Conference") ? post.seoTitle : `${post.seoTitle || post.title} | Proof of Conference`;
 const image = absoluteUrl(post.image);
 const imageAlt = post.imageAlt || post.title;
-const faqs = Array.isArray(post.faqs) ? post.faqs : [];
+const relatedFaqs = relatedConference?.faqs?.length ? relatedConference.faqs : [];
+const faqs = Array.isArray(post.faqs) && post.faqs.length
+  ? (relatedConference ? conferencePromoFaqs(relatedConference, post.faqs) : post.faqs)
+  : relatedConference
+    ? conferencePromoFaqs(relatedConference, relatedFaqs)
+    : [];
 const articleNodes = [
   breadcrumbJsonLd([
     { name: "Home", path: "/" },
@@ -66,9 +71,7 @@ if (faqs.length) articleNodes.push(faqJsonLd(faqs));
     {post.image && <img src={post.image} alt={imageAlt} width="1200" height="630" />}
     <div set:html={post.bodyHtml} />
     {faqs.length > 0 ? (
-      <FaqList items={faqs} title="Frequently asked questions" />
-    ) : relatedConference?.faqs?.length ? (
-      <FaqList items={relatedConference.faqs} title="FAQ" />
+      <FaqList items={faqs} title={Array.isArray(post.faqs) && post.faqs.length ? "Frequently asked questions" : "FAQ"} />
     ) : null}
     <nav class="text-links guide-links" aria-label="More from Proof of Conference">
       {relatedConference && <a href={relatedConference.path}>{relatedConference.name}</a>}

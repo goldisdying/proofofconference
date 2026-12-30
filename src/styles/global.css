@@ -3499,6 +3499,16 @@ a.chip:hover { color: var(--orange-2); border-color: rgba(253, 145, 10, 0.45); }
 
 .gated-promo { display: inline; }
 .gated-unlock-btn { white-space: nowrap; }
+.gated-locked,
+.gated-unlocked { display: contents; }
+.gated-unlocked { display: none; }
+html.poc-promos-unlocked .gated-locked { display: none !important; }
+html.poc-promos-unlocked .gated-unlocked { display: contents; }
+html.poc-promos-unlocked .gated-unlock-btn { display: none !important; }
+.faq-answer .gated-locked,
+.faq-answer .gated-unlocked { display: block; }
+.faq-answer .gated-unlocked { display: none; }
+html.poc-promos-unlocked .faq-answer .gated-unlocked { display: block; }
 .promo-unlock-dialog {
   box-sizing: border-box;
   width: min(calc(100vw - 1.25rem), 480px);
