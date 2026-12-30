@@ -438,7 +438,7 @@ export function conferencePromoFaqs(conf: Conference, faqs: { question: string; 
       : "";
   const gated = promoOfferIsGated(offer);
   const answer = gated
-    ? `Yes. ${conf.name} has a promo code${percentText}. Subscribe to the Proof of Conference newsletter to unlock the discount code.${freshness}`
+    ? `Yes. ${conf.name} has a promo code${percentText}. Subscribe, confirm your email, and unlock the discount code.${freshness}`
     : `Yes. The ${conf.name} promo code is ${offer.code}. Use this discount code at checkout${percentText}.${freshness}`;
   const rest = cleaned
     .filter((faq) => faq.question !== question)

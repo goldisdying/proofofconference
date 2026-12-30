@@ -202,7 +202,7 @@ const faqs = conferencePromoFaqs(conf, conf.faqs?.length ? conf.faqs : [
         <h2>{conf.name} promo code and discount code</h2>
         <p>
           {promoGated
-            ? `${conf.name} has a promo code${promoPercent != null ? ` for ${promoPercent}% off` : ""}. Unlock the discount code with the newsletter to copy it and enter it at checkout.`
+            ? `${conf.name} has a promo code${promoPercent != null ? ` for ${promoPercent}% off` : ""}. Subscribe, confirm your email, and unlock the discount code to copy it and enter it at checkout.`
             : `The ${conf.name} discount code is ${promoOffer.code}. Enter this promo code at checkout${promoPercent != null ? ` for ${promoPercent}% off` : ""}.`}
           {promoFreshness ? ` ${promoFreshness}.` : ""}
         </p>

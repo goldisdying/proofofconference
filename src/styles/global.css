@@ -3610,3 +3610,28 @@ html.poc-popup-open { overflow: hidden; }
   from { transform: translateY(16px); opacity: 0.4; }
   to { transform: translateY(0); opacity: 1; }
 }
+.promo-unlock-form.is-pending-confirm,
+.newsletter-popup-card form.is-pending-confirm,
+.newsletter form.is-pending-confirm {
+  gap: 12px;
+}
+.promo-unlock-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  transform: translateX(-50%);
+  width: min(calc(100vw - 24px), 420px);
+  padding: 14px 16px;
+  border: 1px solid rgba(61, 220, 151, 0.45);
+  border-radius: 16px;
+  background: #102018;
+  color: var(--green);
+  font-weight: 700;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.promo-unlock-toast.is-leaving {
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
