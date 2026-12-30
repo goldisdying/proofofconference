@@ -10566,7 +10566,7 @@
       "label": "Use code FOMO for 10% OFF",
       "code": "FOMO",
       "percent": 10,
-      "verifiedMethod": "verified_source",
+      "verifiedMethod": "verified_checkout",
       "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://tickets.b.tc/affiliate/fomo/event/bitcoin-2027",
@@ -12047,7 +12047,7 @@
       "label": "Use code FOMO for 10% OFF",
       "code": "FOMO",
       "percent": 10,
-      "verifiedMethod": "verified_source",
+      "verifiedMethod": "verified_checkout",
       "verifiedAt": "2026-12-30"
     },
     "ticketUrl": "https://tickets.b.tc/event/bitcoin-hong-kong-2027",
