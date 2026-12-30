@@ -567,6 +567,15 @@ h1, h2, h3 {
   color: #160b00;
   border-color: transparent;
 }
+.chip.chip-discount:not(.active) {
+  background: var(--promo-pill-bg);
+  color: var(--promo-pill-fg);
+  border-color: rgba(253, 145, 10, 0.45);
+  box-shadow: 0 0 12px rgba(253, 145, 10, 0.28);
+}
+.chip.chip-discount.active {
+  box-shadow: none;
+}
 .year-chips { padding-top: 0; }
 .year-chips .chip { padding: 6px 11px; font-size: 0.8rem; }
 
