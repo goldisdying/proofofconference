@@ -374,13 +374,13 @@
   },
   "mining-disrupt-2027": {
     "checkedAt": "2026-12-29",
-    "expiresAt": "2026-12-31",
-    "code": "HOLIDAY25",
-    "percent": 25,
-    "status": "verified_checkout",
-    "method": "verified_checkout",
-    "sourceUrl": "https://miningdisrupt.com/attend",
-    "notes": "Official checkout applied HOLIDAY25: General Pass $199 to $149.25. Organizer copy says the holiday offer ends Thursday, December 31, 11:59 p.m. ET."
+    "expiresAt": null,
+    "code": "FOMO",
+    "percent": 10,
+    "status": "owner_confirmed",
+    "method": "owner_confirmed",
+    "sourceUrl": "https://miningdisrupt.com/attend?cart=1&code=FOMO",
+    "notes": "Owner-confirmed: Mining Disrupt support email on December 29, 2026 confirmed the Disrupt Ambassadors referral code FOMO gives 10% off any pass. No expiry. Daily sweeps must keep FOMO."
   },
   "mita-techtalks-2027": {
     "code": null,
