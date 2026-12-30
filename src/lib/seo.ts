@@ -1,4 +1,4 @@
-import { cancellationNote, conferencePromoCode, conferencePromoOffer, hidesPromoCodes, isCanceled, isUpcoming, listedSpeakers, locationLabel, type Conference } from "./conferences";
+import { cancellationNote, conferencePromoCode, conferencePromoOffer, hidesPromoCodes, isCanceled, isUpcoming, listedSpeakers, locationLabel, promoOfferIsGated, publicDiscountLabel, type Conference } from "./conferences";
 
 export const SITE = "https://www.proofofconference.com";
 export const ORG_NAME = "Proof of Conference";
@@ -119,7 +119,7 @@ function eventOffers(conf: Conference) {
     description: canceled
       ? "This event was canceled"
       : upcoming
-        ? (conf.discount?.label || "Tickets available from the official event site")
+        ? (publicDiscountLabel(conf) || conf.discount?.label || "Tickets available from the official event site")
         : "Tickets are no longer available",
     ...(price ? { price: price.price, priceCurrency: price.priceCurrency } : {}),
   };
@@ -252,7 +252,15 @@ function conferenceHasOffer(conf: Conference) {
 }
 
 function discountCode(conf: Conference) {
-  return conferencePromoCode(conf);
+  const offer = conferencePromoOffer(conf);
+  if (!offer || promoOfferIsGated(offer)) return "";
+  return offer.code;
+}
+
+function gatedPromoSeo(conf: Conference) {
+  const offer = conferencePromoOffer(conf);
+  if (!offer || !promoOfferIsGated(offer)) return null;
+  return offer;
 }
 
 function discountPercent(conf: Conference) {
@@ -292,6 +300,20 @@ export function conferenceTitle(conf: Conference) {
       : `${name}: Tickets, Speakers & Code ${code}`;
     if (cleanText(withCode).length <= TITLE_MAX) return cleanText(withCode);
   }
+  const gated = gatedPromoSeo(conf);
+  if (gated) {
+    const place = conferencePlace(conf);
+    const promoBit = gated.percent != null ? `${gated.percent}% Off Promo Code` : "Promo Code";
+    const withPromo = place && !name.toLowerCase().includes(place.toLowerCase())
+      ? `${name} ${place}: Tickets, Speakers & ${promoBit}`
+      : `${name}: Tickets, Speakers & ${promoBit}`;
+    const fitted = firstFittingTitle([
+      withPromo,
+      `${name}: Tickets & ${promoBit}`,
+      `${name}: ${promoBit}`,
+    ]);
+    if (fitted) return fitted;
+  }
   return currentConferenceTitle(conf);
 }
 
@@ -313,9 +335,12 @@ export function conferenceDescription(conf: Conference) {
   else if (place) text += ` in ${place}`;
   text += ".";
   const code = discountCode(conf);
+  const gated = gatedPromoSeo(conf);
   const percent = discountPercent(conf);
   if (code && percent != null) text += ` Use code ${code} for ${percent}% off.`;
   else if (code) text += ` Use code ${code}.`;
+  else if (gated && percent != null) text += ` ${percent}% off with a ${name} promo code.`;
+  else if (gated) text += ` A ${name} promo code is listed on this page.`;
   else if (conferenceHasOffer(conf) && !hidesPromoCodes(conf) && percent != null) {
     text += ` ${percent}% off tickets for Proof of Conference readers.`;
   } else {
@@ -327,9 +352,13 @@ export function conferenceDescription(conf: Conference) {
     ? ` Use code ${code} for ${percent}% off.`
     : code
       ? ` Use code ${code}.`
-      : conferenceHasOffer(conf) && !hidesPromoCodes(conf) && percent != null
-        ? ` ${percent}% off tickets for Proof of Conference readers.`
-        : " See tickets, speakers, and venue details.";
+      : gated && percent != null
+        ? ` ${percent}% off with a ${name} promo code.`
+        : gated
+          ? ` A ${name} promo code is listed on this page.`
+          : conferenceHasOffer(conf) && !hidesPromoCodes(conf) && percent != null
+            ? ` ${percent}% off tickets for Proof of Conference readers.`
+            : " See tickets, speakers, and venue details.";
   const shortened = `${withoutVenue}${suffix}`;
   if (shortened.length <= DESCRIPTION_MAX) return cleanText(shortened);
   return fitMetaDescription(shortened);

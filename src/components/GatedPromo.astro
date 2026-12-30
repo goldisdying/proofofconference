@@ -1,0 +1,92 @@
+---
+import {
+  conferencePromoOffer,
+  isPublicPromoCode,
+  promoOfferIsGated,
+  unlockPromoLabel,
+  type Conference,
+} from "../lib/conferences";
+
+const {
+  conf,
+  view = "card-pill",
+  copyLabel,
+} = Astro.props as {
+  conf: Conference;
+  view?: "card-pill" | "code-pill" | "copy-code" | "hub-line" | "hub-button" | "detail-line" | "detail-copy" | "offer-copy" | "fact" | "event-code" | "speaker-pill";
+  copyLabel?: string;
+};
+
+const offer = conferencePromoOffer(conf);
+const gated = promoOfferIsGated(offer);
+const publicCode = offer && isPublicPromoCode(offer.code) ? offer.code : "";
+const percent = offer?.percent;
+const unlockLabel = unlockPromoLabel(percent ?? null);
+---
+{offer && gated && (
+  <span
+    class="gated-promo"
+    data-gated-promo={conf.slug}
+    data-gated-view={view}
+    data-gated-percent={percent ?? ""}
+    data-gated-name={conf.name}
+  >
+    {view === "hub-line" || view === "detail-line" || view === "fact" || view === "event-code" ? (
+      <>
+        {view === "detail-line" && <strong>{conf.name} promo code{percent != null ? ` (${percent}% off)` : ""}</strong>}
+        {view === "hub-line" && <>Promo code{percent != null ? ` · ${percent}% off` : ""}</>}
+        {view === "fact" && <>{percent != null ? `${percent}% off with a promo code` : "Promo code available"}</>}
+        {view === "event-code" && <>{percent != null ? `${percent}% off promo code` : "Promo code available"}</>}
+        {" "}
+        <button class="code-pill gated-unlock-btn" type="button" data-unlock-open>{unlockLabel}</button>
+      </>
+    ) : view === "speaker-pill" ? (
+      <button class="pill gated-unlock-btn" type="button" data-unlock-open>
+        {percent != null ? `${percent}% off · ${unlockLabel}` : unlockLabel}
+      </button>
+    ) : view === "offer-copy" ? (
+      <button class="primary-btn gated-unlock-btn" type="button" data-unlock-open>{unlockLabel}</button>
+    ) : view === "card-pill" ? (
+      <button class="pill sovereign-code gated-unlock-btn" type="button" data-unlock-open>{unlockLabel}</button>
+    ) : (
+      <button class="code-pill gated-unlock-btn" type="button" data-unlock-open>
+        {view === "copy-code" ? unlockLabel : unlockLabel}
+      </button>
+    )}
+  </span>
+)}
+{offer && publicCode && view === "card-pill" && (
+  <button class="pill sovereign-code" type="button" data-copy={publicCode} data-copied={`Copied ${publicCode}`}>
+    {percent || 10}% off with code {publicCode}
+  </button>
+)}
+{offer && publicCode && view === "code-pill" && (
+  <button class="code-pill" type="button" data-copy={publicCode} data-copied={`Copied ${publicCode}`}>{publicCode}</button>
+)}
+{offer && publicCode && view === "copy-code" && (
+  <button class="code-pill" type="button" data-copy={publicCode}>Copy {publicCode}</button>
+)}
+{offer && publicCode && view === "hub-button" && (
+  <button class="code-pill" type="button" data-copy={publicCode} data-copied={`Copied ${publicCode}`}>{publicCode}</button>
+)}
+{offer && publicCode && view === "hub-line" && (
+  <>Promo code: <strong>{publicCode}</strong>{percent != null ? ` · ${percent}% off` : ""}</>
+)}
+{offer && publicCode && view === "detail-line" && (
+  <strong>{conf.name} promo code: {publicCode}{percent != null ? ` (${percent}% off)` : ""}</strong>
+)}
+{offer && publicCode && view === "detail-copy" && (
+  <button class="code-pill" type="button" data-copy={publicCode} data-copied={`Copied ${publicCode}`}>{publicCode}</button>
+)}
+{offer && publicCode && view === "offer-copy" && (
+  <button class="primary-btn" type="button" data-copy={publicCode}>{copyLabel || "Copy promo code"}</button>
+)}
+{offer && publicCode && view === "fact" && (
+  <>Code {publicCode}{percent != null ? ` for ${percent}% off` : ""}</>
+)}
+{offer && publicCode && view === "event-code" && (
+  <>Discount code {publicCode}</>
+)}
+{offer && publicCode && view === "speaker-pill" && (
+  <span class="pill">{percent || 10}% off · {publicCode}</span>
+)}

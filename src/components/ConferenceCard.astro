@@ -1,6 +1,7 @@
 ---
 import SpeakerPills from "./SpeakerPills.astro";
-import { cancellationNote, conferencePromoOffer, isCanceled, isHistorical, listedSpeakers, locationLabel, speakersSectionLabel, type Conference } from "../lib/conferences";
+import GatedPromo from "./GatedPromo.astro";
+import { cancellationNote, conferencePromoOffer, isCanceled, isHistorical, listedSpeakers, locationLabel, promoOfferIsGated, speakersSectionLabel, type Conference } from "../lib/conferences";
 const { conf } = Astro.props as { conf: Conference };
 const loc = locationLabel(conf);
 const speakers = listedSpeakers(conf.speakers);
@@ -11,7 +12,7 @@ const sovereign = conf.slug === "the-sovereign-summit-2027";
 const sovereigntyNz = conf.slug === "sovereignty-summit-2027";
 const promoOffer = canceled ? null : conferencePromoOffer(conf);
 const promoCode = promoOffer?.code || "";
-const promoPercent = promoOffer?.percent || 10;
+const gated = promoOfferIsGated(promoOffer);
 ---
 <article
   class:list={["card", canceled && "canceled", sovereign && "sovereign-card", sovereigntyNz && "sovereignty-summit-card"]}
@@ -24,7 +25,7 @@ const promoPercent = promoOffer?.percent || 10;
   data-city={conf.city}
   data-region=""
   data-discount={conf.discount ? "1" : "0"}
-  data-code={promoCode}
+  data-code={gated ? "" : promoCode}
   data-attendance={conf.attendance || ""}
   data-speakers={speakers.join("|")}
   data-upcoming=""
@@ -43,11 +44,7 @@ const promoPercent = promoOffer?.percent || 10;
   <div class="card-body">
     <div class="card-pills">
       {canceled && <span class="pill canceled-pill">CANCELED</span>}
-      {!canceled && promoCode && (
-        <button class="pill sovereign-code" type="button" data-copy={promoCode} data-copied={`Copied ${promoCode}`}>
-          {promoPercent}% off with code {promoCode}
-        </button>
-      )}
+      {!canceled && promoCode && <GatedPromo conf={conf} view="card-pill" />}
     </div>
     <h3><a href={conf.path} style="color:inherit">{conf.name}</a></h3>
     <div class="meta">{conf.dateLabel}{loc ? ` · ${loc}` : ""}</div>

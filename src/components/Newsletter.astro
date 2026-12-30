@@ -1,12 +1,14 @@
 ---
+import { KIT_NEWSLETTER_FORM_ACTION } from "../lib/conferences";
 const { compact = false } = Astro.props;
 ---
 <section class="newsletter" id="subscribe">
   <p class="kicker">Conference alerts</p>
   <h2>{compact ? "Get new dates and discount codes" : "Never miss a Bitcoin conference drop"}</h2>
-  <p class="lede">One clean email when dates, venues, or verified promo codes change. No popup, no noise.</p>
-  <form action="https://app.kit.com/forms/8960292/subscriptions" method="post">
+  <p class="lede">One clean email when dates, venues, or verified promo codes change. Subscribe to unlock every conference discount.</p>
+  <form action={KIT_NEWSLETTER_FORM_ACTION} method="post" data-kit-form>
     <input type="email" name="email_address" placeholder="Enter your email" required autocomplete="email" />
     <button class="primary-btn" type="submit">Subscribe</button>
+    <p class="form-status" data-form-status hidden role="status" aria-live="polite"></p>
   </form>
 </section>

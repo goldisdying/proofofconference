@@ -1,10 +1,13 @@
 ---
-import { conferencePromoCode, isCanceled, isHistorical, isUpcoming, listedSpeakers, speakersSectionLabel } from "../lib/conferences";
+import GatedPromo from "./GatedPromo.astro";
+import { conferencePromoOffer, isCanceled, isHistorical, isUpcoming, listedSpeakers, publicDiscountLabel, speakersSectionLabel } from "../lib/conferences";
 const { conf, loc } = Astro.props;
 const speakers = listedSpeakers(conf.speakers || []).slice(0, 8);
 const past = !isUpcoming(conf);
 const archive = isHistorical(conf);
 const canceled = isCanceled(conf);
+const promoOffer = canceled ? null : conferencePromoOffer(conf);
+const discountFallback = publicDiscountLabel(conf) || "No verified Proof of Conference discount listed";
 const timing = canceled ? "was scheduled for" : past ? "took place" : "is scheduled for";
 ---
 <section class="fact-block" aria-label={`${conf.name} key facts`}>
@@ -21,7 +24,7 @@ const timing = canceled ? "was scheduled for" : past ? "took place" : "is schedu
     ) : (
       <div><dt>{archive ? "Source" : "Tickets"}</dt><dd>{conf.ticketUrl ? <a href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">{archive ? "Verified source" : "Official ticket page"}</a> : (archive ? "See the conference sources" : "See the official event site")}</dd></div>
     )}
-    {!canceled && <div><dt>Discount</dt><dd>{conferencePromoCode(conf) ? `Code ${conferencePromoCode(conf)}${conf.discount.percent ? ` for ${conf.discount.percent}% off` : ""}` : (conf.discount?.label && !conf.discount?.code ? conf.discount.label : "No verified Proof of Conference discount listed")}</dd></div>}
+    {!canceled && <div><dt>Discount</dt><dd>{promoOffer ? <GatedPromo conf={conf} view="fact" /> : discountFallback}</dd></div>}
     {speakers.length > 0 && <div><dt>{canceled ? speakersSectionLabel(conf) : "Featured speakers"}</dt><dd>{speakers.join(", ")}</dd></div>}
   </dl>
 </section>

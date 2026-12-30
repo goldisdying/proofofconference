@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqList from "../components/FaqList.astro";
+import GatedPromo from "../components/GatedPromo.astro";
 import {
   conferencePromoOffer,
   formatPromoDate,
@@ -27,7 +28,7 @@ const faqs = [
   },
   {
     question: "How do I use a conference discount code?",
-    answer: "Open the conference ticket page, choose your pass, and paste the promo code into the checkout discount field before you pay. Tap any code on this page to copy it. Always confirm the discount on the official checkout before completing payment.",
+    answer: "Open the conference ticket page, choose your pass, and paste the promo code into the checkout discount field before you pay. FOMO and SOVEREIGN stay visible. Other codes unlock after a newsletter signup, then tap a code to copy it. Always confirm the discount on the official checkout before completing payment.",
   },
   {
     question: "Why do some Bitcoin conferences have no promo code?",
@@ -59,7 +60,7 @@ const faqs = [
     {lastUpdatedLabel && <p class="meta">Last updated {lastUpdatedLabel}</p>}
     <p>
       {offers.length} upcoming {offers.length === 1 ? "conference has" : "conferences have"} a promo code.
-      Sorted by soonest event. Tap a code to copy it, then use the Tickets button to open checkout.
+      Sorted by soonest event. FOMO and SOVEREIGN stay visible. Other promo codes unlock with the newsletter, then tap a code to copy it and use the Tickets button to open checkout.
     </p>
 
     <div class="promo-hub-list">
@@ -78,13 +79,12 @@ const faqs = [
               {locationLabel(conf) && locationLabel(conf) !== city && <p class="meta">{locationLabel(conf)}</p>}
               {offer.specialOffer && <p class="kicker">Special Offer</p>}
               <p class="promo-offer-line">
-                Promo code: <strong>{offer.code}</strong>
-                {offer.percent != null ? ` · ${offer.percent}% off` : ""}
+                <GatedPromo conf={conf} view="hub-line" />
               </p>
               {freshness && <p class="meta">{freshness}</p>}
             </div>
             <div class="card-actions">
-              <button class="code-pill" type="button" data-copy={offer.code} data-copied={`Copied ${offer.code}`}>{offer.code}</button>
+              <GatedPromo conf={conf} view="hub-button" />
               {conf.ticketUrl && <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">Tickets</a>}
               <a class="save-btn" href={conf.path}>Details</a>
             </div>

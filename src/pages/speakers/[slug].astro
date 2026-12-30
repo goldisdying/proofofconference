@@ -11,7 +11,8 @@ import {
   speakerYearSpan,
   splitSpeakerConferences,
 } from "../../lib/speakers";
-import { conferencePromoCode, locationLabel } from "../../lib/conferences";
+import GatedPromo from "../../components/GatedPromo.astro";
+import { conferencePromoOffer, locationLabel, publicDiscountLabel } from "../../lib/conferences";
 import { speakerRegionLabel } from "../../lib/speaker-region";
 import { absoluteUrl, breadcrumbJsonLd, graph, SITE, speakerDescription, speakerTitle } from "../../lib/seo";
 import { speakerSameAs, speakerSocialLinks } from "../../lib/speaker-socials";
@@ -202,8 +203,8 @@ const jsonLd = {
               <a class="speaker-conf-row" href={conf.path}>
                 <span class="speaker-conf-name">{conf.name}</span>
                 <span class="speaker-conf-meta">{conf.dateLabel}{conf.city ? ` · ${conf.city}` : ""}</span>
-                {conferencePromoCode(conf) && <span class="pill">{conf.discount.percent || 10}% off · {conferencePromoCode(conf)}</span>}
-                {conf.discount && !conferencePromoCode(conf) && !conf.discount.code && conf.discount.label && <span class="pill">{conf.discount.label}</span>}
+                {conferencePromoOffer(conf) && <GatedPromo conf={conf} view="speaker-pill" />}
+                {conf.discount && !conferencePromoOffer(conf) && !conf.discount.code && conf.discount.label && <span class="pill">{publicDiscountLabel(conf) || conf.discount.label}</span>}
               </a>
             </li>
           ))}
