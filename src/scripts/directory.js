@@ -253,6 +253,7 @@ function setView(view) {
   }
   if (calendarView) calendarView.hidden = view !== "calendar";
   if (view === "calendar") renderCalendar();
+  else closeCalendarPreview({ restoreFocus: false });
 }
 
 function openFilters(open) {
@@ -294,16 +295,36 @@ function monthLabel(date) {
 }
 
 function iso(date) {
-  return date.toISOString().slice(0, 10);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
-function renderCalendar() {
+const calPreview = document.getElementById("cal-preview");
+const calPreviewBackdrop = document.getElementById("cal-preview-backdrop");
+const calPreviewTitle = document.getElementById("cal-preview-title");
+const calPreviewList = document.getElementById("cal-preview-list");
+const calPreviewClose = document.getElementById("cal-preview-close");
+const calPreviewMobile = window.matchMedia("(max-width: 767px)");
+let calendarEvents = [];
+let previewDateKey = "";
+let previewAnchor = null;
+let previewReturnFocus = null;
+let previewSwipeStartY = 0;
+let previewSwipeDelta = 0;
+
+function calendarEventSlug(event) {
+  return event.slug || event.path?.split("/").pop()?.replace(".html", "") || "";
+}
+
+function visibleCalendarEvents() {
   const data = JSON.parse(document.getElementById("calendar-data")?.textContent || "[]");
   const visibleSlugs = new Set(
     wraps.filter((el) => !el.hidden).map((el) => el.querySelector("[data-slug]")?.dataset.slug)
   );
-  const events = data
-    .filter((event) => event.startDate && event.endDate && event.datePrecision === "day" && visibleSlugs.has(event.path.split("/").pop().replace(".html", "")))
+  return data
+    .filter((event) => event.startDate && event.endDate && event.datePrecision === "day" && visibleSlugs.has(calendarEventSlug(event)))
     .sort((a, b) => {
       if (newestFirst()) {
         return (b.sortKey || b.startDate || "").localeCompare(a.sortKey || a.startDate || "") || (a.name || "").localeCompare(b.name || "");
@@ -311,6 +332,180 @@ function renderCalendar() {
       if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
       return (a.sortKey || a.startDate || "").localeCompare(b.sortKey || b.startDate || "") || (a.name || "").localeCompare(b.name || "");
     });
+}
+
+function eventsOnDay(key) {
+  return calendarEvents.filter((event) => event.startDate <= key && event.endDate >= key);
+}
+
+function previewIsOpen() {
+  return Boolean(calPreview && !calPreview.hidden);
+}
+
+function previewFocusables() {
+  if (!calPreview) return [];
+  return [...calPreview.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])')]
+    .filter((el) => !el.hasAttribute("hidden") && el.getClientRects().length > 0);
+}
+
+function trapPreviewFocus(event) {
+  if (event.key !== "Tab" || !previewIsOpen() || !calPreview) return;
+  if (document.querySelector("[data-promo-unlock-dialog][open]")) return;
+  const items = previewFocusables();
+  if (!items.length) {
+    event.preventDefault();
+    calPreview.focus({ preventScroll: true });
+    return;
+  }
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+function promoPillsFor(slug) {
+  const card = document.querySelector(`.card[data-slug="${CSS.escape(slug)}"]`);
+  const pills = card?.querySelector(".card-pills");
+  if (!pills || !pills.childElementCount) return "";
+  return `<div class="card-pills cal-preview-pills">${pills.innerHTML}</div>`;
+}
+
+function locationText(event) {
+  if (event.location) return event.location;
+  return [event.city, event.country].filter(Boolean).join(", ");
+}
+
+function previewCardHtml(event) {
+  const slug = calendarEventSlug(event);
+  const canceled = event.status === "canceled";
+  const name = escapeHtml(event.name || "Conference");
+  const dateLabel = escapeHtml(event.dateLabel || "");
+  const location = escapeHtml(locationText(event));
+  const image = event.image
+    ? `<img src="${escapeHtml(event.image)}" alt="" width="160" height="90" loading="lazy" decoding="async" />`
+    : `<div class="ph" aria-hidden="true"></div>`;
+  const tickets = !canceled && event.ticketUrl
+    ? `<a class="ticket-btn" href="${escapeHtml(event.ticketUrl)}" target="_blank" rel="noopener noreferrer">Get tickets</a>`
+    : "";
+  return `<article class="cal-preview-card${canceled ? " canceled" : ""}">
+    <div class="cal-preview-thumb">${image}</div>
+    <div class="cal-preview-body">
+      <h4>${name}</h4>
+      ${dateLabel ? `<p class="meta">${dateLabel}</p>` : ""}
+      ${location ? `<p class="meta">${location}</p>` : ""}
+      ${promoPillsFor(slug)}
+      <div class="card-actions">
+        <a class="save-btn" href="${escapeHtml(event.path)}">View details</a>
+        ${tickets}
+      </div>
+    </div>
+  </article>`;
+}
+
+function formatPreviewHeading(key) {
+  const [year, month, day] = key.split("-").map(Number);
+  if (!year || !month || !day) return key;
+  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+function placeDesktopPreview(anchor) {
+  if (!calPreview || !anchor) return;
+  const rect = anchor.getBoundingClientRect();
+  const gap = 10;
+  const width = Math.min(380, window.innerWidth - 24);
+  calPreview.style.width = `${width}px`;
+  calPreview.style.left = "0px";
+  calPreview.style.top = "0px";
+  const previewRect = calPreview.getBoundingClientRect();
+  let left = rect.left + (rect.width / 2) - (previewRect.width / 2);
+  left = Math.max(12, Math.min(left, window.innerWidth - previewRect.width - 12));
+  let top = rect.bottom + gap;
+  let placement = "below";
+  if (top + previewRect.height > window.innerHeight - 12 && rect.top - gap - previewRect.height > 12) {
+    top = rect.top - gap - previewRect.height;
+    placement = "above";
+  }
+  top = Math.max(12, Math.min(top, window.innerHeight - previewRect.height - 12));
+  calPreview.style.left = `${Math.round(left)}px`;
+  calPreview.style.top = `${Math.round(top)}px`;
+  calPreview.dataset.placement = placement;
+  const caretX = Math.max(18, Math.min(rect.left + rect.width / 2 - left, previewRect.width - 18));
+  calPreview.style.setProperty("--caret-x", `${Math.round(caretX)}px`);
+}
+
+function syncPreviewLayout() {
+  if (!calPreview) return;
+  const mobile = calPreviewMobile.matches;
+  calPreview.classList.toggle("is-sheet", mobile);
+  calPreview.classList.toggle("is-popover", !mobile);
+  if (calPreviewBackdrop) {
+    calPreviewBackdrop.hidden = !previewIsOpen() || !mobile;
+    calPreviewBackdrop.classList.toggle("open", previewIsOpen() && mobile);
+  }
+  document.documentElement.classList.toggle("cal-preview-open", previewIsOpen() && mobile);
+  if (!previewIsOpen()) {
+    calPreview.style.left = "";
+    calPreview.style.top = "";
+    calPreview.style.width = "";
+    return;
+  }
+  if (mobile) {
+    calPreview.style.left = "";
+    calPreview.style.top = "";
+    calPreview.style.width = "";
+  } else if (previewAnchor) {
+    placeDesktopPreview(previewAnchor);
+  }
+}
+
+function closeCalendarPreview({ restoreFocus = true } = {}) {
+  if (!calPreview || calPreview.hidden) return;
+  calPreview.hidden = true;
+  calPreview.classList.remove("is-open", "is-dragging");
+  calPreview.style.transform = "";
+  previewDateKey = "";
+  previewAnchor = null;
+  previewSwipeDelta = 0;
+  syncPreviewLayout();
+  document.querySelectorAll(".cal-day.is-previewing").forEach((day) => day.classList.remove("is-previewing"));
+  if (restoreFocus && previewReturnFocus && typeof previewReturnFocus.focus === "function") {
+    previewReturnFocus.focus({ preventScroll: true });
+  }
+  previewReturnFocus = null;
+}
+
+function openCalendarPreview(dayEl) {
+  if (!calPreview || !calPreviewList || !calPreviewTitle || !dayEl) return;
+  const key = dayEl.dataset.date;
+  if (!key) return;
+  const dayEvents = eventsOnDay(key);
+  if (!dayEvents.length) return;
+  previewDateKey = key;
+  previewAnchor = dayEl;
+  previewReturnFocus = dayEl;
+  calPreviewTitle.textContent = formatPreviewHeading(key);
+  calPreviewList.innerHTML = dayEvents.map(previewCardHtml).join("");
+  calPreview.hidden = false;
+  calPreview.classList.add("is-open");
+  document.querySelectorAll(".cal-day.is-previewing").forEach((day) => day.classList.remove("is-previewing"));
+  dayEl.classList.add("is-previewing");
+  syncPreviewLayout();
+  const focusTarget = calPreviewClose || previewFocusables()[0] || calPreview;
+  focusTarget.focus({ preventScroll: true });
+}
+
+function renderCalendar() {
+  calendarEvents = visibleCalendarEvents();
   const year = state.month.getFullYear();
   const month = state.month.getMonth();
   const first = new Date(year, month, 1);
@@ -335,7 +530,7 @@ function renderCalendar() {
   days.innerHTML = cells.map((cell) => {
     if (!cell.date) return `<div class="cal-day muted"></div>`;
     const key = iso(cell.date);
-    const dayEvents = events.filter((event) => event.startDate <= key && event.endDate >= key);
+    const dayEvents = eventsOnDay(key);
     const conflict = dayEvents.length > 1;
     const bars = dayEvents.slice(0, 3).map((event, index) => {
       const start = event.startDate === key || cell.date.getDay() === 0 || cell.date.getDate() === 1;
@@ -346,10 +541,24 @@ function renderCalendar() {
       const title = canceled
         ? `CANCELED: ${event.name}${event.cancellationNote ? ` — ${event.cancellationNote}` : ""}`
         : event.name;
-      return `<a class="cal-bar ${index % 2 ? "alt" : ""} ${conflict ? "conflict" : ""} ${canceled ? "canceled" : ""}" href="${event.path}" title="${title}">${labelText}</a>`;
+      return `<span class="cal-bar ${index % 2 ? "alt" : ""} ${conflict ? "conflict" : ""} ${canceled ? "canceled" : ""}" title="${escapeHtml(title)}">${escapeHtml(labelText)}</span>`;
     }).join("");
-    return `<div class="cal-day"><div class="num">${cell.date.getDate()}</div><div class="cal-bars">${bars}</div></div>`;
+    if (!dayEvents.length) {
+      return `<div class="cal-day"><div class="num">${cell.date.getDate()}</div><div class="cal-bars">${bars}</div></div>`;
+    }
+    const heading = formatPreviewHeading(key);
+    const countLabel = dayEvents.length === 1 ? "1 conference" : `${dayEvents.length} conferences`;
+    return `<div class="cal-day has-events" data-date="${key}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${escapeHtml(`${heading}, ${countLabel}`)}"><div class="num">${cell.date.getDate()}</div><div class="cal-bars">${bars}</div></div>`;
   }).join("");
+
+  if (previewIsOpen()) {
+    const nextAnchor = previewDateKey ? days.querySelector(`.cal-day[data-date="${previewDateKey}"]`) : null;
+    if (nextAnchor && eventsOnDay(previewDateKey).length) {
+      openCalendarPreview(nextAnchor);
+    } else {
+      closeCalendarPreview({ restoreFocus: false });
+    }
+  }
 }
 
 document.querySelectorAll("[data-view]").forEach((btn) => {
@@ -496,12 +705,75 @@ document.getElementById("reset-filters")?.addEventListener("click", () => {
   apply();
 });
 document.getElementById("cal-prev")?.addEventListener("click", () => {
+  closeCalendarPreview({ restoreFocus: false });
   state.month = new Date(state.month.getFullYear(), state.month.getMonth() - 1, 1);
   renderCalendar();
 });
 document.getElementById("cal-next")?.addEventListener("click", () => {
+  closeCalendarPreview({ restoreFocus: false });
   state.month = new Date(state.month.getFullYear(), state.month.getMonth() + 1, 1);
   renderCalendar();
+});
+document.getElementById("cal-days")?.addEventListener("click", (event) => {
+  const day = event.target.closest(".cal-day.has-events");
+  if (!day) return;
+  openCalendarPreview(day);
+});
+document.getElementById("cal-days")?.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const day = event.target.closest(".cal-day.has-events");
+  if (!day) return;
+  event.preventDefault();
+  openCalendarPreview(day);
+});
+calPreviewClose?.addEventListener("click", () => closeCalendarPreview());
+calPreviewBackdrop?.addEventListener("click", () => closeCalendarPreview());
+document.addEventListener("click", (event) => {
+  if (!previewIsOpen() || calPreviewMobile.matches) return;
+  if (document.querySelector("[data-promo-unlock-dialog][open]")) return;
+  if (!(event.target instanceof Element)) return;
+  if (event.target.closest("#cal-preview") || event.target.closest(".cal-day.has-events")) return;
+  closeCalendarPreview({ restoreFocus: false });
+});
+document.addEventListener("keydown", (event) => {
+  if (!previewIsOpen()) return;
+  if (document.querySelector("[data-promo-unlock-dialog][open]")) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeCalendarPreview();
+    return;
+  }
+  trapPreviewFocus(event);
+});
+calPreview?.addEventListener("touchstart", (event) => {
+  if (!calPreviewMobile.matches || !previewIsOpen()) return;
+  previewSwipeStartY = event.changedTouches[0]?.clientY || 0;
+  previewSwipeDelta = 0;
+}, { passive: true });
+calPreview?.addEventListener("touchmove", (event) => {
+  if (!calPreviewMobile.matches || !previewIsOpen()) return;
+  const currentY = event.changedTouches[0]?.clientY || 0;
+  previewSwipeDelta = Math.max(0, currentY - previewSwipeStartY);
+  if (previewSwipeDelta > 8) {
+    calPreview.classList.add("is-dragging");
+    calPreview.style.transform = `translateY(${previewSwipeDelta}px)`;
+  }
+}, { passive: true });
+calPreview?.addEventListener("touchend", () => {
+  if (!calPreviewMobile.matches || !previewIsOpen()) return;
+  calPreview.classList.remove("is-dragging");
+  calPreview.style.transform = "";
+  if (previewSwipeDelta > 80) closeCalendarPreview();
+  previewSwipeDelta = 0;
+});
+window.addEventListener("resize", () => {
+  if (previewIsOpen()) syncPreviewLayout();
+});
+window.addEventListener("scroll", () => {
+  if (previewIsOpen() && !calPreviewMobile.matches && previewAnchor) placeDesktopPreview(previewAnchor);
+}, { passive: true });
+calPreviewMobile.addEventListener("change", () => {
+  if (previewIsOpen()) syncPreviewLayout();
 });
 if (!window.__pocCopyBound) {
   window.__pocCopyBound = true;
