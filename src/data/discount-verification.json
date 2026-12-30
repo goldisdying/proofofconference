@@ -197,12 +197,12 @@
   "bitcoin-hong-kong-2027": {
     "checkedAt": "2026-12-29",
     "expiresAt": null,
-    "code": "DROOMDROOM",
+    "code": "FOMO",
     "percent": 10,
-    "status": "verified_checkout",
-    "method": "verified_checkout",
-    "sourceUrl": "https://tickets.b.tc/event/bitcoin-hong-kong-2027?promoCodeTask=apply&promoCodeInput=DROOMDROOM",
-    "notes": "tickets.b.tc applied DROOMDROOM at 10% (GA $62 to $55.80). FOMO tested invalid on this checkout and was not added."
+    "status": "owner_confirmed",
+    "method": "owner_confirmed",
+    "sourceUrl": "https://tickets.b.tc/event/bitcoin-hong-kong-2027?promoCodeTask=apply&promoCodeInput=FOMO",
+    "notes": "Owner confirmed FOMO gives 10% off for Bitcoin Hong Kong 2027. The previously listed third-party affiliate code is banned and must never be used anywhere on the site. FOMO is never replaced for this event. Daily sweeps must keep FOMO."
   },
   "bitcoin-ireland-2027": {
     "code": null,
@@ -216,12 +216,12 @@
   "bitcoin-japan-2028": {
     "checkedAt": "2026-12-29",
     "expiresAt": null,
-    "code": "DROOMDROOM",
+    "code": "FOMO",
     "percent": 10,
-    "status": "verified_checkout",
-    "method": "verified_checkout",
-    "sourceUrl": "https://droomdroom.com/bitcoin-japan-promo-code/",
-    "notes": "tickets.b.tc applied DROOMDROOM at 10% (GA $125 to $112.50). HODL also applied at 10%. FOMO tested invalid."
+    "status": "owner_confirmed",
+    "method": "owner_confirmed",
+    "sourceUrl": "https://japan.b.tc/",
+    "notes": "Owner confirmed FOMO gives 10% off for Bitcoin Japan 2028. The previously listed third-party affiliate code is banned and must never be used anywhere on the site. FOMO is never replaced for this event. Daily sweeps must keep FOMO."
   },
   "bitcoin-mena": {
     "checkedAt": "2026-12-29",

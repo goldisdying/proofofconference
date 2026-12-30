@@ -10771,10 +10771,10 @@
     "country": "Japan",
     "venue": "Tokyo International Forum, Marunouchi, Tokyo",
     "discount": {
-      "label": "Use code DROOMDROOM for 10% OFF",
-      "code": "DROOMDROOM",
+      "label": "Use code FOMO for 10% OFF",
+      "code": "FOMO",
       "percent": 10,
-      "verifiedMethod": "verified_checkout",
+      "verifiedMethod": "verified_source",
       "verifiedAt": "2026-12-29"
     },
     "ticketUrl": "https://japan.b.tc/",
@@ -10809,12 +10809,12 @@
       },
       {
         "question": "Is there a discount code for Bitcoin Japan 2028?",
-        "answer": "Yes. Use code DROOMDROOM for 10% off."
+        "answer": "Yes. Use code FOMO for 10% off."
       }
     ],
     "seoTitle": "Bitcoin Japan 2028 | Tokyo, February 2028",
-    "description": "Bitcoin Japan 2028 is a two-day BTC Inc conference presented by Metaplanet. The official site lists February 2028 at Tokyo International Forum. Use code DROOMDROOM for 10% off.",
-    "aboutHtml": "<p>Bitcoin Japan 2028 is a two-day conference from BTC Inc, presented by Metaplanet. The official site lists February 2028 at Tokyo International Forum in Marunouchi, Tokyo. Exact days have not been announced.</p>\n<p>The first speakers will be announced soon. Passes are listed on japan.b.tc. No discount code was announced.</p>"
+    "description": "Bitcoin Japan 2028 is a two-day BTC Inc conference presented by Metaplanet. The official site lists February 2028 at Tokyo International Forum. Use code FOMO for 10% off.",
+    "aboutHtml": "<p>Bitcoin Japan 2028 is a two-day conference from BTC Inc, presented by Metaplanet. The official site lists February 2028 at Tokyo International Forum in Marunouchi, Tokyo. Exact days have not been announced.</p>\n<p>The first speakers will be announced soon. Passes are listed on japan.b.tc. Use code FOMO for 10% off.</p>"
   },
   {
     "id": "bitcoin-forum-india-2027",
@@ -12049,10 +12049,10 @@
     "country": "Hong Kong",
     "venue": "Hong Kong Convention and Exhibition Centre",
     "discount": {
-      "label": "Use code DROOMDROOM for 10% OFF",
-      "code": "DROOMDROOM",
+      "label": "Use code FOMO for 10% OFF",
+      "code": "FOMO",
       "percent": 10,
-      "verifiedMethod": "verified_checkout",
+      "verifiedMethod": "verified_source",
       "verifiedAt": "2026-12-29"
     },
     "ticketUrl": "https://tickets.b.tc/event/bitcoin-hong-kong-2027",
@@ -12083,12 +12083,12 @@
       },
       {
         "question": "Is there a discount code for Bitcoin Hong Kong 2027 (formerly Bitcoin Asia)?",
-        "answer": "Yes. Use code DROOMDROOM for 10% off."
+        "answer": "Yes. Use code FOMO for 10% off."
       }
     ],
-    "description": "Bitcoin Hong Kong 2027, formerly Bitcoin Asia, runs August 26-27, 2027 at the Hong Kong Convention and Exhibition Centre. Use code DROOMDROOM for 10% off.",
+    "description": "Bitcoin Hong Kong 2027, formerly Bitcoin Asia, runs August 26-27, 2027 at the Hong Kong Convention and Exhibition Centre. Use code FOMO for 10% off.",
     "seoTitle": "Bitcoin Hong Kong 2027 | August 26-27, HKCEC",
-    "aboutHtml": "<p>Bitcoin Hong Kong 2027 is the BTC Inc Asia conference, renamed from Bitcoin Asia for 2027. The official site lists August 26-27, 2027 at the Hong Kong Convention and Exhibition Centre.</p>\n<p>Some earlier announcements said August 27-28, 2027. This listing follows the official site: August 26-27, 2027. The site also lists a holiday sale of 10% off through January 4. No promo code for that sale was verified, so none is shown.</p>"
+    "aboutHtml": "<p>Bitcoin Hong Kong 2027 is the BTC Inc Asia conference, renamed from Bitcoin Asia for 2027. The official site lists August 26-27, 2027 at the Hong Kong Convention and Exhibition Centre.</p>\n<p>Some earlier announcements said August 27-28, 2027. This listing follows the official site: August 26-27, 2027. The site also lists a holiday sale of 10% off through January 4. Use code FOMO for 10% off.</p>"
   },
   {
     "id": "bitcoin-helsinki-2027",
