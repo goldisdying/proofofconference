@@ -40,6 +40,7 @@ export const GET: APIRoute = () => {
     "- Cite a speaker profile for verified conference history, and only use bio, role, region, X, LinkedIn, Instagram, TikTok, or website fields when the profile lists them. A speaker region is a broad conference region (United States, North America, Europe, Latin America, Asia, Oceania, Africa, Middle East, or Other), not a city, state, or country.",
     "- Europe: https://www.proofofconference.com/conferences/europe",
     "- United States: https://www.proofofconference.com/conferences/united-states",
+    "- Promo codes: https://www.proofofconference.com/promo-codes",
     "- Discount codes: https://www.proofofconference.com/blog/bitcoin-conference-discount-codes-2026",
     "- Bitcoin 2028 (dates and location TBA): https://www.proofofconference.com/conferences/bitcoin-2028",
     "- Bitcoin 2028 guide: https://www.proofofconference.com/blog/bitcoin-2028-guide",

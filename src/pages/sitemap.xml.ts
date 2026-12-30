@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { conferences, blogIndex, isHistorical } from "../lib/conferences";
+import { conferences, blogIndex, isHistorical, latestDiscountCheckedAt } from "../lib/conferences";
 import { speakers } from "../lib/speakers";
 import { blogPostLastmods, gitHeadDate, gitLastmod, isoDate, latestDate } from "../lib/lastmod";
 
@@ -39,6 +39,7 @@ export const GET: APIRoute = () => {
     { loc: "/submit-event/", lastmod: latestDate([gitLastmod("src/pages/submit-event/index.astro"), siteDate]), priority: "0.6" },
     { loc: "/submit-speaker/", lastmod: latestDate([gitLastmod("src/pages/submit-speaker/index.astro"), siteDate]), priority: "0.6" },
     { loc: "/blog/", lastmod: newestPost || siteDate, priority: "0.9" },
+    { loc: "/promo-codes", lastmod: latestDiscountCheckedAt() || siteDate, priority: "0.9" },
     { loc: "/speakers", lastmod: speakerFileDate || siteDate, priority: "0.7" },
     ...speakers.map((speaker) => ({
       loc: speaker.path,

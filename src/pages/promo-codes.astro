@@ -1,0 +1,98 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FaqList from "../components/FaqList.astro";
+import {
+  conferencePromoOffer,
+  formatPromoDate,
+  latestDiscountCheckedAt,
+  locationLabel,
+  upcomingPromoOffers,
+} from "../lib/conferences";
+import { breadcrumbJsonLd, faqJsonLd, fitMetaDescription, graph, itemListJsonLd } from "../lib/seo";
+
+const offers = upcomingPromoOffers().map((conf) => ({
+  conf,
+  offer: conferencePromoOffer(conf)!,
+}));
+const lastUpdated = latestDiscountCheckedAt();
+const lastUpdatedLabel = formatPromoDate(lastUpdated);
+const title = "Bitcoin Conference Promo Codes 2027: Verified Discount Codes";
+const description = fitMetaDescription(
+  `Verified Bitcoin conference promo codes and discount codes for 2027 events. Copy a code, check the percent off and last verified date, then buy tickets`,
+);
+const faqs = [
+  {
+    question: "How are Bitcoin conference promo codes verified?",
+    answer: "Proof of Conference checks listed promo codes every day against organizer checkout pages and published sources. A code stays on this page only when the daily sweep records it as verified at checkout, verified from a source, or confirmed by the site owner. Codes that fail those checks are removed, except a flagged FOMO partner code, which stays labeled Partner code.",
+  },
+  {
+    question: "How do I use a conference discount code?",
+    answer: "Open the conference ticket page, choose your pass, and paste the promo code into the checkout discount field before you pay. Tap any code on this page to copy it. Always confirm the discount on the official checkout before completing payment.",
+  },
+  {
+    question: "Why do some Bitcoin conferences have no promo code?",
+    answer: "Some organizers do not publish a public discount, some checkouts have no code field, and some events are excluded from promo listings. If a conference is missing from this page, Proof of Conference does not currently have a showable code for it.",
+  },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="https://www.proofofconference.com/promo-codes"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(graph([
+      breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Promo codes", path: "/promo-codes" }]),
+      itemListJsonLd("Bitcoin conference promo codes", offers.map(({ conf }) => ({ name: conf.name, path: conf.path }))),
+      faqJsonLd(faqs),
+    ]))} />
+  </Fragment>
+
+  <article class="wrap promo-hub" style="margin-top:22px">
+    <p class="crumb"><a href="/">Home</a> · Promo codes</p>
+    <p class="kicker">Verified discount codes</p>
+    <h1>Bitcoin conference promo codes</h1>
+    <p class="lede">
+      These are the current Bitcoin conference promo codes and discount codes listed by Proof of Conference.
+      Each code is generated from the daily verification sweep, so this page stays current when a code is added, changed, or removed.
+    </p>
+    {lastUpdatedLabel && <p class="meta">Last updated {lastUpdatedLabel}</p>}
+    <p>
+      {offers.length} upcoming {offers.length === 1 ? "conference has" : "conferences have"} a promo code.
+      Sorted by soonest event. Tap a code to copy it, then use the Tickets button to open checkout.
+    </p>
+
+    <div class="promo-hub-list">
+      {offers.map(({ conf, offer }) => {
+        const city = conf.city || conf.country || "Location TBA";
+        const freshness = offer.partnerCode
+          ? "Partner code"
+          : offer.lastVerified
+            ? `Last verified ${formatPromoDate(offer.lastVerified)}`
+            : "";
+        return (
+          <article class="promo-hub-card">
+            <div>
+              <h2><a href={conf.path}>{conf.name}</a></h2>
+              <p class="meta">{conf.dateLabel} · {city}</p>
+              {locationLabel(conf) && locationLabel(conf) !== city && <p class="meta">{locationLabel(conf)}</p>}
+              {offer.specialOffer && <p class="kicker">Special Offer</p>}
+              <p class="promo-offer-line">
+                Promo code: <strong>{offer.code}</strong>
+                {offer.percent != null ? ` · ${offer.percent}% off` : ""}
+              </p>
+              {freshness && <p class="meta">{freshness}</p>}
+            </div>
+            <div class="card-actions">
+              <button class="code-pill" type="button" data-copy={offer.code} data-copied={`Copied ${offer.code}`}>{offer.code}</button>
+              {conf.ticketUrl && <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">Tickets</a>}
+              <a class="save-btn" href={conf.path}>Details</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <FaqList items={faqs} title="Promo code FAQ" />
+  </article>
+</BaseLayout>

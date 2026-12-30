@@ -3,6 +3,7 @@ import historicalJson from "../data/historical-conferences.json";
 import adsJson from "../data/ads.json";
 import featuredJson from "../data/featured-speakers.json";
 import blogIndexJson from "../data/blog-index.json";
+import discountVerificationJson from "../data/discount-verification.json";
 import { canonicalSpeakerName } from "./speaker-identity";
 
 export type Discount = {
@@ -216,8 +217,8 @@ export function directorySnapshot() {
     past: past.length,
     canceled: listed.filter((conf) => isCanceled(conf)).length,
     countries: new Set(listed.map((conf) => conf.country).filter(Boolean)).size,
-    upcomingVerifiedCodes: upcoming.filter((conf) => Boolean(conf.discount?.code)).length,
-    upcomingSpecialOffers: upcoming.filter((conf) => Boolean(conf.discount?.code || conf.discount?.label)).length,
+    upcomingVerifiedCodes: upcoming.filter((conf) => Boolean(conferencePromoCode(conf))).length,
+    upcomingSpecialOffers: upcoming.filter((conf) => Boolean(conferencePromoCode(conf) || conf.discount?.label)).length,
     yearStart: years[0] || "",
     yearEnd: years[years.length - 1] || "",
     year2028Listed: year2028Listed.length,
@@ -242,9 +243,130 @@ export function hidesPromoCodes(conf: Conference) {
   return /btc\s*prague/i.test(haystack) || /bitblock\s*boom/i.test(haystack) || /bitcoin ireland/i.test(haystack);
 }
 
+export type DiscountVerification = {
+  code: string | null;
+  percent: number | null;
+  status: string;
+  method?: string | null;
+  sourceUrl?: string | null;
+  checkedAt?: string | null;
+  verifiedAt?: string | null;
+  expiresAt?: string | null;
+  notes?: string | null;
+};
+
+export type PromoOffer = {
+  code: string;
+  percent: number | null;
+  lastVerified: string | null;
+  partnerCode: boolean;
+  specialOffer: boolean;
+  status: string;
+  checkedAt: string | null;
+};
+
+const SHOWABLE_PROMO_STATUSES = new Set(["verified_checkout", "verified_source", "owner_confirmed"]);
+const BANNED_PROMO_CODES = new Set(["DROOMDROOM"]);
+const discountVerification = discountVerificationJson as Record<string, DiscountVerification>;
+
+function promoToday() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function cleanPromoCode(value: string | null | undefined) {
+  return (value || "").trim();
+}
+
+function isBannedPromoCode(code: string) {
+  return BANNED_PROMO_CODES.has(code.toUpperCase());
+}
+
+function verificationDate(record: DiscountVerification | undefined, conf: Conference) {
+  return (record?.checkedAt || record?.verifiedAt || conf.discount?.verifiedAt || "").slice(0, 10) || null;
+}
+
+export function discountVerificationRecord(slug: string) {
+  return discountVerification[slug];
+}
+
+export function latestDiscountCheckedAt() {
+  return Object.values(discountVerification)
+    .map((record) => (record.checkedAt || record.verifiedAt || "").slice(0, 10))
+    .filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date))
+    .sort()
+    .at(-1) || "";
+}
+
+export function formatPromoDate(isoDate: string | null | undefined) {
+  if (!isoDate) return "";
+  return formatLongDate(isoDate);
+}
+
+export function conferencePromoOffer(conf: Conference): PromoOffer | null {
+  if (hidesPromoCodes(conf) || isCanceled(conf)) return null;
+  const record = discountVerification[conf.slug];
+  if (record) {
+    const code = cleanPromoCode(record.code);
+    if (!code || isBannedPromoCode(code)) return null;
+    const isFomo = code.toUpperCase() === "FOMO";
+    const statusOk = SHOWABLE_PROMO_STATUSES.has(record.status);
+    const expired = Boolean(record.expiresAt && record.expiresAt < promoToday());
+    if ((!statusOk || expired) && !isFomo) return null;
+    const flaggedFomo = isFomo && !statusOk;
+    const percent = typeof record.percent === "number" && Number.isFinite(record.percent)
+      ? record.percent
+      : (typeof conf.discount?.percent === "number" ? conf.discount.percent : null);
+    return {
+      code,
+      percent,
+      lastVerified: flaggedFomo ? null : verificationDate(record, conf),
+      partnerCode: flaggedFomo,
+      specialOffer: isFomo,
+      status: record.status,
+      checkedAt: (record.checkedAt || "").slice(0, 10) || null,
+    };
+  }
+  const code = cleanPromoCode(conf.discount?.code);
+  if (!code || isBannedPromoCode(code)) return null;
+  const expired = Boolean(conf.discount?.expiresAt && conf.discount.expiresAt < promoToday());
+  const isFomo = code.toUpperCase() === "FOMO";
+  if (expired && !isFomo) return null;
+  return {
+    code,
+    percent: typeof conf.discount?.percent === "number" ? conf.discount.percent : null,
+    lastVerified: isFomo && expired ? null : (conf.discount?.verifiedAt || null),
+    partnerCode: Boolean(isFomo && expired),
+    specialOffer: isFomo,
+    status: conf.discount?.verifiedMethod || "listed",
+    checkedAt: conf.discount?.verifiedAt || null,
+  };
+}
+
 export function conferencePromoCode(conf: Conference) {
-  if (hidesPromoCodes(conf)) return "";
-  return (conf.discount?.code || "").trim();
+  return conferencePromoOffer(conf)?.code || "";
+}
+
+export function upcomingPromoOffers() {
+  return listedConferences()
+    .concat(activeConferences().filter((conf) => conf.hideFromDirectory))
+    .filter((conf, index, list) => list.findIndex((item) => item.slug === conf.slug) === index)
+    .filter((conf) => isUpcoming(conf) && Boolean(conferencePromoOffer(conf)))
+    .sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+}
+
+export function conferencePromoFaqs(conf: Conference, faqs: { question: string; answer: string }[]) {
+  const cleaned = faqs.filter((faq) => !/droomdroom/i.test(`${faq.question} ${faq.answer}`));
+  const offer = conferencePromoOffer(conf);
+  if (!offer) return cleaned;
+  const question = `Is there a ${conf.name} promo code?`;
+  const percentText = offer.percent != null ? ` for ${offer.percent}% off` : "";
+  const freshness = offer.partnerCode
+    ? " Partner code."
+    : offer.lastVerified
+      ? ` Last verified ${formatPromoDate(offer.lastVerified)}.`
+      : "";
+  const answer = `Yes. The ${conf.name} promo code is ${offer.code}. Use this discount code at checkout${percentText}.${freshness}`;
+  return [{ question, answer }, ...cleaned.filter((faq) => faq.question !== question)];
 }
 
 export function conferenceBySlug(slug: string) {

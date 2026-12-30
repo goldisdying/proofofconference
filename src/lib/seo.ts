@@ -1,4 +1,4 @@
-import { cancellationNote, hidesPromoCodes, isCanceled, isUpcoming, listedSpeakers, locationLabel, type Conference } from "./conferences";
+import { cancellationNote, conferencePromoCode, conferencePromoOffer, hidesPromoCodes, isCanceled, isUpcoming, listedSpeakers, locationLabel, type Conference } from "./conferences";
 
 export const SITE = "https://www.proofofconference.com";
 export const ORG_NAME = "Proof of Conference";
@@ -252,11 +252,12 @@ function conferenceHasOffer(conf: Conference) {
 }
 
 function discountCode(conf: Conference) {
-  if (hidesPromoCodes(conf)) return "";
-  return (conf.discount?.code || "").trim();
+  return conferencePromoCode(conf);
 }
 
 function discountPercent(conf: Conference) {
+  const offer = conferencePromoOffer(conf);
+  if (offer?.percent != null) return offer.percent;
   const percent = conf.discount?.percent;
   return typeof percent === "number" && Number.isFinite(percent) ? percent : null;
 }

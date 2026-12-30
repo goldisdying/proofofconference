@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Newsletter from "../../components/Newsletter.astro";
 import FactBlock from "../../components/FactBlock.astro";
 import FaqList from "../../components/FaqList.astro";
-import { canceledEventBanner, conferencePromoCode, conferences, isCanceled, isHistorical, listedSpeakers, locationLabel, regionOf, speakersSectionLabel, type Conference } from "../../lib/conferences";
+import { canceledEventBanner, conferencePromoCode, conferencePromoFaqs, conferencePromoOffer, conferences, formatPromoDate, isCanceled, isHistorical, listedSpeakers, locationLabel, regionOf, speakersSectionLabel, type Conference } from "../../lib/conferences";
 import { speakerHref } from "../../lib/speakers";
 import { breadcrumbJsonLd, conferenceDescription, conferenceTitle, eventJsonLd, faqJsonLd, graph } from "../../lib/seo";
 import blogIndex from "../../data/blog-index.json";
@@ -93,17 +93,24 @@ const breadcrumbItems = regionPath === "/"
 const title = conferenceTitle(conf);
 const description = conferenceDescription(conf);
 const aboutHtml = (conf.aboutHtml || "").replace(/(<\/div>\s*)+$/i, "");
-const faqs = conf.faqs?.length ? conf.faqs : [
-  { question: `When is ${conf.name}?`, answer: `${conf.name} is scheduled for ${conf.dateLabel}.` },
-  { question: `Where is ${conf.name}?`, answer: `${conf.name} is listed in ${loc || "a location to be announced"}${conf.venue ? ` at ${conf.venue}` : ""}.` },
-];
 const archive = isHistorical(conf);
 const canceled = isCanceled(conf);
 const sovereignDetail = conf.slug === "the-sovereign-summit-2027";
 const sovereigntyNz = conf.slug === "sovereignty-summit-2027";
 const moments = (conf.notableMoments || []).map((moment) => moment.trim()).filter(Boolean);
 const sources = (conf.sources || []).map((source) => source.trim()).filter(Boolean);
-const promoCode = conferencePromoCode(conf);
+const promoOffer = canceled ? null : conferencePromoOffer(conf);
+const promoCode = promoOffer?.code || conferencePromoCode(conf);
+const promoPercent = promoOffer?.percent;
+const promoFreshness = promoOffer?.partnerCode
+  ? "Partner code"
+  : promoOffer?.lastVerified
+    ? `Last verified ${formatPromoDate(promoOffer.lastVerified)}`
+    : "";
+const faqs = conferencePromoFaqs(conf, conf.faqs?.length ? conf.faqs : [
+  { question: `When is ${conf.name}?`, answer: `${conf.name} is scheduled for ${conf.dateLabel}.` },
+  { question: `Where is ${conf.name}?`, answer: `${conf.name} is listed in ${loc || "a location to be announced"}${conf.venue ? ` at ${conf.venue}` : ""}.` },
+]);
 ---
 <BaseLayout
   title={title}
@@ -136,6 +143,18 @@ const promoCode = conferencePromoCode(conf);
         </div>
         <h1>{conf.name}</h1>
         <p class="lede">{conf.dateLabel}{loc ? ` · ${loc}` : ""}</p>
+        {promoOffer && (
+          <div class="promo-offer" role="status">
+            {promoOffer.specialOffer && <p class="kicker">Special Offer</p>}
+            <p class="promo-offer-line">
+              <strong>{conf.name} promo code: {promoOffer.code}{promoPercent != null ? ` (${promoPercent}% off)` : ""}</strong>
+            </p>
+            <div class="card-actions">
+              <button class="code-pill" type="button" data-copy={promoOffer.code} data-copied={`Copied ${promoOffer.code}`}>{promoOffer.code}</button>
+            </div>
+            {promoFreshness && <p class="meta">{promoFreshness}</p>}
+          </div>
+        )}
         <p>{conf.summary}</p>
         {!canceled && (
           <div class="card-actions">
@@ -164,12 +183,22 @@ const promoCode = conferencePromoCode(conf);
       </section>
     )}
 
-    {!canceled && conf.discount && (promoCode || !conf.discount.code) && (
+    {!canceled && promoOffer && (
+      <div class="newsletter" style="margin-top:18px">
+        <p class="kicker">{promoOffer.specialOffer ? "Special Offer" : "Ticket offer"}</p>
+        <h2>{conf.name} promo code and discount code</h2>
+        <p>
+          The {conf.name} discount code is {promoOffer.code}. Enter this promo code at checkout{promoPercent != null ? ` for ${promoPercent}% off` : ""}.
+          {promoFreshness ? ` ${promoFreshness}.` : ""}
+        </p>
+        <button class="primary-btn" type="button" data-copy={promoOffer.code}>Copy promo code</button>
+      </div>
+    )}
+    {!canceled && !promoOffer && conf.discount && !conf.discount.code && (
       <div class="newsletter" style="margin-top:18px">
         <p class="kicker">Ticket offer</p>
-        <h2>{promoCode ? `Use code ${promoCode}` : "Discount available"}</h2>
+        <h2>Discount available</h2>
         <p>{conf.discount.label}</p>
-        {promoCode && <button class="primary-btn" type="button" data-copy={promoCode}>Copy promo code</button>}
       </div>
     )}
 

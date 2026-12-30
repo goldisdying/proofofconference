@@ -1,6 +1,6 @@
 ---
 import SpeakerPills from "./SpeakerPills.astro";
-import { cancellationNote, conferencePromoCode, isCanceled, isHistorical, listedSpeakers, locationLabel, speakersSectionLabel, type Conference } from "../lib/conferences";
+import { cancellationNote, conferencePromoOffer, isCanceled, isHistorical, listedSpeakers, locationLabel, speakersSectionLabel, type Conference } from "../lib/conferences";
 const { conf } = Astro.props as { conf: Conference };
 const loc = locationLabel(conf);
 const speakers = listedSpeakers(conf.speakers);
@@ -9,8 +9,9 @@ const canceled = isCanceled(conf);
 const note = cancellationNote(conf);
 const sovereign = conf.slug === "the-sovereign-summit-2027";
 const sovereigntyNz = conf.slug === "sovereignty-summit-2027";
-const promoCode = conferencePromoCode(conf);
-const promoPercent = conf.discount?.percent || 10;
+const promoOffer = canceled ? null : conferencePromoOffer(conf);
+const promoCode = promoOffer?.code || "";
+const promoPercent = promoOffer?.percent || 10;
 ---
 <article
   class:list={["card", canceled && "canceled", sovereign && "sovereign-card", sovereigntyNz && "sovereignty-summit-card"]}
