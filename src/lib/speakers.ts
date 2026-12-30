@@ -41,7 +41,12 @@ export type SpeakerProfile = {
   linkedin?: string;
   instagram?: string;
   tiktok?: string;
+  youtube?: string;
+  nostr?: string;
+  podcast?: string;
   sourceUrl?: string;
+  /** Audit notes for researched social links. Not rendered on the site. */
+  socialSource?: string | Record<string, string>;
 };
 
 type Headshot = {

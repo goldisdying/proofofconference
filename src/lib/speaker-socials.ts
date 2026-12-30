@@ -1,6 +1,6 @@
 import type { SpeakerProfile } from "./speakers";
 
-export type SpeakerSocialKind = "x" | "linkedin" | "instagram" | "tiktok" | "website";
+export type SpeakerSocialKind = "x" | "linkedin" | "instagram" | "tiktok" | "youtube" | "nostr" | "podcast" | "website";
 
 export type SpeakerSocialLink = {
   kind: SpeakerSocialKind;
@@ -13,6 +13,9 @@ const LABELS: Record<SpeakerSocialKind, string> = {
   linkedin: "LinkedIn",
   instagram: "Instagram",
   tiktok: "TikTok",
+  youtube: "YouTube",
+  nostr: "Nostr",
+  podcast: "Podcast",
   website: "Website",
 };
 
@@ -103,12 +106,48 @@ export function normalizeTikTokUrl(value: unknown) {
   return "";
 }
 
+export function normalizeYouTubeUrl(value: unknown) {
+  const raw = clean(value);
+  if (!raw) return "";
+  const url = withProtocol(raw);
+  if (url && (hostname(url) === "youtube.com" || hostname(url) === "youtu.be" || hostname(url) === "m.youtube.com")) {
+    const host = hostname(url);
+    if (host === "youtu.be") return "";
+    const parts = pathParts(url);
+    if (!parts.length) return "";
+    if (["watch", "shorts", "embed", "live", "playlist", "results", "feed"].includes(parts[0].toLowerCase())) return "";
+    return url.replace("://m.youtube.com", "://www.youtube.com").replace("://youtube.com", "://www.youtube.com");
+  }
+  const handle = raw.replace(/^@+/, "");
+  if (/^[A-Za-z0-9._-]+$/.test(handle)) return `https://www.youtube.com/@${handle}`;
+  return "";
+}
+
+export function normalizeNostrUrl(value: unknown) {
+  const raw = clean(value);
+  if (!raw) return "";
+  const npub = raw.replace(/^nostr:/i, "");
+  if (/^npub1[023456789acdefghjklmnpqrstuvwxyz]{20,}$/i.test(npub)) return `https://njump.me/${npub}`;
+  const url = withProtocol(raw);
+  if (!url || !isHttpUrl(url)) return "";
+  const host = hostname(url);
+  if (host === "njump.me" || host === "primal.net" || host === "snort.social" || host.startsWith("nostr.")) return url;
+  return "";
+}
+
+export function normalizePodcastUrl(value: unknown) {
+  const url = withProtocol(clean(value));
+  if (!url || !isHttpUrl(url)) return "";
+  return hostname(url) ? url : "";
+}
+
 export function normalizeWebsiteUrl(value: unknown) {
   const url = withProtocol(clean(value));
   if (!url || !isHttpUrl(url)) return "";
   const host = hostname(url);
   if (!host) return "";
-  if (["x.com", "twitter.com", "linkedin.com", "instagram.com", "tiktok.com"].includes(host)) return "";
+  if (["x.com", "twitter.com", "linkedin.com", "instagram.com", "tiktok.com", "youtube.com", "m.youtube.com", "youtu.be"].includes(host)) return "";
+  if (host === "njump.me" || host === "primal.net" || host === "snort.social" || host.startsWith("nostr.")) return "";
   return url;
 }
 
@@ -118,6 +157,8 @@ function socialKindFromUrl(url: string): SpeakerSocialKind | "" {
   if (host.endsWith("linkedin.com")) return "linkedin";
   if (host.endsWith("instagram.com")) return "instagram";
   if (host.endsWith("tiktok.com")) return "tiktok";
+  if (host === "youtube.com" || host === "m.youtube.com" || host === "youtu.be") return "youtube";
+  if (host === "njump.me" || host === "primal.net" || host === "snort.social" || host.startsWith("nostr.")) return "nostr";
   return "";
 }
 
@@ -138,6 +179,9 @@ export function speakerSocialLinks(profile: SpeakerProfile | null | undefined): 
   add("linkedin", normalizeLinkedInUrl(profile.linkedin) || (websiteKind === "linkedin" ? normalizeLinkedInUrl(websiteRaw) : ""));
   add("instagram", normalizeInstagramUrl(profile.instagram) || (websiteKind === "instagram" ? normalizeInstagramUrl(websiteRaw) : ""));
   add("tiktok", normalizeTikTokUrl(profile.tiktok) || (websiteKind === "tiktok" ? normalizeTikTokUrl(websiteRaw) : ""));
+  add("youtube", normalizeYouTubeUrl(profile.youtube) || (websiteKind === "youtube" ? normalizeYouTubeUrl(websiteRaw) : ""));
+  add("nostr", normalizeNostrUrl(profile.nostr) || (websiteKind === "nostr" ? normalizeNostrUrl(websiteRaw) : ""));
+  add("podcast", normalizePodcastUrl(profile.podcast));
   add("website", normalizeWebsiteUrl(profile.website));
   return links;
 }

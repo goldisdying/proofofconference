@@ -254,42 +254,76 @@
     "name": "Cynthia Lummis",
     "role": "American politician",
     "bio": "Cynthia Marie Lummis Wiederspahn ( LUH-miss; born September 10, 1954) is an American attorney and politician serving as the junior United States senator from Wyoming since 2021. A member of the Republican Party, Lummis served as the U.S.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Cynthia_Lummis"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Cynthia_Lummis",
+    "xHandle": "SenLummis",
+    "xUrl": "https://x.com/SenLummis",
+    "website": "https://www.lummis.senate.gov",
+    "socialSource": {
+      "x": "Government-verified X @SenLummis; name Senator Cynthia Lummis; profile URL lummis.senate.gov.",
+      "website": "Official U.S. Senate site linked from government-verified X @SenLummis."
+    }
   },
   "Cynthia Lummis": {
     "slug": "cynthia-lummis",
     "name": "Cynthia Lummis",
     "role": "American politician",
     "bio": "Cynthia Marie Lummis Wiederspahn ( LUH-miss; born September 10, 1954) is an American attorney and politician serving as the junior United States senator from Wyoming since 2021. A member of the Republican Party, Lummis served as the U.S.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Cynthia_Lummis"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Cynthia_Lummis",
+    "xHandle": "SenLummis",
+    "xUrl": "https://x.com/SenLummis",
+    "website": "https://www.lummis.senate.gov",
+    "socialSource": {
+      "x": "Government-verified X @SenLummis; name Senator Cynthia Lummis; profile URL lummis.senate.gov.",
+      "website": "Official U.S. Senate site linked from government-verified X @SenLummis."
+    }
   },
   "david-sacks": {
     "slug": "david-sacks",
     "name": "David Sacks",
     "role": "A.I. & Crypto Czar , The White House",
     "bio": "David Oliver Sacks (born May 25, 1972) is a South Africa-born American entrepreneur, author, and investor in internet technology firms. He is a general partner of Craft Ventures, a venture capital fund he co-founded in late 2017.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/David_Sacks"
+    "sourceUrl": "https://en.wikipedia.org/wiki/David_Sacks",
+    "xHandle": "DavidSacks",
+    "xUrl": "https://x.com/DavidSacks",
+    "socialSource": {
+      "x": "Verified X @DavidSacks; name David Sacks; bio Craft Ventures and All-In."
+    }
   },
   "David Sacks": {
     "slug": "david-sacks",
     "name": "David Sacks",
     "role": "A.I. & Crypto Czar , The White House",
     "bio": "David Oliver Sacks (born May 25, 1972) is a South Africa-born American entrepreneur, author, and investor in internet technology firms. He is a general partner of Craft Ventures, a venture capital fund he co-founded in late 2017.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/David_Sacks"
+    "sourceUrl": "https://en.wikipedia.org/wiki/David_Sacks",
+    "xHandle": "DavidSacks",
+    "xUrl": "https://x.com/DavidSacks",
+    "socialSource": {
+      "x": "Verified X @DavidSacks; name David Sacks; bio Craft Ventures and All-In."
+    }
   },
   "bo-hines": {
     "slug": "bo-hines",
     "name": "Bo Hines",
     "role": "American former government official",
     "bio": "Robert Nicholas \"Bo\" Hines (born August 29, 1995) is an American businessman, former government official, and former college football player from North Carolina. Since September 2025, he is CEO for Tether U.S., the United States arm of cryptocurrency stablecoin Tether Limited.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Bo_Hines"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Bo_Hines",
+    "xHandle": "BoHines",
+    "xUrl": "https://x.com/BoHines",
+    "socialSource": {
+      "x": "Verified X @BoHines; name Bo Hines; bio Tether. Bitcoin Magazine and Tether identify this Bo Hines as the former White House crypto council director and conference speaker."
+    }
   },
   "Bo Hines": {
     "slug": "bo-hines",
     "name": "Bo Hines",
     "role": "American former government official",
     "bio": "Robert Nicholas \"Bo\" Hines (born August 29, 1995) is an American businessman, former government official, and former college football player from North Carolina. Since September 2025, he is CEO for Tether U.S., the United States arm of cryptocurrency stablecoin Tether Limited.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Bo_Hines"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Bo_Hines",
+    "xHandle": "BoHines",
+    "xUrl": "https://x.com/BoHines",
+    "socialSource": {
+      "x": "Verified X @BoHines; name Bo Hines; bio Tether. Bitcoin Magazine and Tether identify this Bo Hines as the former White House crypto council director and conference speaker."
+    }
   },
   "vlad-tenev": {
     "slug": "vlad-tenev",
@@ -458,7 +492,18 @@
     "bio": "Lyn Alden is the founder of Lyn Alden Investment Strategy and a general partner at Ego Death Capital. She is the author of the bestselling book Broken Money. Her work focuses on macroeconomics and the intersection of money and technology.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Lyn_Alden",
     "linkedin": "https://www.linkedin.com/in/lynalden",
-    "company": "Lyn Alden Investment Strategy"
+    "company": "Lyn Alden Investment Strategy",
+    "xHandle": "LynAldenContact",
+    "xUrl": "https://x.com/LynAldenContact",
+    "website": "https://www.lynalden.com/",
+    "youtube": "https://www.youtube.com/@LynAldenMedia",
+    "nostr": "https://primal.net/lyn",
+    "socialSource": {
+      "x": "Verified X @LynAldenContact; name Lyn Alden; bio author of Broken Money. Official site https://www.lynalden.com links https://twitter.com/LynAldenContact.",
+      "website": "Official site https://www.lynalden.com.",
+      "youtube": "Official site https://www.lynalden.com links https://www.youtube.com/@LynAldenMedia.",
+      "nostr": "Official site https://www.lynalden.com links https://primal.net/lyn."
+    }
   },
   "Lyn Alden": {
     "slug": "lyn-alden",
@@ -467,21 +512,46 @@
     "bio": "Lyn Alden is the founder of Lyn Alden Investment Strategy and a general partner at Ego Death Capital. She is the author of the bestselling book Broken Money. Her work focuses on macroeconomics and the intersection of money and technology.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Lyn_Alden",
     "linkedin": "https://www.linkedin.com/in/lynalden",
-    "company": "Lyn Alden Investment Strategy"
+    "company": "Lyn Alden Investment Strategy",
+    "xHandle": "LynAldenContact",
+    "xUrl": "https://x.com/LynAldenContact",
+    "website": "https://www.lynalden.com/",
+    "youtube": "https://www.youtube.com/@LynAldenMedia",
+    "nostr": "https://primal.net/lyn",
+    "socialSource": {
+      "x": "Verified X @LynAldenContact; name Lyn Alden; bio author of Broken Money. Official site https://www.lynalden.com links https://twitter.com/LynAldenContact.",
+      "website": "Official site https://www.lynalden.com.",
+      "youtube": "Official site https://www.lynalden.com links https://www.youtube.com/@LynAldenMedia.",
+      "nostr": "Official site https://www.lynalden.com links https://primal.net/lyn."
+    }
   },
   "marsha-blackburn": {
     "slug": "marsha-blackburn",
     "name": "Marsha Blackburn",
     "role": "Governor-elect of Tennessee",
     "bio": "Mary Marsha Blackburn (née Wedgeworth; born June 6, 1952) is an American politician and businesswoman who is the governor-elect of Tennessee and the state's senior United States senator, a seat she has held since 2019. A member of the Republican Party, Blackburn was a state senator from 1999 to 2003 and represented Tennessee's 7th congressional district in the United States House of Representatives from 2003 to 2019.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Marsha_Blackburn"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Marsha_Blackburn",
+    "xHandle": "MarshaBlackburn",
+    "xUrl": "https://x.com/MarshaBlackburn",
+    "website": "https://www.blackburn.senate.gov",
+    "socialSource": {
+      "x": "Government-verified X @MarshaBlackburn; name Sen. Marsha Blackburn; profile URL blackburn.senate.gov.",
+      "website": "Official Senate site linked from government-verified X @MarshaBlackburn."
+    }
   },
   "Marsha Blackburn": {
     "slug": "marsha-blackburn",
     "name": "Marsha Blackburn",
     "role": "Governor-elect of Tennessee",
     "bio": "Mary Marsha Blackburn (née Wedgeworth; born June 6, 1952) is an American politician and businesswoman who is the governor-elect of Tennessee and the state's senior United States senator, a seat she has held since 2019. A member of the Republican Party, Blackburn was a state senator from 1999 to 2003 and represented Tennessee's 7th congressional district in the United States House of Representatives from 2003 to 2019.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Marsha_Blackburn"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Marsha_Blackburn",
+    "xHandle": "MarshaBlackburn",
+    "xUrl": "https://x.com/MarshaBlackburn",
+    "website": "https://www.blackburn.senate.gov",
+    "socialSource": {
+      "x": "Government-verified X @MarshaBlackburn; name Sen. Marsha Blackburn; profile URL blackburn.senate.gov.",
+      "website": "Official Senate site linked from government-verified X @MarshaBlackburn."
+    }
   },
   "cameron-winklevoss": {
     "slug": "cameron-winklevoss",
@@ -588,14 +658,28 @@
     "name": "Simon Gerovich",
     "role": "President, Metaplanet",
     "bio": "Simon is the President of Metaplanet Inc., a publicly traded company listed on the Tokyo Stock Exchange. Metaplanet is undergoing a strategic transformation, leveraging Bitcoin as its principal treasury reserve asset.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "gerovich",
+    "xUrl": "https://x.com/gerovich",
+    "website": "https://www.metaplanet.jp",
+    "socialSource": {
+      "x": "Verified X @gerovich; name Simon Gerovich; bio Founder and CEO of Metaplanet.",
+      "website": "URL published on verified X @gerovich."
+    }
   },
   "Simon Gerovich": {
     "slug": "simon-gerovich",
     "name": "Simon Gerovich",
     "role": "President, Metaplanet",
     "bio": "Simon is the President of Metaplanet Inc., a publicly traded company listed on the Tokyo Stock Exchange. Metaplanet is undergoing a strategic transformation, leveraging Bitcoin as its principal treasury reserve asset.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "gerovich",
+    "xUrl": "https://x.com/gerovich",
+    "website": "https://www.metaplanet.jp",
+    "socialSource": {
+      "x": "Verified X @gerovich; name Simon Gerovich; bio Founder and CEO of Metaplanet.",
+      "website": "URL published on verified X @gerovich."
+    }
   },
   "chris-lacivita": {
     "slug": "chris-lacivita",
@@ -617,7 +701,12 @@
     "role": "CEO & Chairman, Nakamoto Inc.",
     "bio": "David Bailey is CEO and Chairman of Nakamoto Inc. He co-founded BTC Inc., publisher of Bitcoin Magazine and organizer of The Bitcoin Conference, and is co-founder of UTXO Management. Previously, he served as CEO of BTC Inc.",
     "sourceUrl": "https://b.tc/conference/mena/speakers",
-    "company": "Nakamoto Inc."
+    "company": "Nakamoto Inc.",
+    "xHandle": "DavidFBailey",
+    "xUrl": "https://x.com/DavidFBailey",
+    "socialSource": {
+      "x": "Verified X @DavidFBailey; bio names Nakamoto, Bitcoin Magazine, The Bitcoin Conference, and UTXO Management. Also cited by The Block and Coin Stories."
+    }
   },
   "David Bailey": {
     "slug": "david-bailey",
@@ -625,35 +714,64 @@
     "role": "CEO & Chairman, Nakamoto Inc.",
     "bio": "David Bailey is CEO and Chairman of Nakamoto Inc. He co-founded BTC Inc., publisher of Bitcoin Magazine and organizer of The Bitcoin Conference, and is co-founder of UTXO Management. Previously, he served as CEO of BTC Inc.",
     "sourceUrl": "https://b.tc/conference/mena/speakers",
-    "company": "Nakamoto Inc."
+    "company": "Nakamoto Inc.",
+    "xHandle": "DavidFBailey",
+    "xUrl": "https://x.com/DavidFBailey",
+    "socialSource": {
+      "x": "Verified X @DavidFBailey; bio names Nakamoto, Bitcoin Magazine, The Bitcoin Conference, and UTXO Management. Also cited by The Block and Coin Stories."
+    }
   },
   "eric-trump": {
     "slug": "eric-trump",
     "name": "Eric Trump",
     "role": "American businessman",
     "bio": "Eric Frederick Trump (born January 6, 1984) is an American businessman, political activist, and former reality television presenter. He is the third child and second son of U.S.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Eric_Trump"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Eric_Trump",
+    "xHandle": "EricTrump",
+    "xUrl": "https://x.com/EricTrump",
+    "website": "https://www.erictrump.com",
+    "socialSource": {
+      "x": "Verified X @EricTrump; name Eric Trump.",
+      "website": "URL published on verified X @EricTrump."
+    }
   },
   "Eric Trump": {
     "slug": "eric-trump",
     "name": "Eric Trump",
     "role": "American businessman",
     "bio": "Eric Frederick Trump (born January 6, 1984) is an American businessman, political activist, and former reality television presenter. He is the third child and second son of U.S.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Eric_Trump"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Eric_Trump",
+    "xHandle": "EricTrump",
+    "xUrl": "https://x.com/EricTrump",
+    "website": "https://www.erictrump.com",
+    "socialSource": {
+      "x": "Verified X @EricTrump; name Eric Trump.",
+      "website": "URL published on verified X @EricTrump."
+    }
   },
   "fred-thiel": {
     "slug": "fred-thiel",
     "name": "Fred Thiel",
     "role": "American businessman",
     "bio": "Fred Thiel (born 1960) is an American business executive and the CEO of Thiel Advisors and cryptocurrency mining company MARA Holdings. Thiel is the former CEO of GameSpy, Local Corporation, and Lantronix.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Fred_Thiel"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Fred_Thiel",
+    "xHandle": "fgthiel",
+    "xUrl": "https://x.com/fgthiel",
+    "socialSource": {
+      "x": "Verified X @fgthiel; name Fred Thiel; bio Chairman and CEO at MARA Holdings. Older handle @FThiel is suspended."
+    }
   },
   "Fred Thiel": {
     "slug": "fred-thiel",
     "name": "Fred Thiel",
     "role": "American businessman",
     "bio": "Fred Thiel (born 1960) is an American business executive and the CEO of Thiel Advisors and cryptocurrency mining company MARA Holdings. Thiel is the former CEO of GameSpy, Local Corporation, and Lantronix.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Fred_Thiel"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Fred_Thiel",
+    "xHandle": "fgthiel",
+    "xUrl": "https://x.com/fgthiel",
+    "socialSource": {
+      "x": "Verified X @fgthiel; name Fred Thiel; bio Chairman and CEO at MARA Holdings. Older handle @FThiel is suspended."
+    }
   },
   "jim-justice": {
     "slug": "jim-justice",
@@ -688,14 +806,24 @@
     "name": "Tom Emmer",
     "role": "American politician",
     "bio": "Thomas Earl Emmer Jr. (born March 3, 1961) is an American attorney, lobbyist, and politician serving since 2023 as majority whip in the United States House of Representatives.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Tom_Emmer"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Tom_Emmer",
+    "xHandle": "tomemmer",
+    "xUrl": "https://x.com/tomemmer",
+    "socialSource": {
+      "x": "Verified X @tomemmer; name Tom Emmer; bio GOP Majority Whip for MN06. Official office account @GOPMajorityWhip was not used."
+    }
   },
   "Tom Emmer": {
     "slug": "tom-emmer",
     "name": "Tom Emmer",
     "role": "American politician",
     "bio": "Thomas Earl Emmer Jr. (born March 3, 1961) is an American attorney, lobbyist, and politician serving since 2023 as majority whip in the United States House of Representatives.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Tom_Emmer"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Tom_Emmer",
+    "xHandle": "tomemmer",
+    "xUrl": "https://x.com/tomemmer",
+    "socialSource": {
+      "x": "Verified X @tomemmer; name Tom Emmer; bio GOP Majority Whip for MN06. Official office account @GOPMajorityWhip was not used."
+    }
   },
   "trace-mayer": {
     "slug": "trace-mayer",
@@ -768,14 +896,28 @@
     "name": "Adam O'Brien",
     "role": "Founder and CEO, Bitcoin Well",
     "bio": "Adam is a husband, father of four and a bitcoin entrepreneur on a mission to enable independence. Since founding Bitcoin Well in 2013, Adam has made it easy to buy, sell and use bitcoin both online in the bitcoin-only portal, and in person at Bitcoin ATMs across Canada.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "adamobrien",
+    "xUrl": "https://x.com/adamobrien",
+    "youtube": "https://www.youtube.com/@adamobrienshow",
+    "socialSource": {
+      "x": "Verified X @adamobrien; name Adam O'Brien; bio founder and CEO of Bitcoin Well.",
+      "youtube": "URL published on verified X @adamobrien."
+    }
   },
   "Adam O'Brien": {
     "slug": "adam-obrien",
     "name": "Adam O'Brien",
     "role": "Founder and CEO, Bitcoin Well",
     "bio": "Adam is a husband, father of four and a bitcoin entrepreneur on a mission to enable independence. Since founding Bitcoin Well in 2013, Adam has made it easy to buy, sell and use bitcoin both online in the bitcoin-only portal, and in person at Bitcoin ATMs across Canada.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "adamobrien",
+    "xUrl": "https://x.com/adamobrien",
+    "youtube": "https://www.youtube.com/@adamobrienshow",
+    "socialSource": {
+      "x": "Verified X @adamobrien; name Adam O'Brien; bio founder and CEO of Bitcoin Well.",
+      "youtube": "URL published on verified X @adamobrien."
+    }
   },
   "adam-haynes": {
     "slug": "adam-haynes",
@@ -1292,14 +1434,28 @@
     "name": "Bruce Fenton",
     "role": "CEO, Chainstone Labs",
     "bio": "Bruce is CEO of the investment holding company Chainstone Labs. Bruce has been full time in Bitcoin since 2013 when he was Executive Director of the Bitcoin Foundation.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "brucefenton",
+    "xUrl": "https://x.com/brucefenton",
+    "website": "https://brucefenton.com",
+    "socialSource": {
+      "x": "Verified X @brucefenton; name Bruce Fenton; bio CEO Chainstone Labs and Satoshi Roundtable host.",
+      "website": "URL published on verified X @brucefenton."
+    }
   },
   "Bruce Fenton": {
     "slug": "bruce-fenton",
     "name": "Bruce Fenton",
     "role": "CEO, Chainstone Labs",
     "bio": "Bruce is CEO of the investment holding company Chainstone Labs. Bruce has been full time in Bitcoin since 2013 when he was Executive Director of the Bitcoin Foundation.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "brucefenton",
+    "xUrl": "https://x.com/brucefenton",
+    "website": "https://brucefenton.com",
+    "socialSource": {
+      "x": "Verified X @brucefenton; name Bruce Fenton; bio CEO Chainstone Labs and Satoshi Roundtable host.",
+      "website": "URL published on verified X @brucefenton."
+    }
   },
   "cj-konstantinos": {
     "slug": "cj-konstantinos",
@@ -1470,14 +1626,24 @@
     "name": "Dylan LeClair",
     "role": "Head of Bitcoin Strategy, Metaplanet",
     "bio": "Dylan LeClair leads Metaplanet’s corporate Bitcoin strategy, advancing its mission to integrate Bitcoin into the core of public capital markets.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "DylanLeClair",
+    "xUrl": "https://x.com/DylanLeClair",
+    "socialSource": {
+      "x": "Verified X @DylanLeClair; name Dylan LeClair; bio names Metaplanet Bitcoin strategy."
+    }
   },
   "Dylan LeClair": {
     "slug": "dylan-leclair",
     "name": "Dylan LeClair",
     "role": "Head of Bitcoin Strategy, Metaplanet",
     "bio": "Dylan LeClair leads Metaplanet’s corporate Bitcoin strategy, advancing its mission to integrate Bitcoin into the core of public capital markets.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "DylanLeClair",
+    "xUrl": "https://x.com/DylanLeClair",
+    "socialSource": {
+      "x": "Verified X @DylanLeClair; name Dylan LeClair; bio names Metaplanet Bitcoin strategy."
+    }
   },
   "ekrem-bal": {
     "slug": "ekrem-bal",
@@ -1608,14 +1774,28 @@
     "name": "Frank Corva",
     "role": "Political Correspondent, Bitcoin Magazine",
     "bio": "Frank Corva is the White House and Political Correspondent for Bitcoin Magazine.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "frankcorva",
+    "xUrl": "https://x.com/frankcorva",
+    "website": "https://frankcorva.substack.com",
+    "socialSource": {
+      "x": "Verified X @frankcorva; name Frank Corva; bio names Bitcoin Magazine.",
+      "website": "URL published on verified X @frankcorva."
+    }
   },
   "Frank Corva": {
     "slug": "frank-corva",
     "name": "Frank Corva",
     "role": "Political Correspondent, Bitcoin Magazine",
     "bio": "Frank Corva is the White House and Political Correspondent for Bitcoin Magazine.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "frankcorva",
+    "xUrl": "https://x.com/frankcorva",
+    "website": "https://frankcorva.substack.com",
+    "socialSource": {
+      "x": "Verified X @frankcorva; name Frank Corva; bio names Bitcoin Magazine.",
+      "website": "URL published on verified X @frankcorva."
+    }
   },
   "freddie-new": {
     "slug": "freddie-new",
@@ -1642,14 +1822,32 @@
     "name": "George Mekhail",
     "role": "Managing Director, Bitcoin for Corporations, BTC Inc",
     "bio": "George Mekhail is the Managing Director of Bitcoin for Corporations at BTC Inc., author of I Am Not Your Bruh, and co-author of Thank God for Bitcoin. A passionate advocate for Bitcoin since 2017, George blends his experience in marketing, financial innovation, and community development to guide companies in thoughtfully integrating Bitcoin into their strategic operations, while also advocating for strong family dynamics at home.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "gmekhail",
+    "xUrl": "https://x.com/gmekhail",
+    "website": "https://www.georgemekhail.com",
+    "instagram": "https://www.instagram.com/gmekhail",
+    "socialSource": {
+      "x": "Verified X @gmekhail; name George Mekhail; bio Managing Director at Bitcoin for Corporations / Bitcoin Magazine. Official site https://www.georgemekhail.com links https://x.com/gmekhail.",
+      "website": "Official site linked from verified X @gmekhail.",
+      "instagram": "Official site https://www.georgemekhail.com links https://www.instagram.com/gmekhail/."
+    }
   },
   "George Mekhail": {
     "slug": "george-mekhail",
     "name": "George Mekhail",
     "role": "Managing Director, Bitcoin for Corporations, BTC Inc",
     "bio": "George Mekhail is the Managing Director of Bitcoin for Corporations at BTC Inc., author of I Am Not Your Bruh, and co-author of Thank God for Bitcoin. A passionate advocate for Bitcoin since 2017, George blends his experience in marketing, financial innovation, and community development to guide companies in thoughtfully integrating Bitcoin into their strategic operations, while also advocating for strong family dynamics at home.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "gmekhail",
+    "xUrl": "https://x.com/gmekhail",
+    "website": "https://www.georgemekhail.com",
+    "instagram": "https://www.instagram.com/gmekhail",
+    "socialSource": {
+      "x": "Verified X @gmekhail; name George Mekhail; bio Managing Director at Bitcoin for Corporations / Bitcoin Magazine. Official site https://www.georgemekhail.com links https://x.com/gmekhail.",
+      "website": "Official site linked from verified X @gmekhail.",
+      "instagram": "Official site https://www.georgemekhail.com links https://www.instagram.com/gmekhail/."
+    }
   },
   "grant-cardone": {
     "slug": "grant-cardone",
@@ -2360,14 +2558,24 @@
     "name": "Mike Belshe",
     "role": "American computer scientist",
     "bio": "Mike Belshe (born 1971) is an American computer scientist and entrepreneur. He's a co-founder and CEO of BitGo, Inc. and a cofounder of Lookout Software in 2004.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Mike_Belshe"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Mike_Belshe",
+    "xHandle": "mikebelshe",
+    "xUrl": "https://x.com/mikebelshe",
+    "socialSource": {
+      "x": "Verified X @mikebelshe; name Mike Belshe; bio CEO of BitGo."
+    }
   },
   "Mike Belshe": {
     "slug": "mike-belshe",
     "name": "Mike Belshe",
     "role": "American computer scientist",
     "bio": "Mike Belshe (born 1971) is an American computer scientist and entrepreneur. He's a co-founder and CEO of BitGo, Inc. and a cofounder of Lookout Software in 2004.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Mike_Belshe"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Mike_Belshe",
+    "xHandle": "mikebelshe",
+    "xUrl": "https://x.com/mikebelshe",
+    "socialSource": {
+      "x": "Verified X @mikebelshe; name Mike Belshe; bio CEO of BitGo."
+    }
   },
   "muneeb-ali": {
     "slug": "muneeb-ali",
@@ -3998,14 +4206,24 @@
     "name": "Arsh Molu",
     "role": "Operations Lead, Human Rights Foundation",
     "bio": "Arsh Molu champions financial freedom at the Human Rights Foundation, an organization dedicated to defending human rights in authoritarian regimes. Arsh is also the Co-founder of Generation Bitcoin and the Bitcoin Students Network, worldwide communities that support younger generations in learning about Bitcoin, cultivating the next generation of Bitcoin leaders.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "arshmolu",
+    "xUrl": "https://x.com/arshmolu",
+    "socialSource": {
+      "x": "Verified X @arshmolu; display name Arsh Molu."
+    }
   },
   "Arsh Molu": {
     "slug": "arsh-molu",
     "name": "Arsh Molu",
     "role": "Operations Lead, Human Rights Foundation",
     "bio": "Arsh Molu champions financial freedom at the Human Rights Foundation, an organization dedicated to defending human rights in authoritarian regimes. Arsh is also the Co-founder of Generation Bitcoin and the Bitcoin Students Network, worldwide communities that support younger generations in learning about Bitcoin, cultivating the next generation of Bitcoin leaders.",
-    "sourceUrl": "https://b.tc/conference/mena/speakers"
+    "sourceUrl": "https://b.tc/conference/mena/speakers",
+    "xHandle": "arshmolu",
+    "xUrl": "https://x.com/arshmolu",
+    "socialSource": {
+      "x": "Verified X @arshmolu; display name Arsh Molu."
+    }
   },
   "shawn-baker": {
     "slug": "shawn-baker",
@@ -5460,14 +5678,28 @@
     "name": "Roya Mahboob",
     "role": "Afghan entrepreneur and businesswoman",
     "bio": "Roya Mahboob (Dari: رویا محبوب) is an Afghan businesswoman. She founded and is CEO of the Afghan Citadel Software Company, a full-service software development company based in Herat, Afghanistan.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Roya_Mahboob"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Roya_Mahboob",
+    "xHandle": "RoyaMahboob",
+    "xUrl": "https://x.com/RoyaMahboob",
+    "website": "https://afghangirlroboticsteam.org/",
+    "socialSource": {
+      "x": "Verified X @RoyaMahboob; name Roya Mahboob; bio names Digital Citizen Fund and Afghan Girls Robotic Team.",
+      "website": "URL published on verified X @RoyaMahboob."
+    }
   },
   "Roya Mahboob": {
     "slug": "roya-mahboob",
     "name": "Roya Mahboob",
     "role": "Afghan entrepreneur and businesswoman",
     "bio": "Roya Mahboob (Dari: رویا محبوب) is an Afghan businesswoman. She founded and is CEO of the Afghan Citadel Software Company, a full-service software development company based in Herat, Afghanistan.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Roya_Mahboob"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Roya_Mahboob",
+    "xHandle": "RoyaMahboob",
+    "xUrl": "https://x.com/RoyaMahboob",
+    "website": "https://afghangirlroboticsteam.org/",
+    "socialSource": {
+      "x": "Verified X @RoyaMahboob; name Roya Mahboob; bio names Digital Citizen Fund and Afghan Girls Robotic Team.",
+      "website": "URL published on verified X @RoyaMahboob."
+    }
   },
   "stafford-masie": {
     "slug": "stafford-masie",
@@ -6554,14 +6786,28 @@
     "name": "Cathie Wood",
     "role": "Founder, CEO, CIO , ARK Invest",
     "bio": "Catherine Duddy Wood (born 1955) is an American investor who is the cofounder and chief executive officer (CEO) of Ark Invest, an investment management firm. Her funds have had mixed results over the years, and have been called rollercoaster rides.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Cathie_Wood"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Cathie_Wood",
+    "xHandle": "CathieDWood",
+    "xUrl": "https://x.com/CathieDWood",
+    "website": "https://www.ark-invest.com",
+    "socialSource": {
+      "x": "Verified X @CathieDWood; name Cathie Wood; bio Founder, CEO and CIO of ARK Invest.",
+      "website": "URL published on verified X @CathieDWood."
+    }
   },
   "Cathie Wood": {
     "slug": "cathie-wood",
     "name": "Cathie Wood",
     "role": "Founder, CEO, CIO , ARK Invest",
     "bio": "Catherine Duddy Wood (born 1955) is an American investor who is the cofounder and chief executive officer (CEO) of Ark Invest, an investment management firm. Her funds have had mixed results over the years, and have been called rollercoaster rides.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Cathie_Wood"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Cathie_Wood",
+    "xHandle": "CathieDWood",
+    "xUrl": "https://x.com/CathieDWood",
+    "website": "https://www.ark-invest.com",
+    "socialSource": {
+      "x": "Verified X @CathieDWood; name Cathie Wood; bio Founder, CEO and CIO of ARK Invest.",
+      "website": "URL published on verified X @CathieDWood."
+    }
   },
   "anthony-scaramucci": {
     "slug": "anthony-scaramucci",
@@ -13134,14 +13380,24 @@
     "name": "Tony Gallippi",
     "role": "Bitcoin payment service provider",
     "bio": "BitPay is a cryptocurrency payment service provider headquartered in Atlanta, Georgia, United States. It was founded in May 2011 by Tony Gallippi and Stephen Pair.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/BitPay"
+    "sourceUrl": "https://en.wikipedia.org/wiki/BitPay",
+    "xHandle": "TonyGallippi",
+    "xUrl": "https://x.com/TonyGallippi",
+    "socialSource": {
+      "x": "Verified X @TonyGallippi; name Tony Gallippi; bio co-founder of BitPay."
+    }
   },
   "Tony Gallippi": {
     "slug": "tony-gallippi",
     "name": "Tony Gallippi",
     "role": "Bitcoin payment service provider",
     "bio": "BitPay is a cryptocurrency payment service provider headquartered in Atlanta, Georgia, United States. It was founded in May 2011 by Tony Gallippi and Stephen Pair.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/BitPay"
+    "sourceUrl": "https://en.wikipedia.org/wiki/BitPay",
+    "xHandle": "TonyGallippi",
+    "xUrl": "https://x.com/TonyGallippi",
+    "socialSource": {
+      "x": "Verified X @TonyGallippi; name Tony Gallippi; bio co-founder of BitPay."
+    }
   },
   "vitalik-buterin": {
     "slug": "vitalik-buterin",
@@ -13398,14 +13654,28 @@
     "name": "Nick Szabo",
     "role": "American computer scientist",
     "bio": "Nicholas Szabo is an American computer scientist, legal scholar, and cryptographer known for his research in smart contracts and digital currency.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Nick_Szabo"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Nick_Szabo",
+    "xHandle": "NickSzabo4",
+    "xUrl": "https://x.com/NickSzabo4",
+    "website": "https://unenumerated.blogspot.com",
+    "socialSource": {
+      "x": "Verified X @NickSzabo4; name Nick Szabo; bio links Unenumerated.",
+      "website": "Blog URL published on verified X @NickSzabo4."
+    }
   },
   "Nick Szabo": {
     "slug": "nick-szabo",
     "name": "Nick Szabo",
     "role": "American computer scientist",
     "bio": "Nicholas Szabo is an American computer scientist, legal scholar, and cryptographer known for his research in smart contracts and digital currency.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Nick_Szabo"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Nick_Szabo",
+    "xHandle": "NickSzabo4",
+    "xUrl": "https://x.com/NickSzabo4",
+    "website": "https://unenumerated.blogspot.com",
+    "socialSource": {
+      "x": "Verified X @NickSzabo4; name Nick Szabo; bio links Unenumerated.",
+      "website": "Blog URL published on verified X @NickSzabo4."
+    }
   },
   "ron-paul": {
     "slug": "ron-paul",
@@ -13484,14 +13754,28 @@
     "name": "Andrew Yang",
     "role": "American businessman and politician",
     "bio": "Andrew Yang (born January 13, 1975) is an American businessman, lobbyist and political commentator. He founded the political party and action committee Forward Party in 2021, for which he serves as co-chair alongside former New Jersey Governor Christine Todd Whitman and Michael S.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Andrew_Yang"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Andrew_Yang",
+    "xHandle": "AndrewYang",
+    "xUrl": "https://x.com/AndrewYang",
+    "website": "https://www.andrewyang.com",
+    "socialSource": {
+      "x": "Verified X @AndrewYang; name Andrew Yang; profile URL andrewyang.com.",
+      "website": "URL published on verified X @AndrewYang."
+    }
   },
   "Andrew Yang": {
     "slug": "andrew-yang",
     "name": "Andrew Yang",
     "role": "American businessman and politician",
     "bio": "Andrew Yang (born January 13, 1975) is an American businessman, lobbyist and political commentator. He founded the political party and action committee Forward Party in 2021, for which he serves as co-chair alongside former New Jersey Governor Christine Todd Whitman and Michael S.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Andrew_Yang"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Andrew_Yang",
+    "xHandle": "AndrewYang",
+    "xUrl": "https://x.com/AndrewYang",
+    "website": "https://www.andrewyang.com",
+    "socialSource": {
+      "x": "Verified X @AndrewYang; name Andrew Yang; profile URL andrewyang.com.",
+      "website": "URL published on verified X @AndrewYang."
+    }
   },
   "adam-curry": {
     "slug": "adam-curry",
@@ -13566,14 +13850,24 @@
     "name": "Stella Assange",
     "role": "Swedish-Spanish lawyer",
     "bio": "Stella Assange (née Sara González Devant; born 20 November 1983) is a Swedish-Spanish lawyer. Throughout her career, she has been an international advocate for human rights, most prominently in the case of her husband, Julian Assange.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Stella_Assange"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Stella_Assange",
+    "xHandle": "Stella_Assange",
+    "xUrl": "https://x.com/Stella_Assange",
+    "socialSource": {
+      "x": "Verified X @Stella_Assange; name Stella Assange."
+    }
   },
   "Stella Assange": {
     "slug": "stella-assange",
     "name": "Stella Assange",
     "role": "Swedish-Spanish lawyer",
     "bio": "Stella Assange (née Sara González Devant; born 20 November 1983) is a Swedish-Spanish lawyer. Throughout her career, she has been an international advocate for human rights, most prominently in the case of her husband, Julian Assange.",
-    "sourceUrl": "https://en.wikipedia.org/wiki/Stella_Assange"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Stella_Assange",
+    "xHandle": "Stella_Assange",
+    "xUrl": "https://x.com/Stella_Assange",
+    "socialSource": {
+      "x": "Verified X @Stella_Assange; name Stella Assange."
+    }
   },
   "magatte-wade": {
     "slug": "magatte-wade",
@@ -13621,7 +13915,12 @@
     "linkedin": "https://www.linkedin.com/in/coryklippsten",
     "role": "Founder & CEO, Swan Bitcoin",
     "company": "Swan Bitcoin",
-    "bio": "Cory Klippsten is the founder and CEO of Swan Bitcoin. He started Swan in 2019 to help people accumulate Bitcoin. He previously worked at Google, McKinsey, Microsoft, and Morgan Stanley."
+    "bio": "Cory Klippsten is the founder and CEO of Swan Bitcoin. He started Swan in 2019 to help people accumulate Bitcoin. He previously worked at Google, McKinsey, Microsoft, and Morgan Stanley.",
+    "xHandle": "CorySwan",
+    "xUrl": "https://x.com/CorySwan",
+    "socialSource": {
+      "x": "Verified X @CorySwan; bio CEO of Swan and host of Outside Money. The Block and The Mark Moss Show cite https://x.com/CorySwan as Cory Klippsten."
+    }
   },
   "Cory Klippsten": {
     "slug": "cory-klippsten",
@@ -13629,89 +13928,194 @@
     "linkedin": "https://www.linkedin.com/in/coryklippsten",
     "role": "Founder & CEO, Swan Bitcoin",
     "company": "Swan Bitcoin",
-    "bio": "Cory Klippsten is the founder and CEO of Swan Bitcoin. He started Swan in 2019 to help people accumulate Bitcoin. He previously worked at Google, McKinsey, Microsoft, and Morgan Stanley."
+    "bio": "Cory Klippsten is the founder and CEO of Swan Bitcoin. He started Swan in 2019 to help people accumulate Bitcoin. He previously worked at Google, McKinsey, Microsoft, and Morgan Stanley.",
+    "xHandle": "CorySwan",
+    "xUrl": "https://x.com/CorySwan",
+    "socialSource": {
+      "x": "Verified X @CorySwan; bio CEO of Swan and host of Outside Money. The Block and The Mark Moss Show cite https://x.com/CorySwan as Cory Klippsten."
+    }
   },
   "matt-odell": {
     "slug": "matt-odell",
     "name": "Matt Odell",
     "role": "Managing Partner, Ten31 · Co-Founder, OpenSats",
     "company": "Ten31",
-    "bio": "Matt Odell is managing partner at Ten31, a Bitcoin-only venture firm, and co-founder of OpenSats, a nonprofit that funds open-source Bitcoin developers. He hosts Citadel Dispatch and co-hosts Rabbit Hole Recap. He also co-founded Bitcoin Park in Nashville."
+    "bio": "Matt Odell is managing partner at Ten31, a Bitcoin-only venture firm, and co-founder of OpenSats, a nonprofit that funds open-source Bitcoin developers. He hosts Citadel Dispatch and co-hosts Rabbit Hole Recap. He also co-founded Bitcoin Park in Nashville.",
+    "xHandle": "ODELLXYZ",
+    "xUrl": "https://x.com/ODELLXYZ",
+    "website": "https://odell.xyz",
+    "socialSource": {
+      "x": "Verified X @ODELLXYZ links to odell.xyz. odell.xyz identifies the OpenSats and Bitcoin Park cofounder and former Ten31 managing partner, matching this profile. Historical handle @ODELL is no longer active.",
+      "website": "https://odell.xyz identifies the OpenSats and Bitcoin Park cofounder and is the URL on verified X @ODELLXYZ."
+    }
   },
   "Matt Odell": {
     "slug": "matt-odell",
     "name": "Matt Odell",
     "role": "Managing Partner, Ten31 · Co-Founder, OpenSats",
     "company": "Ten31",
-    "bio": "Matt Odell is managing partner at Ten31, a Bitcoin-only venture firm, and co-founder of OpenSats, a nonprofit that funds open-source Bitcoin developers. He hosts Citadel Dispatch and co-hosts Rabbit Hole Recap. He also co-founded Bitcoin Park in Nashville."
+    "bio": "Matt Odell is managing partner at Ten31, a Bitcoin-only venture firm, and co-founder of OpenSats, a nonprofit that funds open-source Bitcoin developers. He hosts Citadel Dispatch and co-hosts Rabbit Hole Recap. He also co-founded Bitcoin Park in Nashville.",
+    "xHandle": "ODELLXYZ",
+    "xUrl": "https://x.com/ODELLXYZ",
+    "website": "https://odell.xyz",
+    "socialSource": {
+      "x": "Verified X @ODELLXYZ links to odell.xyz. odell.xyz identifies the OpenSats and Bitcoin Park cofounder and former Ten31 managing partner, matching this profile. Historical handle @ODELL is no longer active.",
+      "website": "https://odell.xyz identifies the OpenSats and Bitcoin Park cofounder and is the URL on verified X @ODELLXYZ."
+    }
   },
   "vijay-boyapati": {
     "slug": "vijay-boyapati",
     "name": "Vijay Boyapati",
     "role": "Author, The Bullish Case for Bitcoin",
-    "bio": "Vijay Boyapati is the author of The Bullish Case for Bitcoin, first published as a long-form essay and later as a book. He is a former Google engineer with a background in Austrian economics. He writes and speaks on Bitcoin as money."
+    "bio": "Vijay Boyapati is the author of The Bullish Case for Bitcoin, first published as a long-form essay and later as a book. He is a former Google engineer with a background in Austrian economics. He writes and speaks on Bitcoin as money.",
+    "xHandle": "real_vijay",
+    "xUrl": "https://x.com/real_vijay",
+    "website": "https://bullishcaseforbitcoin.com",
+    "socialSource": {
+      "x": "Verified X @real_vijay; name Vijay Boyapati; profile URL bullishcaseforbitcoin.com.",
+      "website": "URL published on verified X @real_vijay."
+    }
   },
   "Vijay Boyapati": {
     "slug": "vijay-boyapati",
     "name": "Vijay Boyapati",
     "role": "Author, The Bullish Case for Bitcoin",
-    "bio": "Vijay Boyapati is the author of The Bullish Case for Bitcoin, first published as a long-form essay and later as a book. He is a former Google engineer with a background in Austrian economics. He writes and speaks on Bitcoin as money."
+    "bio": "Vijay Boyapati is the author of The Bullish Case for Bitcoin, first published as a long-form essay and later as a book. He is a former Google engineer with a background in Austrian economics. He writes and speaks on Bitcoin as money.",
+    "xHandle": "real_vijay",
+    "xUrl": "https://x.com/real_vijay",
+    "website": "https://bullishcaseforbitcoin.com",
+    "socialSource": {
+      "x": "Verified X @real_vijay; name Vijay Boyapati; profile URL bullishcaseforbitcoin.com.",
+      "website": "URL published on verified X @real_vijay."
+    }
   },
   "dan-held": {
     "slug": "dan-held",
     "name": "Dan Held",
     "role": "Co-Founder, Perception",
     "company": "Perception",
-    "bio": "Dan Held is co-founder of Perception and a Bitcoin educator known for explaining Bitcoin to a large social audience. He co-founded ZeroBlock and Interchange, which were acquired by Blockchain.com and Kraken. Previously, he served as Head of Marketing at Kraken."
+    "bio": "Dan Held is co-founder of Perception and a Bitcoin educator known for explaining Bitcoin to a large social audience. He co-founded ZeroBlock and Interchange, which were acquired by Blockchain.com and Kraken. Previously, he served as Head of Marketing at Kraken.",
+    "xHandle": "danheld",
+    "xUrl": "https://x.com/danheld",
+    "website": "https://danheld.com",
+    "linkedin": "https://www.linkedin.com/in/dheld",
+    "instagram": "https://www.instagram.com/danhedl",
+    "youtube": "https://www.youtube.com/channel/UCsXmJLugF3fwjzc-Qnoi5lQ",
+    "socialSource": {
+      "x": "Verified X @danheld; name Dan Held; bio matches Kraken, Uber, ZeroBlock, and Interchange. Official site https://danheld.com links https://x.com/danheld.",
+      "website": "https://danheld.com identifies Dan Held and is the URL on verified X @danheld.",
+      "linkedin": "Official site https://danheld.com links http://www.linkedin.com/in/dheld.",
+      "instagram": "Official site https://danheld.com links https://www.instagram.com/danhedl/.",
+      "youtube": "Official site https://danheld.com links YouTube channel UCsXmJLugF3fwjzc-Qnoi5lQ."
+    }
   },
   "Dan Held": {
     "slug": "dan-held",
     "name": "Dan Held",
     "role": "Co-Founder, Perception",
     "company": "Perception",
-    "bio": "Dan Held is co-founder of Perception and a Bitcoin educator known for explaining Bitcoin to a large social audience. He co-founded ZeroBlock and Interchange, which were acquired by Blockchain.com and Kraken. Previously, he served as Head of Marketing at Kraken."
+    "bio": "Dan Held is co-founder of Perception and a Bitcoin educator known for explaining Bitcoin to a large social audience. He co-founded ZeroBlock and Interchange, which were acquired by Blockchain.com and Kraken. Previously, he served as Head of Marketing at Kraken.",
+    "xHandle": "danheld",
+    "xUrl": "https://x.com/danheld",
+    "website": "https://danheld.com",
+    "linkedin": "https://www.linkedin.com/in/dheld",
+    "instagram": "https://www.instagram.com/danhedl",
+    "youtube": "https://www.youtube.com/channel/UCsXmJLugF3fwjzc-Qnoi5lQ",
+    "socialSource": {
+      "x": "Verified X @danheld; name Dan Held; bio matches Kraken, Uber, ZeroBlock, and Interchange. Official site https://danheld.com links https://x.com/danheld.",
+      "website": "https://danheld.com identifies Dan Held and is the URL on verified X @danheld.",
+      "linkedin": "Official site https://danheld.com links http://www.linkedin.com/in/dheld.",
+      "instagram": "Official site https://danheld.com links https://www.instagram.com/danhedl/.",
+      "youtube": "Official site https://danheld.com links YouTube channel UCsXmJLugF3fwjzc-Qnoi5lQ."
+    }
   },
   "anita-posch": {
     "slug": "anita-posch",
     "name": "Anita Posch",
     "role": "Founder, Bitcoin for Fairness",
     "company": "Bitcoin for Fairness",
-    "bio": "Anita Posch is the founder of Bitcoin for Fairness, a nonprofit focused on Bitcoin education in the Global South. She is the author of (L)earn Bitcoin and founder of the Crack the Orange academy. She has worked with Bitcoin communities across Africa."
+    "bio": "Anita Posch is the founder of Bitcoin for Fairness, a nonprofit focused on Bitcoin education in the Global South. She is the author of (L)earn Bitcoin and founder of the Crack the Orange academy. She has worked with Bitcoin communities across Africa.",
+    "xHandle": "anitaonl",
+    "xUrl": "https://x.com/anitaonl",
+    "website": "https://anita.onl",
+    "linkedin": "https://www.linkedin.com/in/anitaonl",
+    "youtube": "https://www.youtube.com/@anitaonl",
+    "nostr": "https://njump.me/npub1tjkc9jycaenqzdc3j3wkslmaj4ylv3dqzxzx0khz7h38f3vc6mls4ys9w3",
+    "socialSource": {
+      "x": "Official site https://anita.onl (anitaposch.com redirects there) links https://x.com/anitaonl. Do not use @anitaposch, which is a different person.",
+      "website": "https://anitaposch.com redirects to https://anita.onl, which identifies Anita Posch as founder of Bitcoin for Fairness.",
+      "linkedin": "Official site https://anita.onl links https://www.linkedin.com/in/anitaonl/.",
+      "youtube": "Official site https://anita.onl links https://youtube.com/@anitaonl.",
+      "nostr": "Official site https://anita.onl publishes npub1tjkc9jycaenqzdc3j3wkslmaj4ylv3dqzxzx0khz7h38f3vc6mls4ys9w3."
+    }
   },
   "Anita Posch": {
     "slug": "anita-posch",
     "name": "Anita Posch",
     "role": "Founder, Bitcoin for Fairness",
     "company": "Bitcoin for Fairness",
-    "bio": "Anita Posch is the founder of Bitcoin for Fairness, a nonprofit focused on Bitcoin education in the Global South. She is the author of (L)earn Bitcoin and founder of the Crack the Orange academy. She has worked with Bitcoin communities across Africa."
+    "bio": "Anita Posch is the founder of Bitcoin for Fairness, a nonprofit focused on Bitcoin education in the Global South. She is the author of (L)earn Bitcoin and founder of the Crack the Orange academy. She has worked with Bitcoin communities across Africa.",
+    "xHandle": "anitaonl",
+    "xUrl": "https://x.com/anitaonl",
+    "website": "https://anita.onl",
+    "linkedin": "https://www.linkedin.com/in/anitaonl",
+    "youtube": "https://www.youtube.com/@anitaonl",
+    "nostr": "https://njump.me/npub1tjkc9jycaenqzdc3j3wkslmaj4ylv3dqzxzx0khz7h38f3vc6mls4ys9w3",
+    "socialSource": {
+      "x": "Official site https://anita.onl (anitaposch.com redirects there) links https://x.com/anitaonl. Do not use @anitaposch, which is a different person.",
+      "website": "https://anitaposch.com redirects to https://anita.onl, which identifies Anita Posch as founder of Bitcoin for Fairness.",
+      "linkedin": "Official site https://anita.onl links https://www.linkedin.com/in/anitaonl/.",
+      "youtube": "Official site https://anita.onl links https://youtube.com/@anitaonl.",
+      "nostr": "Official site https://anita.onl publishes npub1tjkc9jycaenqzdc3j3wkslmaj4ylv3dqzxzx0khz7h38f3vc6mls4ys9w3."
+    }
   },
   "dennis-porter": {
     "slug": "dennis-porter",
     "name": "Dennis Porter",
     "role": "CEO & Co-Founder, Satoshi Action Fund",
     "company": "Satoshi Action Fund",
-    "bio": "Dennis Porter is CEO and co-founder of Satoshi Action Fund, a nonprofit focused on Bitcoin policy at the state level. He works with lawmakers on legislation covering mining, self-custody, and Bitcoin rights. He also serves as president of Satoshi Action Education."
+    "bio": "Dennis Porter is CEO and co-founder of Satoshi Action Fund, a nonprofit focused on Bitcoin policy at the state level. He works with lawmakers on legislation covering mining, self-custody, and Bitcoin rights. He also serves as president of Satoshi Action Education.",
+    "xHandle": "Dennis_Porter_",
+    "xUrl": "https://x.com/Dennis_Porter_",
+    "socialSource": {
+      "x": "Verified X @Dennis_Porter_; name Dennis Porter; bio policy and digital advocacy, matching Satoshi Action Fund."
+    }
   },
   "Dennis Porter": {
     "slug": "dennis-porter",
     "name": "Dennis Porter",
     "role": "CEO & Co-Founder, Satoshi Action Fund",
     "company": "Satoshi Action Fund",
-    "bio": "Dennis Porter is CEO and co-founder of Satoshi Action Fund, a nonprofit focused on Bitcoin policy at the state level. He works with lawmakers on legislation covering mining, self-custody, and Bitcoin rights. He also serves as president of Satoshi Action Education."
+    "bio": "Dennis Porter is CEO and co-founder of Satoshi Action Fund, a nonprofit focused on Bitcoin policy at the state level. He works with lawmakers on legislation covering mining, self-custody, and Bitcoin rights. He also serves as president of Satoshi Action Education.",
+    "xHandle": "Dennis_Porter_",
+    "xUrl": "https://x.com/Dennis_Porter_",
+    "socialSource": {
+      "x": "Verified X @Dennis_Porter_; name Dennis Porter; bio policy and digital advocacy, matching Satoshi Action Fund."
+    }
   },
   "greg-foss": {
     "slug": "greg-foss",
     "name": "Greg Foss",
     "role": "Co-Founder & Advisory Partner, Bitcoin Opportunity Fund",
     "company": "Bitcoin Opportunity Fund",
-    "bio": "Greg Foss is a Bitcoin strategist and co-founder and advisory partner at the Bitcoin Opportunity Fund. He spent more than thirty years in high-yield credit markets and was a founding shareholder of 3iQ. He is also a co-founder of Looking Glass Education."
+    "bio": "Greg Foss is a Bitcoin strategist and co-founder and advisory partner at the Bitcoin Opportunity Fund. He spent more than thirty years in high-yield credit markets and was a founding shareholder of 3iQ. He is also a co-founder of Looking Glass Education.",
+    "xHandle": "FossGregfoss",
+    "xUrl": "https://x.com/FossGregfoss",
+    "socialSource": {
+      "x": "Verified X @FossGregfoss; display name Foss; bio is the credit-markets / melting-ice-cubes Bitcoin speaker. Coin Stories and other Bitcoin podcasts cite @FossGregfoss as Greg Foss. A different Greg Foss uses @35Foss."
+    }
   },
   "Greg Foss": {
     "slug": "greg-foss",
     "name": "Greg Foss",
     "role": "Co-Founder & Advisory Partner, Bitcoin Opportunity Fund",
     "company": "Bitcoin Opportunity Fund",
-    "bio": "Greg Foss is a Bitcoin strategist and co-founder and advisory partner at the Bitcoin Opportunity Fund. He spent more than thirty years in high-yield credit markets and was a founding shareholder of 3iQ. He is also a co-founder of Looking Glass Education."
+    "bio": "Greg Foss is a Bitcoin strategist and co-founder and advisory partner at the Bitcoin Opportunity Fund. He spent more than thirty years in high-yield credit markets and was a founding shareholder of 3iQ. He is also a co-founder of Looking Glass Education.",
+    "xHandle": "FossGregfoss",
+    "xUrl": "https://x.com/FossGregfoss",
+    "socialSource": {
+      "x": "Verified X @FossGregfoss; display name Foss; bio is the credit-markets / melting-ice-cubes Bitcoin speaker. Coin Stories and other Bitcoin podcasts cite @FossGregfoss as Greg Foss. A different Greg Foss uses @35Foss."
+    }
   },
   "sharon-dow": {
     "slug": "sharon-dow",
@@ -13978,5 +14382,277 @@
     "name": "Jeff Fischbach",
     "xHandle": "FischTech",
     "xUrl": "https://x.com/FischTech"
+  },
+  "pete-rizzo": {
+    "slug": "pete-rizzo",
+    "name": "Pete Rizzo",
+    "website": "https://peterizzo.com",
+    "xHandle": "pete_rizzo_",
+    "xUrl": "https://x.com/pete_rizzo_",
+    "linkedin": "https://www.linkedin.com/in/rizzopete",
+    "youtube": "https://www.youtube.com/@bitcoinhistory",
+    "socialSource": {
+      "x": "Official site https://peterizzo.com links https://twitter.com/pete_rizzo_. Verified X bio matches CoinDesk, Bitcoin Magazine, and Bitcoin Treasuries, and the profile URL is peterizzo.com.",
+      "website": "https://peterizzo.com identifies Pete Rizzo as The Bitcoin Historian.",
+      "linkedin": "Official site https://peterizzo.com links https://www.linkedin.com/in/rizzopete.",
+      "youtube": "Official site https://peterizzo.com links https://www.youtube.com/@bitcoinhistory."
+    }
+  },
+  "Pete Rizzo": {
+    "slug": "pete-rizzo",
+    "name": "Pete Rizzo",
+    "website": "https://peterizzo.com",
+    "xHandle": "pete_rizzo_",
+    "xUrl": "https://x.com/pete_rizzo_",
+    "linkedin": "https://www.linkedin.com/in/rizzopete",
+    "youtube": "https://www.youtube.com/@bitcoinhistory",
+    "socialSource": {
+      "x": "Official site https://peterizzo.com links https://twitter.com/pete_rizzo_. Verified X bio matches CoinDesk, Bitcoin Magazine, and Bitcoin Treasuries, and the profile URL is peterizzo.com.",
+      "website": "https://peterizzo.com identifies Pete Rizzo as The Bitcoin Historian.",
+      "linkedin": "Official site https://peterizzo.com links https://www.linkedin.com/in/rizzopete.",
+      "youtube": "Official site https://peterizzo.com links https://www.youtube.com/@bitcoinhistory."
+    }
+  },
+  "tuur-demeester": {
+    "slug": "tuur-demeester",
+    "name": "Tuur Demeester",
+    "xHandle": "TuurDemeester",
+    "xUrl": "https://x.com/TuurDemeester",
+    "socialSource": {
+      "x": "Verified X @TuurDemeester; name Tuur Demeester."
+    }
+  },
+  "Tuur Demeester": {
+    "slug": "tuur-demeester",
+    "name": "Tuur Demeester",
+    "xHandle": "TuurDemeester",
+    "xUrl": "https://x.com/TuurDemeester",
+    "socialSource": {
+      "x": "Verified X @TuurDemeester; name Tuur Demeester."
+    }
+  },
+  "anthony-pompliano": {
+    "slug": "anthony-pompliano",
+    "name": "Anthony Pompliano",
+    "website": "https://www.anthonypompliano.com/",
+    "xHandle": "APompliano",
+    "xUrl": "https://x.com/APompliano",
+    "linkedin": "https://www.linkedin.com/in/anthonypompliano",
+    "instagram": "https://www.instagram.com/pompglobal",
+    "youtube": "https://www.youtube.com/c/AnthonyPompliano",
+    "socialSource": {
+      "x": "Verified X @APompliano; name Anthony Pompliano. Official site https://www.anthonypompliano.com links https://x.com/APompliano.",
+      "website": "Official site listed on verified X @APompliano.",
+      "linkedin": "Official site https://www.anthonypompliano.com links https://www.linkedin.com/in/anthonypompliano.",
+      "instagram": "Official site https://www.anthonypompliano.com links https://www.instagram.com/pompglobal/.",
+      "youtube": "Official site https://www.anthonypompliano.com links https://www.youtube.com/c/AnthonyPompliano."
+    }
+  },
+  "Anthony Pompliano": {
+    "slug": "anthony-pompliano",
+    "name": "Anthony Pompliano",
+    "website": "https://www.anthonypompliano.com/",
+    "xHandle": "APompliano",
+    "xUrl": "https://x.com/APompliano",
+    "linkedin": "https://www.linkedin.com/in/anthonypompliano",
+    "instagram": "https://www.instagram.com/pompglobal",
+    "youtube": "https://www.youtube.com/c/AnthonyPompliano",
+    "socialSource": {
+      "x": "Verified X @APompliano; name Anthony Pompliano. Official site https://www.anthonypompliano.com links https://x.com/APompliano.",
+      "website": "Official site listed on verified X @APompliano.",
+      "linkedin": "Official site https://www.anthonypompliano.com links https://www.linkedin.com/in/anthonypompliano.",
+      "instagram": "Official site https://www.anthonypompliano.com links https://www.instagram.com/pompglobal/.",
+      "youtube": "Official site https://www.anthonypompliano.com links https://www.youtube.com/c/AnthonyPompliano."
+    }
+  },
+  "ray-youssef": {
+    "slug": "ray-youssef",
+    "name": "Ray Youssef",
+    "xHandle": "raythewarchief",
+    "xUrl": "https://x.com/raythewarchief",
+    "website": "https://therayfund.com/",
+    "socialSource": {
+      "x": "Verified X @raythewarchief; name Ray Youssef; profile URL therayfund.com, which identifies the Paxful and NoOnes founder.",
+      "website": "URL published on verified X @raythewarchief."
+    }
+  },
+  "Ray Youssef": {
+    "slug": "ray-youssef",
+    "name": "Ray Youssef",
+    "xHandle": "raythewarchief",
+    "xUrl": "https://x.com/raythewarchief",
+    "website": "https://therayfund.com/",
+    "socialSource": {
+      "x": "Verified X @raythewarchief; name Ray Youssef; profile URL therayfund.com, which identifies the Paxful and NoOnes founder.",
+      "website": "URL published on verified X @raythewarchief."
+    }
+  },
+  "troy-cross": {
+    "slug": "troy-cross",
+    "name": "Troy Cross",
+    "xHandle": "thetrocro",
+    "xUrl": "https://x.com/thetrocro",
+    "linkedin": "https://www.linkedin.com/in/troy-cross-88315818",
+    "socialSource": {
+      "x": "Verified X @thetrocro; name Troy Cross; bio names Reed College and the Nakamoto Project. Reed College and Bitcoin Policy Institute identify this Troy Cross.",
+      "linkedin": "LinkedIn URL published on verified X @thetrocro, matching linkedin.com/in/troy-cross-88315818."
+    }
+  },
+  "Troy Cross": {
+    "slug": "troy-cross",
+    "name": "Troy Cross",
+    "xHandle": "thetrocro",
+    "xUrl": "https://x.com/thetrocro",
+    "linkedin": "https://www.linkedin.com/in/troy-cross-88315818",
+    "socialSource": {
+      "x": "Verified X @thetrocro; name Troy Cross; bio names Reed College and the Nakamoto Project. Reed College and Bitcoin Policy Institute identify this Troy Cross.",
+      "linkedin": "LinkedIn URL published on verified X @thetrocro, matching linkedin.com/in/troy-cross-88315818."
+    }
+  },
+  "matthew-pines": {
+    "slug": "matthew-pines",
+    "name": "Matthew Pines",
+    "xHandle": "matthew_pines",
+    "xUrl": "https://x.com/matthew_pines",
+    "socialSource": {
+      "x": "Verified X @matthew_pines; name Matthew Pines; bio physics and philosophy at JHU and public policy at LSE, matching the Bitcoin Policy Institute author page. Finney Foundation and 21 in 21 cite https://x.com/matthew_pines."
+    }
+  },
+  "Matthew Pines": {
+    "slug": "matthew-pines",
+    "name": "Matthew Pines",
+    "xHandle": "matthew_pines",
+    "xUrl": "https://x.com/matthew_pines",
+    "socialSource": {
+      "x": "Verified X @matthew_pines; name Matthew Pines; bio physics and philosophy at JHU and public policy at LSE, matching the Bitcoin Policy Institute author page. Finney Foundation and 21 in 21 cite https://x.com/matthew_pines."
+    }
+  },
+  "alex-leishman": {
+    "slug": "alex-leishman",
+    "name": "Alex Leishman",
+    "xHandle": "Leishman",
+    "xUrl": "https://x.com/Leishman",
+    "website": "https://river.com",
+    "socialSource": {
+      "x": "Verified X @Leishman; name Alexander Leishman; bio Founder of River.",
+      "website": "URL published on verified X @Leishman."
+    }
+  },
+  "Alex Leishman": {
+    "slug": "alex-leishman",
+    "name": "Alex Leishman",
+    "xHandle": "Leishman",
+    "xUrl": "https://x.com/Leishman",
+    "website": "https://river.com",
+    "socialSource": {
+      "x": "Verified X @Leishman; name Alexander Leishman; bio Founder of River.",
+      "website": "URL published on verified X @Leishman."
+    }
+  },
+  "sergej-kotliar": {
+    "slug": "sergej-kotliar",
+    "name": "Sergej Kotliar",
+    "xHandle": "ziggamon",
+    "xUrl": "https://x.com/ziggamon",
+    "website": "https://www.bitrefill.com",
+    "socialSource": {
+      "x": "Verified X @ziggamon; name Sergej Kotliar; bio CEO of Bitrefill.",
+      "website": "URL published on verified X @ziggamon."
+    }
+  },
+  "Sergej Kotliar": {
+    "slug": "sergej-kotliar",
+    "name": "Sergej Kotliar",
+    "xHandle": "ziggamon",
+    "xUrl": "https://x.com/ziggamon",
+    "website": "https://www.bitrefill.com",
+    "socialSource": {
+      "x": "Verified X @ziggamon; name Sergej Kotliar; bio CEO of Bitrefill.",
+      "website": "URL published on verified X @ziggamon."
+    }
+  },
+  "dhruv-bansal": {
+    "slug": "dhruv-bansal",
+    "name": "Dhruv Bansal",
+    "xHandle": "dhruvbansal",
+    "xUrl": "https://x.com/dhruvbansal",
+    "website": "https://unchained.com",
+    "socialSource": {
+      "x": "Verified X @dhruvbansal; name Dhruv Bansal; bio building financial services for bitcoiners at Unchained.",
+      "website": "URL published on verified X @dhruvbansal."
+    }
+  },
+  "Dhruv Bansal": {
+    "slug": "dhruv-bansal",
+    "name": "Dhruv Bansal",
+    "xHandle": "dhruvbansal",
+    "xUrl": "https://x.com/dhruvbansal",
+    "website": "https://unchained.com",
+    "socialSource": {
+      "x": "Verified X @dhruvbansal; name Dhruv Bansal; bio building financial services for bitcoiners at Unchained.",
+      "website": "URL published on verified X @dhruvbansal."
+    }
+  },
+  "eric-voskuil": {
+    "slug": "eric-voskuil",
+    "name": "Eric Voskuil",
+    "xHandle": "evoskuil",
+    "xUrl": "https://x.com/evoskuil",
+    "socialSource": {
+      "x": "Verified X @evoskuil; name Eric Voskuil; profile URL github.com/evoskuil."
+    }
+  },
+  "Eric Voskuil": {
+    "slug": "eric-voskuil",
+    "name": "Eric Voskuil",
+    "xHandle": "evoskuil",
+    "xUrl": "https://x.com/evoskuil",
+    "socialSource": {
+      "x": "Verified X @evoskuil; name Eric Voskuil; profile URL github.com/evoskuil."
+    }
+  },
+  "nic-carter": {
+    "slug": "nic-carter",
+    "name": "Nic Carter",
+    "xHandle": "nic_carter",
+    "xUrl": "https://x.com/nic_carter",
+    "website": "https://niccarter.info",
+    "socialSource": {
+      "x": "Verified X @nic_carter; name nic carter; bio retail cryptographer; profile URL niccarter.info. @niccarter is a different person.",
+      "website": "URL published on verified X @nic_carter."
+    }
+  },
+  "Nic Carter": {
+    "slug": "nic-carter",
+    "name": "Nic Carter",
+    "xHandle": "nic_carter",
+    "xUrl": "https://x.com/nic_carter",
+    "website": "https://niccarter.info",
+    "socialSource": {
+      "x": "Verified X @nic_carter; name nic carter; bio retail cryptographer; profile URL niccarter.info. @niccarter is a different person.",
+      "website": "URL published on verified X @nic_carter."
+    }
+  },
+  "hailey-lennon": {
+    "slug": "hailey-lennon",
+    "name": "Hailey Lennon",
+    "xHandle": "HaileyLennonBTC",
+    "xUrl": "https://x.com/HaileyLennonBTC",
+    "linkedin": "https://www.linkedin.com/in/haileylennon",
+    "socialSource": {
+      "x": "Verified X @HaileyLennonBTC; name Hailey Lennon; bio former counsel at Fold, Coinbase, bitFlyer, and Silvergate.",
+      "linkedin": "LinkedIn URL published on verified X @HaileyLennonBTC."
+    }
+  },
+  "Hailey Lennon": {
+    "slug": "hailey-lennon",
+    "name": "Hailey Lennon",
+    "xHandle": "HaileyLennonBTC",
+    "xUrl": "https://x.com/HaileyLennonBTC",
+    "linkedin": "https://www.linkedin.com/in/haileylennon",
+    "socialSource": {
+      "x": "Verified X @HaileyLennonBTC; name Hailey Lennon; bio former counsel at Fold, Coinbase, bitFlyer, and Silvergate.",
+      "linkedin": "LinkedIn URL published on verified X @HaileyLennonBTC."
+    }
   }
 }
