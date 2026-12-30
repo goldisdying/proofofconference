@@ -44,6 +44,57 @@ export function hotelsNearVenueAddress(conf: Conference) {
   return parts.join(", ");
 }
 
+export type ConferenceHotelCta = {
+  url: string;
+  label: string;
+  sponsored: boolean;
+};
+
+const DEFAULT_HOTEL_LABEL = "Hotels near the venue";
+const SOVEREIGN_SUMMIT_HOTEL_URL = "https://thesovereignsummit.com/hotel";
+const SOVEREIGN_SUMMIT_HOTEL_LABEL = "Exclusive hotel room rate";
+
+function isHttpUrl(value: string) {
+  return /^https?:\/\//i.test(value);
+}
+
+/** The Sovereign Summit editions only — not similarly named events such as Sovereignty Summit NZ. */
+export function isTheSovereignSummit(conf: Conference) {
+  const slug = (conf.slug || "").trim().toLowerCase();
+  const name = (conf.name || "").trim();
+  return slug === "the-sovereign-summit" || slug.startsWith("the-sovereign-summit-") || /^the sovereign summit\b/i.test(name);
+}
+
+function hotelOverride(conf: Conference): ConferenceHotelCta | null {
+  const customUrl = (conf.hotelUrl || "").trim();
+  if (customUrl && isHttpUrl(customUrl)) {
+    return {
+      url: customUrl,
+      label: (conf.hotelLabel || "").trim() || (isTheSovereignSummit(conf) ? SOVEREIGN_SUMMIT_HOTEL_LABEL : "Hotel rooms"),
+      sponsored: false,
+    };
+  }
+  if (isTheSovereignSummit(conf)) {
+    return {
+      url: SOVEREIGN_SUMMIT_HOTEL_URL,
+      label: (conf.hotelLabel || "").trim() || SOVEREIGN_SUMMIT_HOTEL_LABEL,
+      sponsored: false,
+    };
+  }
+  return null;
+}
+
+export function conferenceHotelCta(conf: Conference): ConferenceHotelCta | null {
+  if (!isUpcoming(conf) || isOnlineOnly(conf)) return null;
+
+  const override = hotelOverride(conf);
+  if (override) return override;
+
+  const url = hotelsNearVenueUrl(conf);
+  if (!url) return null;
+  return { url, label: DEFAULT_HOTEL_LABEL, sponsored: true };
+}
+
 export function hotelsNearVenueUrl(conf: Conference) {
   if (!isUpcoming(conf) || isOnlineOnly(conf)) return null;
 

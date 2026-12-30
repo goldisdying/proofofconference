@@ -5,7 +5,7 @@ import FactBlock from "../../components/FactBlock.astro";
 import FaqList from "../../components/FaqList.astro";
 import GatedPromo from "../../components/GatedPromo.astro";
 import { canceledEventBanner, conferencePromoFaqs, conferencePromoOffer, conferences, formatPromoDate, isCanceled, isHistorical, listedSpeakers, locationLabel, promoOfferIsGated, publicDiscountLabel, regionOf, speakersSectionLabel, type Conference } from "../../lib/conferences";
-import { hotelsNearVenueUrl } from "../../lib/stay22";
+import { conferenceHotelCta } from "../../lib/stay22";
 import { speakerHref } from "../../lib/speakers";
 import { breadcrumbJsonLd, conferenceDescription, conferenceTitle, eventJsonLd, faqJsonLd, graph } from "../../lib/seo";
 import blogIndex from "../../data/blog-index.json";
@@ -103,7 +103,7 @@ const moments = (conf.notableMoments || []).map((moment) => moment.trim()).filte
 const sources = (conf.sources || []).map((source) => source.trim()).filter(Boolean);
 const promoOffer = canceled ? null : conferencePromoOffer(conf);
 const promoGated = promoOfferIsGated(promoOffer);
-const hotelUrl = canceled ? null : hotelsNearVenueUrl(conf);
+const hotelCta = canceled ? null : conferenceHotelCta(conf);
 const promoPercent = promoOffer?.percent;
 const promoFreshness = promoOffer?.partnerCode
   ? "Partner code"
@@ -159,14 +159,21 @@ const faqs = conferencePromoFaqs(conf, conf.faqs?.length ? conf.faqs : [
           </div>
         )}
         <p>{conf.summary}</p>
-        {!canceled && (conf.ticketUrl || promoOffer || hotelUrl) && (
+        {!canceled && (conf.ticketUrl || promoOffer || hotelCta) && (
           <div class="detail-cta">
             <div class="card-actions">
               {conf.ticketUrl && <a class="ticket-btn" href={conf.ticketUrl} target="_blank" rel="noopener noreferrer">{archive ? "Read source" : "Get tickets"}</a>}
               {promoOffer && <GatedPromo conf={conf} view="copy-code" />}
-              {hotelUrl && <a class="save-btn" href={hotelUrl} target="_blank" rel="sponsored noopener">Hotels near the venue</a>}
+              {hotelCta && (
+                <a
+                  class="save-btn"
+                  href={hotelCta.url}
+                  target="_blank"
+                  rel={hotelCta.sponsored ? "sponsored noopener" : "noopener"}
+                >{hotelCta.label}</a>
+              )}
             </div>
-            {hotelUrl && <p class="meta hotel-commission-note">We may earn a commission</p>}
+            {hotelCta?.sponsored && <p class="meta hotel-commission-note">We may earn a commission</p>}
           </div>
         )}
       </div>
