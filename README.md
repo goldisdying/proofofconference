@@ -12,6 +12,8 @@ Required fields: `id`, `slug`, `path` (`/conferences/{slug}`), `name`, `dateLabe
 
 Optional field: `addedAt` (`YYYY-MM-DD`) is the date the conference was first added to the directory. The homepage **Recently Added** filter uses it to sort upcoming events newest-first.
 
+Optional hotel button override: set `hotelUrl` (and optionally `hotelLabel`) on a conference to replace the default Stay22 “Hotels near the venue” button. The Sovereign Summit editions use `https://thesovereignsummit.com/hotel` with the label `Exclusive hotel room rate`.
+
 ## Local development
 
 ```bash

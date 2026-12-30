@@ -30,6 +30,8 @@ export type Conference = {
   venue: string;
   discount: Discount;
   ticketUrl: string;
+  hotelUrl?: string;
+  hotelLabel?: string;
   speakers: string[];
   attendance: number | null;
   attendanceLabel: string;

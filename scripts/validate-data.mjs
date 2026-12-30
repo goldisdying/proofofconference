@@ -64,6 +64,14 @@ for (const conf of conferences) {
   if (conf.status && conf.status !== "canceled") {
     fail(`${conf.slug} has unsupported status ${conf.status}`);
   }
+  if (conf.hotelUrl != null && conf.hotelUrl !== "") {
+    if (typeof conf.hotelUrl !== "string" || !/^https?:\/\//i.test(conf.hotelUrl.trim())) {
+      fail(`${conf.slug} has invalid hotelUrl`);
+    }
+  }
+  if (conf.hotelLabel != null && conf.hotelLabel !== "" && typeof conf.hotelLabel !== "string") {
+    fail(`${conf.slug} has invalid hotelLabel`);
+  }
   if (conf.status === "canceled" && !String(conf.cancellationNote || "").trim()) {
     fail(`${conf.slug} is canceled but missing cancellationNote`);
   }
