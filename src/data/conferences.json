@@ -11307,14 +11307,13 @@
     "country": "United States",
     "venue": "Irving Convention Center",
     "discount": {
-      "label": "Use code HOLIDAY25 for 25% OFF through December 31, 2026",
-      "code": "HOLIDAY25",
-      "percent": 25,
-      "expiresAt": "2026-12-31",
-      "verifiedMethod": "verified_checkout",
+      "label": "Use code FOMO for 10% OFF",
+      "code": "FOMO",
+      "percent": 10,
+      "verifiedMethod": "verified_source",
       "verifiedAt": "2026-12-29"
     },
-    "ticketUrl": "https://miningdisrupt.com/",
+    "ticketUrl": "https://miningdisrupt.com/attend?cart=1&code=FOMO",
     "speakers": [],
     "attendance": null,
     "attendanceLabel": "",
@@ -11346,7 +11345,7 @@
       },
       {
         "question": "Is there a discount code for Mining Disrupt 2027?",
-        "answer": "Yes. Use code HOLIDAY25 for 25% off through 2026-12-31."
+        "answer": "Yes. Use code FOMO for 10% off any pass."
       }
     ],
     "description": "Mining Disrupt 2027 runs March 22-24, 2027 at the Irving Convention Center in Irving, Texas. The expo covers Bitcoin mining, AI, and HPC and is combined with Intelligence Disrupt.",
