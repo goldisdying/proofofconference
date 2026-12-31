@@ -9797,7 +9797,7 @@
       "code": "BIES",
       "percent": 21,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://bitcoingolfinvitational.com/",
     "speakers": [
@@ -9857,7 +9857,7 @@
       "code": "SOVEREIGN",
       "percent": 10,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://bitcoinday.io/",
     "speakers": [
@@ -10012,7 +10012,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://thesovereignsummit.com/",
     "hotelUrl": "https://thesovereignsummit.com/hotel",
@@ -10106,7 +10106,7 @@
       "code": "AWESOME",
       "percent": 15,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://www.bitcoinbay.foundation/sound-money-soiree",
     "speakers": [],
@@ -10430,7 +10430,7 @@
       "code": "BITVOCATION",
       "percent": 10,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://nl27.adoptingbitcoin.org",
     "speakers": [],
@@ -10567,7 +10567,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://tickets.b.tc/affiliate/fomo/event/bitcoin-2027",
     "speakers": [],
@@ -10648,7 +10648,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_source",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://mena.b.tc/",
     "speakers": [],
@@ -10707,7 +10707,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_source",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://b.tc/conference",
     "speakers": [],
@@ -10771,7 +10771,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_source",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://japan.b.tc/",
     "speakers": [],
@@ -11002,7 +11002,7 @@
       "code": "BITVOCATION",
       "percent": 10,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://pretix.twentyone.ist/abct/2027/",
     "speakers": [],
@@ -11306,7 +11306,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://miningdisrupt.com/attend?cart=1&code=FOMO",
     "speakers": [],
@@ -11522,7 +11522,7 @@
       "code": "PGS",
       "percent": 20,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://btcpp.dev/latam27",
     "speakers": [],
@@ -12048,7 +12048,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://tickets.b.tc/event/bitcoin-hong-kong-2027",
     "speakers": [],
@@ -12103,7 +12103,7 @@
       "code": "BITVOCATION",
       "percent": 10,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://btchel.com/event/btchel-2027/",
     "speakers": [],
@@ -12405,7 +12405,7 @@
       "code": "PGS",
       "percent": 20,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://btcpp.dev/africa27",
     "speakers": [],
@@ -12464,7 +12464,7 @@
       "code": "FOMO",
       "percent": 10,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://ba-tickets.b.tc/696f6ceba7a54d32a3fb09fee76c3c38",
     "speakers": [],
@@ -17440,7 +17440,13 @@
     "state": "",
     "country": "New Zealand",
     "venue": "Coronet Peak",
-    "discount": null,
+    "discount": {
+      "label": "Use code BITVOCATION10 for 10% OFF",
+      "code": "BITVOCATION10",
+      "percent": 10,
+      "verifiedMethod": "verified_checkout",
+      "verifiedAt": "2026-12-31"
+    },
     "ticketUrl": "https://sovereigntysummit.nz/",
     "speakers": [
       "Jeff Booth",
@@ -17575,7 +17581,7 @@
       "code": "PGS",
       "percent": 20,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://btcpp.dev/euro27",
     "speakers": [],
@@ -17634,7 +17640,7 @@
       "code": "PGS",
       "percent": 20,
       "verifiedMethod": "verified_checkout",
-      "verifiedAt": "2026-12-30"
+      "verifiedAt": "2026-12-31"
     },
     "ticketUrl": "https://btcpp.dev/usa27",
     "speakers": [],
