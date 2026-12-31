@@ -1,5 +1,16 @@
 [
   {
+    "slug": "bitcoin-above-51000-waystone-secp256k1-q1-2027-conferences",
+    "path": "/blog/bitcoin-above-51000-waystone-secp256k1-q1-2027-conferences",
+    "title": "Bitcoin Climbs Back Above $51,000 as Waystone Drafts Restore secp256k1: Q1 2027 Conferences to Watch",
+    "description": "Bitcoin climbed back above $51,000 on Dec 31, 2026 after Waystone drafts restored optional standalone secp256k1. What holders should know and the Q1 2027 conferences to watch.",
+    "excerpt": "Bitcoin traded at $51,114.09 on Coinbase at 06:48 UTC on December 31, 2026, then $50,829.07 on Yahoo Finance at 1:30 p.m. UTC, after a session high of $51,566.57. The bounce followed December 30 Waystone drafts that restore optional standalone secp256k1 in a proposed new output type. Holders face no forced migration. The first 2027 rooms that will take up the draft are Bitcoin Day Naples, The Sovereign Summit, and bitcoin++ Europe.",
+    "datePublished": "2026-12-31",
+    "image": "/blog/images/bitcoin-year-end-2026-waystone-skyline-cover.webp",
+    "imageAlt": "Dusk city skyline reflected on dark water, with warm window lights under a deep blue and amber sky",
+    "lang": "en"
+  },
+  {
     "slug": "bitcoin-2026-review-back-to-back-annual-losses-q1-2027-conferences",
     "path": "/blog/bitcoin-2026-review-back-to-back-annual-losses-q1-2027-conferences",
     "title": "2026 in Review: Back-to-Back Bitcoin Losses and Q1 2027 Conferences",
