@@ -1,6 +1,6 @@
 {
   "adopting-bitcoin-arnhem-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "BITVOCATION",
     "percent": 10,
@@ -12,7 +12,7 @@
     "priceAfter": "EUR 103"
   },
   "adopting-bitcoin-cape-town-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "BITVOCATION",
     "percent": 10,
@@ -29,7 +29,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://aibitcoinweek.com/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "barcelona-cyphers-conference-2027": {
@@ -38,7 +38,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://www.bcc8333.xyz/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "bitblockboom": {
@@ -47,7 +47,7 @@
     "status": "blocked",
     "method": null,
     "sourceUrl": "https://bitblockboom.com/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No code is published for this conference."
   },
   "bitcare-forum-2027": {
@@ -56,7 +56,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://bitcareforum.it/biglietti/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "bitchill-s04-2027": {
@@ -65,35 +65,35 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://thebitcoindistrict.com/bitchill/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "bitcoin-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "FOMO",
     "percent": 10,
     "status": "verified_checkout",
     "method": "verified_checkout",
     "sourceUrl": "https://tickets.b.tc/affiliate/fomo/event/bitcoin-2027",
-    "notes": "Jan 1 2027 checkout on tickets.b.tc applied FOMO: General Admission $199.00 to $179.10 (10%). FOMO is the displayed code for Bitcoin 2027.",
+    "notes": "Jan 2 2027 checkout on tickets.b.tc applied FOMO: General Admission $199.00 to $179.10 (10%), quantity 1. FOMO is the displayed code for Bitcoin 2027.",
     "priceBefore": "$199.00",
     "priceAfter": "$179.10"
   },
   "bitcoin-2028": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "FOMO",
     "percent": 10,
     "status": "verified_source",
     "method": "verified_source",
     "sourceUrl": "https://www.proofofconference.com/conferences/bitcoin-2028",
-    "notes": "FOMO kept. Bitcoin 2028 tickets are not on sale, so checkout could not be tested. The official tickets.b.tc event list on Jan 1 2027 listed Bitcoin 2027, Bitcoin Hong Kong 2027, and Bitcoin Japan 2028, and did not list a Bitcoin 2028 ticket page.",
+    "notes": "FOMO kept. Bitcoin 2028 tickets are not on sale, so checkout could not be tested. The official tickets.b.tc event list on Jan 2 2027 listed Bitcoin 2027, Bitcoin Hong Kong 2027, and Bitcoin Japan 2028, and did not list a Bitcoin 2028 ticket page.",
     "priceBefore": null,
     "priceAfter": null
   },
   "bitcoin-amsterdam-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "FOMO",
     "percent": 10,
@@ -110,7 +110,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://www.satlantis.io/events/1945/Bitcoin-Beyond-66",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "bitcoin-bush-bash-beechworth-2027": {
@@ -119,7 +119,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://bitcoinbushbash.info/beechworth/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "bitcoin-bush-bash-byron-bay-2027": {
@@ -128,7 +128,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://bitcoinbushbash.info/byron-bay/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "bitcoin-bush-bash-clare-2027": {
@@ -137,7 +137,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://bitcoinbushbash.info/clare/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "bitcoin-bush-bash-mandurah-2027": {
@@ -146,7 +146,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://bitcoinbushbash.info/western-australia",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "bitcoin-bush-bash-palm-cove-2027": {
@@ -155,7 +155,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://bitcoinbushbash.info/palm-cove/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "bitcoin-bush-bash-parkes-2027": {
@@ -164,7 +164,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://bitcoinbushbash.info/parkes/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "bitcoin-corporate-day-2027": {
@@ -173,11 +173,11 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://www.bitcoincorporateday.com/#invite",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "bitcoin-day-naples-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "SOVEREIGN",
     "percent": 10,
@@ -189,17 +189,19 @@
     "priceAfter": "$269.10"
   },
   "bitcoin-film-fest-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": null,
     "percent": 12,
     "status": "verified_source",
     "method": "verified_source",
     "sourceUrl": "https://www.proofofconference.com/conferences/bitcoin-film-fest-2027",
-    "notes": "Existing 12% reader offer has no public code. Official 2027 checkout lists a pass at 55,555 sats and no discount-code field was verified. Label retained; no code published."
+    "notes": "Existing 12% reader offer has no public code. Official 2027 checkout lists a Pre-Release Pass at 55,555 sats through 7 January 2027 and no discount-code field. Label retained; no code published.",
+    "priceBefore": "55,555 sats",
+    "priceAfter": "55,555 sats"
   },
   "bitcoin-helsinki-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "BITVOCATION",
     "percent": 10,
@@ -211,14 +213,14 @@
     "priceAfter": "EUR 450.00"
   },
   "bitcoin-hong-kong-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "FOMO",
     "percent": 10,
     "status": "verified_checkout",
     "method": "verified_checkout",
     "sourceUrl": "https://tickets.b.tc/event/bitcoin-hong-kong-2027?promoCodeTask=apply&promoCodeInput=FOMO",
-    "notes": "Owner confirmed FOMO gives 10% off for Bitcoin Hong Kong 2027. FOMO is never replaced for this event. Daily sweeps must keep FOMO. Jan 1 2027 checkout on tickets.b.tc applied FOMO: General Admission $62.00 to $55.80 (10%).",
+    "notes": "Owner confirmed FOMO gives 10% off for Bitcoin Hong Kong 2027. FOMO is never replaced for this event. Daily sweeps must keep FOMO. Jan 2 2027 checkout on tickets.b.tc applied FOMO: General Admission $62.00 to $55.80 (10%), quantity 1.",
     "priceBefore": "$62.00",
     "priceAfter": "$55.80"
   },
@@ -228,30 +230,30 @@
     "status": "blocked",
     "method": null,
     "sourceUrl": "https://bitcoinireland.eu/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No code is published for this conference."
   },
   "bitcoin-japan-2028": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "FOMO",
     "percent": 10,
     "status": "owner_confirmed",
     "method": "owner_confirmed",
     "sourceUrl": "https://tickets.b.tc/event/bitcoin-japan-2028",
-    "notes": "Owner confirmed FOMO gives 10% off for Bitcoin Japan 2028. FOMO is never replaced for this event. Daily sweeps must keep FOMO. Dec 30 2026 checkout: \"This promo code does not apply to your current selection(s)\" on GA $125. Dec 31 2026 checkout: the FOMO banner said the promo code was successfully applied, but GA stayed $125.00. Jan 1 2027 checkout: FOMO did not apply and GA stayed $125.00. Flagged; FOMO kept.",
+    "notes": "Owner confirmed FOMO gives 10% off for Bitcoin Japan 2028. FOMO is never replaced for this event. Daily sweeps must keep FOMO. Dec 30 2026 checkout: \"This promo code does not apply to your current selection(s)\" on GA $125. Dec 31 2026 checkout: the FOMO banner said the promo code was successfully applied, but GA stayed $125.00. Jan 1 2027 checkout: FOMO did not apply and GA stayed $125.00. Jan 2 2027 checkout: the FOMO banner said the promo code was successfully applied, but GA quantity 1 stayed $125.00. Flagged; FOMO kept.",
     "priceBefore": "$125.00",
     "priceAfter": "$125.00"
   },
   "bitcoin-mena": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "FOMO",
     "percent": 10,
     "status": "verified_source",
     "method": "verified_source",
     "sourceUrl": "https://www.proofofconference.com/conferences/bitcoin-mena",
-    "notes": "FOMO kept. tickets.b.tc/event/bitcoin-mena-2027 redirected to the event list, and MENA 2027 checkout could not be tested. The Jan 1 2027 tickets.b.tc list showed Bitcoin 2027, Bitcoin Hong Kong 2027, and Bitcoin Japan 2028. Directory listing retained.",
+    "notes": "FOMO kept. tickets.b.tc/event/bitcoin-mena-2027 redirected to the event list, and MENA 2027 checkout could not be tested. The Jan 2 2027 tickets.b.tc list showed Bitcoin 2027, Bitcoin Hong Kong 2027, and Bitcoin Japan 2028. Directory listing retained.",
     "priceBefore": null,
     "priceAfter": null
   },
@@ -261,18 +263,18 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://pretix.eu/rdg/bitcoinAUT/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "bitcoin-plus-plus-africa-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "PGS",
     "percent": 20,
     "status": "verified_checkout",
     "method": "verified_checkout",
     "sourceUrl": "https://btcpp.dev/tix/c9a61230-28af-47ad-a6ea-db422a1d14b0/checkout",
-    "notes": "Checkout applied PGS: Launch ticket $199 to $159.",
+    "notes": "Checkout applied PGS: Launch ticket $199 to $159, quantity 1.",
     "priceBefore": "$199.00",
     "priceAfter": "$159.00"
   },
@@ -282,42 +284,42 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://btcpp.dev/antarctica",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference. bitcoin++ season-pass terms exclude Antarctica admission from standard ticket discounts."
   },
   "bitcoin-plus-plus-europe-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "PGS",
     "percent": 20,
     "status": "verified_checkout",
     "method": "verified_checkout",
     "sourceUrl": "https://btcpp.dev/tix/aab07de3-2771-4af5-a35d-1e353e24d91b/checkout",
-    "notes": "Checkout applied PGS: Launch ticket EUR 295 to EUR 236. FOMO is not used for this event.",
+    "notes": "Checkout applied PGS: Launch ticket EUR 295 to EUR 236, quantity 1. FOMO is not used for this event.",
     "priceBefore": "EUR 295.00",
     "priceAfter": "EUR 236.00"
   },
   "bitcoin-plus-plus-latin-america-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "PGS",
     "percent": 20,
     "status": "verified_checkout",
     "method": "verified_checkout",
     "sourceUrl": "https://btcpp.dev/tix/dd4a0d73-a71b-4a58-86df-b9ed8b73fa77/checkout",
-    "notes": "Checkout applied PGS: Launch ticket $199 to $159.",
+    "notes": "Checkout applied PGS: Launch ticket $199 to $159, quantity 1.",
     "priceBefore": "$199.00",
     "priceAfter": "$159.00"
   },
   "bitcoin-plus-plus-usa-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "PGS",
     "percent": 20,
     "status": "verified_checkout",
     "method": "verified_checkout",
     "sourceUrl": "https://btcpp.dev/tix/fd6031b4-cda8-43e8-9429-471d85ec8158/checkout",
-    "notes": "Checkout applied PGS: Launch ticket $295 to $236.",
+    "notes": "Checkout applied PGS: Launch ticket $295 to $236, quantity 1.",
     "priceBefore": "$295.00",
     "priceAfter": "$236.00"
   },
@@ -327,7 +329,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://luma.com/btcnyc27",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "bitcoin-treasuries-conference-uk-2027": {
@@ -336,7 +338,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://www.smarterwebcompany.co.uk/bitcoin-treasuries-conference-uk/ticket/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference. The 2027 ticket form asks for attendee details and has no promo-code field before Submit."
   },
   "btc-prague-2027": {
@@ -345,7 +347,7 @@
     "status": "blocked",
     "method": null,
     "sourceUrl": "https://btcprague.com/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No code is published for this conference."
   },
   "camp-nakamoto-2027": {
@@ -354,7 +356,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://hub.campnakamoto.com/tickets/sandy-island-2027",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "ANDERS was entered on the Sandy Island checkout on earlier sweeps. Jan 1 recheck left the adult full-event total at $1,299 after OASIS and OASIS15, so no code was published."
   },
   "frontier-days-2027": {
@@ -363,7 +365,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://www.imagineifnashville.com/if27/apply/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "heatpunk-summit-2027": {
@@ -372,7 +374,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://denver.space/heatpunk_summit",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "le-paradigme-bitcoin-2027": {
@@ -381,7 +383,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://leparadigmebitcoin.ch/billets",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "mad-bitcoin-summit-2027": {
@@ -390,11 +392,11 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://madbitcoinsummit.com/tickets",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "max-stacy-golf-invitational-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "BIES",
     "percent": 21,
@@ -406,7 +408,7 @@
     "priceAfter": "$434.50"
   },
   "mining-disrupt-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "FOMO",
     "percent": 10,
@@ -423,7 +425,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://2026.mitatechtalks.com/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "monolithic-tech-summit-2027": {
@@ -432,7 +434,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://www.monolithic.tech/request-invite",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "oslo-freedom-forum-2027": {
@@ -441,7 +443,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://oslofreedomforum.com/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "plan-b-forum-el-salvador-2027": {
@@ -450,7 +452,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://planb.sv/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "satoship-2027": {
@@ -459,11 +461,11 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://www.satoship.ch/event",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "sound-money-soiree-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "AWESOME",
     "percent": 15,
@@ -480,11 +482,11 @@
     "status": "verified_checkout",
     "method": "verified_checkout",
     "sourceUrl": "https://www.satlantis.io/events/2352/sovereignty-summit-2027/tickets",
-    "checkedAt": "2027-01-01",
-    "notes": "Satlantis checkout applied BITVOCATION10: Signal Pass $475.00 to $427.51 (10%). Checkout used the bitcoin ticket price of $475.00; the fiat Signal Pass price is $499.",
+    "checkedAt": "2027-01-02",
+    "notes": "Satlantis checkout applied BITVOCATION10: Signal Pass $499.00 to $449.10 (10%). Checkout used the fiat Signal Pass price of $499.00.",
     "expiresAt": null,
-    "priceBefore": "$475.00",
-    "priceAfter": "$427.51"
+    "priceBefore": "$499.00",
+    "priceAfter": "$449.10"
   },
   "strategy-world-2027": {
     "code": null,
@@ -492,7 +494,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://www.strategy.com/world27/register",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "swiss-bitcoin-conference-2027": {
@@ -501,11 +503,11 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://swiss-bitcoin-conference.com/#ticket_section",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "BTCBV is published by Bitcoin Bundesverband as 5% off. The Jan 1 cart accepted the coupon message while the total stayed CHF 234.00. No code was published."
   },
   "the-sovereign-summit-2027": {
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "expiresAt": null,
     "code": "FOMO",
     "percent": 10,
@@ -522,7 +524,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://wobitcoin.org/entradas",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   },
   "women-of-bitcoin-summit-2027": {
@@ -531,7 +533,7 @@
     "status": "none",
     "method": null,
     "sourceUrl": "https://womenofbitcoin.io/",
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "notes": "No currently active public discount code was verified for this conference."
   }
 }
